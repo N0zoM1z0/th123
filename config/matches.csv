@@ -869,3 +869,7 @@ patchouli-input-policy,0x00556440,10450,10616,src/characters/PatchouliInputPolic
 yukari-input-policy,0x005DEE20,10158,10320,src/characters/YukariInputPolicy.cpp,?dispatch_input@YukariInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 udonge-input-policy,0x00633F10,9161,9292,src/characters/UdongeInputPolicy.cpp,?dispatch_input@UdongeInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 iku-input-policy,0x0069C5B0,9073,9208,src/characters/IkuInputPolicy.cpp,?dispatch_input@IkuInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+cirno-input-policy,0x0072E4F0,8052,8148,src/characters/CirnoInputPolicy.cpp,?dispatch_input@CirnoInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+meiling-input-policy,0x0074CAE0,9736,9900,src/characters/MeilingInputPolicy.cpp,?dispatch_input@MeilingInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+sanae-input-policy,0x006FB8B0,9823,10046,src/characters/SanaeInputPolicy.cpp,?dispatch_input@SanaeInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+suwako-input-policy,0x007B79C0,9829,10045,src/characters/SuwakoInputPolicy.cpp,?dispatch_input@SuwakoInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
