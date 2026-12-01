@@ -7,12 +7,21 @@ struct FighterActionScratchView {
     void reset();
 };
 
+struct ActionFrameMeta158 {
+    unsigned char unknown_00[0x90];
+    int offset_x_90;
+    unsigned char unknown_94[0x8];
+    int offset_y_9c;
+};
+
 class CommonActionEntryView {
 public:
     virtual void slot00();
     virtual void slot04();
     virtual int set_action(short);
     virtual int select_sequence(short);
+    virtual void slot10();
+    virtual void slot14();
 
     void initialize_common_action_entry();
     void zero_motion();
@@ -23,9 +32,16 @@ public:
     void dispatch_sequence_window(signed char, int, int);
     unsigned char advance_frame_and_dispatch();
     void dispatch_character_wave_handle(unsigned int);
+    float stage_surface_height_at_x();
+    void copy_action_word_176_to_174();
+    void finalize_sequence_entry(int);
+    void publish_texture_state(int, int);
     void call_469c70(int, int, int);
     void call_483d60();
     void call_483db0();
+    void call_489ac0();
+    void face_opponent_and_flip_horizontal_velocity();
+    unsigned char has_crossed_stage_surface_while_descending();
     int spawn_owned_object(int, float, float, unsigned char, int, const void *, int);
 
     FighterActionScratchView *action_scratch()
@@ -52,7 +68,12 @@ public:
     short frame_index_140;
     short frame_timer_142;
     int field_144;
-    unsigned char unknown_148[0x44];
+    unsigned char unknown_148[0x10];
+    ActionFrameMeta158 *frame_158;
+    unsigned char unknown_15c[0x14];
+    CommonActionEntryView *other_fighter_170;
+    unsigned char unknown_174[0x14];
+    int field_188;
     signed char field_18c;
     unsigned char unknown_18d[0x3];
     int phase_state_190;
@@ -71,7 +92,9 @@ public:
     short field_4a6;
     unsigned char unknown_4a8[0x74];
     short field_51c;
-    unsigned char unknown_51e[0x42];
+    unsigned char unknown_51e[0x1a];
+    float field_538;
+    unsigned char unknown_53c[0x24];
     short field_560;
     unsigned char unknown_562[0xf];
     unsigned char field_571;
@@ -81,7 +104,9 @@ public:
     unsigned char unknown_5e7[0xbd];
     // Four card rows share the alternatives in each column.
     signed char skill_levels_6a4[4][4];
-    unsigned char unknown_6b4[0xa0];
+    unsigned char unknown_6b4[0x41];
+    unsigned char field_6f5;
+    unsigned char unknown_6f6[0x5e];
     int field_754;
     int field_758;
     unsigned char unknown_75c[0xc];
@@ -102,7 +127,13 @@ public:
     float field_7ec;
     unsigned char unknown_7f0[0x4];
     unsigned char field_7f4;
-    unsigned char unknown_7f5[0x3f];
+    unsigned char unknown_7f5[0x23];
+    short field_818;
+    short field_81a;
+    short field_81c;
+    short field_81e;
+    short field_820;
+    unsigned char unknown_822[0x12];
     short field_834;
     unsigned char unknown_836[0x6];
     unsigned char field_83c;
@@ -115,7 +146,10 @@ public:
     short field_852;
     float field_854;
     float field_858;
-    unsigned char unknown_85c[0x28];
+    float field_85c;
+    float field_860;
+    float field_864;
+    unsigned char unknown_868[0x1c];
     short field_884;
     unsigned char unknown_886[0x6];
     short field_88c;
