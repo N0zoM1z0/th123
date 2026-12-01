@@ -24,6 +24,12 @@ class KomachiObject;
 class AyaObject;
 class IkuObject;
 class TenshiObject;
+class ChirnoObject;
+class MeirinObject;
+class SanaeObject;
+class SuwakoObject;
+class UtsuhoObject;
+class NamazuObject;
 
 
 template <typename ObjectType>

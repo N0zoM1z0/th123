@@ -1,23 +1,35 @@
-#include "RosterObjectPools.hpp"
 #include "TObjectManagerBase.hpp"
 #include "battle/EffectObjectHierarchy.hpp"
 
+#define TH123_DECLARE_VIRTUAL_DTOR(TypeName) \
+    class TypeName { public: virtual ~TypeName(); }
 
-class WeatherEffectObject {
-public:
-    virtual ~WeatherEffectObject();
-};
+TH123_DECLARE_VIRTUAL_DTOR(ReimuObject);
+TH123_DECLARE_VIRTUAL_DTOR(MarisaObject);
+TH123_DECLARE_VIRTUAL_DTOR(SakuyaObject);
+TH123_DECLARE_VIRTUAL_DTOR(AliceObject);
+TH123_DECLARE_VIRTUAL_DTOR(PatchouliObject);
+TH123_DECLARE_VIRTUAL_DTOR(YoumuObject);
+TH123_DECLARE_VIRTUAL_DTOR(RemiliaObject);
+TH123_DECLARE_VIRTUAL_DTOR(YuyukoObject);
+TH123_DECLARE_VIRTUAL_DTOR(YukariObject);
+TH123_DECLARE_VIRTUAL_DTOR(SuikaObject);
+TH123_DECLARE_VIRTUAL_DTOR(UdongeObject);
+TH123_DECLARE_VIRTUAL_DTOR(KomachiObject);
+TH123_DECLARE_VIRTUAL_DTOR(AyaObject);
+TH123_DECLARE_VIRTUAL_DTOR(IkuObject);
+TH123_DECLARE_VIRTUAL_DTOR(TenshiObject);
+TH123_DECLARE_VIRTUAL_DTOR(ChirnoObject);
+TH123_DECLARE_VIRTUAL_DTOR(MeirinObject);
+TH123_DECLARE_VIRTUAL_DTOR(SanaeObject);
+TH123_DECLARE_VIRTUAL_DTOR(SuwakoObject);
+TH123_DECLARE_VIRTUAL_DTOR(UtsuhoObject);
+TH123_DECLARE_VIRTUAL_DTOR(NamazuObject);
+TH123_DECLARE_VIRTUAL_DTOR(WeatherEffectObject);
+TH123_DECLARE_VIRTUAL_DTOR(EffectObject);
+TH123_DECLARE_VIRTUAL_DTOR(SystemEffectObject);
 
-class EffectObject {
-public:
-    virtual ~EffectObject();
-};
-
-class SystemEffectObject {
-public:
-    virtual ~SystemEffectObject();
-};
-
+#undef TH123_DECLARE_VIRTUAL_DTOR
 
 template <typename ObjectType>
 CHandleManagerEx<ObjectType>::CHandleManagerEx()
@@ -25,7 +37,6 @@ CHandleManagerEx<ObjectType>::CHandleManagerEx()
 {
     generation_counter_30 = 0;
 }
-
 
 template <typename ObjectType>
 CHandleManagerEx<ObjectType>::~CHandleManagerEx()
@@ -36,35 +47,6 @@ CHandleManagerEx<ObjectType>::~CHandleManagerEx()
             delete object;
     }
 }
-
-
-namespace {
-
-struct CHandleManagerObjectHandle32 {
-    unsigned short slot;
-    unsigned short generation;
-};
-
-} // namespace
-
-
-template <typename ObjectType>
-void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
-{
-    lock_34.enter();
-    const unsigned index =
-        reinterpret_cast<CHandleManagerObjectHandle32 *>(&handle_token)->slot;
-    if (generations_14[index] ==
-        reinterpret_cast<CHandleManagerObjectHandle32 *>(
-            &handle_token)->generation) {
-        generations_14[index] = 0;
-        slots_04.at(index)->~ObjectType();
-        handle_token = index;
-        free_slots_24.push_back(handle_token);
-    }
-    lock_34.leave();
-}
-
 
 #define TH123_INSTANTIATE_HANDLE_MANAGER(ObjectType) \
     template CHandleManagerEx<ObjectType>::CHandleManagerEx(); \
@@ -85,12 +67,16 @@ TH123_INSTANTIATE_HANDLE_MANAGER(KomachiObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(AyaObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(IkuObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(TenshiObject);
+TH123_INSTANTIATE_HANDLE_MANAGER(ChirnoObject);
+TH123_INSTANTIATE_HANDLE_MANAGER(MeirinObject);
+TH123_INSTANTIATE_HANDLE_MANAGER(SanaeObject);
+TH123_INSTANTIATE_HANDLE_MANAGER(SuwakoObject);
+TH123_INSTANTIATE_HANDLE_MANAGER(UtsuhoObject);
+TH123_INSTANTIATE_HANDLE_MANAGER(NamazuObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(InfoEffectObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(CSelectObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(WeatherEffectObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(EffectObject);
 TH123_INSTANTIATE_HANDLE_MANAGER(SystemEffectObject);
-
-template void CHandleManagerEx<SystemEffectObject>::release_handle(unsigned);
 
 #undef TH123_INSTANTIATE_HANDLE_MANAGER
