@@ -1,0 +1,6 @@
+unit,address,size,payload_size,source,symbol,status,evidence
+reimu-cpu-action-policy,0x004A7E20,15999,16573,src/characters/ReimuCpuActionPolicy.cpp,"?update_cpu_action_policy@ReimuCpuActionPolicyView@th123@@QAEXXZ",exact,"replay-exact-units.py cold VC8 SP1 exact 16573/16573 B (callable 15999 B + switch tables)"
+marisa-cpu-action-policy,0x006F5A10,16229,16907,src/characters/MarisaCpuActionPolicy.cpp,"?update_cpu_action_policy@MarisaCpuActionPolicyView@th123@@QAEXXZ",exact,"replay-exact-units.py cold VC8 SP1 exact 16907/16907 B (callable 16229 B + switch tables)"
+alice-cpu-action-policy,0x0051E730,16354,17009,src/characters/AliceCpuActionPolicy.cpp,"?update_cpu_action_policy@AliceCpuActionPolicyView@th123@@QAEXXZ",exact,"replay-exact-units.py cold VC8 SP1 exact 17009/17009 B (callable 16354 B + switch tables)"
+default-cpu-action-policy,0x006BACC0,15910,16541,src/characters/DefaultCpuActionPolicy.cpp,"?update_default_cpu_action_policy@CpuActionPolicyView@th123@@QAEXXZ",exact,"replay-exact-units.py cold VC8 SP1 exact 16541/16541 B (callable 15910 B + switch tables)"
+aya-cpu-action-policy,0x00677A70,16032,16661,src/characters/AyaCpuActionPolicy.cpp,"?update_cpu_action_policy@AyaCpuActionPolicyView@th123@@QAEXXZ",exact,"replay-exact-units.py cold VC8 SP1 exact 16661/16661 B (callable 16032 B + switch tables)"
