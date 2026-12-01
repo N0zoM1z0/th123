@@ -372,3 +372,548 @@ compare_size = 1386
 "?lookup_orientation_cosine@th123@@YAMH@Z" = 0x004096D0
 "?lookup_orientation_sine@th123@@YAMH@Z" = 0x004096A0
 "__ftol2_sse" = 0x00820230
+[units.secondaryanimationrenderruntimeview-update-secondary]
+artifact_kind = "coff"
+source = "src/battle/SecondaryAnimationRender.cpp"
+object = "build/battle/SecondaryAnimationRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_secondary@SecondaryAnimationRenderRuntimeView@th123@@QAEXXZ"
+target_address = 0x00434230
+size = 2434
+compare_size = 2452
+[units.secondaryanimationrenderruntimeview-update-secondary.symbols]
+"??A?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th123@@I@Z" = 0x00433C90
+"??G?$_Deque_iterator@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@$00@std@@QBE?AV01@H@Z" = 0x00433BE0
+"??H?$_Deque_iterator@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@$00@std@@QBE?AV01@H@Z" = 0x00433B90
+"?_Tidy@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@IAEXXZ" = 0x00433A50
+"?begin@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAE?AV?$_Deque_iterator@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@$00@2@XZ" = 0x0042AA60
+"?erase@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAE?AV?$_Deque_iterator@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@$00@2@V32@0@Z" = 0x00477C20
+"?front@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th123@@XZ" = 0x00433A00
+"?push_back@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th123@@@Z" = 0x00478260
+"_D3DXVec2Hermite@24" = 0x0081F6A0
+"_D3DXVec2Normalize@8" = 0x0081F6A6
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.bg16-slot-0c]
+artifact_kind = "coff"
+source = "src/battle/BG16Phase0C.cpp"
+object = "build/battle/BG16Phase0C.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_0c@BG16@th123@@UAEXXZ"
+target_address = 0x004728F0
+size = 1536
+compare_size = 1536
+[units.bg16-slot-0c.symbols]
+"?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?lookup_orientation_sine@th123@@YAMH@Z" = 0x004096A0
+"?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z" = 0x00429440
+"?reset_transform@CSpriteEx@@QAEXXZ" = 0x00406EA0
+"?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z" = 0x00407180
+"?scale_x@CSpriteEx@@QAEXM@Z" = 0x00406FA0
+"?scale_y@CSpriteEx@@QAEXM@Z" = 0x00407040
+"?scale_z@CSpriteEx@@QAEXM@Z" = 0x004070E0
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@3e600000" = 0x0085AD08
+"__real@3e800000" = 0x0085AD04
+"__real@3f4ccccd" = 0x0085ACE8
+"__real@3f99999a" = 0x0085ACEC
+"__real@3fb99999a0000000" = 0x00867840
+"__real@4014000000000000" = 0x00858210
+"__real@40600000" = 0x0085AD0C
+"__real@40800000" = 0x00867860
+"__real@4085e00000000000" = 0x0085ACD8
+"__real@408ae00000000000" = 0x0085ACE0
+"__real@433e0000" = 0x0085AD00
+"__real@43ff8000" = 0x0085ACF0
+"__real@44088000" = 0x0085ACFC
+"__real@44118000" = 0x0085768C
+"__real@44550000" = 0x0085ACF8
+"__real@44972000" = 0x0085ACF4
+
+[units.bg02-slot-10]
+artifact_kind = "coff"
+source = "src/battle/BG02Phase10.cpp"
+object = "build/battle/BG02Phase10.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_10@BG02@th123@@UAEXXZ"
+target_address = 0x004716D0
+size = 1403
+compare_size = 1403
+[units.bg02-slot-10.symbols]
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z" = 0x00429440
+"?render_base_sprites_4659e0@BackgroundBase@th123@@QAEXXZ" = 0x0046F380
+"?render_rgb@SpriteRenderEffectView@th123@@QAEXMMM@Z" = 0x007FB080
+"?reset_transform@CSpriteEx@@QAEXXZ" = 0x00406EA0
+"?scale_x@CSpriteEx@@QAEXM@Z" = 0x00406FA0
+"?scale_y@CSpriteEx@@QAEXM@Z" = 0x00407040
+"?scale_z@CSpriteEx@@QAEXM@Z" = 0x004070E0
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@40000000" = 0x008589F0
+"__real@42580000" = 0x0085AB28
+"__real@439c0000" = 0x0085AB24
+"__real@c3a60000" = 0x0085AB2C
+"__real@c3ec0000" = 0x0085AB30
+
+[units.cspriteex-rotate-xyz]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z"
+target_address = 0x00407180
+size = 1095
+compare_size = 1095
+[units.cspriteex-rotate-xyz.symbols]
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+
+[units.cinputmanagercluster-merge-menu-input-sources]
+artifact_kind = "coff"
+source = "src/input/InputMerge.cpp"
+object = "build/input/InputMerge.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_player_input_counters_from_raw@CInputManagerCluster@@UAEXXZ"
+target_address = 0x0040A4F0
+size = 1003
+compare_size = 1003
+[units.cinputmanagercluster-merge-menu-input-sources.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.bg16-slot-08]
+artifact_kind = "coff"
+source = "src/battle/BG16Phase08.cpp"
+object = "build/battle/BG16Phase08.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_08@BG16@th123@@UAEXXZ"
+target_address = 0x00472EF0
+size = 889
+compare_size = 889
+[units.bg16-slot-08.symbols]
+"?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?lookup_orientation_sine@th123@@YAMH@Z" = 0x004096A0
+"?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z" = 0x00429440
+"?reset_transform@CSpriteEx@@QAEXXZ" = 0x00406EA0
+"?scale_x@CSpriteEx@@QAEXM@Z" = 0x00406FA0
+"?scale_y@CSpriteEx@@QAEXM@Z" = 0x00407040
+"?scale_z@CSpriteEx@@QAEXM@Z" = 0x004070E0
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_gate_states@RenderModeManager@th123@@QAEHEE@Z" = 0x00404D60
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?set_sampler_state@RenderModeManager@th123@@QAEJIII@Z" = 0x00404AD0
+"?set_state_23@RenderModeManager@th123@@QAEHH@Z" = 0x00404DB0
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@3dcccccd" = 0x0085AD14
+"__real@3fb99999a0000000" = 0x00867840
+"__real@40000000" = 0x008589F0
+"__real@4018000000000000" = 0x00857930
+"__real@c0000000" = 0x0085AD10
+
+[units.backgroundbase-step-transition]
+artifact_kind = "coff"
+source = "src/battle/BackgroundTransitionRuntime.cpp"
+object = "build/battle/BackgroundTransitionRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?step_transition_4656a0@BackgroundBase@th123@@QAEXXZ"
+target_address = 0x0046F040
+size = 825
+compare_size = 825
+[units.backgroundbase-step-transition.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@406fe00000000000" = 0x00857928
+
+[units.secondaryanimationrenderruntimeview-initialize]
+artifact_kind = "coff"
+source = "src/battle/SecondaryAnimationRender.cpp"
+object = "build/battle/SecondaryAnimationRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize@SecondaryAnimationRenderRuntimeView@th123@@QAEXPAUSecondaryAnimationOwnerRuntimeView@2@PBUSecondaryAnimationFrameRuntimeView@2@MHHH@Z"
+target_address = 0x00433F90
+size = 665
+compare_size = 665
+[units.secondaryanimationrenderruntimeview-initialize.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?_Tidy@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@IAEXXZ" = 0x00433A50
+"?at@?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z" = 0x0040C410
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x00405200
+"?push_back@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAEXABUSecondaryAnimationPoint@th123@@@Z" = 0x00478260
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@4f800000" = 0x00871554
+
+[units.csprite-render]
+artifact_kind = "coff"
+source = "src/ui/SpriteRender.cpp"
+object = "build/ui/SpriteRender.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CSprite@@UAEXMM@Z"
+target_address = 0x004066E0
+size = 610
+compare_size = 610
+[units.csprite-render.symbols]
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_sprite_texture_device@th123@@3PAUD3DDevice9@1@A" = 0x008A0E30
+"?g_sprite_texture_manager@th123@@3UCHandleManager4@1@A" = 0x0089FF08
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+"?lookup_token@CHandleManager4@th123@@QAEPAPAXI@Z" = 0x00405400
+"__real@3f000000" = 0x008677A8
+
+[units.bg04-slot-08]
+artifact_kind = "coff"
+source = "src/battle/BG04Phase.cpp"
+object = "build/battle/BG04Phase.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_08@BG04@th123@@UAEXXZ"
+target_address = 0x00472020
+size = 515
+compare_size = 515
+[units.bg04-slot-08.symbols]
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z" = 0x00429440
+"?render_rgb@SpriteRenderEffectView@th123@@QAEXMMM@Z" = 0x007FB080
+"?reset_transform@CSpriteEx@@QAEXXZ" = 0x00406EA0
+"?scale_x@CSpriteEx@@QAEXM@Z" = 0x00406FA0
+"?scale_y@CSpriteEx@@QAEXM@Z" = 0x00407040
+"?scale_z@CSpriteEx@@QAEXM@Z" = 0x004070E0
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?set_sampler_state@RenderModeManager@th123@@QAEJIII@Z" = 0x00404AD0
+"?set_uv_size@CSpriteEx@@QAEXMM@Z" = 0x00406E40
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@3fd0000000000000" = 0x00858EA0
+"__real@4004000000000000" = 0x0085ABE8
+"__real@40200000" = 0x0085ABE4
+
+[units.rendermodemanager-apply-render-mode]
+artifact_kind = "coff"
+source = "src/engine/RenderModeManager.cpp"
+object = "build/engine/RenderModeManager.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_render_mode@RenderModeManager@th123@@QAEHHE@Z"
+target_address = 0x00404E30
+size = 482
+compare_size = 500
+[units.rendermodemanager-apply-render-mode.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+
+[units.rendermodemanager-on-device-reset]
+artifact_kind = "coff"
+source = "src/engine/RenderModeManager.cpp"
+object = "build/engine/RenderModeManager.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?on_device_reset@RenderModeManager@th123@@UAEXXZ"
+target_address = 0x004014C0
+size = 329
+compare_size = 329
+[units.rendermodemanager-on-device-reset.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?set_pair_state@RenderModeManager@th123@@QAEXEE@Z" = 0x00404CE0
+
+[units.secondaryanimationrenderruntimeview-render-secondary]
+artifact_kind = "coff"
+source = "src/battle/SecondaryAnimationRender.cpp"
+object = "build/battle/SecondaryAnimationRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_secondary@SecondaryAnimationRenderRuntimeView@th123@@QAEXXZ"
+target_address = 0x00433DC0
+size = 328
+compare_size = 328
+[units.secondaryanimationrenderruntimeview-render-secondary.symbols]
+"??A?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th123@@I@Z" = 0x00433C90
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_secondary_animation_scale@th123@@3MA" = 0x00898614
+"?g_secondary_animation_x_offset@th123@@3MA" = 0x0089860C
+"?g_secondary_animation_y_origin@th123@@3MA" = 0x00898610
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?submit_textured_primitive@RenderModeManager@th123@@QAEJUDesignTextureHandle@2@IIPBXII@Z" = 0x00401130
+"__real@4f800000" = 0x00871554
+
+[units.cspriteex-finalize-render]
+artifact_kind = "coff"
+source = "src/battle/SpriteRenderFinalizer.cpp"
+object = "build/battle/SpriteRenderFinalizer.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?finalize_render@CSpriteEx@@QAEXXZ"
+target_address = 0x004075D0
+size = 219
+compare_size = 219
+[units.cspriteex-finalize-render.symbols]
+"?bind_texture@TitleResourceManager@th123@@QAEXUDesignTextureHandle@2@H@Z" = 0x00405190
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"__real@3f000000" = 0x008677A8
+
+[units.spriterendereffect-render-rgb]
+artifact_kind = "coff"
+source = "src/battle/SpriteRenderEffects.cpp"
+object = "build/battle/SpriteRenderEffects.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_rgb@SpriteRenderEffectView@th123@@QAEXMMM@Z"
+target_address = 0x007FB080
+size = 199
+compare_size = 199
+[units.spriterendereffect-render-rgb.symbols]
+"??_C@_06EELLHCJD@v4Arg0?$AA@" = 0x0085AAE0
+"?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
+"?g_render_effect_service@th123@@3PAUD3DXEffectInterface@1@A" = 0x0089AB00
+
+[units.cspritebase-multiply-color]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteColors.cpp"
+object = "build/battle/EffectSpriteColors.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?multiply_color@CSpriteBase@@UAEXI@Z"
+target_address = 0x0040AFA0
+size = 190
+compare_size = 190
+
+[units.cspriteex-translate]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?translate@CSpriteEx@@QAEXMMM@Z"
+target_address = 0x00406EE0
+size = 189
+compare_size = 189
+
+[units.spriterendereffect-render-alpha-rgb]
+artifact_kind = "coff"
+source = "src/battle/SpriteRenderEffects.cpp"
+object = "build/battle/SpriteRenderEffects.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_alpha_rgb@SpriteRenderEffectView@th123@@QAEXMMMM@Z"
+target_address = 0x007FB150
+size = 173
+compare_size = 173
+[units.spriterendereffect-render-alpha-rgb.symbols]
+"??_C@_06EELLHCJD@v4Arg0?$AA@" = 0x0085AAE0
+"?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
+"?g_render_effect_service@th123@@3PAUD3DXEffectInterface@1@A" = 0x0089AB00
+
+[units.spriterendereffect-render-luma]
+artifact_kind = "coff"
+source = "src/battle/SpriteRenderEffects.cpp"
+object = "build/battle/SpriteRenderEffects.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_luma@SpriteRenderEffectView@th123@@QAEXMMM@Z"
+target_address = 0x007FB200
+size = 140
+compare_size = 140
+[units.spriterendereffect-render-luma.symbols]
+"??_C@_06EELLHCJD@v4Arg0?$AA@" = 0x0085AAE0
+"?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
+"?g_render_effect_service@th123@@3PAUD3DXEffectInterface@1@A" = 0x0089AB00
+
+[units.cspriteex-set-uv-size]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_uv_size@CSpriteEx@@QAEXMM@Z"
+target_address = 0x00406E40
+size = 95
+compare_size = 95
+
+[units.cspriteex-scale-x]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?scale_x@CSpriteEx@@QAEXMM@Z"
+target_address = 0x00406FE0
+size = 91
+compare_size = 91
+
+[units.cspriteex-scale-y]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?scale_y@CSpriteEx@@QAEXMM@Z"
+target_address = 0x00407080
+size = 91
+compare_size = 91
+
+[units.cspriteex-scale-z]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?scale_z@CSpriteEx@@QAEXMM@Z"
+target_address = 0x00407120
+size = 91
+compare_size = 91
+
+[units.rendermodemanager-set-state-22]
+artifact_kind = "coff"
+source = "src/engine/RenderModeManager.cpp"
+object = "build/engine/RenderModeManager.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_state_22@RenderModeManager@th123@@QAEXH@Z"
+target_address = 0x00404DE0
+size = 66
+compare_size = 66
+[units.rendermodemanager-set-state-22.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+
+[units.cspriteex-scale-x-origin]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?scale_x@CSpriteEx@@QAEXM@Z"
+target_address = 0x00406FA0
+size = 61
+compare_size = 61
+
+[units.cspriteex-scale-y-origin]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?scale_y@CSpriteEx@@QAEXM@Z"
+target_address = 0x00407040
+size = 61
+compare_size = 61
+
+[units.cspriteex-scale-z-origin]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?scale_z@CSpriteEx@@QAEXM@Z"
+target_address = 0x004070E0
+size = 61
+compare_size = 61
+
+[units.rendermodemanager-begin-frame]
+artifact_kind = "coff"
+source = "src/engine/RenderModeManager.cpp"
+object = "build/engine/RenderModeManager.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?begin_frame@RenderModeManager@th123@@QAE_NXZ"
+target_address = 0x00401000
+size = 52
+compare_size = 52
+[units.rendermodemanager-begin-frame.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"__imp__LeaveCriticalSection@4" = 0x00857118
+"__imp__TryEnterCriticalSection@4" = 0x00857110
+
+[units.secondaryanimationrenderruntimeview-set-vertex-color]
+artifact_kind = "coff"
+source = "src/battle/SecondaryAnimationRender.cpp"
+object = "build/battle/SecondaryAnimationRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_vertex_color@SecondaryAnimationRenderRuntimeView@th123@@QAEXI@Z"
+target_address = 0x004339C0
+size = 52
+compare_size = 52
+
+[units.secondaryanimationrenderruntimeview-dtor]
+artifact_kind = "coff"
+source = "src/battle/SecondaryAnimationRender.cpp"
+object = "build/battle/SecondaryAnimationRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1SecondaryAnimationRenderRuntimeView@th123@@QAE@XZ"
+target_address = 0x00433C60
+size = 43
+compare_size = 43
+[units.secondaryanimationrenderruntimeview-dtor.symbols]
+"??_V@YAXPAX@Z" = 0x00820846
+"?_Tidy@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@IAEXXZ" = 0x00433A50
+
+[units.rendermodemanager-prepare-frame]
+artifact_kind = "coff"
+source = "src/engine/RenderModeManager.cpp"
+object = "build/engine/RenderModeManager.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?prepare_frame@RenderModeManager@th123@@QAEXXZ"
+target_address = 0x004010C0
+size = 35
+compare_size = 35
+[units.rendermodemanager-prepare-frame.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+
+[units.secondaryanimationrenderruntimeview-ctor]
+artifact_kind = "coff"
+source = "src/battle/SecondaryAnimationRender.cpp"
+object = "build/battle/SecondaryAnimationRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0SecondaryAnimationRenderRuntimeView@th123@@QAE@XZ"
+target_address = 0x00433C30
+size = 35
+compare_size = 35
+
+[units.cspritebase-set-vertex-colors]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteColors.cpp"
+object = "build/battle/EffectSpriteColors.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_vertex_colors@CSpriteBase@@UAEXPBI@Z"
+target_address = 0x0040AF80
+size = 30
+compare_size = 30
+
+[units.rendermodemanager-finish-frame]
+artifact_kind = "coff"
+source = "src/engine/RenderModeManager.cpp"
+object = "build/engine/RenderModeManager.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?finish_frame@RenderModeManager@th123@@QAEXXZ"
+target_address = 0x00401040
+size = 26
+compare_size = 26
+[units.rendermodemanager-finish-frame.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"__imp__LeaveCriticalSection@4" = 0x00857118
+
+[units.cspriteex-reset-transform]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_transform@CSpriteEx@@QAEXXZ"
+target_address = 0x00406EA0
+size = 24
+compare_size = 24
+
+[units.cspriteex-commit-transform]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteTransforms.cpp"
+object = "build/battle/EffectSpriteTransforms.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?commit_transform@CSpriteEx@@QAEXXZ"
+target_address = 0x00406EC0
+size = 24
+compare_size = 24
+
+[units.cspritebase-set-color]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteColors.cpp"
+object = "build/battle/EffectSpriteColors.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_color@CSpriteBase@@UAEXI@Z"
+target_address = 0x0040AF60
+size = 19
+compare_size = 19
