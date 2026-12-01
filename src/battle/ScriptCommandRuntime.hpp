@@ -68,6 +68,19 @@ public:
     virtual void parse(char *string);
 };
 
+template <class A, class B, class C, class D, class E, class F>
+class TCommand6 : public CCommandBase {
+public:
+    int command_id_04;
+    A arg0_08;
+    B arg1;
+    C arg2;
+    D arg3;
+    E arg4;
+    F arg5;
+    virtual void parse(char *string);
+};
+
 class CComCharacter : public CCommandBase {
 public:
     virtual ~CComCharacter();

@@ -11126,3 +11126,1972 @@ compare_size = 225
 "?acquire_and_link_object@?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@QAEPAVNamazuObject@@XZ" = 0x007EC130
 "?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
 "_memcpy" = 0x00820850
+
+[units.script_register_command_01]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand1@H@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x00459740
+size = 385
+compare_size = 385
+[units.script_register_command_01.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand1@H@@@CScript@@6B@" = 0x00859D1C
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand1@H@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_02]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x004595B0
+size = 385
+compare_size = 385
+[units.script_register_command_02.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@@CScript@@6B@" = 0x00859D10
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_03]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand2@HH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x00459420
+size = 385
+compare_size = 385
+[units.script_register_command_03.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand2@HH@@@CScript@@6B@" = 0x00859CF8
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand2@HH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_04]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045F7A0
+size = 385
+compare_size = 385
+[units.script_register_command_04.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@@@CScript@@6B@" = 0x00859FDC
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_05]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045F480
+size = 385
+compare_size = 385
+[units.script_register_command_05.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@@@CScript@@6B@" = 0x00859FC4
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_06]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand3@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H_N@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045FAC0
+size = 385
+compare_size = 385
+[units.script_register_command_06.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand3@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H_N@@@CScript@@6B@" = 0x00859FF4
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand3@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H_N@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_07]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand4@EEEE@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045FDE0
+size = 385
+compare_size = 385
+[units.script_register_command_07.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand4@EEEE@@@CScript@@6B@" = 0x0085A00C
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand4@EEEE@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_08]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045FC50
+size = 385
+compare_size = 385
+[units.script_register_command_08.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@@CScript@@6B@" = 0x0085A000
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_09]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HMM@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045F610
+size = 385
+compare_size = 385
+[units.script_register_command_09.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HMM@@@CScript@@6B@" = 0x00859FD0
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HMM@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_10]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand5@HMMHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x00459D80
+size = 385
+compare_size = 385
+[units.script_register_command_10.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand5@HMMHH@@@CScript@@6B@" = 0x00859D4C
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand5@HMMHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_11]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand5@HMMMH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x00459BF0
+size = 385
+compare_size = 385
+[units.script_register_command_11.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand5@HMMMH@@@CScript@@6B@" = 0x00859D40
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand5@HMMMH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_12]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand5@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x004598D0
+size = 385
+compare_size = 385
+[units.script_register_command_12.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand5@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@@CScript@@6B@" = 0x00859D28
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand5@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_13]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@V?$TCommand6@HHHHHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x00459A60
+size = 385
+compare_size = 385
+[units.script_register_command_13.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@V?$TCommand6@HHHHHH@@@CScript@@6B@" = 0x00859D34
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@V?$TCommand6@HHHHHH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_14]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@VCComCharacter@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045F2F0
+size = 385
+compare_size = 385
+[units.script_register_command_14.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@VCComCharacter@@@CScript@@6B@" = 0x00859FB8
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@VCComCharacter@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.script_register_command_15]
+artifact_kind = "coff"
+source = "src/battle/ScriptCommandRegistry.cpp"
+object = "build/battle/ScriptCommandRegistry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$register_command@VCCommand0@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045F930
+size = 385
+compare_size = 385
+[units.script_register_command_15.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CCommandFactory@VCCommand0@@@CScript@@6B@" = 0x00859FE8
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@2@@Z" = 0x004591C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$register_command@VCCommand0@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850D88
+
+[units.select_effect_manager_ctor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CEffectManager@VCSelectObject@@@@QAE@XZ"
+target_address = 0x00422CF0
+size = 169
+compare_size = 169
+[units.select_effect_manager_ctor.symbols]
+"??0?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAE@XZ" = 0x00422AB0
+"??_7?$CEffectManager@VCSelectObject@@@@6B?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@@" = 0x00857A5C
+"??_7?$CEffectManager@VCSelectObject@@@@6BIEffectManager@@@" = 0x00857A64
+"??_7IEffectManager@@6B@" = 0x00857838
+"?_Buynode@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@2@XZ" = 0x0041EC90
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CEffectManager@VCSelectObject@@@@QAE@XZ" = 0x0084CEE9
+
+[units.select_effect_manager_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CEffectManager@VCSelectObject@@@@UAE@XZ"
+target_address = 0x004241B0
+size = 194
+compare_size = 194
+[units.select_effect_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@UAE@XZ" = 0x00422C80
+"??1EffectOwnedDeque20@@QAE@XZ" = 0x0043CB30
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CEffectManager@VCSelectObject@@@@6B?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@@" = 0x00857A5C
+"??_7?$CEffectManager@VCSelectObject@@@@6BIEffectManager@@@" = 0x00857A64
+"??_7IEffectManager@@6B@" = 0x00857838
+"?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0043A180
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CEffectManager@VCSelectObject@@@@UAE@XZ" = 0x0084D0D5
+
+[units.select_effect_manager_scalar_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_G?$CEffectManager@VCSelectObject@@@@UAEPAXI@Z"
+target_address = 0x00425820
+size = 30
+compare_size = 30
+[units.select_effect_manager_scalar_dtor.symbols]
+"??1?$CEffectManager@VCSelectObject@@@@UAE@XZ" = 0x004241B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.select_effect_manager_dtor_thunk]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_E?$CEffectManager@VCSelectObject@@@@W3AEPAXI@Z"
+target_address = 0x00423020
+size = 8
+compare_size = 8
+[units.select_effect_manager_dtor_thunk.symbols]
+"??_E?$CEffectManager@VCSelectObject@@@@UAEPAXI@Z" = 0x00425820
+
+[units.select_effect_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEPAVCSelectObject@@XZ"
+target_address = 0x00423F80
+size = 94
+compare_size = 94
+[units.select_effect_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VCSelectObject@@@@QAEPAVCSelectObject@@PAI@Z" = 0x00423CB0
+
+[units.select_effect_manager_preallocate]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXI@Z"
+target_address = 0x00424110
+size = 117
+compare_size = 117
+[units.select_effect_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VCSelectObject@@@@QAEPAVCSelectObject@@PAI@Z" = 0x00423CB0
+"?release_all_tracked_objects@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.weather_effect_manager_ctor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CEffectManager@VWeatherEffectObject@@@@QAE@XZ"
+target_address = 0x0043A9B0
+size = 169
+compare_size = 169
+[units.weather_effect_manager_ctor.symbols]
+"??0?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAE@XZ" = 0x0043A4C0
+"??_7?$CEffectManager@VWeatherEffectObject@@@@6B?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@@" = 0x00858A08
+"??_7?$CEffectManager@VWeatherEffectObject@@@@6BIEffectManager@@@" = 0x00858A10
+"??_7IEffectManager@@6B@" = 0x00857838
+"?_Buynode@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@2@XZ" = 0x0041EC90
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CEffectManager@VWeatherEffectObject@@@@QAE@XZ" = 0x0084E689
+
+[units.weather_effect_manager_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CEffectManager@VWeatherEffectObject@@@@UAE@XZ"
+target_address = 0x0043B2C0
+size = 194
+compare_size = 194
+[units.weather_effect_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@UAE@XZ" = 0x0043A8D0
+"??1EffectOwnedDeque20@@QAE@XZ" = 0x0043CB30
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CEffectManager@VWeatherEffectObject@@@@6B?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@@" = 0x00858A08
+"??_7?$CEffectManager@VWeatherEffectObject@@@@6BIEffectManager@@@" = 0x00858A10
+"??_7IEffectManager@@6B@" = 0x00857838
+"?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0043A180
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CEffectManager@VWeatherEffectObject@@@@UAE@XZ" = 0x0084E745
+
+[units.weather_effect_manager_scalar_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_G?$CEffectManager@VWeatherEffectObject@@@@UAEPAXI@Z"
+target_address = 0x0043BF60
+size = 30
+compare_size = 30
+[units.weather_effect_manager_scalar_dtor.symbols]
+"??1?$CEffectManager@VWeatherEffectObject@@@@UAE@XZ" = 0x0043B2C0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.weather_effect_manager_dtor_thunk]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_E?$CEffectManager@VWeatherEffectObject@@@@W3AEPAXI@Z"
+target_address = 0x0043AA60
+size = 8
+compare_size = 8
+[units.weather_effect_manager_dtor_thunk.symbols]
+"??_E?$CEffectManager@VWeatherEffectObject@@@@UAEPAXI@Z" = 0x0043BF60
+
+[units.weather_effect_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEPAVWeatherEffectObject@@XZ"
+target_address = 0x0043AC40
+size = 94
+compare_size = 94
+[units.weather_effect_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VWeatherEffectObject@@@@QAEPAVWeatherEffectObject@@PAI@Z" = 0x0043AA70
+
+[units.weather_effect_manager_preallocate]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXI@Z"
+target_address = 0x0043AD20
+size = 117
+compare_size = 117
+[units.weather_effect_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VWeatherEffectObject@@@@QAEPAVWeatherEffectObject@@PAI@Z" = 0x0043AA70
+"?release_all_tracked_objects@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.weather_effect_manager_spawn]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerSpawn.cpp"
+object = "build/battle/EffectManagerSpawn.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_effect@?$CEffectManager@VWeatherEffectObject@@@@UAEPAVWeatherEffectObject@@HMMEEH@Z"
+target_address = 0x0043ACA0
+size = 115
+compare_size = 115
+[units.weather_effect_manager_spawn.symbols]
+"?acquire_and_link_object@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEPAVWeatherEffectObject@@XZ" = 0x0043AC40
+
+[units.effect_effect_manager_ctor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CEffectManager@VEffectObject@@@@QAE@XZ"
+target_address = 0x0043ADC0
+size = 169
+compare_size = 169
+[units.effect_effect_manager_ctor.symbols]
+"??0?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAE@XZ" = 0x0043A530
+"??_7?$CEffectManager@VEffectObject@@@@6B?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@@" = 0x00858A80
+"??_7?$CEffectManager@VEffectObject@@@@6BIEffectManager@@@" = 0x00858A88
+"??_7IEffectManager@@6B@" = 0x00857838
+"?_Buynode@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@2@XZ" = 0x0041EC90
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CEffectManager@VEffectObject@@@@QAE@XZ" = 0x0084E6D9
+
+[units.effect_effect_manager_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CEffectManager@VEffectObject@@@@UAE@XZ"
+target_address = 0x0043B390
+size = 194
+compare_size = 194
+[units.effect_effect_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@UAE@XZ" = 0x0043A940
+"??1EffectOwnedDeque20@@QAE@XZ" = 0x0043CB30
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CEffectManager@VEffectObject@@@@6B?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@@" = 0x00858A80
+"??_7?$CEffectManager@VEffectObject@@@@6BIEffectManager@@@" = 0x00858A88
+"??_7IEffectManager@@6B@" = 0x00857838
+"?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0043A180
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CEffectManager@VEffectObject@@@@UAE@XZ" = 0x0084E7A5
+
+[units.effect_effect_manager_scalar_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_G?$CEffectManager@VEffectObject@@@@UAEPAXI@Z"
+target_address = 0x0043BF80
+size = 30
+compare_size = 30
+[units.effect_effect_manager_scalar_dtor.symbols]
+"??1?$CEffectManager@VEffectObject@@@@UAE@XZ" = 0x0043B390
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.effect_effect_manager_dtor_thunk]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_E?$CEffectManager@VEffectObject@@@@W3AEPAXI@Z"
+target_address = 0x0043AE70
+size = 8
+compare_size = 8
+[units.effect_effect_manager_dtor_thunk.symbols]
+"??_E?$CEffectManager@VEffectObject@@@@UAEPAXI@Z" = 0x0043BF80
+
+[units.effect_effect_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEPAVEffectObject@@XZ"
+target_address = 0x0043B140
+size = 94
+compare_size = 94
+[units.effect_effect_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VEffectObject@@@@QAEPAVEffectObject@@PAI@Z" = 0x0043AE80
+
+[units.effect_effect_manager_preallocate]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEXI@Z"
+target_address = 0x0043B220
+size = 117
+compare_size = 117
+[units.effect_effect_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VEffectObject@@@@QAEPAVEffectObject@@PAI@Z" = 0x0043AE80
+"?release_all_tracked_objects@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.effect_effect_manager_spawn]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerSpawn.cpp"
+object = "build/battle/EffectManagerSpawn.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_effect@?$CEffectManager@VEffectObject@@@@UAEPAVEffectObject@@HMMEEH@Z"
+target_address = 0x0043B1A0
+size = 115
+compare_size = 115
+[units.effect_effect_manager_spawn.symbols]
+"?acquire_and_link_object@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEPAVEffectObject@@XZ" = 0x0043B140
+
+[units.info_effect_effect_manager_ctor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CEffectManager@VInfoEffectObject@@@@QAE@XZ"
+target_address = 0x0047E3B0
+size = 169
+compare_size = 169
+[units.info_effect_effect_manager_ctor.symbols]
+"??0?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAE@XZ" = 0x0047E160
+"??_7?$CEffectManager@VInfoEffectObject@@@@6B?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@@" = 0x0085B49C
+"??_7?$CEffectManager@VInfoEffectObject@@@@6BIEffectManager@@@" = 0x0085B4A4
+"??_7IEffectManager@@6B@" = 0x00857838
+"?_Buynode@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@2@XZ" = 0x0041EC90
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CEffectManager@VInfoEffectObject@@@@QAE@XZ" = 0x00851DD9
+
+[units.info_effect_effect_manager_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CEffectManager@VInfoEffectObject@@@@UAE@XZ"
+target_address = 0x0047E850
+size = 194
+compare_size = 194
+[units.info_effect_effect_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@UAE@XZ" = 0x0047E340
+"??1EffectOwnedDeque20@@QAE@XZ" = 0x0043CB30
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$CEffectManager@VInfoEffectObject@@@@6B?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@@" = 0x0085B49C
+"??_7?$CEffectManager@VInfoEffectObject@@@@6BIEffectManager@@@" = 0x0085B4A4
+"??_7IEffectManager@@6B@" = 0x00857838
+"?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0043A180
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CEffectManager@VInfoEffectObject@@@@UAE@XZ" = 0x00851E45
+
+[units.info_effect_effect_manager_scalar_dtor]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_G?$CEffectManager@VInfoEffectObject@@@@UAEPAXI@Z"
+target_address = 0x0047EAD0
+size = 30
+compare_size = 30
+[units.info_effect_effect_manager_scalar_dtor.symbols]
+"??1?$CEffectManager@VInfoEffectObject@@@@UAE@XZ" = 0x0047E850
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.info_effect_effect_manager_dtor_thunk]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerLifetime.cpp"
+object = "build/battle/EffectManagerLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_E?$CEffectManager@VInfoEffectObject@@@@W3AEPAXI@Z"
+target_address = 0x0047E460
+size = 8
+compare_size = 8
+[units.info_effect_effect_manager_dtor_thunk.symbols]
+"??_E?$CEffectManager@VInfoEffectObject@@@@UAEPAXI@Z" = 0x0047EAD0
+
+[units.info_effect_effect_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEPAVInfoEffectObject@@XZ"
+target_address = 0x0047E6C0
+size = 94
+compare_size = 94
+[units.info_effect_effect_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VInfoEffectObject@@@@QAEPAVInfoEffectObject@@PAI@Z" = 0x0047E500
+
+[units.info_effect_effect_manager_preallocate]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerTrackedList.cpp"
+object = "build/battle/EffectObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXI@Z"
+target_address = 0x0047E720
+size = 117
+compare_size = 117
+[units.info_effect_effect_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@2@PAU342@0ABQAVEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVEffectObjectBase@@V?$allocator@PAVEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VInfoEffectObject@@@@QAEPAVInfoEffectObject@@PAI@Z" = 0x0047E500
+"?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.reimu_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEPAVReimuObject@@XZ"
+target_address = 0x004AE190
+size = 94
+compare_size = 94
+[units.reimu_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z" = 0x004ADF50
+
+[units.reimu_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x004AE280
+size = 117
+compare_size = 117
+[units.reimu_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z" = 0x004ADF50
+"?release_all_tracked_objects@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.reimu_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE@XZ"
+target_address = 0x004ADE40
+size = 113
+compare_size = 113
+[units.reimu_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VReimu@@VReimuObject@@@@6B@" = 0x0085BE64
+"?_Buynode@?$list@PAVReimuObject@@V?$allocator@PAVReimuObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVReimuObject@@V?$allocator@PAVReimuObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE@XZ" = 0x00852D08
+
+[units.reimu_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAE@XZ"
+target_address = 0x004AE570
+size = 81
+compare_size = 81
+[units.reimu_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@UAE@XZ" = 0x004AE1F0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAE@XZ" = 0x00852C38
+
+[units.marisa_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEPAVMarisaObject@@XZ"
+target_address = 0x004D2400
+size = 94
+compare_size = 94
+[units.marisa_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z" = 0x004D21C0
+
+[units.marisa_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x004D24F0
+size = 117
+compare_size = 117
+[units.marisa_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z" = 0x004D21C0
+"?release_all_tracked_objects@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.marisa_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAE@XZ"
+target_address = 0x004D20B0
+size = 113
+compare_size = 113
+[units.marisa_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@6B@" = 0x0085C294
+"?_Buynode@?$list@PAVMarisaObject@@V?$allocator@PAVMarisaObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVMarisaObject@@V?$allocator@PAVMarisaObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAE@XZ" = 0x00852D08
+
+[units.marisa_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAE@XZ"
+target_address = 0x004D2700
+size = 81
+compare_size = 81
+[units.marisa_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@UAE@XZ" = 0x004D2460
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAE@XZ" = 0x00852C38
+
+[units.sakuya_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEPAVSakuyaObject@@XZ"
+target_address = 0x004FF180
+size = 94
+compare_size = 94
+[units.sakuya_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z" = 0x004FEF40
+
+[units.sakuya_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x004FF270
+size = 117
+compare_size = 117
+[units.sakuya_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z" = 0x004FEF40
+"?release_all_tracked_objects@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.sakuya_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAE@XZ"
+target_address = 0x004FEE30
+size = 113
+compare_size = 113
+[units.sakuya_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@6B@" = 0x0085C61C
+"?_Buynode@?$list@PAVSakuyaObject@@V?$allocator@PAVSakuyaObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSakuyaObject@@V?$allocator@PAVSakuyaObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAE@XZ" = 0x00852D08
+
+[units.sakuya_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAE@XZ"
+target_address = 0x004FF470
+size = 81
+compare_size = 81
+[units.sakuya_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@UAE@XZ" = 0x004FF1E0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAE@XZ" = 0x00852C38
+
+[units.alice_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEPAVAliceObject@@XZ"
+target_address = 0x005244E0
+size = 94
+compare_size = 94
+[units.alice_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z" = 0x005242A0
+
+[units.alice_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x005245D0
+size = 117
+compare_size = 117
+[units.alice_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z" = 0x005242A0
+"?release_all_tracked_objects@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.alice_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAE@XZ"
+target_address = 0x00524190
+size = 113
+compare_size = 113
+[units.alice_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VAlice@@VAliceObject@@@@6B@" = 0x0085C90C
+"?_Buynode@?$list@PAVAliceObject@@V?$allocator@PAVAliceObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAliceObject@@V?$allocator@PAVAliceObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAE@XZ" = 0x00852D08
+
+[units.alice_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAE@XZ"
+target_address = 0x005247D0
+size = 81
+compare_size = 81
+[units.alice_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@UAE@XZ" = 0x00524540
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAE@XZ" = 0x00852C38
+
+[units.patchouli_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEPAVPatchouliObject@@XZ"
+target_address = 0x00556050
+size = 94
+compare_size = 94
+[units.patchouli_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z" = 0x00555E10
+
+[units.patchouli_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x00556140
+size = 117
+compare_size = 117
+[units.patchouli_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z" = 0x00555E10
+"?release_all_tracked_objects@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.patchouli_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAE@XZ"
+target_address = 0x00555D00
+size = 113
+compare_size = 113
+[units.patchouli_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@6B@" = 0x0085CC44
+"?_Buynode@?$list@PAVPatchouliObject@@V?$allocator@PAVPatchouliObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVPatchouliObject@@V?$allocator@PAVPatchouliObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAE@XZ" = 0x00852D08
+
+[units.patchouli_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAE@XZ"
+target_address = 0x00556340
+size = 81
+compare_size = 81
+[units.patchouli_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@UAE@XZ" = 0x005560B0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAE@XZ" = 0x00852C38
+
+[units.youmu_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEPAVYoumuObject@@XZ"
+target_address = 0x0057AB00
+size = 94
+compare_size = 94
+[units.youmu_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z" = 0x0057A8C0
+
+[units.youmu_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x0057ABF0
+size = 117
+compare_size = 117
+[units.youmu_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z" = 0x0057A8C0
+"?release_all_tracked_objects@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.youmu_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAE@XZ"
+target_address = 0x0057A790
+size = 113
+compare_size = 113
+[units.youmu_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@6B@" = 0x0085CEF4
+"?_Buynode@?$list@PAVYoumuObject@@V?$allocator@PAVYoumuObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVYoumuObject@@V?$allocator@PAVYoumuObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAE@XZ" = 0x00852D08
+
+[units.youmu_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAE@XZ"
+target_address = 0x0057ADF0
+size = 81
+compare_size = 81
+[units.youmu_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@UAE@XZ" = 0x0057AB60
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAE@XZ" = 0x00852C38
+
+[units.remilia_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEPAVRemiliaObject@@XZ"
+target_address = 0x0059BBB0
+size = 94
+compare_size = 94
+[units.remilia_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z" = 0x0059B970
+
+[units.remilia_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x0059BCA0
+size = 117
+compare_size = 117
+[units.remilia_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z" = 0x0059B970
+"?release_all_tracked_objects@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.remilia_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAE@XZ"
+target_address = 0x0059B840
+size = 113
+compare_size = 113
+[units.remilia_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@6B@" = 0x0085D19C
+"?_Buynode@?$list@PAVRemiliaObject@@V?$allocator@PAVRemiliaObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVRemiliaObject@@V?$allocator@PAVRemiliaObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAE@XZ" = 0x00852D08
+
+[units.remilia_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAE@XZ"
+target_address = 0x0059BF10
+size = 81
+compare_size = 81
+[units.remilia_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@UAE@XZ" = 0x0059BC10
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAE@XZ" = 0x00852C38
+
+[units.yuyuko_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEPAVYuyukoObject@@XZ"
+target_address = 0x005B93F0
+size = 94
+compare_size = 94
+[units.yuyuko_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z" = 0x005B91B0
+
+[units.yuyuko_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x005B94E0
+size = 117
+compare_size = 117
+[units.yuyuko_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z" = 0x005B91B0
+"?release_all_tracked_objects@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.yuyuko_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAE@XZ"
+target_address = 0x005B9080
+size = 113
+compare_size = 113
+[units.yuyuko_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@6B@" = 0x0085D43C
+"?_Buynode@?$list@PAVYuyukoObject@@V?$allocator@PAVYuyukoObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVYuyukoObject@@V?$allocator@PAVYuyukoObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAE@XZ" = 0x00852D08
+
+[units.yuyuko_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAE@XZ"
+target_address = 0x005B96E0
+size = 81
+compare_size = 81
+[units.yuyuko_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@UAE@XZ" = 0x005B9450
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAE@XZ" = 0x00852C38
+
+[units.yukari_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEPAVYukariObject@@XZ"
+target_address = 0x005DE9C0
+size = 94
+compare_size = 94
+[units.yukari_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z" = 0x005DE780
+
+[units.yukari_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x005DEAB0
+size = 117
+compare_size = 117
+[units.yukari_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z" = 0x005DE780
+"?release_all_tracked_objects@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.yukari_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAE@XZ"
+target_address = 0x005DE650
+size = 113
+compare_size = 113
+[units.yukari_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VYukari@@VYukariObject@@@@6B@" = 0x0085D6D4
+"?_Buynode@?$list@PAVYukariObject@@V?$allocator@PAVYukariObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVYukariObject@@V?$allocator@PAVYukariObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAE@XZ" = 0x00852D08
+
+[units.yukari_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAE@XZ"
+target_address = 0x005DED20
+size = 81
+compare_size = 81
+[units.yukari_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@UAE@XZ" = 0x005DEA20
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAE@XZ" = 0x00852C38
+
+[units.suika_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEPAVSuikaObject@@XZ"
+target_address = 0x006099D0
+size = 94
+compare_size = 94
+[units.suika_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z" = 0x00609790
+
+[units.suika_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x00609AC0
+size = 117
+compare_size = 117
+[units.suika_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z" = 0x00609790
+"?release_all_tracked_objects@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.suika_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAE@XZ"
+target_address = 0x00609680
+size = 113
+compare_size = 113
+[units.suika_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VSuika@@VSuikaObject@@@@6B@" = 0x0085D99C
+"?_Buynode@?$list@PAVSuikaObject@@V?$allocator@PAVSuikaObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSuikaObject@@V?$allocator@PAVSuikaObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAE@XZ" = 0x00852D08
+
+[units.suika_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAE@XZ"
+target_address = 0x00609CC0
+size = 81
+compare_size = 81
+[units.suika_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@UAE@XZ" = 0x00609A30
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAE@XZ" = 0x00852C38
+
+[units.udonge_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEPAVUdongeObject@@XZ"
+target_address = 0x00633990
+size = 94
+compare_size = 94
+[units.udonge_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z" = 0x00633750
+
+[units.udonge_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x00633B00
+size = 117
+compare_size = 117
+[units.udonge_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z" = 0x00633750
+"?release_all_tracked_objects@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.udonge_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAE@XZ"
+target_address = 0x00633540
+size = 113
+compare_size = 113
+[units.udonge_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@6B@" = 0x0085DC74
+"?_Buynode@?$list@PAVUdongeObject@@V?$allocator@PAVUdongeObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVUdongeObject@@V?$allocator@PAVUdongeObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAE@XZ" = 0x00852D08
+
+[units.udonge_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAE@XZ"
+target_address = 0x00633E10
+size = 81
+compare_size = 81
+[units.udonge_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@UAE@XZ" = 0x00633A70
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAE@XZ" = 0x00852C38
+
+[units.komachi_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEPAVKomachiObject@@XZ"
+target_address = 0x00657D50
+size = 94
+compare_size = 94
+[units.komachi_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z" = 0x00657B10
+
+[units.komachi_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x00657E40
+size = 117
+compare_size = 117
+[units.komachi_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z" = 0x00657B10
+"?release_all_tracked_objects@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.komachi_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAE@XZ"
+target_address = 0x006579E0
+size = 113
+compare_size = 113
+[units.komachi_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@6B@" = 0x0085DEC4
+"?_Buynode@?$list@PAVKomachiObject@@V?$allocator@PAVKomachiObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVKomachiObject@@V?$allocator@PAVKomachiObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAE@XZ" = 0x00852D08
+
+[units.komachi_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAE@XZ"
+target_address = 0x00658040
+size = 81
+compare_size = 81
+[units.komachi_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@UAE@XZ" = 0x00657DB0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAE@XZ" = 0x00852C38
+
+[units.aya_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEPAVAyaObject@@XZ"
+target_address = 0x0067D470
+size = 94
+compare_size = 94
+[units.aya_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z" = 0x0067D230
+
+[units.aya_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x0067D560
+size = 117
+compare_size = 117
+[units.aya_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z" = 0x0067D230
+"?release_all_tracked_objects@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.aya_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VAya@@VAyaObject@@@@QAE@XZ"
+target_address = 0x0067D100
+size = 113
+compare_size = 113
+[units.aya_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VAya@@VAyaObject@@@@6B@" = 0x0085E154
+"?_Buynode@?$list@PAVAyaObject@@V?$allocator@PAVAyaObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAyaObject@@V?$allocator@PAVAyaObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VAya@@VAyaObject@@@@QAE@XZ" = 0x00852D08
+
+[units.aya_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VAya@@VAyaObject@@@@UAE@XZ"
+target_address = 0x0067D760
+size = 81
+compare_size = 81
+[units.aya_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@UAE@XZ" = 0x0067D4D0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VAya@@VAyaObject@@@@UAE@XZ" = 0x00852C38
+
+[units.iku_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEPAVIkuObject@@XZ"
+target_address = 0x0069C180
+size = 94
+compare_size = 94
+[units.iku_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z" = 0x0069BF40
+
+[units.iku_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x0069C270
+size = 117
+compare_size = 117
+[units.iku_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z" = 0x0069BF40
+"?release_all_tracked_objects@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.iku_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VIku@@VIkuObject@@@@QAE@XZ"
+target_address = 0x0069BE10
+size = 113
+compare_size = 113
+[units.iku_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VIku@@VIkuObject@@@@6B@" = 0x0085E3BC
+"?_Buynode@?$list@PAVIkuObject@@V?$allocator@PAVIkuObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVIkuObject@@V?$allocator@PAVIkuObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VIku@@VIkuObject@@@@QAE@XZ" = 0x00852D08
+
+[units.iku_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VIku@@VIkuObject@@@@UAE@XZ"
+target_address = 0x0069C470
+size = 81
+compare_size = 81
+[units.iku_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@UAE@XZ" = 0x0069C1E0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VIku@@VIkuObject@@@@UAE@XZ" = 0x00852C38
+
+[units.tenshi_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEPAVTenshiObject@@XZ"
+target_address = 0x006C0FC0
+size = 94
+compare_size = 94
+[units.tenshi_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z" = 0x006C0D80
+
+[units.tenshi_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x006C10B0
+size = 117
+compare_size = 117
+[units.tenshi_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z" = 0x006C0D80
+"?release_all_tracked_objects@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.tenshi_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAE@XZ"
+target_address = 0x006C0C50
+size = 113
+compare_size = 113
+[units.tenshi_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@6B@" = 0x0085E634
+"?_Buynode@?$list@PAVTenshiObject@@V?$allocator@PAVTenshiObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVTenshiObject@@V?$allocator@PAVTenshiObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAE@XZ" = 0x00852D08
+
+[units.tenshi_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAE@XZ"
+target_address = 0x006C12B0
+size = 81
+compare_size = 81
+[units.tenshi_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@UAE@XZ" = 0x006C1020
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAE@XZ" = 0x00852C38
+
+[units.chirno_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VChirnoObject@@VCharacterObject@@@@QAEPAVChirnoObject@@XZ"
+target_address = 0x006FB480
+size = 94
+compare_size = 94
+[units.chirno_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VChirnoObject@@@@QAEPAVChirnoObject@@PAI@Z" = 0x006FB240
+
+[units.chirno_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VChirnoObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x006FB570
+size = 117
+compare_size = 117
+[units.chirno_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VChirnoObject@@@@QAEPAVChirnoObject@@PAI@Z" = 0x006FB240
+"?release_all_tracked_objects@?$TObjectManagerBase@VChirnoObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.chirno_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VChirno@@VChirnoObject@@@@QAE@XZ"
+target_address = 0x006FB110
+size = 113
+compare_size = 113
+[units.chirno_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VChirno@@VChirnoObject@@@@6B@" = 0x0085E9CC
+"?_Buynode@?$list@PAVChirnoObject@@V?$allocator@PAVChirnoObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVChirnoObject@@V?$allocator@PAVChirnoObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VChirno@@VChirnoObject@@@@QAE@XZ" = 0x00852D08
+
+[units.chirno_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VChirno@@VChirnoObject@@@@UAE@XZ"
+target_address = 0x006FB7B0
+size = 81
+compare_size = 81
+[units.chirno_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VChirnoObject@@VCharacterObject@@@@UAE@XZ" = 0x006FB4E0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VChirno@@VChirnoObject@@@@UAE@XZ" = 0x00852C38
+
+[units.meirin_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VMeirinObject@@VCharacterObject@@@@QAEPAVMeirinObject@@XZ"
+target_address = 0x0072E100
+size = 94
+compare_size = 94
+[units.meirin_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VMeirinObject@@@@QAEPAVMeirinObject@@PAI@Z" = 0x0072DEC0
+
+[units.meirin_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VMeirinObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x0072E1F0
+size = 117
+compare_size = 117
+[units.meirin_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VMeirinObject@@@@QAEPAVMeirinObject@@PAI@Z" = 0x0072DEC0
+"?release_all_tracked_objects@?$TObjectManagerBase@VMeirinObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.meirin_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VMeirin@@VMeirinObject@@@@QAE@XZ"
+target_address = 0x0072DD90
+size = 113
+compare_size = 113
+[units.meirin_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VMeirin@@VMeirinObject@@@@6B@" = 0x0085EC54
+"?_Buynode@?$list@PAVMeirinObject@@V?$allocator@PAVMeirinObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVMeirinObject@@V?$allocator@PAVMeirinObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VMeirin@@VMeirinObject@@@@QAE@XZ" = 0x00852D08
+
+[units.meirin_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VMeirin@@VMeirinObject@@@@UAE@XZ"
+target_address = 0x0072E3F0
+size = 81
+compare_size = 81
+[units.meirin_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VMeirinObject@@VCharacterObject@@@@UAE@XZ" = 0x0072E160
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VMeirin@@VMeirinObject@@@@UAE@XZ" = 0x00852C38
+
+[units.sanae_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VSanaeObject@@VCharacterObject@@@@QAEPAVSanaeObject@@XZ"
+target_address = 0x0074C690
+size = 94
+compare_size = 94
+[units.sanae_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSanaeObject@@@@QAEPAVSanaeObject@@PAI@Z" = 0x0074C450
+
+[units.sanae_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VSanaeObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x0074C780
+size = 117
+compare_size = 117
+[units.sanae_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSanaeObject@@@@QAEPAVSanaeObject@@PAI@Z" = 0x0074C450
+"?release_all_tracked_objects@?$TObjectManagerBase@VSanaeObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.sanae_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VSanae@@VSanaeObject@@@@QAE@XZ"
+target_address = 0x0074C340
+size = 113
+compare_size = 113
+[units.sanae_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VSanae@@VSanaeObject@@@@6B@" = 0x0085EF04
+"?_Buynode@?$list@PAVSanaeObject@@V?$allocator@PAVSanaeObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSanaeObject@@V?$allocator@PAVSanaeObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VSanae@@VSanaeObject@@@@QAE@XZ" = 0x00852D08
+
+[units.sanae_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VSanae@@VSanaeObject@@@@UAE@XZ"
+target_address = 0x0074C9E0
+size = 81
+compare_size = 81
+[units.sanae_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VSanaeObject@@VCharacterObject@@@@UAE@XZ" = 0x0074C6F0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VSanae@@VSanaeObject@@@@UAE@XZ" = 0x00852C38
+
+[units.suwako_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VSuwakoObject@@VCharacterObject@@@@QAEPAVSuwakoObject@@XZ"
+target_address = 0x00783DE0
+size = 94
+compare_size = 94
+[units.suwako_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSuwakoObject@@@@QAEPAVSuwakoObject@@PAI@Z" = 0x00783BA0
+
+[units.suwako_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VSuwakoObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x00783ED0
+size = 117
+compare_size = 117
+[units.suwako_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSuwakoObject@@@@QAEPAVSuwakoObject@@PAI@Z" = 0x00783BA0
+"?release_all_tracked_objects@?$TObjectManagerBase@VSuwakoObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.suwako_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VSuwako@@VSuwakoObject@@@@QAE@XZ"
+target_address = 0x00783A70
+size = 113
+compare_size = 113
+[units.suwako_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VSuwako@@VSuwakoObject@@@@6B@" = 0x0085F1D4
+"?_Buynode@?$list@PAVSuwakoObject@@V?$allocator@PAVSuwakoObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSuwakoObject@@V?$allocator@PAVSuwakoObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VSuwako@@VSuwakoObject@@@@QAE@XZ" = 0x00852D08
+
+[units.suwako_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VSuwako@@VSuwakoObject@@@@UAE@XZ"
+target_address = 0x00784110
+size = 81
+compare_size = 81
+[units.suwako_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VSuwakoObject@@VCharacterObject@@@@UAE@XZ" = 0x00783E40
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VSuwako@@VSuwakoObject@@@@UAE@XZ" = 0x00852C38
+
+[units.utsuho_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VUtsuhoObject@@VCharacterObject@@@@QAEPAVUtsuhoObject@@XZ"
+target_address = 0x007B7550
+size = 94
+compare_size = 94
+[units.utsuho_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VUtsuhoObject@@@@QAEPAVUtsuhoObject@@PAI@Z" = 0x007B7310
+
+[units.utsuho_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VUtsuhoObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x007B7640
+size = 117
+compare_size = 117
+[units.utsuho_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VUtsuhoObject@@@@QAEPAVUtsuhoObject@@PAI@Z" = 0x007B7310
+"?release_all_tracked_objects@?$TObjectManagerBase@VUtsuhoObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.utsuho_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VUtsuho@@VUtsuhoObject@@@@QAE@XZ"
+target_address = 0x007B7200
+size = 113
+compare_size = 113
+[units.utsuho_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VUtsuho@@VUtsuhoObject@@@@6B@" = 0x0085F504
+"?_Buynode@?$list@PAVUtsuhoObject@@V?$allocator@PAVUtsuhoObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVUtsuhoObject@@V?$allocator@PAVUtsuhoObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VUtsuho@@VUtsuhoObject@@@@QAE@XZ" = 0x00852D08
+
+[units.utsuho_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VUtsuho@@VUtsuhoObject@@@@UAE@XZ"
+target_address = 0x007B7840
+size = 81
+compare_size = 81
+[units.utsuho_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VUtsuhoObject@@VCharacterObject@@@@UAE@XZ" = 0x007B75B0
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VUtsuho@@VUtsuhoObject@@@@UAE@XZ" = 0x00852C38
+
+[units.namazu_object_manager_acquire_and_link]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@QAEPAVNamazuObject@@XZ"
+target_address = 0x007EC130
+size = 94
+compare_size = 94
+[units.namazu_object_manager_acquire_and_link.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VNamazuObject@@@@QAEPAVNamazuObject@@PAI@Z" = 0x007EBEF0
+
+[units.namazu_object_manager_preallocate]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectManagerTrackedList.cpp"
+object = "build/characters/RosterObjectManagerTrackedList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?preallocate_object_pool@?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@QAEXI@Z"
+target_address = 0x007EC220
+size = 117
+compare_size = 117
+[units.namazu_object_manager_preallocate.symbols]
+"?_Buynode@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@2@PAU342@0ABQAVCharacterObject@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VNamazuObject@@@@QAEPAVNamazuObject@@PAI@Z" = 0x007EBEF0
+"?release_all_tracked_objects@?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
+
+[units.namazu_object_ex_ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$CharacterObjectEx@VNamazu@@VNamazuObject@@@@QAE@XZ"
+target_address = 0x007EBD50
+size = 113
+compare_size = 113
+[units.namazu_object_ex_ctor.symbols]
+"??0CharacterObject@@QAE@XZ" = 0x004ADCC0
+"??_7?$CharacterObjectEx@VNamazu@@VNamazuObject@@@@6B@" = 0x0085F73C
+"?_Buynode@?$list@PAVNamazuObject@@V?$allocator@PAVNamazuObject@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVNamazuObject@@V?$allocator@PAVNamazuObject@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$CharacterObjectEx@VNamazu@@VNamazuObject@@@@QAE@XZ" = 0x00852D08
+
+[units.namazu_object_manager_dtor]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectLifetime.cpp"
+object = "build/characters/RosterObjectLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$CharacterObjectManager@VNamazu@@VNamazuObject@@@@UAE@XZ"
+target_address = 0x007EC440
+size = 81
+compare_size = 81
+[units.namazu_object_manager_dtor.symbols]
+"??1?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@UAE@XZ" = 0x007EC190
+"??_7ICharacterObjectManager@@6B@" = 0x0085BD28
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$CharacterObjectManager@VNamazu@@VNamazuObject@@@@UAE@XZ" = 0x00852C38
+
+[units.youmu_ctor]
+artifact_kind = "coff"
+source = "src/characters/YoumuConstructor.cpp"
+object = "build/characters/YoumuConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Youmu@@QAE@H@Z"
+target_address = 0x0057AE70
+size = 159
+compare_size = 159
+[units.youmu_ctor.symbols]
+"??0?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@QAE@PAVYoumu@@@Z" = 0x0057AC70
+"??0Character@@QAE@H@Z" = 0x0046C330
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Youmu@@6B@" = 0x0085CFDC
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Youmu@@QAE@H@Z" = 0x00852551

@@ -4,7 +4,6 @@ set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 msvc_root=${TH123_MSVC8_ROOT:-$repo_root/.tools/msvc80-sp1}
-wine_prefix=${TH123_WINEPREFIX:-$repo_root/.tools/wine-msvc8}
 wine_bin=${WINE:-wine}
 
 if [[ $# -lt 2 ]]; then
@@ -48,19 +47,25 @@ if [[ "$actual_sha256" != "$expected_sha256" ]]; then
 fi
 
 mkdir -p "$(dirname -- "$output_path")"
-wine_env=(env -u TMPDIR DISPLAY= WAYLAND_DISPLAY= WINEARCH=win32 WINEPREFIX="$wine_prefix" WINEDEBUG=-all WINEDLLOVERRIDES='winemenubuilder.exe=d;mscoree,mshtml=d')
-source_win=$("${wine_env[@]}" winepath -w "$(realpath "$source_path")" | tr -d '\r')
-output_win=$("${wine_env[@]}" winepath -w "$(realpath -m "$output_path")" | tr -d '\r')
-src_include=$("${wine_env[@]}" winepath -w "$repo_root/src" | tr -d '\r')
-vc_bin_win=$("${wine_env[@]}" winepath -w "$msvc_root/bin" | tr -d '\r')
-vc_include=$("${wine_env[@]}" winepath -w "$msvc_root/include" | tr -d '\r')
-sdk_include=$("${wine_env[@]}" winepath -w "$msvc_root/PlatformSDK/Include" | tr -d '\r')
+
+to_win() {
+  local p
+  p=$(realpath -m "$1")
+  printf 'Z:%s\n' "${p//\//\\}"
+}
+
+source_win=$(to_win "$source_path")
+output_win=$(to_win "$output_path")
+src_include=$(to_win "$repo_root/src")
+vc_bin_win=$(to_win "$msvc_root/bin")
+vc_include=$(to_win "$msvc_root/include")
+sdk_include=$(to_win "$msvc_root/PlatformSDK/Include")
 
 extra_include_args=()
 if [[ -n "${TH123_EXTRA_INCLUDE_DIRS:-}" ]]; then
   IFS=: read -r -a extra_dirs <<< "$TH123_EXTRA_INCLUDE_DIRS"
   for d in "${extra_dirs[@]}"; do
-    inc_win=$("${wine_env[@]}" winepath -w "$(realpath "$d")" | tr -d '\r')
+    inc_win=$(to_win "$d")
     extra_include_args+=("/I$inc_win")
   done
 fi
