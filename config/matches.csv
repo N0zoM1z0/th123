@@ -853,3 +853,4 @@ marisa-object-action-entry,0x004E3F60,12388,12776,src/characters/MarisaObjectAct
 patchouli-object-action-entry,0x005689E0,15292,15676,src/characters/PatchouliObjectActionEntry.cpp,?initialize_action_entry@PatchouliObjectEntryView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 reimu-object-action-entry,0x004BAD30,7408,8136,src/characters/ReimuObjectActionEntry.cpp,?initialize_action_entry@ReimuObjectEntryView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 alice-object-action-entry,0x0053CE80,15544,16000,src/characters/AliceObjectActionEntry.cpp,?initialize_action_entry@AliceObjectEntryView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+remilia-object-action-state,0x0059DFB0,22658,23316,src/characters/RemiliaObjectActionState.cpp,?update_action_state@RemiliaObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
