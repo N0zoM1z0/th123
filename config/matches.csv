@@ -892,3 +892,4 @@ udonge-action-initialization,0x00631E40,4282,5314,src/characters/UdongeActionIni
 meiling-action-initialization,0x0072D0F0,1981,2590,src/characters/MeilingActionInitialization.cpp,?initialize_action_entry@MeilingActionEntryView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 sanae-action-initialization,0x0074B5C0,2193,2862,src/characters/SanaeActionInitialization.cpp,?initialize_action_entry@SanaeActionEntryView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 cirno-action-initialization,0x006FA260,2495,3188,src/characters/CirnoActionInitialization.cpp,?initialize_action_entry@CirnoActionEntryView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+fighter-common-action-state,0x00483F40,11837,12379,src/battle/FighterCommonActionState.cpp,?update_common_action_state@CharacterEx@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
