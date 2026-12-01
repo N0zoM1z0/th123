@@ -220,3 +220,155 @@ compare_size = 16661
 "__real@44200000" = 0x008575A4
 "__real@442f0000" = 0x0085BD00
 "__real@44820000" = 0x0085BCC8
+[units.mt19937-seed-u32]
+artifact_kind = "coff"
+source = "src/engine/Mt19937.cpp"
+object = "build/engine/Mt19937.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?mt19937_seed_u32@th123@@YAXI@Z"
+target_address = 0x00409890
+size = 61
+compare_size = 61
+[units.mt19937-seed-u32.symbols]
+"?g_mt19937_index@th123@@3HA" = 0x00896B20
+"?g_mt19937_state@th123@@3PAIA" = 0x0089B660
+
+[units.mt19937-next-u32]
+artifact_kind = "coff"
+source = "src/engine/Mt19937.cpp"
+object = "build/engine/Mt19937.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?mt19937_next_u32@th123@@YAIXZ"
+target_address = 0x004098D0
+size = 279
+compare_size = 279
+[units.mt19937-next-u32.symbols]
+"?g_mt19937_index@th123@@3HA" = 0x00896B20
+"?g_mt19937_state@th123@@3PAIA" = 0x0089B660
+"?g_mt19937_twist_xor@th123@@3PAIA" = 0x00896D64
+"?mt19937_seed_u32@th123@@YAXI@Z" = 0x00409890
+
+[units.selector-random-roll]
+artifact_kind = "coff"
+source = "src/engine/Mt19937.cpp"
+object = "build/engine/Mt19937.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?selector_random_roll@th123@@YAHH@Z"
+target_address = 0x004099F0
+size = 27
+compare_size = 27
+[units.selector-random-roll.symbols]
+"?mt19937_next_u32@th123@@YAIXZ" = 0x004098D0
+
+[units.lookup-orientation-tangent]
+artifact_kind = "coff"
+source = "src/engine/AngleMath.cpp"
+object = "build/engine/AngleMath.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?lookup_orientation_tangent@th123@@YAMM@Z"
+target_address = 0x00409650
+size = 69
+compare_size = 69
+[units.lookup-orientation-tangent.symbols]
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+
+[units.lookup-orientation-sine]
+artifact_kind = "coff"
+source = "src/engine/AngleMath.cpp"
+object = "build/engine/AngleMath.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?lookup_orientation_sine@th123@@YAMH@Z"
+target_address = 0x004096A0
+size = 34
+compare_size = 34
+[units.lookup-orientation-sine.symbols]
+"?g_orientation_cosine_table@th123@@3PAMA" = 0x0089C020
+
+[units.lookup-orientation-cosine]
+artifact_kind = "coff"
+source = "src/engine/AngleMath.cpp"
+object = "build/engine/AngleMath.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?lookup_orientation_cosine@th123@@YAMH@Z"
+target_address = 0x004096D0
+size = 30
+compare_size = 30
+[units.lookup-orientation-cosine.symbols]
+"?g_orientation_cosine_table@th123@@3PAMA" = 0x0089C020
+
+[units.lookup-orientation-ratio-quantized-abs]
+artifact_kind = "coff"
+source = "src/engine/AngleMath.cpp"
+object = "build/engine/AngleMath.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?lookup_orientation_ratio_quantized_abs@th123@@YAMH@Z"
+target_address = 0x004096F0
+size = 107
+compare_size = 107
+[units.lookup-orientation-ratio-quantized-abs.symbols]
+"?g_orientation_cosine_table@th123@@3PAMA" = 0x0089C020
+
+[units.atan2-degrees]
+artifact_kind = "coff"
+source = "src/engine/AngleMath.cpp"
+object = "build/engine/AngleMath.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?atan2_degrees@th123@@YAMMM@Z"
+target_address = 0x00409760
+size = 63
+compare_size = 63
+[units.atan2-degrees.symbols]
+"__real@40490fdb" = 0x00867864
+"__real@43340000" = 0x0087153C
+"_atan2" = 0x00821B80
+
+[units.square-float-value]
+artifact_kind = "coff"
+source = "src/engine/AngleMath.cpp"
+object = "build/engine/AngleMath.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?square_float_value@th123@@YAMM@Z"
+target_address = 0x004097A0
+size = 27
+compare_size = 27
+
+[units.transform-box-from-local-frame]
+artifact_kind = "coff"
+source = "src/battle/CollisionPreparation.cpp"
+object = "build/battle/CollisionPreparation.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?transform_box_from_local_frame@CollisionGeometryObject@th123@@QAEXPAULocalAabb@2@0@Z"
+target_address = 0x004640B0
+size = 335
+compare_size = 335
+[units.transform-box-from-local-frame.symbols]
+"__ftol2_sse" = 0x00820230
+"_ceil" = 0x008213B0
+
+[units.transform-box-from-local-frame-flipped-y]
+artifact_kind = "coff"
+source = "src/battle/CollisionPreparation.cpp"
+object = "build/battle/CollisionPreparation.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?transform_box_from_local_frame_flipped_y@CollisionGeometryObject@th123@@QAEXPAULocalAabb@2@0@Z"
+target_address = 0x00464200
+size = 445
+compare_size = 445
+[units.transform-box-from-local-frame-flipped-y.symbols]
+"__ftol2_sse" = 0x00820230
+"_ceil" = 0x008213B0
+
+[units.build-oriented-box-and-descriptor]
+artifact_kind = "coff"
+source = "src/battle/CollisionPreparation.cpp"
+object = "build/battle/CollisionPreparation.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?build_oriented_box_and_descriptor@CollisionGeometryObject@th123@@QAEXPAHFFF00@Z"
+target_address = 0x004643C0
+size = 1386
+compare_size = 1386
+[units.build-oriented-box-and-descriptor.symbols]
+"?lookup_orientation_cosine@th123@@YAMH@Z" = 0x004096D0
+"?lookup_orientation_sine@th123@@YAMH@Z" = 0x004096A0
+"__ftol2_sse" = 0x00820230
