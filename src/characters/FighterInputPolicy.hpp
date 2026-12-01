@@ -11,7 +11,7 @@ struct InputSnapshot {
 class FighterInputPolicyView {
 public:
     virtual void slot00();
-    virtual void slot04();
+    virtual int set_action_with_sub(int action, int sub);
     virtual int set_action(int action);
     virtual int select_sequence(int sequence);
     virtual void slot10();
@@ -47,12 +47,16 @@ public:
     int finalize_skill(int action, int window);                                 // 0x00487BA0
     short command_window(short key);                                            // 0x00489610
     void consume_skill_card();                                                  // 0x00489660
+    void consume_skill_card_5();                                                // 0x00489AC0
     unsigned char gate_489e90(int window, int bypass);                          // 0x00489E90
+    unsigned char gate_48a0a0(int window, int override_value);                  // 0x0048A0A0
     unsigned char gate_48a220(int window, int override_value);                  // 0x0048A220
     unsigned char gate_48a380(int window, int bypass, int count, int minimum);  // 0x0048A380
     unsigned char gate_48a470(int window, int bypass, int count, int minimum);  // 0x0048A470
     unsigned char gate_48a560(int window, int bypass, int count);               // 0x0048A560
     unsigned char gate_48a700(int window);                                      // 0x0048A700
+    int spawn_owned_object(int, float, float, unsigned char, int, int, int);    // 0x0046EB30
+    void call_469c70(int, int, int);                                            // 0x00469C70
 };
 
 class FighterInputSequenceView {
