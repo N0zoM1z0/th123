@@ -92,7 +92,9 @@ public:
     short field_4a6;
     unsigned char unknown_4a8[0x74];
     short field_51c;
-    unsigned char unknown_51e[0x1a];
+    unsigned char unknown_51e[0x4];
+    short field_522;
+    unsigned char unknown_524[0x14];
     float field_538;
     unsigned char unknown_53c[0x24];
     short field_560;
@@ -149,7 +151,11 @@ public:
     float field_85c;
     float field_860;
     float field_864;
-    unsigned char unknown_868[0x1c];
+    unsigned char field_868;
+    unsigned char unknown_869;
+    short field_86a;
+    unsigned char unknown_86c[0x16];
+    short field_882;
     short field_884;
     unsigned char unknown_886[0x6];
     short field_88c;
