@@ -854,3 +854,8 @@ patchouli-object-action-entry,0x005689E0,15292,15676,src/characters/PatchouliObj
 reimu-object-action-entry,0x004BAD30,7408,8136,src/characters/ReimuObjectActionEntry.cpp,?initialize_action_entry@ReimuObjectEntryView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 alice-object-action-entry,0x0053CE80,15544,16000,src/characters/AliceObjectActionEntry.cpp,?initialize_action_entry@AliceObjectEntryView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 remilia-object-action-state,0x0059DFB0,22658,23316,src/characters/RemiliaObjectActionState.cpp,?update_action_state@RemiliaObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+remilia-input-policy,0x0059C010,8005,8096,src/characters/RemiliaInputPolicy.cpp,?dispatch_input@RemiliaInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+komachi-input-policy,0x00658140,7953,8052,src/characters/KomachiInputPolicy.cpp,?dispatch_input@KomachiInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+youmu-input-policy,0x0057AF50,8163,8264,src/characters/YoumuInputPolicy.cpp,?dispatch_input@YoumuInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+yuyuko-input-policy,0x005B97E0,8827,8980,src/characters/YuyukoInputPolicy.cpp,?dispatch_input@YuyukoInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+suika-input-policy,0x00609DC0,9135,9268,src/characters/SuikaInputPolicy.cpp,?dispatch_input@SuikaInputPolicyView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
