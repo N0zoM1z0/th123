@@ -1,0 +1,40 @@
+[msvc8_sp1]
+version = "14.00.50727.762"
+linker_version = "8.00.50727.762"
+
+[msvc8_sp1.components.compiler]
+path = "bin/cl.exe"
+sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
+
+[msvc8_sp1.components.c_frontend]
+path = "bin/c1.dll"
+sha256 = "be425bf69704a3717a0265574a357cc64e7daf42ae269c30ba5cda651e244254"
+
+[msvc8_sp1.components.cxx_frontend]
+path = "bin/c1xx.dll"
+sha256 = "391b9d99bfd3566922623b156e38b7e3f780f2a18fdaa440982ad09961297b0d"
+
+[msvc8_sp1.components.optimizer]
+path = "bin/c2.dll"
+sha256 = "497d1ffe57f75db8b458167bdea475f3962829e139b355a2672a4ef51c716413"
+
+[msvc8_sp1.components.linker]
+path = "bin/link.exe"
+sha256 = "16beda175e8e83f45187c0cd18eed06d0ec26a401d0bbc3544074c57eeebaff5"
+
+[msvc8_sp1.components.librarian]
+path = "bin/lib.exe"
+sha256 = "5053e465028f01a5ab36709d702dd6e31233e451a4a71a59ea9efd7a7a304090"
+
+[ghidra]
+version = "12.1.3_PUBLIC"
+application_properties_sha256 = "fb9b6292c801e4a18b7c20829437d3b18b2241b273aea9b1cbdebdf3e5d0dc15"
+analyze_headless_sha256 = "302880328a0024ee24cfe0326d4d9a61c2237116d95f2e0e0df090f747f95e30"
+
+[temurin_jdk]
+version = "21.0.12.1+1"
+java_sha256 = "2a207f5e7d075afa01d97f8048389a64432a44c4a5af0f5e77d6e286ec5f401d"
+modules_sha256 = "70c5465dabf8e1bec2860631ea3ffd342f0ec23a5e2efd3a389d2abe32448f98"
+
+[ntlm_auth]
+binary_sha256 = "49c9215b0e64832945fc56585b1fa19b5358419adbffb7c4cae3892ff60f2600"

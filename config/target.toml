@@ -1,0 +1,92 @@
+[target]
+title = "東方非想天則 ～ 超弩級ギニョルの謎を追え (Touhou Hisoutensoku)"
+version = "1.10a"
+region = "japanese"
+filename = "th123.exe"
+size = 4816896
+sha256 = "f0db93660ceb8635a1921e0ba4686fcfbd5c492311dee6ef7061b7bada16731e"
+sha1 = "fa273e6a064497c5ab6a2f1a065d27a49cbe4cac"
+md5 = "df35d1fbc7b583317adabe8cd9f53b2e"
+
+[pe]
+machine = "i386"
+machine_id = 332
+image_base = 4194304
+entry_point = 8526002
+size_of_image = 4866048
+headers_raw_size = 4096
+text_start = 4198400
+text_end = 8740938
+text_virtual_size = 4542539
+text_raw_offset = 4096
+text_raw_size = 4546560
+timestamp_unix = 1316148875
+text_sha256 = "d427482738e83c82a475ffe5edb7e081f4e48c268bc3c8b7cc6cc49ed14c8e99"
+linker_version = "8.0"
+
+[toolchain]
+family = "Microsoft Visual C++ 2005 SP1 (VC8)"
+compiler_version_candidate = "14.00.50727.762"
+linker_version_candidate = "8.00.50727.762"
+profile_state = "verified-candidate"
+evidence = "PE linker 8.0; Rich build 50727 includes 53 LTCG C++, 4 LTCG C, 178 normal C++, 328 C and 42 MASM records. Same compiler family and Tasofro engine generation as TH105 v1.06a."
+
+[[rich_header.records]]
+product_id = 125
+build = 50727
+count = 53
+
+[[rich_header.records]]
+product_id = 123
+build = 50727
+count = 4
+
+[[rich_header.records]]
+product_id = 10
+build = 8168
+count = 22
+
+[[rich_header.records]]
+product_id = 96
+build = 4035
+count = 1
+
+[[rich_header.records]]
+product_id = 95
+build = 4035
+count = 3
+
+[[rich_header.records]]
+product_id = 109
+build = 50727
+count = 178
+
+[[rich_header.records]]
+product_id = 114
+build = 50727
+count = 42
+
+[[rich_header.records]]
+product_id = 93
+build = 4035
+count = 19
+
+[[rich_header.records]]
+product_id = 1
+build = 0
+count = 201
+
+[[rich_header.records]]
+product_id = 110
+build = 50727
+count = 328
+
+[[rich_header.records]]
+product_id = 124
+build = 50727
+count = 1
+
+[[rich_header.records]]
+product_id = 120
+build = 50727
+count = 1
