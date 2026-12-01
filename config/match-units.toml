@@ -10004,3 +10004,1125 @@ compare_size = 100
 "?release_all_tracked_objects@?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@QAEXXZ" = 0x006339F0
 "___security_cookie" = 0x008943B8
 "__ehhandler$??1?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@UAE@XZ" = 0x00853006
+[units.reimu-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Reimu@th123@@QAE@H@Z"
+target_address = 0x004AE5F0
+size = 126
+compare_size = 126
+[units.reimu-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0ReimuObjectManager@th123@@QAE@PAVReimu@1@@Z" = 0x004AE300
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Reimu@th123@@6B@" = 0x0085BF4C
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Reimu@th123@@QAE@H@Z" = 0x00852473
+
+[units.reimuobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z"
+target_address = 0x004ADF50
+size = 454
+compare_size = 454
+[units.reimuobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VReimu@@VReimuObject@@@@QAE@XZ" = 0x004ADE40
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7ReimuObject@@6B@" = 0x0085BEBC
+"?at@?$vector@PAVReimuObject@@V?$allocator@PAVReimuObject@@@std@@@std@@QAEAAPAVReimuObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVReimuObject@@V?$allocator@PAVReimuObject@@@std@@@std@@QAEXABQAVReimuObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VReimuObject@@@@QAEPAVReimuObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.reimuobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VReimuObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x004AE480
+size = 225
+compare_size = 225
+[units.reimuobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEPAVReimuObject@@XZ" = 0x004AE190
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.marisa-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Marisa@th123@@QAE@H@Z"
+target_address = 0x004D2780
+size = 126
+compare_size = 126
+[units.marisa-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0MarisaObjectManager@th123@@QAE@PAVMarisa@1@@Z" = 0x004D2570
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Marisa@th123@@6B@" = 0x0085C37C
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Marisa@th123@@QAE@H@Z" = 0x00852473
+
+[units.marisaobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z"
+target_address = 0x004D21C0
+size = 454
+compare_size = 454
+[units.marisaobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VMarisa@@VMarisaObject@@@@QAE@XZ" = 0x004D20B0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7MarisaObject@@6B@" = 0x0085C2EC
+"?at@?$vector@PAVMarisaObject@@V?$allocator@PAVMarisaObject@@@std@@@std@@QAEAAPAVMarisaObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVMarisaObject@@V?$allocator@PAVMarisaObject@@@std@@@std@@QAEXABQAVMarisaObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VMarisaObject@@@@QAEPAVMarisaObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.marisaobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VMarisaObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x004D2610
+size = 225
+compare_size = 225
+[units.marisaobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEPAVMarisaObject@@XZ" = 0x004D2400
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.sakuya-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Sakuya@th123@@QAE@H@Z"
+target_address = 0x004FF4F0
+size = 126
+compare_size = 126
+[units.sakuya-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0SakuyaObjectManager@th123@@QAE@PAVSakuya@1@@Z" = 0x004FF2F0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Sakuya@th123@@6B@" = 0x0085C704
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Sakuya@th123@@QAE@H@Z" = 0x00852473
+
+[units.sakuyaobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z"
+target_address = 0x004FEF40
+size = 454
+compare_size = 454
+[units.sakuyaobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VSakuya@@VSakuyaObject@@@@QAE@XZ" = 0x004FEE30
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7SakuyaObject@@6B@" = 0x0085C674
+"?at@?$vector@PAVSakuyaObject@@V?$allocator@PAVSakuyaObject@@@std@@@std@@QAEAAPAVSakuyaObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVSakuyaObject@@V?$allocator@PAVSakuyaObject@@@std@@@std@@QAEXABQAVSakuyaObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VSakuyaObject@@@@QAEPAVSakuyaObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.sakuyaobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VSakuyaObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x004FF380
+size = 225
+compare_size = 225
+[units.sakuyaobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEPAVSakuyaObject@@XZ" = 0x004FF180
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.alice-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Alice@th123@@QAE@H@Z"
+target_address = 0x00524850
+size = 138
+compare_size = 138
+[units.alice-ctor.symbols]
+"??0AliceObjectManager@th123@@QAE@PAVAlice@1@@Z" = 0x00524650
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Alice@th123@@6B@" = 0x0085C9F4
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Alice@th123@@QAE@H@Z" = 0x00852473
+"__real@c0c00000" = 0x0085B9CC
+
+[units.aliceobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z"
+target_address = 0x005242A0
+size = 454
+compare_size = 454
+[units.aliceobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VAlice@@VAliceObject@@@@QAE@XZ" = 0x00524190
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7AliceObject@@6B@" = 0x0085C964
+"?at@?$vector@PAVAliceObject@@V?$allocator@PAVAliceObject@@@std@@@std@@QAEAAPAVAliceObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVAliceObject@@V?$allocator@PAVAliceObject@@@std@@@std@@QAEXABQAVAliceObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VAliceObject@@@@QAEPAVAliceObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.aliceobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VAliceObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x005246E0
+size = 225
+compare_size = 225
+[units.aliceobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEPAVAliceObject@@XZ" = 0x005244E0
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.patchouli-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Patchouli@th123@@QAE@H@Z"
+target_address = 0x005563C0
+size = 126
+compare_size = 126
+[units.patchouli-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0PatchouliObjectManager@th123@@QAE@PAVPatchouli@1@@Z" = 0x005561C0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Patchouli@th123@@6B@" = 0x0085CD2C
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Patchouli@th123@@QAE@H@Z" = 0x00852473
+
+[units.patchouliobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z"
+target_address = 0x00555E10
+size = 454
+compare_size = 454
+[units.patchouliobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VPatchouli@@VPatchouliObject@@@@QAE@XZ" = 0x00555D00
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7PatchouliObject@@6B@" = 0x0085CC9C
+"?at@?$vector@PAVPatchouliObject@@V?$allocator@PAVPatchouliObject@@@std@@@std@@QAEAAPAVPatchouliObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVPatchouliObject@@V?$allocator@PAVPatchouliObject@@@std@@@std@@QAEXABQAVPatchouliObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VPatchouliObject@@@@QAEPAVPatchouliObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.patchouliobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VPatchouliObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x00556250
+size = 225
+compare_size = 225
+[units.patchouliobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEPAVPatchouliObject@@XZ" = 0x00556050
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.youmuobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z"
+target_address = 0x0057A8C0
+size = 454
+compare_size = 454
+[units.youmuobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VYoumu@@VYoumuObject@@@@QAE@XZ" = 0x0057A790
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7YoumuObject@@6B@" = 0x0085CF4C
+"?at@?$vector@PAVYoumuObject@@V?$allocator@PAVYoumuObject@@@std@@@std@@QAEAAPAVYoumuObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVYoumuObject@@V?$allocator@PAVYoumuObject@@@std@@@std@@QAEXABQAVYoumuObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VYoumuObject@@@@QAEPAVYoumuObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.youmuobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VYoumuObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x0057AD00
+size = 225
+compare_size = 225
+[units.youmuobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEPAVYoumuObject@@XZ" = 0x0057AB00
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.remilia-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Remilia@th123@@QAE@H@Z"
+target_address = 0x0059BF90
+size = 126
+compare_size = 126
+[units.remilia-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0RemiliaObjectManager@th123@@QAE@PAVRemilia@1@@Z" = 0x0059BD20
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Remilia@th123@@6B@" = 0x0085D284
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Remilia@th123@@QAE@H@Z" = 0x00852473
+
+[units.remiliaobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z"
+target_address = 0x0059B970
+size = 454
+compare_size = 454
+[units.remiliaobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VRemilia@@VRemiliaObject@@@@QAE@XZ" = 0x0059B840
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7RemiliaObject@@6B@" = 0x0085D1F4
+"?at@?$vector@PAVRemiliaObject@@V?$allocator@PAVRemiliaObject@@@std@@@std@@QAEAAPAVRemiliaObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVRemiliaObject@@V?$allocator@PAVRemiliaObject@@@std@@@std@@QAEXABQAVRemiliaObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VRemiliaObject@@@@QAEPAVRemiliaObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.remiliaobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VRemiliaObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x0059BE20
+size = 225
+compare_size = 225
+[units.remiliaobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEPAVRemiliaObject@@XZ" = 0x0059BBB0
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.yuyuko-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Yuyuko@th123@@QAE@H@Z"
+target_address = 0x005B9760
+size = 126
+compare_size = 126
+[units.yuyuko-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0YuyukoObjectManager@th123@@QAE@PAVYuyuko@1@@Z" = 0x005B9560
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Yuyuko@th123@@6B@" = 0x0085D524
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Yuyuko@th123@@QAE@H@Z" = 0x00852473
+
+[units.yuyukoobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z"
+target_address = 0x005B91B0
+size = 454
+compare_size = 454
+[units.yuyukoobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VYuyuko@@VYuyukoObject@@@@QAE@XZ" = 0x005B9080
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7YuyukoObject@@6B@" = 0x0085D494
+"?at@?$vector@PAVYuyukoObject@@V?$allocator@PAVYuyukoObject@@@std@@@std@@QAEAAPAVYuyukoObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVYuyukoObject@@V?$allocator@PAVYuyukoObject@@@std@@@std@@QAEXABQAVYuyukoObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VYuyukoObject@@@@QAEPAVYuyukoObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.yuyukoobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VYuyukoObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x005B95F0
+size = 225
+compare_size = 225
+[units.yuyukoobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEPAVYuyukoObject@@XZ" = 0x005B93F0
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.yukari-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Yukari@th123@@QAE@H@Z"
+target_address = 0x005DEDA0
+size = 126
+compare_size = 126
+[units.yukari-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0YukariObjectManager@th123@@QAE@PAVYukari@1@@Z" = 0x005DEB30
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Yukari@th123@@6B@" = 0x0085D7BC
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Yukari@th123@@QAE@H@Z" = 0x00852473
+
+[units.yukariobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z"
+target_address = 0x005DE780
+size = 454
+compare_size = 454
+[units.yukariobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VYukari@@VYukariObject@@@@QAE@XZ" = 0x005DE650
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7YukariObject@@6B@" = 0x0085D72C
+"?at@?$vector@PAVYukariObject@@V?$allocator@PAVYukariObject@@@std@@@std@@QAEAAPAVYukariObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVYukariObject@@V?$allocator@PAVYukariObject@@@std@@@std@@QAEXABQAVYukariObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VYukariObject@@@@QAEPAVYukariObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.yukariobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VYukariObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x005DEC30
+size = 225
+compare_size = 225
+[units.yukariobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEPAVYukariObject@@XZ" = 0x005DE9C0
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.suika-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Suika@th123@@QAE@H@Z"
+target_address = 0x00609D40
+size = 126
+compare_size = 126
+[units.suika-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0SuikaObjectManager@th123@@QAE@PAVSuika@1@@Z" = 0x00609B40
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Suika@th123@@6B@" = 0x0085DA84
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Suika@th123@@QAE@H@Z" = 0x00852473
+
+[units.suikaobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z"
+target_address = 0x00609790
+size = 454
+compare_size = 454
+[units.suikaobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VSuika@@VSuikaObject@@@@QAE@XZ" = 0x00609680
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7SuikaObject@@6B@" = 0x0085D9F4
+"?at@?$vector@PAVSuikaObject@@V?$allocator@PAVSuikaObject@@@std@@@std@@QAEAAPAVSuikaObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVSuikaObject@@V?$allocator@PAVSuikaObject@@@std@@@std@@QAEXABQAVSuikaObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VSuikaObject@@@@QAEPAVSuikaObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.suikaobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VSuikaObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x00609BD0
+size = 225
+compare_size = 225
+[units.suikaobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEPAVSuikaObject@@XZ" = 0x006099D0
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.udonge-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Udonge@th123@@QAE@H@Z"
+target_address = 0x00633E90
+size = 126
+compare_size = 126
+[units.udonge-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0UdongeObjectManager@th123@@QAE@PAVUdonge@1@@Z" = 0x00633B80
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Udonge@th123@@6B@" = 0x0085DD5C
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Udonge@th123@@QAE@H@Z" = 0x00852473
+
+[units.udongeobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z"
+target_address = 0x00633750
+size = 454
+compare_size = 454
+[units.udongeobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VUdonge@@VUdongeObject@@@@QAE@XZ" = 0x00633540
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7UdongeObject@@6B@" = 0x0085DCCC
+"?at@?$vector@PAVUdongeObject@@V?$allocator@PAVUdongeObject@@@std@@@std@@QAEAAPAVUdongeObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVUdongeObject@@V?$allocator@PAVUdongeObject@@@std@@@std@@QAEXABQAVUdongeObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VUdongeObject@@@@QAEPAVUdongeObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.udongeobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VUdongeObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x00633D10
+size = 225
+compare_size = 225
+[units.udongeobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEPAVUdongeObject@@XZ" = 0x00633990
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.komachi-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Komachi@th123@@QAE@H@Z"
+target_address = 0x006580C0
+size = 126
+compare_size = 126
+[units.komachi-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0KomachiObjectManager@th123@@QAE@PAVKomachi@1@@Z" = 0x00657EC0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Komachi@th123@@6B@" = 0x0085DFAC
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Komachi@th123@@QAE@H@Z" = 0x00852473
+
+[units.komachiobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z"
+target_address = 0x00657B10
+size = 454
+compare_size = 454
+[units.komachiobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VKomachi@@VKomachiObject@@@@QAE@XZ" = 0x006579E0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7KomachiObject@@6B@" = 0x0085DF1C
+"?at@?$vector@PAVKomachiObject@@V?$allocator@PAVKomachiObject@@@std@@@std@@QAEAAPAVKomachiObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVKomachiObject@@V?$allocator@PAVKomachiObject@@@std@@@std@@QAEXABQAVKomachiObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VKomachiObject@@@@QAEPAVKomachiObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.komachiobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VKomachiObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x00657F50
+size = 225
+compare_size = 225
+[units.komachiobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEPAVKomachiObject@@XZ" = 0x00657D50
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.aya-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Aya@th123@@QAE@H@Z"
+target_address = 0x0067D7E0
+size = 126
+compare_size = 126
+[units.aya-ctor.symbols]
+"??0AyaObjectManager@th123@@QAE@PAVAya@1@@Z" = 0x0067D5E0
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Aya@th123@@6B@" = 0x0085E23C
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Aya@th123@@QAE@H@Z" = 0x00852473
+
+[units.ayaobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z"
+target_address = 0x0067D230
+size = 454
+compare_size = 454
+[units.ayaobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VAya@@VAyaObject@@@@QAE@XZ" = 0x0067D100
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7AyaObject@@6B@" = 0x0085E1AC
+"?at@?$vector@PAVAyaObject@@V?$allocator@PAVAyaObject@@@std@@@std@@QAEAAPAVAyaObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVAyaObject@@V?$allocator@PAVAyaObject@@@std@@@std@@QAEXABQAVAyaObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VAyaObject@@@@QAEPAVAyaObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.ayaobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VAyaObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x0067D670
+size = 225
+compare_size = 225
+[units.ayaobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEPAVAyaObject@@XZ" = 0x0067D470
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.iku-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Iku@th123@@QAE@H@Z"
+target_address = 0x0069C4F0
+size = 138
+compare_size = 138
+[units.iku-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0IkuObjectManager@th123@@QAE@PAVIku@1@@Z" = 0x0069C2F0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Iku@th123@@6B@" = 0x0085E4A4
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Iku@th123@@QAE@H@Z" = 0x00852473
+"__real@c0c00000" = 0x0085B9CC
+
+[units.ikuobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z"
+target_address = 0x0069BF40
+size = 454
+compare_size = 454
+[units.ikuobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VIku@@VIkuObject@@@@QAE@XZ" = 0x0069BE10
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7IkuObject@@6B@" = 0x0085E414
+"?at@?$vector@PAVIkuObject@@V?$allocator@PAVIkuObject@@@std@@@std@@QAEAAPAVIkuObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVIkuObject@@V?$allocator@PAVIkuObject@@@std@@@std@@QAEXABQAVIkuObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VIkuObject@@@@QAEPAVIkuObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.ikuobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VIkuObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x0069C380
+size = 225
+compare_size = 225
+[units.ikuobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEPAVIkuObject@@XZ" = 0x0069C180
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.tenshi-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Tenshi@th123@@QAE@H@Z"
+target_address = 0x006C1330
+size = 126
+compare_size = 126
+[units.tenshi-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0TenshiObjectManager@th123@@QAE@PAVTenshi@1@@Z" = 0x006C1130
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Tenshi@th123@@6B@" = 0x0085E71C
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Tenshi@th123@@QAE@H@Z" = 0x00852473
+
+[units.tenshiobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z"
+target_address = 0x006C0D80
+size = 454
+compare_size = 454
+[units.tenshiobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VTenshi@@VTenshiObject@@@@QAE@XZ" = 0x006C0C50
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7TenshiObject@@6B@" = 0x0085E68C
+"?at@?$vector@PAVTenshiObject@@V?$allocator@PAVTenshiObject@@@std@@@std@@QAEAAPAVTenshiObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVTenshiObject@@V?$allocator@PAVTenshiObject@@@std@@@std@@QAEXABQAVTenshiObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VTenshiObject@@@@QAEPAVTenshiObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.tenshiobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VTenshiObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x006C11C0
+size = 225
+compare_size = 225
+[units.tenshiobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEPAVTenshiObject@@XZ" = 0x006C0FC0
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.chirno-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Chirno@th123@@QAE@H@Z"
+target_address = 0x006FB830
+size = 126
+compare_size = 126
+[units.chirno-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0ChirnoObjectManager@th123@@QAE@PAVChirno@1@@Z" = 0x006FB5F0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Chirno@th123@@6B@" = 0x0085EAB4
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Chirno@th123@@QAE@H@Z" = 0x00852473
+
+[units.chirnoobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VChirnoObject@@@@QAEPAVChirnoObject@@PAI@Z"
+target_address = 0x006FB240
+size = 454
+compare_size = 454
+[units.chirnoobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VChirno@@VChirnoObject@@@@QAE@XZ" = 0x006FB110
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7ChirnoObject@@6B@" = 0x0085EA24
+"?at@?$vector@PAVChirnoObject@@V?$allocator@PAVChirnoObject@@@std@@@std@@QAEAAPAVChirnoObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVChirnoObject@@V?$allocator@PAVChirnoObject@@@std@@@std@@QAEXABQAVChirnoObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VChirnoObject@@@@QAEPAVChirnoObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.chirnoobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VChirnoObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x006FB6C0
+size = 225
+compare_size = 225
+[units.chirnoobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VChirnoObject@@VCharacterObject@@@@QAEPAVChirnoObject@@XZ" = 0x006FB480
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.meirin-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Meirin@th123@@QAE@H@Z"
+target_address = 0x0072E470
+size = 126
+compare_size = 126
+[units.meirin-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0MeirinObjectManager@th123@@QAE@PAVMeirin@1@@Z" = 0x0072E270
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Meirin@th123@@6B@" = 0x0085ED3C
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Meirin@th123@@QAE@H@Z" = 0x00852473
+
+[units.meirinobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VMeirinObject@@@@QAEPAVMeirinObject@@PAI@Z"
+target_address = 0x0072DEC0
+size = 454
+compare_size = 454
+[units.meirinobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VMeirin@@VMeirinObject@@@@QAE@XZ" = 0x0072DD90
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7MeirinObject@@6B@" = 0x0085ECAC
+"?at@?$vector@PAVMeirinObject@@V?$allocator@PAVMeirinObject@@@std@@@std@@QAEAAPAVMeirinObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVMeirinObject@@V?$allocator@PAVMeirinObject@@@std@@@std@@QAEXABQAVMeirinObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VMeirinObject@@@@QAEPAVMeirinObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.meirinobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VMeirinObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x0072E300
+size = 225
+compare_size = 225
+[units.meirinobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VMeirinObject@@VCharacterObject@@@@QAEPAVMeirinObject@@XZ" = 0x0072E100
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.sanae-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Sanae@th123@@QAE@H@Z"
+target_address = 0x0074CA60
+size = 126
+compare_size = 126
+[units.sanae-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0SanaeObjectManager@th123@@QAE@PAVSanae@1@@Z" = 0x0074C800
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Sanae@th123@@6B@" = 0x0085EFEC
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Sanae@th123@@QAE@H@Z" = 0x00852473
+
+[units.sanaeobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VSanaeObject@@@@QAEPAVSanaeObject@@PAI@Z"
+target_address = 0x0074C450
+size = 454
+compare_size = 454
+[units.sanaeobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VSanae@@VSanaeObject@@@@QAE@XZ" = 0x0074C340
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7SanaeObject@@6B@" = 0x0085EF5C
+"?at@?$vector@PAVSanaeObject@@V?$allocator@PAVSanaeObject@@@std@@@std@@QAEAAPAVSanaeObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVSanaeObject@@V?$allocator@PAVSanaeObject@@@std@@@std@@QAEXABQAVSanaeObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VSanaeObject@@@@QAEPAVSanaeObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.sanaeobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VSanaeObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x0074C8F0
+size = 225
+compare_size = 225
+[units.sanaeobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VSanaeObject@@VCharacterObject@@@@QAEPAVSanaeObject@@XZ" = 0x0074C690
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.suwako-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Suwako@th123@@QAE@H@Z"
+target_address = 0x00784190
+size = 126
+compare_size = 126
+[units.suwako-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0SuwakoObjectManager@th123@@QAE@PAVSuwako@1@@Z" = 0x00783F50
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Suwako@th123@@6B@" = 0x0085F2BC
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Suwako@th123@@QAE@H@Z" = 0x00852473
+
+[units.suwakoobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VSuwakoObject@@@@QAEPAVSuwakoObject@@PAI@Z"
+target_address = 0x00783BA0
+size = 454
+compare_size = 454
+[units.suwakoobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VSuwako@@VSuwakoObject@@@@QAE@XZ" = 0x00783A70
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7SuwakoObject@@6B@" = 0x0085F22C
+"?at@?$vector@PAVSuwakoObject@@V?$allocator@PAVSuwakoObject@@@std@@@std@@QAEAAPAVSuwakoObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVSuwakoObject@@V?$allocator@PAVSuwakoObject@@@std@@@std@@QAEXABQAVSuwakoObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VSuwakoObject@@@@QAEPAVSuwakoObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.suwakoobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VSuwakoObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x00784020
+size = 225
+compare_size = 225
+[units.suwakoobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VSuwakoObject@@VCharacterObject@@@@QAEPAVSuwakoObject@@XZ" = 0x00783DE0
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.utsuhoobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VUtsuhoObject@@@@QAEPAVUtsuhoObject@@PAI@Z"
+target_address = 0x007B7310
+size = 454
+compare_size = 454
+[units.utsuhoobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VUtsuho@@VUtsuhoObject@@@@QAE@XZ" = 0x007B7200
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7UtsuhoObject@@6B@" = 0x0085F55C
+"?at@?$vector@PAVUtsuhoObject@@V?$allocator@PAVUtsuhoObject@@@std@@@std@@QAEAAPAVUtsuhoObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVUtsuhoObject@@V?$allocator@PAVUtsuhoObject@@@std@@@std@@QAEXABQAVUtsuhoObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VUtsuhoObject@@@@QAEPAVUtsuhoObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.utsuhoobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VUtsuhoObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x007B7750
+size = 225
+compare_size = 225
+[units.utsuhoobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VUtsuhoObject@@VCharacterObject@@@@QAEPAVUtsuhoObject@@XZ" = 0x007B7550
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
+
+[units.namazu-ctor]
+artifact_kind = "coff"
+source = "src/characters/RosterCharacterConstructors.cpp"
+object = "build/characters/RosterCharacterConstructors.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0Namazu@th123@@QAE@H@Z"
+target_address = 0x007EC4C0
+size = 126
+compare_size = 126
+[units.namazu-ctor.symbols]
+"??0Character@th123@@QAE@H@Z" = 0x0046C330
+"??0NamazuObjectManager@th123@@QAE@PAVNamazu@1@@Z" = 0x007EC2A0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7Namazu@th123@@6B@" = 0x0085F824
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0Namazu@th123@@QAE@H@Z" = 0x00852473
+
+[units.namazuobject-pool-acquire]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectPools.cpp"
+object = "build/characters/RosterObjectPools.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire@?$CHandleManagerEx@VNamazuObject@@@@QAEPAVNamazuObject@@PAI@Z"
+target_address = 0x007EBEF0
+size = 454
+compare_size = 454
+[units.namazuobject-pool-acquire.symbols]
+"??0?$CharacterObjectExBaseView@VNamazu@@VNamazuObject@@@@QAE@XZ" = 0x007EBD50
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7NamazuObject@@6B@" = 0x0085F794
+"?at@?$vector@PAVNamazuObject@@V?$allocator@PAVNamazuObject@@@std@@@std@@QAEAAPAVNamazuObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x00402970
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x0040DFC0
+"?push_back@?$vector@PAVNamazuObject@@V?$allocator@PAVNamazuObject@@@std@@@std@@QAEXABQAVNamazuObject@@@Z" = 0x007EBDF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?acquire@?$CHandleManagerEx@VNamazuObject@@@@QAEPAVNamazuObject@@PAI@Z" = 0x00852854
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.namazuobjectmanager-spawn-object]
+artifact_kind = "coff"
+source = "src/characters/RosterObjectSpawns.cpp"
+object = "build/characters/RosterObjectSpawns.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_object@?$RosterSpawnManager@VNamazuObject@@@th123@@QAEPAUSpawnObjectView@2@PAU32@0HMMCEPBIH@Z"
+target_address = 0x007EC350
+size = 225
+compare_size = 225
+[units.namazuobjectmanager-spawn-object.symbols]
+"??_U@YAPAXI@Z" = 0x007FB991
+"?acquire_and_link_object@?$TObjectManagerBase@VNamazuObject@@VCharacterObject@@@@QAEPAVNamazuObject@@XZ" = 0x007EC130
+"?attach_parent@SpawnObjectView@th123@@QAEXPAU12@@Z" = 0x0074C890
+"_memcpy" = 0x00820850
