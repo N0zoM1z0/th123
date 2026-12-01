@@ -14698,16 +14698,16 @@ compare_size = 9208
 "?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ" = 0x00483CE0
 "__real@405e000000000000" = 0x0085B900
 
-[units.cirno-input-policy]
+[units.meiling-input-policy]
 artifact_kind = "coff"
-source = "src/characters/CirnoInputPolicy.cpp"
-object = "build/characters/CirnoInputPolicy.obj"
+source = "src/characters/MeilingInputPolicy.cpp"
+object = "build/characters/MeilingInputPolicy.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
-symbol = "?dispatch_input@CirnoInputPolicyView@th123@@UAEXXZ"
+symbol = "?dispatch_input@MeilingInputPolicyView@th123@@UAEXXZ"
 target_address = 0x0072E4F0
 size = 8052
 compare_size = 8148
-[units.cirno-input-policy.symbols]
+[units.meiling-input-policy.symbols]
 "?at@FighterInputSequenceView@th123@@QAEPAFI@Z" = 0x00456C80
 "?can_use_skill@FighterInputPolicyView@th123@@QAEEXZ" = 0x004878C0
 "?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
@@ -14732,16 +14732,16 @@ compare_size = 8148
 "?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ" = 0x00483CE0
 "__real@405b800000000000" = 0x0085BC50
 
-[units.meiling-input-policy]
+[units.sanae-input-policy]
 artifact_kind = "coff"
-source = "src/characters/MeilingInputPolicy.cpp"
-object = "build/characters/MeilingInputPolicy.obj"
+source = "src/characters/SanaeInputPolicy.cpp"
+object = "build/characters/SanaeInputPolicy.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
-symbol = "?dispatch_input@MeilingInputPolicyView@th123@@UAEXXZ"
+symbol = "?dispatch_input@SanaeInputPolicyView@th123@@UAEXXZ"
 target_address = 0x0074CAE0
 size = 9736
 compare_size = 9900
-[units.meiling-input-policy.symbols]
+[units.sanae-input-policy.symbols]
 "?at@FighterInputSequenceView@th123@@QAEPAFI@Z" = 0x00456C80
 "?can_use_skill@FighterInputPolicyView@th123@@QAEEXZ" = 0x004878C0
 "?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
@@ -14766,16 +14766,16 @@ compare_size = 9900
 "?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ" = 0x00483CE0
 "__real@405e000000000000" = 0x0085B900
 
-[units.sanae-input-policy]
+[units.cirno-input-policy]
 artifact_kind = "coff"
-source = "src/characters/SanaeInputPolicy.cpp"
-object = "build/characters/SanaeInputPolicy.obj"
+source = "src/characters/CirnoInputPolicy.cpp"
+object = "build/characters/CirnoInputPolicy.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
-symbol = "?dispatch_input@SanaeInputPolicyView@th123@@UAEXXZ"
+symbol = "?dispatch_input@CirnoInputPolicyView@th123@@UAEXXZ"
 target_address = 0x006FB8B0
 size = 9823
 compare_size = 10046
-[units.sanae-input-policy.symbols]
+[units.cirno-input-policy.symbols]
 "?at@FighterInputSequenceView@th123@@QAEPAFI@Z" = 0x00456C80
 "?can_use_skill@FighterInputPolicyView@th123@@QAEEXZ" = 0x004878C0
 "?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
@@ -14800,16 +14800,16 @@ compare_size = 10046
 "?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ" = 0x00483CE0
 "__real@404e000000000000" = 0x00858EF0
 
-[units.suwako-input-policy]
+[units.utsuho-input-policy]
 artifact_kind = "coff"
-source = "src/characters/SuwakoInputPolicy.cpp"
-object = "build/characters/SuwakoInputPolicy.obj"
+source = "src/characters/UtsuhoInputPolicy.cpp"
+object = "build/characters/UtsuhoInputPolicy.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
-symbol = "?dispatch_input@SuwakoInputPolicyView@th123@@UAEXXZ"
+symbol = "?dispatch_input@UtsuhoInputPolicyView@th123@@UAEXXZ"
 target_address = 0x007B79C0
 size = 9829
 compare_size = 10045
-[units.suwako-input-policy.symbols]
+[units.utsuho-input-policy.symbols]
 "?at@FighterInputSequenceView@th123@@QAEPAFI@Z" = 0x00456C80
 "?can_use_skill@FighterInputPolicyView@th123@@QAEEXZ" = 0x004878C0
 "?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610

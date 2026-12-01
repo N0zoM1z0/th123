@@ -23,7 +23,6 @@ public:
 #define INPUT_SNAPSHOT FIELD(InputSnapshot, 0x774)
 #define UP (I(0x758) > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (I(0x754) * C(0x104) > 0 || INPUT_SNAPSHOT.horizontal * C(0x104) > 0)
-#define BACKWARD (I(0x754) * C(0x104) < 0 || INPUT_SNAPSHOT.horizontal * C(0x104) < 0)
 #define SKILL_CARD(key, flag) { if (B(flag) == 0) { I(0x4C8) += 1; B(flag) = 1; } update_skill_state(); consume_skill_card(); finalize_skill(key, window); return; }
 #define DISPATCH(key, flag) { if (B(flag) == 0) { I(0x4C8) += 1; B(flag) = 1; } update_skill_state(); finalize_skill(key, window); return; }
 #define ACTION(key) { F(0x12C) = 0.0f; set_action(key); reset_input_snapshot(); return; }
@@ -66,16 +65,16 @@ void MeilingInputPolicyView::dispatch_input()
                     switch (FRONT) {
                     case 100: SKILL_CARD(500, 0x800);
                     case 101: SKILL_CARD(520, 0x801);
-                    case 102: if (I(0x89C) <= 0) SKILL_CARD(540, 0x802); break;
-                    case 103: if (I(0x8A0) <= 0) SKILL_CARD(560, 0x803); break;
+                    case 102: SKILL_CARD(540, 0x802);
+                    case 103: SKILL_CARD(560, 0x803);
                     case 104: SKILL_CARD(505, 0x800);
                     case 105: SKILL_CARD(525, 0x801);
-                    case 106: if (I(0x89C) <= 0) SKILL_CARD(545, 0x802); break;
-                    case 107: if (I(0x8A0) <= 0) SKILL_CARD(565, 0x803); break;
+                    case 106: SKILL_CARD(545, 0x802);
+                    case 107: SKILL_CARD(565, 0x803);
                     case 108: SKILL_CARD(510, 0x800);
                     case 109: SKILL_CARD(530, 0x801);
-                    case 110: if (I(0x89C) <= 0) SKILL_CARD(550, 0x802); break;
-                    case 111: if (I(0x8A0) <= 0) SKILL_CARD(570, 0x803); break;
+                    case 110: SKILL_CARD(550, 0x802);
+                    case 111: SKILL_CARD(570, 0x803);
                     }
                 }
                 if (window <= 100 && FRONT >= 200 && FRONT <= 299 && I(0x754) == 0 && PERMITTED) {
@@ -90,105 +89,68 @@ void MeilingInputPolicyView::dispatch_input()
                     case 207: finalize_command(607, window); return;
                     case 208: finalize_command(608, window); return;
                     case 209: finalize_command(609, window); return;
-                    case 210: finalize_command(610, window); return;
                     case 211: finalize_command(611, window); return;
-                    case 212: finalize_command(612, window); return;
-                    case 213: finalize_command(613, window); return;
-                    case 214: finalize_command(614, window); return;
-                    case 215: finalize_command(615, window); return;
-                    case 216: finalize_command(616, window); return;
-                    case 217: finalize_command(617, window); return;
-                    case 218: finalize_command(618, window); return;
-                    case 219: finalize_command(619, window); return;
                     }
                 }
             }
             if (can_use_skill()) {
-                if (I(0x89C) == 0) {
-                    if (U(0x7C8) & 0x400) {
-                        if (C(0x6AE) >= 1 && COMMAND_OK(551, 0x802)) DISPATCH(551, 0x802);
-                        if (C(0x6AA) >= 1 && COMMAND_OK(546, 0x802)) DISPATCH(546, 0x802);
-                        if (COMMAND_OK(541, 0x802)) DISPATCH(541, 0x802);
-                    }
-                    if (U(0x7C8) & 0x200) {
-                        if (C(0x6AE) >= 1 && COMMAND_OK(550, 0x802)) DISPATCH(550, 0x802);
-                        if (C(0x6AA) >= 1 && COMMAND_OK(545, 0x802)) DISPATCH(545, 0x802);
-                        if (COMMAND_OK(540, 0x802)) DISPATCH(540, 0x802);
-                    }
+                if (U(0x7C8) & 0x400) {
+                    if (C(0x6AD) >= 1 && COMMAND_OK(531, 0x801)) DISPATCH(531, 0x801);
+                    if (C(0x6A9) >= 1 && COMMAND_OK(526, 0x801)) DISPATCH(526, 0x801);
+                    if (COMMAND_OK(521, 0x801)) DISPATCH(521, 0x801);
                 }
-                if (I(0x8A0) == 0) {
-                    if (U(0x7C8) & 0x40) {
-                        if (C(0x6AF) >= 1 && COMMAND_OK(571, 0x803)) DISPATCH(571, 0x803);
-                        if (C(0x6AB) >= 1 && COMMAND_OK(566, 0x803)) DISPATCH(566, 0x803);
-                        if (COMMAND_OK(561, 0x803)) DISPATCH(561, 0x803);
-                    }
-                    if (U(0x7C8) & 0x20) {
-                        if (C(0x6AF) >= 1 && COMMAND_OK(570, 0x803)) DISPATCH(570, 0x803);
-                        if (C(0x6AB) >= 1 && COMMAND_OK(565, 0x803)) DISPATCH(565, 0x803);
-                        if (COMMAND_OK(560, 0x803)) DISPATCH(560, 0x803);
-                    }
+                if (U(0x7C8) & 0x200) {
+                    if (C(0x6AD) >= 1 && COMMAND_OK(530, 0x801)) DISPATCH(530, 0x801);
+                    if (C(0x6A9) >= 1 && COMMAND_OK(525, 0x801)) DISPATCH(525, 0x801);
+                    if (COMMAND_OK(520, 0x801)) DISPATCH(520, 0x801);
                 }
                 if (U(0x7C8) & 4) {
+                    if (C(0x6AF) >= 1 && COMMAND_OK(571, 0x803)) DISPATCH(571, 0x803);
+                    if (C(0x6AB) >= 1 && COMMAND_OK(566, 0x803)) DISPATCH(566, 0x803);
+                    if (COMMAND_OK(561, 0x803)) DISPATCH(561, 0x803);
+                }
+                if (U(0x7C8) & 2) {
+                    if (C(0x6AF) >= 1 && COMMAND_OK(570, 0x803)) DISPATCH(570, 0x803);
+                    if (C(0x6AB) >= 1 && COMMAND_OK(565, 0x803)) DISPATCH(565, 0x803);
+                    if (COMMAND_OK(560, 0x803)) DISPATCH(560, 0x803);
+                }
+                if (U(0x7C8) & 0x40) {
                     if (C(0x6AC) >= 1 && COMMAND_OK(511, 0x800)) DISPATCH(511, 0x800);
                     if (C(0x6A8) >= 1 && COMMAND_OK(506, 0x800)) DISPATCH(506, 0x800);
                     if (COMMAND_OK(501, 0x800)) DISPATCH(501, 0x800);
                 }
-                if (U(0x7C8) & 2) {
+                if (U(0x7C8) & 2 * 16) {
                     if (C(0x6AC) >= 1 && COMMAND_OK(510, 0x800)) DISPATCH(510, 0x800);
                     if (C(0x6A8) >= 1 && COMMAND_OK(505, 0x800)) DISPATCH(505, 0x800);
                     if (COMMAND_OK(500, 0x800)) DISPATCH(500, 0x800);
                 }
                 if (U(0x7C8) & 0x40000000) {
-                    if (C(0x6AD) >= 1 && COMMAND_OK(531, 0x801)) DISPATCH(531, 0x801);
-                    if (C(0x6A9) >= 1 && COMMAND_OK(526, 0x801)) DISPATCH(526, 0x801);
-                    if (COMMAND_OK(521, 0x801)) DISPATCH(521, 0x801);
+                    if (C(0x6AE) >= 1 && COMMAND_OK(551, 0x802)) DISPATCH(551, 0x802);
+                    if (C(0x6AA) >= 1 && COMMAND_OK(546, 0x802)) DISPATCH(546, 0x802);
+                    if (COMMAND_OK(541, 0x802)) DISPATCH(541, 0x802);
                 }
                 if (U(0x7C8) & 0x20000000) {
-                    if (C(0x6AD) >= 1 && COMMAND_OK(530, 0x801)) DISPATCH(530, 0x801);
-                    if (C(0x6A9) >= 1 && COMMAND_OK(525, 0x801)) DISPATCH(525, 0x801);
-                    if (COMMAND_OK(520, 0x801)) DISPATCH(520, 0x801);
+                    if (C(0x6AE) >= 1 && COMMAND_OK(550, 0x802)) DISPATCH(550, 0x802);
+                    if (C(0x6AA) >= 1 && COMMAND_OK(545, 0x802)) DISPATCH(545, 0x802);
+                    if (COMMAND_OK(540, 0x802)) DISPATCH(540, 0x802);
                 }
             }
         } else {
             if (((U(0x770) > 0 && U(0x770) < 3) || static_cast<unsigned>(INPUT_SNAPSHOT.buttons[5]) > 0) && front_ready(0) && B(0x836) == 0) {
                 if (FRONT >= 100 && FRONT <= 199 && window <= 50 && PERMITTED_REV) {
                     switch (FRONT) {
-                    case 102: if (I(0x89C) <= 0) SKILL_CARD(542, 0x802); break;
-                    case 103: if (I(0x8A0) <= 0) SKILL_CARD(562, 0x803); break;
-                    case 105: SKILL_CARD(527, 0x801);
-                    case 106: if (I(0x89C) <= 0) SKILL_CARD(547, 0x802); break;
-                    case 108: SKILL_CARD(512, 0x800);
-                    case 110: if (I(0x89C) <= 0) SKILL_CARD(552, 0x802); break;
+                    case 108: if (C(0x6AC) >= 1) SKILL_CARD(512, 0x800); break;
+                    case 111: SKILL_CARD(572, 0x803);
                     }
                 }
-                if (window <= 100 && FRONT >= 200 && FRONT <= 299 && I(0x754) == 0 && PERMITTED) {
-                    if (FRONT == 201) {
-                        finalize_command(651, window);
-                        return;
-                    }
+                if (window <= 100 && FRONT >= 200 && FRONT <= 299) {
                 }
             }
             if (can_use_skill()) {
-                if (I(0x89C) == 0) {
-                    if (U(0x7C8) & 0x400) {
-                        if (C(0x6AE) >= 1 && COMMAND_OK(553, 0x802)) DISPATCH(553, 0x802);
-                        if (C(0x6AA) >= 1 && COMMAND_OK(548, 0x802)) DISPATCH(548, 0x802);
-                        if (C(0x6AA) == 0 && C(0x6AE) == 0 && COMMAND_OK(543, 0x802)) DISPATCH(543, 0x802);
-                    }
-                    if (U(0x7C8) & 0x200) {
-                        if (C(0x6AE) >= 1 && COMMAND_OK(552, 0x802)) DISPATCH(552, 0x802);
-                        if (C(0x6AA) >= 1 && COMMAND_OK(547, 0x802)) DISPATCH(547, 0x802);
-                        if (C(0x6AA) == 0 && C(0x6AE) == 0 && COMMAND_OK(542, 0x802)) DISPATCH(542, 0x802);
-                    }
-                }
-                if ((U(0x7C8) & 4) && C(0x6AC) >= 1 && COMMAND_OK(513, 0x800)) DISPATCH(513, 0x800);
-                if ((U(0x7C8) & 2) && C(0x6AC) >= 1 && COMMAND_OK(512, 0x800)) DISPATCH(512, 0x800);
-                if (I(0x8A0) == 0) {
-                    if ((U(0x7C8) & 0x40) && C(0x6AB) == 0 && C(0x6AF) == 0 && COMMAND_OK(563, 0x803)) DISPATCH(563, 0x803);
-                    if ((U(0x7C8) & 0x20) && C(0x6AB) == 0 && C(0x6AF) == 0 && COMMAND_OK(562, 0x803)) DISPATCH(562, 0x803);
-                }
-                if ((U(0x7C8) & 0x40000000) && C(0x6A9) >= 1 && COMMAND_OK(528, 0x801)) DISPATCH(528, 0x801);
-                if ((U(0x7C8) & 0x20000000) && C(0x6A9) >= 1 && COMMAND_OK(527, 0x801)) DISPATCH(527, 0x801);
+                if ((U(0x7C8) & 4) && C(0x6AF) >= 1 && COMMAND_OK(573, 0x803)) DISPATCH(573, 0x803);
+                if ((U(0x7C8) & 2) && C(0x6AF) >= 1 && COMMAND_OK(572, 0x803)) DISPATCH(572, 0x803);
+                if ((U(0x7C8) & 0x40) && C(0x6AC) >= 2 && COMMAND_OK(512, 0x800)) DISPATCH(513, 0x800);
+                if ((U(0x7C8) & 0x20) && C(0x6AC) >= 2 && COMMAND_OK(512, 0x800)) DISPATCH(512, 0x800);
             }
         }
     }
@@ -198,19 +160,23 @@ void MeilingInputPolicyView::dispatch_input()
             if (S(0x13C) == 200 && I(0x758) == 0 && FORWARD && window <= command_window(305)) ACTION(305);
             if (PERMITTED) {
                 if (UP && FORWARD && window <= command_window(304)) ACTION(304);
-                if (UP && window <= command_window(303)) ACTION(303);
+                if (UP && (window <= command_window(303) || S(0x13C) == 303)) ACTION(303);
                 if (I(0x758) == 0 && FORWARD && window <= command_window(302)) ACTION(302);
             }
-            if (PERMITTED && I(0x758) >= 0 && BACKWARD
+            if (PERMITTED && I(0x758) >= 0 && (I(0x754) * C(0x104) < 0 || INPUT_SNAPSHOT.horizontal * C(0x104) < 0)
                 && (window <= command_window(330) || S(0x13C) == 330)) ACTION(330);
             if (I(0x190) != 0 && I(0x190) != 3) {
-                if (S(0x13C) == 321) ACTION(322);
+                if (S(0x13C) == 321) {
+                    if (UP) ACTION(324);
+                    if (I(0x758) == 0 && FORWARD) ACTION(323);
+                    ACTION(322);
+                }
                 if (S(0x13C) == 320) ACTION(321);
                 if (S(0x13C) == 300) ACTION(320);
             }
             float const delta = F(0xEC) - *reinterpret_cast<float *>(FIELD(unsigned char *, 0x170) + 0xEC);
             float const distance = static_cast<float>(std::fabs(delta));
-            if (distance > 120.0 && window <= command_window(301) && PERMITTED) ACTION(301);
+            if (distance > 110.0 && window <= command_window(301) && PERMITTED) ACTION(301);
             if (window <= command_window(300) && PERMITTED) ACTION(300);
         } else {
             if (PERMITTED) {
@@ -237,9 +203,10 @@ void MeilingInputPolicyView::dispatch_input()
             }
         } else {
             if (PERMITTED) {
-                if (UP) {
+                if (UP && S(0x49E) >= 200 && window <= command_window(406)) ACTION(406);
+                if (I(0x758) <= 0 && FORWARD) {
                     if (S(0x49E) < 200) goto group79c;
-                    if (window <= command_window(406)) ACTION(406);
+                    if (window <= command_window(405)) ACTION(405);
                 }
                 if (S(0x49E) >= 200 && window <= command_window(404) && PERMITTED) ACTION(404);
             }
@@ -252,25 +219,18 @@ void MeilingInputPolicyView::dispatch_input()
             if (!PERMITTED) return;
             if (UP && FORWARD && S(0x49E) >= 200 && window <= command_window(412)) ACTION(412);
             if (UP && S(0x49E) >= 200 && window <= command_window(412)) ACTION(412);
-            if (I(0x758) == 0 && FORWARD && I(0x89C) <= 0 && S(0x49E) >= 200 && window <= command_window(411)) ACTION(411);
-            if (I(0x758) == 0 && BACKWARD && I(0x8A0) <= 0) {
+            if (I(0x758) == 0 && FORWARD) {
                 if (S(0x49E) < 200) return;
-                if (window <= command_window(413)) ACTION(413);
+                if (window <= command_window(411)) ACTION(411);
             }
             if (S(0x49E) >= 200 && window <= command_window(410) && PERMITTED) ACTION(410);
         } else {
             if (PERMITTED) {
-                if (I(0x89C) <= 0) {
-                    if (I(0x758) > 0) goto air416;
-                    if (FORWARD && S(0x49E) >= 200 && window <= command_window(415)) ACTION(415);
+                if (I(0x758) <= 0 && FORWARD) {
+                    if (S(0x49E) < 200) return;
+                    if (window <= command_window(415)) ACTION(415);
                 }
-                if (I(0x758) == 0 && BACKWARD && I(0x8A0) <= 0 && S(0x49E) >= 200 && window <= command_window(417)) ACTION(417);
-                if (I(0x758) <= 0) goto fallback414;
-                air416:
-                if (S(0x49E) < 200) return;
-                if (window <= command_window(416)) ACTION(416);
             }
-            fallback414:
             if (S(0x49E) >= 200 && window <= command_window(414) && PERMITTED) ACTION(414);
         }
     }
@@ -279,7 +239,6 @@ void MeilingInputPolicyView::dispatch_input()
 #undef ACTION
 #undef DISPATCH
 #undef SKILL_CARD
-#undef BACKWARD
 #undef FORWARD
 #undef UP
 #undef INPUT_SNAPSHOT

@@ -2,7 +2,7 @@
 #include <cmath>
 namespace th123 {
 
-class SuwakoInputPolicyView : public FighterInputPolicyView {
+class UtsuhoInputPolicyView : public FighterInputPolicyView {
 public:
     virtual void dispatch_input();
 };
@@ -27,7 +27,7 @@ public:
 #define DISPATCH(key, flag) { if (B(flag) == 0) { I(0x4C8) += 1; B(flag) = 1; } update_skill_state(); finalize_skill(key, window); return; }
 #define ACTION(key) { F(0x12C) = 0.0f; set_action(key); reset_input_snapshot(); return; }
 
-void SuwakoInputPolicyView::dispatch_input()
+void UtsuhoInputPolicyView::dispatch_input()
 {
     short const window = *reinterpret_cast<short *>(FIELD(unsigned char *, 0x15C) + 0x12);
     unsigned const flags = *reinterpret_cast<unsigned *>(FIELD(unsigned char *, 0x158) + 0x4C);
