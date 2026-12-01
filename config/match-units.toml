@@ -5455,3 +5455,2459 @@ compare_size = 188
 "___security_cookie" = 0x008943B8
 "__ehhandler$??1CProfileKeyConfig@th123@@UAE@XZ" = 0x00850127
 "_g_scene_mode" = 0x00882A94
+[units.replaystorage-ctor]
+artifact_kind = "coff"
+source = "src/input/ReplayStorageConstructor.cpp"
+object = "build/input/ReplayStorageConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0ReplayStorageLifetime@th123@@QAE@XZ"
+target_address = 0x00442F80
+size = 161
+compare_size = 161
+[units.replaystorage-ctor.symbols]
+"??0CriticalSectionWrapper@th123@@QAE@XZ" = 0x0040AEC0
+"??0ProfileInputManagerExLifetime@th123@@QAE@XZ" = 0x0042EE50
+"??1ProfileInputManagerExLifetime@th123@@UAE@XZ" = 0x0042EE70
+"??_L@YGXPAXIHP6EX0@Z1@Z" = 0x0082008B
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0ReplayStorageLifetime@th123@@QAE@XZ" = 0x0084EFB2
+
+[units.cinputmanagerex-ctor]
+artifact_kind = "coff"
+source = "src/input/ReplayStorageConstructor.cpp"
+object = "build/input/ReplayStorageConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0ProfileInputManagerExLifetime@th123@@QAE@XZ"
+target_address = 0x0042EE50
+size = 27
+compare_size = 27
+[units.cinputmanagerex-ctor.symbols]
+"??0ProfileInputManagerLifetime@th123@@QAE@XZ" = 0x0040A0F0
+"??_7ProfileInputManagerExLifetime@th123@@6B@" = 0x0085844C
+
+[units.cmenupractice-dtor]
+artifact_kind = "coff"
+source = "src/ui/MenuPracticeRuntime.cpp"
+object = "build/ui/MenuPracticeRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CMenuPractice@th123@@UAE@XZ"
+target_address = 0x0044AD70
+size = 186
+compare_size = 186
+[units.cmenupractice-dtor.symbols]
+"??1?$vector@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??_7CMenuPractice@th123@@6B@" = 0x00859680
+"??_7IColor@@6B@" = 0x00857658
+"??_7Menu@th123@@6B@" = 0x00859068
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1CMenuPractice@th123@@UAE@XZ" = 0x0084F967
+"_g_scene_mode" = 0x00882A94
+
+[units.trim-profile-ui-menu-stack]
+artifact_kind = "coff"
+source = "src/ui/ProfileUiTrim.cpp"
+object = "build/ui/ProfileUiTrim.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?trim_profile_ui_menu_stack@th123@@YAXXZ"
+target_address = 0x00444620
+size = 185
+compare_size = 185
+[units.trim-profile-ui-menu-stack.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?g_ui_selection_active@th123@@3EA" = 0x0089A454
+"?g_ui_selection_fade@th123@@3EA" = 0x0089A457
+"?g_ui_selection_menu_stack@th123@@3V?$list@PAUUiSelectionMenu@th123@@V?$allocator@PAUUiSelectionMenu@th123@@@std@@@std@@A" = 0x0089A884
+"?g_ui_selection_snapshot@th123@@3EA" = 0x0089A456
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.cbattlemanager-run-reset-pipeline-472dc0]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerVirtuals.cpp"
+object = "build/battle/BattleManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_reset_pipeline_472dc0@CBattleManager@th123@@UAEHXZ"
+target_address = 0x004827D0
+size = 66
+compare_size = 66
+[units.cbattlemanager-run-reset-pipeline-472dc0.symbols]
+"?reset_fighter_fields_6bc_728@th123@@YIXPAX@Z" = 0x00479710
+"?resolve_fighter_body_collision@CBattleManager@th123@@QAEXXZ" = 0x0047B840
+"?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_and_global_state@th123@@YIXPAX@Z" = 0x004796D0
+
+[units.cbattlemanager-run-pipeline-and-transition-472d80]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerVirtuals.cpp"
+object = "build/battle/BattleManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_pipeline_and_transition_472d80@CBattleManager@th123@@UAEHXZ"
+target_address = 0x00482790
+size = 60
+compare_size = 60
+[units.cbattlemanager-run-pipeline-and-transition-472d80.symbols]
+"?resolve_fighter_body_collision@CBattleManager@th123@@QAEXXZ" = 0x0047B840
+"?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_and_global_state@th123@@YIXPAX@Z" = 0x004796D0
+"_play_bgm" = 0x0043FF10
+
+[units.cbattlemanager-run-full-pipeline-471630]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerVirtuals.cpp"
+object = "build/battle/BattleManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_full_pipeline_471630@CBattleManager@th123@@UAEHXZ"
+target_address = 0x00482820
+size = 58
+compare_size = 58
+[units.cbattlemanager-run-full-pipeline-471630.symbols]
+"?resolve_fighter_body_collision@CBattleManager@th123@@QAEXXZ" = 0x0047B840
+"?run_attack_projectile_collision_phase@CBattleManager@th123@@QAEXXZ" = 0x0047D0D0
+"?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_and_global_state@th123@@YIXPAX@Z" = 0x004796D0
+
+[units.networksendstate-check]
+artifact_kind = "coff"
+source = "src/network/NetworkSendStateCheck.cpp"
+object = "build/network/NetworkSendStateCheck.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?check@NetworkSendStateView@th123@@QAE_NH@Z"
+target_address = 0x00413610
+size = 143
+compare_size = 143
+[units.networksendstate-check.symbols]
+"__imp__EnterCriticalSection@4" = 0x0085711C
+"__imp__LeaveCriticalSection@4" = 0x00857118
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.networksendstate-publish-callback]
+artifact_kind = "coff"
+source = "src/network/NetworkSendStateCheck.cpp"
+object = "build/network/NetworkSendStateCheck.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?publish_callback@NetworkSendStateView@th123@@QAEXPAX@Z"
+target_address = 0x004135E0
+size = 39
+compare_size = 39
+[units.networksendstate-publish-callback.symbols]
+"__imp__EnterCriticalSection@4" = 0x0085711C
+"__imp__LeaveCriticalSection@4" = 0x00857118
+
+[units.render-scene-fade-overlay]
+artifact_kind = "coff"
+source = "src/ui/SceneFadeOverlay.cpp"
+object = "build/ui/SceneFadeOverlay.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_scene_fade_overlay@th123@@YAEXZ"
+target_address = 0x0043DD00
+size = 180
+compare_size = 180
+[units.render-scene-fade-overlay.symbols]
+"?begin_frame@RenderModeManager@th123@@QAE_NXZ" = 0x00401000
+"?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
+"?finish_frame@RenderModeManager@th123@@QAEXXZ" = 0x00401040
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_scene_fade_color@th123@@3IA" = 0x0089869C
+"?g_scene_fade_value@th123@@3MA" = 0x00898694
+"?render_profile_ui_frame@th123@@YA_NXZ" = 0x00444790
+"__real@43f00000" = 0x008575A8
+"__real@44200000" = 0x008575A4
+
+[units.cbattlemanager-dtor]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerSceneLifetime.cpp"
+object = "build/battle/BattleManagerSceneLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1NormalSceneManagerLifetime@th123@@UAE@XZ"
+target_address = 0x00438780
+size = 91
+compare_size = 91
+[units.cbattlemanager-dtor.symbols]
+"??1BattleManagerBaseDependency@th123@@UAE@XZ" = 0x00479880
+"??1ScenarioDataLifetime@th123@@QAE@XZ" = 0x004606C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1NormalSceneManagerLifetime@th123@@UAE@XZ" = 0x0084E4A8
+
+[units.cbattlemanager-ctor]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerSceneLifetime.cpp"
+object = "build/battle/BattleManagerSceneLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0NormalSceneManagerLifetime@th123@@QAE@XZ"
+target_address = 0x00438720
+size = 89
+compare_size = 89
+[units.cbattlemanager-ctor.symbols]
+"??0BattleManagerBaseDependency@th123@@QAE@XZ" = 0x00479910
+"??0ScenarioDataLifetime@th123@@QAE@XZ" = 0x00462330
+"??_7NormalSceneManagerLifetime@th123@@6B@" = 0x008588EC
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0NormalSceneManagerLifetime@th123@@QAE@XZ" = 0x0084E4A8
+
+[units.spelldataowner-find-local-then-common-spell-record]
+artifact_kind = "coff"
+source = "src/battle/SpellRecordLookup.cpp"
+object = "build/battle/SpellRecordLookup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?find_local_then_common_spell_record@SpellDataOwner@th123@@QAEPAUSpellRecordView@2@H@Z"
+target_address = 0x00436620
+size = 179
+compare_size = 179
+[units.spelldataowner-find-local-then-common-spell-record.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0042F490
+"?g_common_spell_tree@th123@@3USpellTree@1@A" = 0x008971B4
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.cprofilecharacterselect-refresh-character-preview]
+artifact_kind = "coff"
+source = "src/ui/ProfileCharacterSelectPreview.cpp"
+object = "build/ui/ProfileCharacterSelectPreview.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?refresh_character_preview@CProfileCharacterSelect@th123@@AAEXXZ"
+target_address = 0x0044D3E0
+size = 178
+compare_size = 178
+[units.cprofilecharacterselect-refresh-character-preview.symbols]
+"?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__imp__wsprintfA" = 0x008571D8
+"_profile_stand_path_format" = 0x00857D68
+
+[units.application-run-message-loop]
+artifact_kind = "coff"
+source = "src/platform/ApplicationMessageLoop.cpp"
+object = "build/platform/ApplicationMessageLoop.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run@ApplicationMessageLoopView@th123@@QAEXXZ"
+target_address = 0x00407CF0
+size = 177
+compare_size = 177
+[units.application-run-message-loop.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"?reset_application_d3d_device@th123@@YA_NXZ" = 0x00415100
+"__imp__CloseHandle@4" = 0x008570A4
+"__imp__CreateEventA@16" = 0x008570A8
+"__imp__DispatchMessageA@4" = 0x00857230
+"__imp__GetMessageA@16" = 0x0085721C
+"__imp__PeekMessageA@20" = 0x00857228
+"__imp__TranslateMessage@4" = 0x00857238
+"__imp__WaitForSingleObject@8" = 0x008570A0
+
+[units.cnetworkwinsock-shutdown]
+artifact_kind = "coff"
+source = "src/network/NetworkWinsockShutdown.cpp"
+object = "build/network/NetworkWinsockShutdown.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?shutdown_412fd0@NetworkWinsockShutdownView@th123@@QAEXXZ"
+target_address = 0x00413250
+size = 175
+compare_size = 175
+[units.cnetworkwinsock-shutdown.symbols]
+"??_V@YAXPAX@Z" = 0x00820846
+"?prepare_udp_shutdown@th123@@YGXPAUNetworkWinsockShutdownView@1@@Z" = 0x00413350
+"?wait_for_exit@BattleThreadHandle@th123@@QAEXXZ" = 0x00414D30
+"__imp__EnterCriticalSection@4" = 0x0085711C
+"__imp__LeaveCriticalSection@4" = 0x00857118
+"__imp__SetEvent@4" = 0x00857040
+"__imp__WSACleanup@0" = 0x00857268
+"__imp__closesocket@4" = 0x0085728C
+"__imp__shutdown@8" = 0x00857284
+"_g_winsock_ref_lock" = 0x00896B94
+"_g_winsock_refcount" = 0x0089F9F0
+
+[units.battlethreadhandle-wait-for-exit]
+artifact_kind = "coff"
+source = "src/platform/BattleThreadHandleRuntime.cpp"
+object = "build/platform/BattleThreadHandleRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?wait_for_exit@BattleThreadHandle@th123@@QAEXXZ"
+target_address = 0x00414D30
+size = 73
+compare_size = 73
+[units.battlethreadhandle-wait-for-exit.symbols]
+"__imp__CloseHandle@4" = 0x008570A4
+"__imp__GetExitCodeThread@8" = 0x0085713C
+"__imp__SetThreadPriority@8" = 0x00857138
+
+[units.battlethreadhandle-start]
+artifact_kind = "coff"
+source = "src/platform/BattleThreadHandleRuntime.cpp"
+object = "build/platform/BattleThreadHandleRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?start@BattleThreadHandle@th123@@QAE_NP6GKPAX@Z0@Z"
+target_address = 0x00414CF0
+size = 49
+compare_size = 49
+[units.battlethreadhandle-start.symbols]
+"?wait_for_exit@BattleThreadHandle@th123@@QAEXXZ" = 0x00414D30
+"__imp__CreateThread@24" = 0x00857140
+
+[units.battlethreadhandle-is-running]
+artifact_kind = "coff"
+source = "src/platform/BattleThreadHandleRuntime.cpp"
+object = "build/platform/BattleThreadHandleRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_running@BattleThreadHandle@th123@@QAE_NXZ"
+target_address = 0x00414DA0
+size = 36
+compare_size = 36
+[units.battlethreadhandle-is-running.symbols]
+"__imp__GetExitCodeThread@8" = 0x0085713C
+
+[units.battlethreadhandle-set-priority]
+artifact_kind = "coff"
+source = "src/platform/BattleThreadHandleRuntime.cpp"
+object = "build/platform/BattleThreadHandleRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_priority@BattleThreadHandle@th123@@QAEHH@Z"
+target_address = 0x00414D80
+size = 17
+compare_size = 17
+[units.battlethreadhandle-set-priority.symbols]
+"__imp__SetThreadPriority@8" = 0x00857138
+
+[units.clear-spell-entries]
+artifact_kind = "coff"
+source = "src/battle/SpellDataClear.cpp"
+object = "build/battle/SpellDataClear.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?clear_spell_entries@SpellDataOwner@th123@@QAEXXZ"
+target_address = 0x004373B0
+size = 171
+compare_size = 171
+[units.clear-spell-entries.symbols]
+"?clear_storage@DwordDeque4@th123@@QAEXXZ" = 0x00413C70
+"?destroy_subtree@SpellTree@th123@@QAEXPAUSpellTreeNode@2@@Z" = 0x004311D0
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEI@Z" = 0x00405110
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.attackobject-next-sequence-frame]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?next_sequence_frame@AnimationSequenceObjectView@th123@@UAEEXZ"
+target_address = 0x00464B70
+size = 67
+compare_size = 67
+[units.attackobject-next-sequence-frame.symbols]
+"?apply_sequence_frame@AnimationSequenceObjectView@th123@@QAEHXZ" = 0x00464AE0
+
+[units.attackobject-previous-sequence-frame]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?previous_sequence_frame@AnimationSequenceObjectView@th123@@UAEHXZ"
+target_address = 0x00464BC0
+size = 35
+compare_size = 35
+[units.attackobject-previous-sequence-frame.symbols]
+"?apply_sequence_frame@AnimationSequenceObjectView@th123@@QAEHXZ" = 0x00464AE0
+
+[units.animationobject-set-action-sequence]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_action_sequence@AnimationSequenceObjectView@th123@@QAEXFH@Z"
+target_address = 0x00438CC0
+size = 27
+compare_size = 27
+
+[units.animationobject-set-action]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_action@AnimationSequenceObjectView@th123@@QAEXF@Z"
+target_address = 0x00438CA0
+size = 22
+compare_size = 22
+
+[units.attackobject-set-sequence-frame]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_sequence_frame@AnimationSequenceObjectView@th123@@UAEHF@Z"
+target_address = 0x00464B50
+size = 20
+compare_size = 20
+[units.attackobject-set-sequence-frame.symbols]
+"?apply_sequence_frame@AnimationSequenceObjectView@th123@@QAEHXZ" = 0x00464AE0
+
+[units.systemeffectobject-handlemanager-release-handle]
+artifact_kind = "coff"
+source = "src/characters/CHandleManagerEx.cpp"
+object = "build/characters/CHandleManagerEx.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?release_handle@?$CHandleManagerEx@VSystemEffectObject@@@@QAEXI@Z"
+target_address = 0x0045ED10
+size = 170
+compare_size = 170
+[units.systemeffectobject-handlemanager-release-handle.symbols]
+"?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@PAU342@0ABI@Z" = 0x00415530
+"?_Incsize@?$list@IV?$allocator@I@std@@@std@@IAEXI@Z" = 0x004029D0
+"?at@?$vector@PAVSystemEffectObject@@V?$allocator@PAVSystemEffectObject@@@std@@@std@@QAEAAPAVSystemEffectObject@@I@Z" = 0x00633660
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.playerslotrecord-reload-profile]
+artifact_kind = "coff"
+source = "src/ui/PlayerSlotRecordReload.cpp"
+object = "build/ui/PlayerSlotRecordReload.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?reload_profile@PlayerSlotRecord@th123@@QAE_NXZ"
+target_address = 0x004355F0
+size = 167
+compare_size = 167
+[units.playerslotrecord-reload-profile.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?load_profile@PlayerSlotRecord@th123@@QAE_NPBD@Z" = 0x00435300
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?reload_profile@PlayerSlotRecord@th123@@QAE_NXZ" = 0x0084E288
+
+[units.fixedslotenvelope-assign]
+artifact_kind = "coff"
+source = "src/battle/FixedSlotEnvelope.cpp"
+object = "build/battle/FixedSlotEnvelope.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??4FixedSlotEnvelopeView@th123@@QAEAAU01@ABU01@@Z"
+target_address = 0x0042DE00
+size = 162
+compare_size = 162
+[units.fixedslotenvelope-assign.symbols]
+"??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z" = 0x0042DBB0
+
+[units.scenerendercluster-interpolate-float]
+artifact_kind = "coff"
+source = "src/ui/SceneInterpolationRuntime.cpp"
+object = "build/ui/SceneInterpolationRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?interpolate_scene_float_450290@SceneRenderClusterUpdateView@th123@@QAEXPAM0PBUSceneInterpolationEntry24@2@I@Z"
+target_address = 0x00456260
+size = 160
+compare_size = 160
+[units.scenerendercluster-interpolate-float.symbols]
+"?apply_easing@SceneRenderClusterUpdateView@th123@@QAEMHM@Z" = 0x004560F0
+"__real@4f800000" = 0x00871554
+
+[units.update-profile-ui-selection]
+artifact_kind = "coff"
+source = "src/ui/ProfileUiSelectionUpdate.cpp"
+object = "build/ui/ProfileUiSelectionUpdate.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_profile_ui_selection@th123@@YAXXZ"
+target_address = 0x004446E5
+size = 160
+compare_size = 160
+[units.update-profile-ui-selection.symbols]
+"?back@?$list@PAUUiSelectionMenuFrameView@th123@@V?$allocator@PAUUiSelectionMenuFrameView@th123@@@std@@@std@@QAEAAPAUUiSelectionMenuFrameView@th123@@XZ" = 0x00444020
+"?g_scene_mode@th123@@3HA" = 0x00882A94
+"?g_ui_selection_active@th123@@3EA" = 0x0089A454
+"?g_ui_selection_fade@th123@@3EA" = 0x0089A457
+"?g_ui_selection_menu_stack@th123@@3V?$list@PAUUiSelectionMenuFrameView@th123@@V?$allocator@PAUUiSelectionMenuFrameView@th123@@@std@@@std@@A" = 0x0089A884
+"?g_ui_selection_snapshot@th123@@3EA" = 0x0089A456
+"?g_ui_selection_state@th123@@3IA" = 0x0089A88C
+"?pop_profile_ui_menu_43ff40@th123@@YAXXZ" = 0x00444550
+"_g_active_menu_input" = 0x0089A394
+"_is_menu_initial_press" = 0x0043DE30
+
+[units.cmenuconnect-reset-state]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectStateUtilities.cpp"
+object = "build/ui/MenuConnectStateUtilities.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_state_4422f0@CMenuConnectStateRuntimeView@th123@@QAEIXZ"
+target_address = 0x00446840
+size = 158
+compare_size = 158
+[units.cmenuconnect-reset-state.symbols]
+"?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ" = 0x0043E050
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"_connect_address_result" = 0x00859234
+
+[units.rebind-selected-input]
+artifact_kind = "coff"
+source = "src/input/InputSelectionInitialization.cpp"
+object = "build/input/InputSelectionInitialization.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?rebind_selected_input_43b640@th123@@YAXHC@Z"
+target_address = 0x0043E6A0
+size = 153
+compare_size = 153
+[units.rebind-selected-input.symbols]
+"?at@ResultInputRecordTableView@th123@@QAEPAUResultInputRecord68@2@I@Z" = 0x0043E3B0
+"?g_combined_menu_input@th123@@3VCInputManagerCluster@@A" = 0x0089A248
+"?g_default_input@th123@@3UPlayerInput@1@A" = 0x008986A8
+"?g_result_input_records@th123@@3UResultInputRecordTableView@1@A" = 0x00899CEC
+"?g_selected_input_sources@th123@@3PACA" = 0x00898678
+"?g_selected_inputs@th123@@3PAPAUPlayerInput@1@A" = 0x00898680
+"?get_active_source@CInputManagerCluster@@QBECXZ" = 0x0040A8E0
+
+[units.csprite-render-rectangle]
+artifact_kind = "coff"
+source = "src/battle/SpriteRectangleRender.cpp"
+object = "build/battle/SpriteRectangleRender.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?render_rectangle@CSprite@@UAEXMMMM@Z"
+target_address = 0x00406BC0
+size = 153
+compare_size = 153
+[units.csprite-render-rectangle.symbols]
+"?bind_texture@TitleResourceManager@th123@@QAEXUDesignTextureHandle@2@H@Z" = 0x00405190
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"__real@3f000000" = 0x008677A8
+
+[units.battleinforecordf8-dtor]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoRecordF8Lifetime.cpp"
+object = "build/battle/BattleInfoRecordF8Lifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1BattleInfoRecordF8Lifetime@th123@@QAE@XZ"
+target_address = 0x0047ECC0
+size = 118
+compare_size = 118
+
+[units.battleinforecordf8-ctor]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoRecordF8Lifetime.cpp"
+object = "build/battle/BattleInfoRecordF8Lifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0BattleInfoRecordF8Lifetime@th123@@QAE@XZ"
+target_address = 0x0047EC90
+size = 35
+compare_size = 35
+
+[units.rendermodemanager-draw-line]
+artifact_kind = "coff"
+source = "src/engine/LinePrimitive.cpp"
+object = "build/engine/LinePrimitive.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?draw_line@RenderModeManager@th123@@QAEHMMMMI@Z"
+target_address = 0x00401180
+size = 148
+compare_size = 148
+[units.rendermodemanager-draw-line.symbols]
+"?bind_texture@TitleResourceManager@th123@@QAEXUDesignTextureHandle@2@H@Z" = 0x00405190
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"__real@3f000000" = 0x008677A8
+
+[units.cbattlemanagerstory-run-countdown-pipeline-4715d0]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_countdown_pipeline_4715d0@CBattleManagerStory@th123@@UAEHXZ"
+target_address = 0x00480940
+size = 88
+compare_size = 88
+[units.cbattlemanagerstory-run-countdown-pipeline-4715d0.symbols]
+"?reset_fighter_fields_6bc_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x00479710
+"?resolve_fighter_body_collision@CBattleManagerStory@th123@@QAEXXZ" = 0x0047B840
+"?run_global_action_owned_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796D0
+
+[units.cbattlemanagerstory-run-scenario-gate-471590]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_scenario_gate_471590@CBattleManagerStory@th123@@UAEHXZ"
+target_address = 0x00480900
+size = 59
+compare_size = 59
+[units.cbattlemanagerstory-run-scenario-gate-471590.symbols]
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004797A0
+"?run_global_action_owned_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796D0
+"?run_scenario_step@BattlePhaseBlock@th123@@QAECXZ" = 0x004629C0
+
+[units.cdesigngage-render-offset]
+artifact_kind = "coff"
+source = "src/ui/GageDesignRender.cpp"
+object = "build/ui/GageDesignRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_offset@CDesignGage@@UAEXMM@Z"
+target_address = 0x0040B230
+size = 68
+compare_size = 68
+
+[units.cdesigngage-render]
+artifact_kind = "coff"
+source = "src/ui/GageDesignRender.cpp"
+object = "build/ui/GageDesignRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CDesignGage@@UAEXXZ"
+target_address = 0x0040B1F0
+size = 60
+compare_size = 60
+
+[units.cdesignsprite-set-uniform-scale]
+artifact_kind = "coff"
+source = "src/ui/GageDesignRender.cpp"
+object = "build/ui/GageDesignRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_render_parameters@CDesignSprite@@UAEXIIM@Z"
+target_address = 0x0040B1B0
+size = 19
+compare_size = 19
+
+[units.is-initial-press]
+artifact_kind = "coff"
+source = "src/input/InputCluster.cpp"
+object = "build/input/InputCluster.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_initial_press@InputStateTableStorage@th123@@QBE_NE_N00@Z"
+target_address = 0x0040AA60
+size = 69
+compare_size = 69
+
+[units.reset-input-state-table]
+artifact_kind = "coff"
+source = "src/input/InputCluster.cpp"
+object = "build/input/InputCluster.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_input_state_table@InputStateTableStorage@th123@@QAEXXZ"
+target_address = 0x0040A910
+size = 54
+compare_size = 54
+[units.reset-input-state-table.symbols]
+"?clear_input_key_list_storage@th123@@YGXPAX@Z" = 0x0040AB90
+"_memset" = 0x008201B0
+
+[units.inputstatetablestorage-ctor]
+artifact_kind = "coff"
+source = "src/input/InputCluster.cpp"
+object = "build/input/InputCluster.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0InputStateTableStorage@th123@@QAE@XZ"
+target_address = 0x0040A8F0
+size = 23
+compare_size = 23
+
+[units.rendertimelinelist-render]
+artifact_kind = "coff"
+source = "src/ui/RenderTimelineList.cpp"
+object = "build/ui/RenderTimelineList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@RenderTimelineList@th123@@QAEXXZ"
+target_address = 0x004571D0
+size = 145
+compare_size = 145
+[units.rendertimelinelist-render.symbols]
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?render@RenderTimelineEntry@th123@@QAEXXZ" = 0x004570B0
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?set_sampler_state@RenderModeManager@th123@@QAEJIII@Z" = 0x00404AD0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighterphasecontext-pending-worker-loop-464d40]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseContextLifetime.cpp"
+object = "build/battle/FighterPhaseContextLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?pending_worker_loop_464d40@FighterPhaseContextLifetime@th123@@QAEXXZ"
+target_address = 0x0046E5C0
+size = 142
+compare_size = 142
+[units.fighterphasecontext-pending-worker-loop-464d40.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?initialize_slot_sync@FighterPhaseContextLifetime@th123@@QAEXIPAUSide@MatchSetup@2@@Z" = 0x0046DA40
+"__imp__WaitForSingleObject@8" = 0x008570A0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.destroy-scene-managers]
+artifact_kind = "coff"
+source = "src/ui/SceneManagerBootstrap.cpp"
+object = "build/ui/SceneManagerBootstrap.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?destroy_scene_managers@th123@@YAXXZ"
+target_address = 0x0043C660
+size = 95
+compare_size = 95
+[units.destroy-scene-managers.symbols]
+"??1BattlePhaseBlockBootstrap@th123@@QAE@XZ" = 0x0043C170
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?g_battle_phase_block_bootstrap@th123@@3PAUBattlePhaseBlockBootstrap@1@A" = 0x008985F4
+"?g_info_manager_delete@th123@@3PAUInfoManagerDeleteView@1@A" = 0x008985E8
+"?g_scene_renderer_delete@th123@@3PAUSceneRendererDeleteView@1@A" = 0x008985E4
+
+[units.prepare-scene-resources-by-mode]
+artifact_kind = "coff"
+source = "src/ui/SceneManagerBootstrap.cpp"
+object = "build/ui/SceneManagerBootstrap.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?prepare_scene_resources_by_mode@th123@@YAXXZ"
+target_address = 0x0043DE70
+size = 45
+compare_size = 45
+[units.prepare-scene-resources-by-mode.symbols]
+"?destroy_scene_managers@th123@@YAXXZ" = 0x0043C660
+"?g_game_mode@th123@@3W4GameMode@1@A" = 0x00898690
+"?initialize_arcade_scene_managers@th123@@YAXXZ" = 0x00439D10
+"?initialize_normal_scene_managers@th123@@YAXXZ" = 0x00439680
+"?initialize_story_managers@th123@@YAXXZ" = 0x004387E0
+"?initialize_story_scene_managers@th123@@YAXXZ" = 0x0043C580
+
+[units.start-scene-fade-out]
+artifact_kind = "coff"
+source = "src/ui/SceneTransitionState.cpp"
+object = "build/ui/SceneTransitionState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?start_scene_fade_out@th123@@YAXIH@Z"
+target_address = 0x0043E280
+size = 58
+compare_size = 58
+[units.start-scene-fade-out.symbols]
+"?g_scene_fade_color@th123@@3IA" = 0x0089869C
+"?g_scene_fade_delta@th123@@3MA" = 0x00898698
+"?g_scene_fade_value@th123@@3MA" = 0x00898694
+"__real@bff0000000000000" = 0x00858C10
+
+[units.start-scene-fade-in]
+artifact_kind = "coff"
+source = "src/ui/SceneTransitionState.cpp"
+object = "build/ui/SceneTransitionState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?start_scene_fade_in@th123@@YAXIH@Z"
+target_address = 0x0043E2C0
+size = 58
+compare_size = 58
+[units.start-scene-fade-in.symbols]
+"?g_scene_fade_color@th123@@3IA" = 0x0089869C
+"?g_scene_fade_delta@th123@@3MA" = 0x00898698
+"?g_scene_fade_value@th123@@3MA" = 0x00898694
+
+[units.is-scene-fade-in-progress]
+artifact_kind = "coff"
+source = "src/ui/SceneTransitionState.cpp"
+object = "build/ui/SceneTransitionState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_scene_fade_in_progress@th123@@YAHXZ"
+target_address = 0x0043E300
+size = 24
+compare_size = 24
+[units.is-scene-fade-in-progress.symbols]
+"?g_scene_fade_delta@th123@@3MA" = 0x00898698
+
+[units.application-initialize-window-paths]
+artifact_kind = "coff"
+source = "src/platform/ApplicationBootstrap.cpp"
+object = "build/platform/ApplicationBootstrap.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_window_paths@th123@@YGXPAX0@Z"
+target_address = 0x0040D2C0
+size = 137
+compare_size = 137
+[units.application-initialize-window-paths.symbols]
+"?g_bootstrap_instance@th123@@3PAXA" = 0x008A0190
+"?g_bootstrap_window@th123@@3PAXA" = 0x008A018C
+"?g_module_path_text@th123@@3UModulePathTextView@1@A" = 0x008A0088
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__imp__GetModuleFileNameA@12" = 0x00857034
+"_strcpy_s" = 0x00820C26
+"_strrchr" = 0x00821640
+
+[units.globalbattlepairstate-initialize-pair-metadata]
+artifact_kind = "coff"
+source = "src/battle/BattleSetupStateHelpers.cpp"
+object = "build/battle/BattleSetupStateHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_pair_metadata@GlobalBattlePairState@th123@@QAEXPAM000@Z"
+target_address = 0x00429560
+size = 106
+compare_size = 106
+[units.globalbattlepairstate-initialize-pair-metadata.symbols]
+"?update_first@GlobalBattlePairState@th123@@QAEXXZ" = 0x00428E20
+"?update_second@GlobalBattlePairState@th123@@QAEXXZ" = 0x00429040
+
+[units.globalbattlepairstate-copy-roster-metadata]
+artifact_kind = "coff"
+source = "src/battle/BattleSetupStateHelpers.cpp"
+object = "build/battle/BattleSetupStateHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?copy_roster_metadata@GlobalBattlePairState@th123@@QAEXPAM000@Z"
+target_address = 0x00428E00
+size = 31
+compare_size = 31
+
+[units.connectconfigini-has-file]
+artifact_kind = "coff"
+source = "src/ui/ConnectConfigFile.cpp"
+object = "build/ui/ConnectConfigFile.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?has_file_40f0b0@ConnectConfigIniView@th123@@QAE_NPBD@Z"
+target_address = 0x0040F2D0
+size = 77
+compare_size = 77
+[units.connectconfigini-has-file.symbols]
+"??_C@_01KMDKNFGN@?1?$AA@" = 0x00871244
+"__imp__GetCurrentDirectoryA@8" = 0x00857130
+"__imp__GetFileAttributesA@4" = 0x00857050
+"_strcat_s" = 0x00820BB5
+
+[units.connectconfigini-read-string]
+artifact_kind = "coff"
+source = "src/ui/ConnectConfigFile.cpp"
+object = "build/ui/ConnectConfigFile.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?read_string_40f120@ConnectConfigIniView@th123@@QAEKPBD0PADK@Z"
+target_address = 0x0040F340
+size = 35
+compare_size = 35
+[units.connectconfigini-read-string.symbols]
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"__imp__GetPrivateProfileStringA@24" = 0x0085712C
+
+[units.connectconfigini-read-uint]
+artifact_kind = "coff"
+source = "src/ui/ConnectConfigFile.cpp"
+object = "build/ui/ConnectConfigFile.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?read_uint_40f100@ConnectConfigIniView@th123@@QAEIPBD0@Z"
+target_address = 0x0040F320
+size = 22
+compare_size = 22
+[units.connectconfigini-read-uint.symbols]
+"__imp__GetPrivateProfileIntA@16" = 0x00857134
+
+[units.scenariotextentrydc-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioTextEntryRelease.cpp"
+object = "build/battle/ScenarioTextEntryRelease.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScenarioTextEntryDC@th123@@QAE@XZ"
+target_address = 0x0045CBC0
+size = 133
+compare_size = 133
+[units.scenariotextentrydc-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7IColor@@6B@" = 0x00857658
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1ScenarioTextEntryDC@th123@@QAE@XZ" = 0x00850AD9
+
+[units.bgmservice-initialize]
+artifact_kind = "coff"
+source = "src/audio/BgmServiceInitialize.cpp"
+object = "build/audio/BgmServiceInitialize.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize@BgmServiceInitializeView@th123@@QAEXXZ"
+target_address = 0x00403740
+size = 133
+compare_size = 133
+[units.bgmservice-initialize.symbols]
+"?wait_for_exit@BattleThreadHandle@th123@@QAEXXZ" = 0x00414D30
+"__imp__CreateEventA@16" = 0x008570A8
+"__imp__CreateThread@24" = 0x00857140
+"__imp__SetThreadPriority@8" = 0x00857138
+"_bgm_thread_one@4" = 0x00403E30
+"_bgm_thread_two@4" = 0x00403E50
+
+[units.scenetimeline-apply-easing]
+artifact_kind = "coff"
+source = "src/ui/SceneInterpolationEasing.cpp"
+object = "build/ui/SceneInterpolationEasing.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_easing@SceneRenderClusterUpdateView@th123@@QAEMHM@Z"
+target_address = 0x004560F0
+size = 131
+compare_size = 131
+[units.scenetimeline-apply-easing.symbols]
+"__real@4056800000000000" = 0x00858E98
+"_scene_easing_cosine" = 0x004095F0
+"_scene_easing_sine" = 0x00409580
+
+[units.scenariotransitionview-dispatch-owned-string-458e80]
+artifact_kind = "coff"
+source = "src/battle/ScenarioStringDispatch.cpp"
+object = "build/battle/ScenarioStringDispatch.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_owned_string_458e80@ScenarioTransitionView@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x00462B50
+size = 130
+compare_size = 130
+[units.scenariotransitionview-dispatch-owned-string-458e80.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?select_label@CScenarioData@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0045CD20
+"___security_cookie" = 0x008943B8
+"__ehhandler$?dispatch_owned_string_458e80@ScenarioTransitionView@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00851028
+
+[units.battleinputgate-is-synchronized-input-ready]
+artifact_kind = "coff"
+source = "src/battle/BattleInputReady.cpp"
+object = "build/battle/BattleInputReady.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?is_ready_4712b0@BattleInputReadyView@th123@@QAEEXZ"
+target_address = 0x00480860
+size = 129
+compare_size = 129
+[units.battleinputgate-is-synchronized-input-ready.symbols]
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?is_input_available_427680@SynchronizedInputState@th123@@QAEEXZ" = 0x0042A940
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"___security_cookie" = 0x008943B8
+"__ehhandler$?is_ready_4712b0@BattleInputReadyView@th123@@QAEEXZ" = 0x008549A8
+
+[units.resultlist-ctor]
+artifact_kind = "coff"
+source = "src/ui/ResultList.cpp"
+object = "build/ui/ResultList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0ResultList@th123@@QAE@XZ"
+target_address = 0x0044C060
+size = 128
+compare_size = 128
+[units.resultlist-ctor.symbols]
+"??0ResultListBase@th123@@QAE@XZ" = 0x0043D110
+"??_7ResultList@th123@@6B@" = 0x00859778
+
+[units.battlebackgroundlayout-place-sprite]
+artifact_kind = "coff"
+source = "src/battle/BattleBackgroundLayout.cpp"
+object = "build/battle/BattleBackgroundLayout.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z"
+target_address = 0x00429440
+size = 128
+compare_size = 128
+[units.battlebackgroundlayout-place-sprite.symbols]
+"?scale_x@CSpriteEx@@QAEXM@Z" = 0x00406FA0
+"?scale_y@CSpriteEx@@QAEXM@Z" = 0x00407040
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__real@4074000000000000" = 0x008581D0
+"__real@407a400000000000" = 0x008581C8
+"__real@4084000000000000" = 0x008579A0
+
+[units.profiledeckresourcegroup-dtor]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckResourceLifetime.cpp"
+object = "build/ui/ProfileDeckResourceLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ"
+target_address = 0x00431DC0
+size = 126
+compare_size = 126
+[units.profiledeckresourcegroup-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ" = 0x00413C70
+"?erase@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x00431C70
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x0084DFC8
+
+[units.menucursor-bind-horizontal]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_horizontal@MenuCursorState@th123@@QAEXPAVCInputManager@@HH@Z"
+target_address = 0x00420420
+size = 63
+compare_size = 63
+
+[units.menucursor-bind-vertical]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_vertical@MenuCursorState@th123@@QAEXPAVCInputManager@@HH@Z"
+target_address = 0x00420460
+size = 63
+compare_size = 63
+
+[units.battleinputgate-queue-control-word]
+artifact_kind = "coff"
+source = "src/battle/BattleInputControlQueue.cpp"
+object = "build/battle/BattleInputControlQueue.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?queue_control_word@BattleInputGateQueueView@th123@@QAEXI@Z"
+target_address = 0x0042D770
+size = 125
+compare_size = 125
+[units.battleinputgate-queue-control-word.symbols]
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+"?push_back@ShortDeque8@th123@@QAEPAFPBF@Z" = 0x0042CF90
+"___security_cookie" = 0x008943B8
+"__ehhandler$?queue_control_word@BattleInputGateQueueView@th123@@QAEXI@Z" = 0x00850558
+
+[units.systemeffectmanager-spawn]
+artifact_kind = "coff"
+source = "src/battle/SystemEffectManagerSpawn.cpp"
+object = "build/battle/SystemEffectManagerSpawn.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn@?$SystemEffectManager@VSystemEffectObject@@@th123@@QAEPAVSystemEffectObject@@PBDFMM@Z"
+target_address = 0x00460560
+size = 125
+compare_size = 125
+[units.systemeffectmanager-spawn.symbols]
+"?acquire_and_link_object@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEPAVSystemEffectObject@@XZ" = 0x0045F290
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?load_texture@SpawnTextureCall@th123@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z" = 0x00405030
+"?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
+
+[units.rendermodemanager-set-pair-state]
+artifact_kind = "coff"
+source = "src/engine/RenderPairState.cpp"
+object = "build/engine/RenderPairState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_pair_state@RenderModeManager@th123@@QAEXEE@Z"
+target_address = 0x00404CE0
+size = 121
+compare_size = 121
+
+[units.battlebackgroundlayout-transform-sprite]
+artifact_kind = "coff"
+source = "src/battle/BattleRenderHelpers.cpp"
+object = "build/battle/BattleRenderHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?transform_sprite@BattleBackgroundLayoutRenderView@th123@@QAEXPAVCSpriteEx@@@Z"
+target_address = 0x004293F0
+size = 70
+compare_size = 70
+[units.battlebackgroundlayout-transform-sprite.symbols]
+"?scale_x@CSpriteEx@@QAEXM@Z" = 0x00406FA0
+"?scale_y@CSpriteEx@@QAEXM@Z" = 0x00407040
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+
+[units.battleobjectmanager-dispatch-render-sprite]
+artifact_kind = "coff"
+source = "src/battle/BattleRenderHelpers.cpp"
+object = "build/battle/BattleRenderHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_render_sprite@BattleObjectManagerRenderView@th123@@QAEXPAVCSpriteEx@@@Z"
+target_address = 0x00470630
+size = 51
+compare_size = 51
+[units.battleobjectmanager-dispatch-render-sprite.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.apply-config-se-percent]
+artifact_kind = "coff"
+source = "src/ui/ConfigAudioHelpers.cpp"
+object = "build/ui/ConfigAudioHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_se_percent@th123@@YAXH@Z"
+target_address = 0x0043E230
+size = 80
+compare_size = 80
+[units.apply-config-se-percent.symbols]
+"?g_indexed_event_handles@th123@@3PAIA" = 0x00899D60
+"?g_sound_volume_service@th123@@3USoundVolumeService@1@A" = 0x0089F9F8
+"?set_handle_volume@SoundVolumeService@th123@@QAEXIM@Z" = 0x00401CE0
+"?set_master_volume@SoundVolumeService@th123@@QAEXM@Z" = 0x00401C20
+"__real@3f847ae140000000" = 0x00858C08
+"__real@3fe8000000000000" = 0x00858820
+
+[units.apply-config-bgm-percent]
+artifact_kind = "coff"
+source = "src/ui/ConfigAudioHelpers.cpp"
+object = "build/ui/ConfigAudioHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_bgm_percent@th123@@YAXH@Z"
+target_address = 0x0043E200
+size = 39
+compare_size = 39
+[units.apply-config-bgm-percent.symbols]
+"?g_bgm_volume_service@th123@@3UBgmVolumeService@1@A" = 0x0089FE50
+"?set_volume@BgmVolumeService@th123@@QAEXM@Z" = 0x00403D10
+"__real@3f847ae140000000" = 0x00858C08
+"__real@3fe8000000000000" = 0x00858820
+
+[units.characterobjectruntime-advance-frame-and-dispatch]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectRuntime.cpp"
+object = "build/characters/CharacterObjectRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?advance_frame_and_dispatch@CharacterObjectRuntime@th123@@QAEEXZ"
+target_address = 0x00438C60
+size = 62
+compare_size = 62
+
+[units.characterobjectruntime-set-oriented-components-f0-f4]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectRuntime.cpp"
+object = "build/characters/CharacterObjectRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_oriented_components_f0_f4@CharacterObjectRuntime@th123@@QAEXMM@Z"
+target_address = 0x00438C00
+size = 57
+compare_size = 57
+[units.characterobjectruntime-set-oriented-components-f0-f4.symbols]
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+
+[units.uidesignresource-bind-object-alt]
+artifact_kind = "coff"
+source = "src/ui/DesignObjectBinding.cpp"
+object = "build/ui/DesignObjectBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_object_alt@CDesignBase@th123@@QAEXPAPAUUiDesignObject@2@H@Z"
+target_address = 0x0044E2B0
+size = 118
+compare_size = 118
+[units.uidesignresource-bind-object-alt.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z" = 0x0040D010
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.scenarioresultresource-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultLifetime.cpp"
+object = "build/battle/ScenarioResultLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScenarioResultResource@th123@@QAE@XZ"
+target_address = 0x0045C240
+size = 116
+compare_size = 116
+[units.scenarioresultresource-dtor.symbols]
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??_7IColor@@6B@" = 0x00857658
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1ScenarioResultResource@th123@@QAE@XZ" = 0x008509D6
+
+[units.fighter-face-opponent-and-flip-horizontal-velocity]
+artifact_kind = "coff"
+source = "src/battle/FighterGiantSharedPrimitives.cpp"
+object = "build/battle/FighterGiantSharedPrimitives.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?face_opponent_and_flip_horizontal_velocity@FighterFaceFlipView@th123@@QAEXXZ"
+target_address = 0x00487C20
+size = 116
+compare_size = 116
+
+[units.infoeffectobject-effectmanager-spawn-effect]
+artifact_kind = "coff"
+source = "src/battle/InfoEffectManager.cpp"
+object = "build/battle/InfoEffectManager.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_effect@?$CEffectManager@VInfoEffectObject@@@@UAEPAVInfoEffectObject@@HMMEEH@Z"
+target_address = 0x0047E7B0
+size = 115
+compare_size = 115
+[units.infoeffectobject-effectmanager-spawn-effect.symbols]
+"?acquire_and_link_object@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEPAVInfoEffectObject@@XZ" = 0x0047E6C0
+
+[units.cselectobject-effectmanager-spawn-effect]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerSpawn.cpp"
+object = "build/battle/EffectManagerSpawn.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_effect@?$CEffectManager@VCSelectObject@@@@UAEPAVCSelectObject@@HMMEEH@Z"
+target_address = 0x00424090
+size = 115
+compare_size = 115
+[units.cselectobject-effectmanager-spawn-effect.symbols]
+"?acquire_and_link_object@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEPAVCSelectObject@@XZ" = 0x00423F80
+
+[units.rendertimelineentry-ctor]
+artifact_kind = "coff"
+source = "src/ui/RenderTimelineEntryLifetime.cpp"
+object = "build/ui/RenderTimelineEntryLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0RenderTimelineEntry@th123@@QAE@XZ"
+target_address = 0x00457040
+size = 111
+compare_size = 111
+
+[units.profileeditor168-initialize]
+artifact_kind = "coff"
+source = "src/ui/ProfileEditorRuntime.cpp"
+object = "build/ui/ProfileEditorRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize@ProfileEditor168@th123@@QAEXPAXH@Z"
+target_address = 0x00429E70
+size = 108
+compare_size = 108
+[units.profileeditor168-initialize.symbols]
+"?g_profile_editor_record_limit@th123@@3HA" = 0x008A0CF8
+
+[units.eventsubobject130-trigger-global-effect]
+artifact_kind = "coff"
+source = "src/battle/EventSubobject130.cpp"
+object = "build/battle/EventSubobject130.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?trigger_global_effect@EventSubobject130@th123@@QAEXH@Z"
+target_address = 0x00438930
+size = 74
+compare_size = 74
+[units.eventsubobject130-trigger-global-effect.symbols]
+"?emit_effect@InfoEffectEmitterView@th123@@QAEPAVInfoEffectObject@@HMMHH@Z" = 0x0047DCF0
+"?g_event_effect_id@th123@@3HA" = 0x008971D0
+"?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
+"?g_info_effect_emitter@th123@@3PAUInfoEffectEmitterView@1@A" = 0x008985E8
+"?lookup_event_effect_record@th123@@YAHH@Z" = 0x0043F5C0
+"?set_event_id@EventEffectStateData@th123@@QAEXH@Z" = 0x00478410
+"__real@42280000" = 0x0085897C
+"__real@43a00000" = 0x00858978
+
+[units.set-global-pair]
+artifact_kind = "coff"
+source = "src/battle/EventSubobject130.cpp"
+object = "build/battle/EventSubobject130.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_global_pair@EventSubobject130@th123@@QAEPAXMM@Z"
+target_address = 0x004388B0
+size = 34
+compare_size = 34
+[units.set-global-pair.symbols]
+"?g_battle_object_manager@th123@@3PAUBattleObjectManagerPairView@1@A" = 0x008985E0
+
+[units.infolongrecord-bind-resource-432550]
+artifact_kind = "coff"
+source = "src/battle/InfoLongRecordBinding.cpp"
+object = "build/battle/InfoLongRecordBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_432550@InfoLongRecordBindView@th123@@QAEXPAXE@Z"
+target_address = 0x00435F10
+size = 107
+compare_size = 107
+[units.infolongrecord-bind-resource-432550.symbols]
+"?g_common_spell_extra_handle@th123@@3UDesignTextureHandle@1@A" = 0x0089701C
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x00405200
+
+[units.soundvolumeservice-dispatch-wave-handle]
+artifact_kind = "coff"
+source = "src/audio/SoundVolumeService.cpp"
+object = "build/audio/SoundVolumeService.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_wave_handle@SoundVolumeService@th123@@QAEXI@Z"
+target_address = 0x00401D50
+size = 106
+compare_size = 106
+[units.soundvolumeservice-dispatch-wave-handle.symbols]
+"?lookup@SoundHandleManagerView@th123@@QAEPAUSoundHandleLookupResult@2@I@Z" = 0x00405400
+
+[units.scenerendercluster-cleanup]
+artifact_kind = "coff"
+source = "src/ui/SceneRenderClusterCleanup.cpp"
+object = "build/ui/SceneRenderClusterCleanup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?cleanup_452e60@SceneRenderClusterCleanupView@th123@@QAEXXZ"
+target_address = 0x004593B0
+size = 104
+compare_size = 104
+[units.scenerendercluster-cleanup.symbols]
+"?_Erase@?$_Tree@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@2@@Z" = 0x00439950
+"?_Erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@2@@Z" = 0x0041ED10
+"?clear@?$list@USceneListRecord124Cleanup@th123@@V?$allocator@USceneListRecord124Cleanup@th123@@@std@@@std@@QAEXXZ" = 0x0041F1D0
+"?clear_commands@CScript@@QAEXXZ" = 0x004056C0
+
+[units.pop-profile-ui-menu]
+artifact_kind = "coff"
+source = "src/ui/ProfileUiPop.cpp"
+object = "build/ui/ProfileUiPop.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?pop_profile_ui_menu_43ff40@th123@@YAXXZ"
+target_address = 0x00444550
+size = 101
+compare_size = 101
+[units.pop-profile-ui-menu.symbols]
+"?erase@?$list@PAUUiSelectionMenu@th123@@V?$allocator@PAUUiSelectionMenu@th123@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0057A500
+"?g_ui_selection_menu_stack@th123@@3V?$list@PAUUiSelectionMenu@th123@@V?$allocator@PAUUiSelectionMenu@th123@@@std@@@std@@A" = 0x0089A884
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.spelldataowner-dtor]
+artifact_kind = "coff"
+source = "src/characters/CharacterDestructor.cpp"
+object = "build/characters/CharacterDestructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CharacterSpellResources@th123@@QAE@XZ"
+target_address = 0x0046C2C0
+size = 101
+compare_size = 101
+[units.spelldataowner-dtor.symbols]
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?clear_resources@CharacterSpellResources@th123@@QAEXXZ" = 0x00435A40
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1CharacterSpellResources@th123@@QAE@XZ" = 0x008514AE
+
+[units.emit-effect-at-collision-center]
+artifact_kind = "coff"
+source = "src/battle/HitEffects.cpp"
+object = "build/battle/HitEffects.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_effect_at_collision_center@CollisionContext@th123@@QAEXHH@Z"
+target_address = 0x00479CB0
+size = 100
+compare_size = 100
+[units.emit-effect-at-collision-center.symbols]
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"__real@3fe0000000000000" = 0x008677A0
+
+[units.infomanagerresourceview-initialize-story-info-resources-471e50]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerStoryResources.cpp"
+object = "build/battle/InfoManagerStoryResources.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_story_info_resources_471e50@InfoManagerResourceView@th123@@QAEXXZ"
+target_address = 0x00481550
+size = 97
+compare_size = 97
+[units.infomanagerresourceview-initialize-story-info-resources-471e50.symbols]
+"??_C@_0CB@FLBMPHPK@data?1battle?1battleUnderStory?4dat@" = 0x0085B680
+"??_C@_0CB@ICILFCFK@data?1battle?1battleUpperStory?4dat@" = 0x0085B6A4
+"?initialize_46fd20@BattleInfoRecordF8@th123@@QAEXHPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z" = 0x0047F070
+"?initialize_story_471c10@BattleInfoRecordF8@th123@@QAEXPAUInfoDesignResourceSubobject@2@0PAV?$CEffectManager@VInfoEffectObject@@@@@Z" = 0x00481310
+"?load_info_effect_resources_46e960@InfoManagerResourceView@th123@@QAEXXZ" = 0x0047DC80
+
+[units.waveservice-release-buffers]
+artifact_kind = "coff"
+source = "src/audio/WaveBufferRelease.cpp"
+object = "build/audio/WaveBufferRelease.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_buffers@WaveBufferReleaseView@th123@@QAEXXZ"
+target_address = 0x00401A80
+size = 97
+compare_size = 97
+
+[units.fighterspriteresource-cleanup]
+artifact_kind = "coff"
+source = "src/battle/FighterCutinLifetime.cpp"
+object = "build/battle/FighterCutinLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1FighterCutinLifetime@th123@@QAE@XZ"
+target_address = 0x0046EDC0
+size = 96
+compare_size = 96
+[units.fighterspriteresource-cleanup.symbols]
+"??_7IColor@@6B@" = 0x00857658
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1FighterCutinLifetime@th123@@QAE@XZ" = 0x00850A4B
+
+[units.scenariotextentrydc-ctor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioTextEntryLifetime.cpp"
+object = "build/battle/ScenarioTextEntryLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0ScenarioTextEntryDC@th123@@QAE@XZ"
+target_address = 0x0045CB60
+size = 95
+compare_size = 95
+[units.scenariotextentrydc-ctor.symbols]
+"??_7CSprite@@6B@" = 0x008576AC
+
+[units.update-fighter-facing-from-other-x]
+artifact_kind = "coff"
+source = "src/battle/FighterFacing.cpp"
+object = "build/battle/FighterFacing.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_fighter_facing_from_other_x@th123@@YI_NPAUFighter@1@@Z"
+target_address = 0x00469E80
+size = 93
+compare_size = 93
+
+[units.infomanagerresourceview-release-info-effect-resources-46e990]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerResources.cpp"
+object = "build/battle/InfoManagerResources.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_info_effect_resources_46e990@InfoManagerResourceView@th123@@QAEXXZ"
+target_address = 0x0047DCB0
+size = 60
+compare_size = 60
+[units.infomanagerresourceview-release-info-effect-resources-46e990.symbols]
+"?release_combo_46a610@InfoComboResourceRuntimeView@th123@@QAEXXZ" = 0x00478C40
+
+[units.infomanagerresourceview-load-info-effect-resources-46e960]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerResources.cpp"
+object = "build/battle/InfoManagerResources.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?load_info_effect_resources_46e960@InfoManagerResourceView@th123@@QAEXXZ"
+target_address = 0x0047DC80
+size = 33
+compare_size = 33
+[units.infomanagerresourceview-load-info-effect-resources-46e960.symbols]
+"??_C@_0BL@GKGBIJHA@data?1infoEffect?1effect?4pat?$AA@" = 0x0085B430
+"?load_combo_46a8c0@InfoComboResourceRuntimeView@th123@@QAEXXZ" = 0x00478EF0
+
+[units.battleinputgate-peek-front-control-word]
+artifact_kind = "coff"
+source = "src/battle/BattleInputConsume.cpp"
+object = "build/battle/BattleInputConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?peek_front_control_word@BattleInputGate@th123@@QAEGPAG@Z"
+target_address = 0x0045CC50
+size = 92
+compare_size = 92
+[units.battleinputgate-peek-front-control-word.symbols]
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?front_checked@ShortDeque8@th123@@QAEPAFXZ" = 0x0042AAC0
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+
+[units.infoeffectobject-emit-global]
+artifact_kind = "coff"
+source = "src/battle/EffectGlobalForwarders.cpp"
+object = "build/battle/EffectGlobalForwarders.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit@InfoEffectGlobalCalls@th123@@QAEPAVInfoEffectObject@@HMMHH@Z"
+target_address = 0x006DCDF0
+size = 47
+compare_size = 47
+[units.infoeffectobject-emit-global.symbols]
+"?emit_effect@InfoEffectEmitterView@th123@@QAEPAVInfoEffectObject@@HMMHH@Z" = 0x0047DCF0
+"?g_info_effect_emitter@th123@@3PAUInfoEffectEmitterView@1@A" = 0x008985E8
+
+[units.emit-weather-effect-global]
+artifact_kind = "coff"
+source = "src/battle/EffectGlobalForwarders.cpp"
+object = "build/battle/EffectGlobalForwarders.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_weather_effect_665470@th123@@YAPAVWeatherEffectObject@@HMMHH@Z"
+target_address = 0x006E30D0
+size = 45
+compare_size = 45
+[units.emit-weather-effect-global.symbols]
+"?emit_effect@EventEffectStateData@th123@@QAEPAVWeatherEffectObject@@HMMHH@Z" = 0x00477600
+"?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
+
+[units.update-profile-confirmation]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuMessage.cpp"
+object = "build/ui/ProfileMenuMessage.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "_update_profile_confirmation"
+target_address = 0x00443960
+size = 91
+compare_size = 91
+[units.update-profile-confirmation.symbols]
+"?g_profile_message_main@th123@@3PAUUiDesignObject@1@A" = 0x0089A390
+"_dispatch_indexed_event" = 0x0043E1E0
+"_g_active_menu_input" = 0x0089A394
+"_is_menu_initial_press" = 0x0043DE30
+
+[units.systemeffectobjectmanager-acquire-and-link]
+artifact_kind = "coff"
+source = "src/battle/SystemEffectTrackedAcquire.cpp"
+object = "build/battle/SystemEffectTrackedAcquire.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?acquire_and_link_object@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEPAVSystemEffectObject@@XZ"
+target_address = 0x0045F290
+size = 91
+compare_size = 91
+[units.systemeffectobjectmanager-acquire-and-link.symbols]
+"?_Buynode@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@2@PAU342@0ABQAVSystemEffectObjectBase@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVSystemEffectObjectBase@@V?$allocator@PAVSystemEffectObjectBase@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?acquire@?$CHandleManagerEx@VSystemEffectObject@@@@QAEPAVSystemEffectObject@@PAI@Z" = 0x0045EB10
+
+[units.cfilelist-go-parent-directory]
+artifact_kind = "coff"
+source = "src/ui/FileListParent.cpp"
+object = "build/ui/FileListParent.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?go_parent_directory@CFileList@th123@@QAEEXZ"
+target_address = 0x0043CA40
+size = 91
+compare_size = 91
+[units.cfilelist-go-parent-directory.symbols]
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z" = 0x004022D0
+"?find_last_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z" = 0x0043C780
+
+[units.battlebaseeffect-shutdown]
+artifact_kind = "coff"
+source = "src/battle/BattleBaseEffectLifetime.cpp"
+object = "build/battle/BattleBaseEffectLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?shutdown@BattleBaseEffectLifetimeView@th123@@QAEXXZ"
+target_address = 0x004181E0
+size = 33
+compare_size = 33
+[units.battlebaseeffect-shutdown.symbols]
+"_remove_battle_base_effect@4" = 0x00415440
+
+[units.battlebaseeffect-on-lost-device]
+artifact_kind = "coff"
+source = "src/battle/BattleBaseEffectLifetime.cpp"
+object = "build/battle/BattleBaseEffectLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?control_a@BattleBaseEffectLifetimeView@th123@@UAEXXZ"
+target_address = 0x00418210
+size = 21
+compare_size = 21
+
+[units.battlebaseeffect-on-reset-device]
+artifact_kind = "coff"
+source = "src/battle/BattleBaseEffectLifetime.cpp"
+object = "build/battle/BattleBaseEffectLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?control_b@BattleBaseEffectLifetimeView@th123@@UAEXXZ"
+target_address = 0x00418230
+size = 21
+compare_size = 21
+
+[units.battlebaseeffect-ctor]
+artifact_kind = "coff"
+source = "src/battle/BattleBaseEffectLifetime.cpp"
+object = "build/battle/BattleBaseEffectLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0BattleBaseEffectLifetimeView@th123@@QAE@XZ"
+target_address = 0x00418150
+size = 16
+compare_size = 16
+[units.battlebaseeffect-ctor.symbols]
+"??_7BattleBaseEffectLifetimeView@th123@@6B@" = 0x00871334
+
+[units.create-file-texture]
+artifact_kind = "coff"
+source = "src/assets/DdsTextureLoading.cpp"
+object = "build/assets/DdsTextureLoading.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?create_file_texture@th123@@YGJIIIIPAPAUDdsTexture9@1@@Z"
+target_address = 0x00408C90
+size = 88
+compare_size = 88
+[units.create-file-texture.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"_D3DXCreateTexture@32" = 0x0081F6AC
+"__imp__EnterCriticalSection@4" = 0x0085711C
+"__imp__LeaveCriticalSection@4" = 0x00857118
+
+[units.cbattle-dtor]
+artifact_kind = "coff"
+source = "src/battle/BattleSceneLifetime.cpp"
+object = "build/battle/BattleSceneLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CBattle@th123@@UAE@XZ"
+target_address = 0x0041E040
+size = 87
+compare_size = 87
+[units.cbattle-dtor.symbols]
+"??_7CBattle@th123@@6B@" = 0x008574A0
+"??_7IScene@th123@@6B@" = 0x00857484
+"?start_async_engine_scene_load@th123@@YAEH@Z" = 0x0043E8F0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1CBattle@th123@@UAE@XZ" = 0x0084CA18
+
+[units.set-bgm-volume]
+artifact_kind = "coff"
+source = "src/audio/BgmTransition.cpp"
+object = "build/audio/BgmTransition.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_bgm_volume@th123@@YAXHH@Z"
+target_address = 0x0043E1B0
+size = 47
+compare_size = 47
+[units.set-bgm-volume.symbols]
+"?g_bgm_handle@th123@@3HA" = 0x00899D5C
+"?g_bgm_service@th123@@3UBgmServiceView@1@A" = 0x0089FE50
+"?set_level@BgmServiceView@th123@@QAEXHHHM@Z" = 0x00403C70
+"__real@4059000000000000" = 0x00857B20
+
+[units.fade-bgm]
+artifact_kind = "coff"
+source = "src/audio/BgmTransition.cpp"
+object = "build/audio/BgmTransition.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?fade_bgm@th123@@YAXHH@Z"
+target_address = 0x0043E180
+size = 40
+compare_size = 40
+[units.fade-bgm.symbols]
+"?fade@BgmServiceView@th123@@QAEXHHHH@Z" = 0x00403C20
+"?g_bgm_handle@th123@@3HA" = 0x00899D5C
+"?g_bgm_service@th123@@3UBgmServiceView@1@A" = 0x0089FE50
+
+[units.scenariorenderentry9c-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioRenderEntryFade.cpp"
+object = "build/battle/ScenarioRenderEntryFade.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScenarioRenderEntry9C@th123@@QAE@XZ"
+target_address = 0x0045C3F0
+size = 85
+compare_size = 85
+[units.scenariorenderentry9c-dtor.symbols]
+"??_7IColor@@6B@" = 0x00857658
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1ScenarioRenderEntry9C@th123@@QAE@XZ" = 0x00850A4B
+
+[units.synchronize-targets]
+artifact_kind = "coff"
+source = "src/battle/SharedEventState.cpp"
+object = "build/battle/SharedEventState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?synchronize_targets@SharedEventState@th123@@QAEHXZ"
+target_address = 0x00429530
+size = 33
+compare_size = 33
+[units.synchronize-targets.symbols]
+"?update_global_battle_setup_state_first@th123@@YIHPAX@Z" = 0x00428E20
+
+[units.set-target-20-enabled-2c]
+artifact_kind = "coff"
+source = "src/battle/SharedEventState.cpp"
+object = "build/battle/SharedEventState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_target_20_enabled_2c@SharedEventState@th123@@QAEDDM@Z"
+target_address = 0x004294D0
+size = 17
+compare_size = 17
+
+[units.set-target-24-enabled-2d]
+artifact_kind = "coff"
+source = "src/battle/SharedEventState.cpp"
+object = "build/battle/SharedEventState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_target_24_enabled_2d@SharedEventState@th123@@QAEDDM@Z"
+target_address = 0x004294F0
+size = 17
+compare_size = 17
+
+[units.set-target-28-enabled-2e]
+artifact_kind = "coff"
+source = "src/battle/SharedEventState.cpp"
+object = "build/battle/SharedEventState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_target_28_enabled_2e@SharedEventState@th123@@QAEDDM@Z"
+target_address = 0x00429510
+size = 17
+compare_size = 17
+
+[units.cspriteex-scale-xyz-pivots]
+artifact_kind = "coff"
+source = "src/battle/EffectSpriteScaleXYZ.cpp"
+object = "build/battle/EffectSpriteScaleXYZ.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?scale_xyz_pivots@CSpriteEx@@QAEXMMMMMM@Z"
+target_address = 0x00438650
+size = 80
+compare_size = 80
+[units.cspriteex-scale-xyz-pivots.symbols]
+"?scale_x@CSpriteEx@@QAEXMM@Z" = 0x00406FE0
+"?scale_y@CSpriteEx@@QAEXMM@Z" = 0x00407080
+"?scale_z@CSpriteEx@@QAEXMM@Z" = 0x00407120
+
+[units.musiclist-ctor]
+artifact_kind = "coff"
+source = "src/ui/MusicListLifetime.cpp"
+object = "build/ui/MusicListLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0MusicList@th123@@QAE@XZ"
+target_address = 0x00449C00
+size = 80
+compare_size = 80
+[units.musiclist-ctor.symbols]
+"??0CFileList@th123@@QAE@XZ" = 0x0043D110
+"??_7MusicList@th123@@6B@" = 0x0085955C
+
+[units.infoeffectobject-transform]
+artifact_kind = "coff"
+source = "src/battle/InfoEffectVisual.cpp"
+object = "build/battle/InfoEffectVisual.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?transform@InfoEffectVisualView@th123@@QAEXXZ"
+target_address = 0x006DCB20
+size = 80
+compare_size = 80
+[units.infoeffectobject-transform.symbols]
+"?g_info_visual_manager@th123@@3PAUInfoVisualManagerView@1@A" = 0x008985E8
+"?lookup_orientation_cosine@th123@@YAMH@Z" = 0x004096D0
+"?prepare_render_transform@InfoEffectVisualView@th123@@QAEXXZ" = 0x00438E00
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__real@4069000000000000" = 0x00857948
+
+[units.networkinputendpoint-advance-delay-queue]
+artifact_kind = "coff"
+source = "src/network/NetworkClientPrimaryProtocol.cpp"
+object = "build/network/NetworkClientPrimaryProtocol.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?advance_delay_queue@NetworkInputDelayQueueView@th123@@QAEXXZ"
+target_address = 0x004549F0
+size = 79
+compare_size = 79
+[units.networkinputendpoint-advance-delay-queue.symbols]
+"?front_checked@ShortDeque8@th123@@QAEPAFXZ" = 0x0042AAC0
+
+[units.animationspritestate-ctor]
+artifact_kind = "coff"
+source = "src/battle/EffectSprite.cpp"
+object = "build/battle/EffectSprite.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0AnimationSpriteState@@QAE@XZ"
+target_address = 0x004232F0
+size = 79
+compare_size = 79
+[units.animationspritestate-ctor.symbols]
+"??_7CEffectSprite@@6B@" = 0x00857770
+"?reset_fighter_action_scratch@FighterActionScratch@th123@@QAEXXZ" = 0x00438BB0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0AnimationSpriteState@@QAE@XZ" = 0x0084CF18
+
+[units.select-spell-record-id]
+artifact_kind = "coff"
+source = "src/battle/SpellDataRuntime.cpp"
+object = "build/battle/SpellDataRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?select_spell_record_id@SpellDataOwner@th123@@QAEFXZ"
+target_address = 0x00435B60
+size = 78
+compare_size = 78
+[units.select-spell-record-id.symbols]
+"?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ" = 0x0042AAC0
+
+[units.fighter-lookup-command-gate-value]
+artifact_kind = "coff"
+source = "src/characters/CommandGates.cpp"
+object = "build/characters/CommandGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?lookup_command_gate_value@Fighter@th123@@QAEFF@Z"
+target_address = 0x00489610
+size = 78
+compare_size = 78
+[units.fighter-lookup-command-gate-value.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.cnetworkserver-maintain-endpoints]
+artifact_kind = "coff"
+source = "src/network/NetworkServerContinuationRuntime.cpp"
+object = "build/network/NetworkServerContinuationRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?maintain_endpoints@CNetworkServerSmallRuntimeView@th123@@QAE_NXZ"
+target_address = 0x004558A0
+size = 78
+compare_size = 78
+[units.cnetworkserver-maintain-endpoints.symbols]
+"?advance_delay_queue@NetworkInputDelayQueueView@th123@@QAEXXZ" = 0x004549F0
+"?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
+"?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
+
+[units.bgmservice-link-handles]
+artifact_kind = "coff"
+source = "src/audio/BgmServiceLeaves.cpp"
+object = "build/audio/BgmServiceLeaves.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?link_handles@BgmServiceLinkView@th123@@QAEXII@Z"
+target_address = 0x00403CC0
+size = 73
+compare_size = 73
+[units.bgmservice-link-handles.symbols]
+"?link_with@BgmStreamLinkView@th123@@QAEXPAU12@@Z" = 0x004032A0
+"?lookup@BgmHandleManagerLinkView@th123@@QAEPAUBgmStreamLinkView@2@I@Z" = 0x004045F0
+"__imp__EnterCriticalSection@4" = 0x0085711C
+"__imp__LeaveCriticalSection@4" = 0x00857118
+
+[units.lookup-event-effect-record]
+artifact_kind = "coff"
+source = "src/battle/EventEffectRecordLookup.cpp"
+object = "build/battle/EventEffectRecordLookup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?lookup_event_effect_record@th123@@YAHH@Z"
+target_address = 0x0043F5C0
+size = 72
+compare_size = 72
+[units.lookup-event-effect-record.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?g_bootstrap_effect_frames@th123@@3V?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@A" = 0x0089885C
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.load-spell-data]
+artifact_kind = "coff"
+source = "src/battle/SpellDataLoadSelector.cpp"
+object = "build/battle/SpellDataLoadSelector.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?load_spell_data@SpellDataOwner@th123@@QAEEHCE@Z"
+target_address = 0x00435BB0
+size = 71
+compare_size = 71
+[units.load-spell-data.symbols]
+"?finalize_loaded_spell_data@SpellDataOwner@th123@@QAEXXZ" = 0x00435A50
+"?load_spell_csv_via_325b0@SpellDataOwner@th123@@QAEEHCPAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x00437CB0
+"?load_spell_csv_via_32e20@SpellDataOwner@th123@@QAEEHCE@Z" = 0x00438450
+
+[units.reset-fighter-action-scratch]
+artifact_kind = "coff"
+source = "src/battle/FighterActionScratch.cpp"
+object = "build/battle/FighterActionScratch.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_fighter_action_scratch@FighterActionScratch@th123@@QAEXXZ"
+target_address = 0x00438BB0
+size = 67
+compare_size = 67
+
+[units.fighter-has-crossed-stage-surface-while-descending]
+artifact_kind = "coff"
+source = "src/battle/FighterLandingTransition.cpp"
+object = "build/battle/FighterLandingTransition.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th123@@QAEHXZ"
+target_address = 0x0048CFC0
+size = 64
+compare_size = 64
+[units.fighter-has-crossed-stage-surface-while-descending.symbols]
+"?stage_surface_height_at_x@th123@@YIMPAUFighter@1@@Z" = 0x004397F0
+
+[units.networkpacket-serialize-type1]
+artifact_kind = "coff"
+source = "src/network/NetworkProtocolSerializers.cpp"
+object = "build/network/NetworkProtocolSerializers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?serialize_type1@NetworkPacketByte12@th123@@QBEIPAE@Z"
+target_address = 0x00453640
+size = 21
+compare_size = 21
+
+[units.networkpacket-serialize-type7]
+artifact_kind = "coff"
+source = "src/network/NetworkProtocolSerializers.cpp"
+object = "build/network/NetworkProtocolSerializers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?serialize@NetworkDelayPacket12@th123@@UAEIPAX@Z"
+target_address = 0x00454730
+size = 21
+compare_size = 21
+
+[units.networkpacket-serialize-type2]
+artifact_kind = "coff"
+source = "src/network/NetworkProtocolSerializers.cpp"
+object = "build/network/NetworkProtocolSerializers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?serialize@SceneAckPacket0C@th123@@UAEIPAX@Z"
+target_address = 0x004547D0
+size = 21
+compare_size = 21
+
+[units.cinputmanager-ctor]
+artifact_kind = "coff"
+source = "src/input/InputManagerConstructor.cpp"
+object = "build/input/InputManagerConstructor.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0CInputManager@@QAE@XZ"
+target_address = 0x0040A0F0
+size = 60
+compare_size = 60
+[units.cinputmanager-ctor.symbols]
+"??_7CInputManager@@6B@" = 0x00858C20
+"_memset" = 0x008201B0
+
+[units.playerslotrecord-select-deck]
+artifact_kind = "coff"
+source = "src/ui/PlayerSlotDeckSelection.cpp"
+object = "build/ui/PlayerSlotDeckSelection.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?select_deck@PlayerSlotRecordScenarioView@th123@@QAEXE@Z"
+target_address = 0x00434BF0
+size = 59
+compare_size = 59
+[units.playerslotrecord-select-deck.symbols]
+"?assign_profile_block@PlayerProfileBlockOwnerView@th123@@QAEXPBUPlayerProfileBlock52@2@@Z" = 0x0040A160
+
+[units.attackobject-set-action-sequence-and-finalize]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceFinalize.cpp"
+object = "build/characters/AnimationSequenceFinalize.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_action_sequence_and_finalize@AnimationSequenceObjectView@th123@@UAEHFH@Z"
+target_address = 0x00464950
+size = 33
+compare_size = 33
+[units.attackobject-set-action-sequence-and-finalize.symbols]
+"?set_action_sequence@AnimationSequenceObjectView@th123@@QAEXFH@Z" = 0x00438CC0
+
+[units.attackobject-set-action-and-finalize]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceFinalize.cpp"
+object = "build/characters/AnimationSequenceFinalize.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_action_and_finalize@AnimationSequenceObjectView@th123@@UAEHF@Z"
+target_address = 0x00464930
+size = 26
+compare_size = 26
+[units.attackobject-set-action-and-finalize.symbols]
+"?set_action@AnimationSequenceObjectView@th123@@QAEXF@Z" = 0x00438CA0
+
+[units.push-ui-selection-menu]
+artifact_kind = "coff"
+source = "src/ui/UiSelectionMenuStack.cpp"
+object = "build/ui/UiSelectionMenuStack.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?push_ui_selection_menu@th123@@YAXPAUUiSelectionMenu@1@@Z"
+target_address = 0x00444AC0
+size = 54
+compare_size = 54
+[units.push-ui-selection-menu.symbols]
+"?_Buynode@?$list@PAUUiSelectionMenu@th123@@V?$allocator@PAUUiSelectionMenu@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUUiSelectionMenu@th123@@V?$allocator@PAUUiSelectionMenu@th123@@@std@@@2@PAU342@0ABQAUUiSelectionMenu@th123@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAUUiSelectionMenu@th123@@V?$allocator@PAUUiSelectionMenu@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?g_ui_selection_menu_stack@th123@@3V?$list@PAUUiSelectionMenu@th123@@V?$allocator@PAUUiSelectionMenu@th123@@@std@@@std@@A" = 0x0089A884
+
+[units.applicationstartupoptions-ctor]
+artifact_kind = "coff"
+source = "src/platform/ApplicationStartupOptions.cpp"
+object = "build/platform/ApplicationStartupOptions.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0ApplicationStartupOptions@th123@@QAE@XZ"
+target_address = 0x00407790
+size = 54
+compare_size = 54
+
+[units.string28-equals-c-string]
+artifact_kind = "coff"
+source = "src/assets/CompositeTextGlyph.cpp"
+object = "build/assets/CompositeTextGlyph.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?string28_equals_c_string@th123@@YA_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z"
+target_address = 0x00412CA0
+size = 53
+compare_size = 53
+[units.string28-equals-c-string.symbols]
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+
+[units.emit-fighter-effect-433cc0]
+artifact_kind = "coff"
+source = "src/battle/SharedBattlePhase.cpp"
+object = "build/battle/SharedBattlePhase.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_fighter_effect_433cc0@Fighter@th123@@QAEXHMMHH@Z"
+target_address = 0x00438CE0
+size = 52
+compare_size = 52
+[units.emit-fighter-effect-433cc0.symbols]
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+
+[units.playerprofileblockowner-assign-profile-block]
+artifact_kind = "coff"
+source = "src/input/InputProfileRuntime.cpp"
+object = "build/input/InputProfileRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?assign_profile_block@PlayerProfileBlockOwnerView@th123@@QAEXPBE@Z"
+target_address = 0x0040A160
+size = 52
+compare_size = 52
+[units.playerprofileblockowner-assign-profile-block.symbols]
+"?g_input_source_limit@th123@@3HA" = 0x008A02B8
+"_memset" = 0x008201B0
+
+[units.is-menu-initial-press]
+artifact_kind = "coff"
+source = "src/input/GlobalInputStateFacade.cpp"
+object = "build/input/GlobalInputStateFacade.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_menu_initial_press@th123@@YA_NE_N00@Z"
+target_address = 0x0043DE30
+size = 31
+compare_size = 31
+[units.is-menu-initial-press.symbols]
+"?g_global_input_state@th123@@3UGlobalInputStateFacade@1@A" = 0x008998D8
+"?is_initial_press@GlobalInputStateFacade@th123@@QBE_NE_N00@Z" = 0x0040AA60
+
+[units.set-menu-input-state]
+artifact_kind = "coff"
+source = "src/input/GlobalInputStateFacade.cpp"
+object = "build/input/GlobalInputStateFacade.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_menu_input_state@th123@@YAXE_N@Z"
+target_address = 0x0043DE50
+size = 21
+compare_size = 21
+[units.set-menu-input-state.symbols]
+"?g_global_input_state@th123@@3UGlobalInputStateFacade@1@A" = 0x008998D8
+"?set_input_state_table_entry@GlobalInputStateFacade@th123@@QAEXE_N@Z" = 0x0040AAB0
+
+[units.run-post-update-callbacks-and-global-state]
+artifact_kind = "coff"
+source = "src/battle/BattlePhaseWrappers.cpp"
+object = "build/battle/BattlePhaseWrappers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_post_update_callbacks_and_global_state@th123@@YIXPAX@Z"
+target_address = 0x004796D0
+size = 51
+compare_size = 51
+[units.run-post-update-callbacks-and-global-state.symbols]
+"?g_global_battle_setup_state@th123@@3PAEA" = 0x00898600
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?update_global_battle_setup_state_first@th123@@YIXPAX@Z" = 0x00428E20
+"?update_global_battle_setup_state_second@th123@@YIXPAX@Z" = 0x00429040
+
+[units.fightersequenceeffect-reset-and-set-color]
+artifact_kind = "coff"
+source = "src/battle/FighterSequenceEffect.cpp"
+object = "build/battle/FighterSequenceEffect.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_and_set_color@FighterSequenceEffectView@th123@@QAEXXZ"
+target_address = 0x0046EC50
+size = 50
+compare_size = 50
+[units.fightersequenceeffect-reset-and-set-color.symbols]
+"__real@c4200000" = 0x008579A8
+
+[units.infoeffectemitter-emit-effect]
+artifact_kind = "coff"
+source = "src/battle/InfoEffectEmitter.cpp"
+object = "build/battle/InfoEffectEmitter.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_effect@InfoEffectEmitterView@th123@@QAEPAVInfoEffectObject@@HMMHH@Z"
+target_address = 0x0047DCF0
+size = 49
+compare_size = 49
+
+[units.networkinputendpoint-ctor]
+artifact_kind = "coff"
+source = "src/network/NetworkInputConstructor.cpp"
+object = "build/network/NetworkInputConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0NetworkInputEndpoint7C@th123@@QAE@XZ"
+target_address = 0x00453780
+size = 48
+compare_size = 48
+[units.networkinputendpoint-ctor.symbols]
+"??0CInputManager@@QAE@XZ" = 0x0040A0F0
+"??_7CInputManagerEx@@6B@" = 0x0085844C
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+
+[units.tgagevalue-short-ptr-value]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoGaugeRuntime.cpp"
+object = "build/battle/BattleInfoGaugeRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?value@?$TGageValue@PAF@th123@@UAEMXZ"
+target_address = 0x0047EDC0
+size = 27
+compare_size = 27
+
+[units.tgagevalue-int-ptr-value]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoGaugeRuntime.cpp"
+object = "build/battle/BattleInfoGaugeRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?value@?$TGageValue@PAH@th123@@UAEMXZ"
+target_address = 0x0047EDA0
+size = 20
+compare_size = 20
+
+[units.cmenuresult-update]
+artifact_kind = "coff"
+source = "src/ui/MenuResult.cpp"
+object = "build/ui/MenuResult.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update@CMenuResult@th123@@UAE_NXZ"
+target_address = 0x0044C3E0
+size = 43
+compare_size = 43
+[units.cmenuresult-update.symbols]
+"?entry_count@ResultListBase@th123@@QBEHXZ" = 0x0043C770
+"?update_active@CMenuResult@th123@@AAE_NXZ" = 0x0044C120
+
+[units.packagefileindexnode-dtor]
+artifact_kind = "coff"
+source = "src/assets/PackageFileIndexRuntime.cpp"
+object = "build/assets/PackageFileIndexRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1PackageFileIndexNode@th123@@QAE@XZ"
+target_address = 0x0041B960
+size = 43
+compare_size = 43
+[units.packagefileindexnode-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_V@YAXPAX@Z" = 0x00820846
+
+[units.is-y-at-or-below-stage-surface]
+artifact_kind = "coff"
+source = "src/battle/FighterGates.cpp"
+object = "build/battle/FighterGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_y_at_or_below_stage_surface@th123@@YIHPAUFighter@1@@Z"
+target_address = 0x00439850
+size = 42
+compare_size = 42
+[units.is-y-at-or-below-stage-surface.symbols]
+"?stage_surface_height_at_x@th123@@YIMPAUFighter@1@@Z" = 0x004397F0
+
+[units.attackobject-forward-hit-quantity]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceDispatch.cpp"
+object = "build/characters/AnimationSequenceDispatch.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?forward_hit_quantity@AnimationSequenceObjectView@th123@@QAEXHHFC@Z"
+target_address = 0x004649B0
+size = 42
+compare_size = 42
+[units.attackobject-forward-hit-quantity.symbols]
+"?apply_forwarded_quantity_to_pair@CollisionContext@th123@@QAEXPAUAttackCandidate@2@PAUFighter@2@HHFC@Z" = 0x0047B1D0
+"?g_scene_renderer@th123@@3PAUSceneRendererView@1@A" = 0x008985E4
+
+[units.profileeditor168-read-profile-name]
+artifact_kind = "coff"
+source = "src/ui/ProfileEditorLeaves.cpp"
+object = "build/ui/ProfileEditorLeaves.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?read_profile_name@ProfileEditor168@th123@@QAEXPAUMenuString28@2@@Z"
+target_address = 0x00451EF0
+size = 42
+compare_size = 42
+[units.profileeditor168-read-profile-name.symbols]
+"?assign_bytes@ProfileReadStringAssignView@th123@@QAEXPBDI@Z" = 0x00402200
+"?take_primary_text@ProfileMenuControllerReadNameView@th123@@QAEPADXZ" = 0x0040ED80
+"_g_profile_menu_controller" = 0x008A02F0
+
+[units.animationobject-ctor]
+artifact_kind = "coff"
+source = "src/battle/AttackObject.cpp"
+object = "build/battle/AttackObject.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0AnimationObject@@QAE@XZ"
+target_address = 0x00423340
+size = 41
+compare_size = 41
+[units.animationobject-ctor.symbols]
+"??0AnimationSpriteState@@QAE@XZ" = 0x004232F0
+"??_7AnimationObject@@6B@" = 0x00857A94
+
+[units.battleaudiosetupview-set-stage-music-433860]
+artifact_kind = "coff"
+source = "src/battle/BattleStageMusic.cpp"
+object = "build/battle/BattleStageMusic.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_stage_music_433860@BattleAudioSetupView@th123@@QAEXHH@Z"
+target_address = 0x00438880
+size = 40
+compare_size = 40
+[units.battleaudiosetupview-set-stage-music-433860.symbols]
+"?g_battle_object_manager@th123@@3PAUBattleObjectManager@1@A" = 0x008985E0
+"?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
+"?publish_stage@BattleObjectManager@th123@@QAEXHH_N@Z" = 0x00471500
+"?publish_stage_state_469d50@EventEffectStateData@th123@@QAEXC@Z" = 0x00478370
+
+[units.characterobject-release-auxiliary-renderer]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectSharedPrimitives.cpp"
+object = "build/characters/CharacterObjectSharedPrimitives.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_auxiliary_renderer@CharacterObjectAuxiliaryRendererSlotView@th123@@QAEXXZ"
+target_address = 0x00558DC0
+size = 40
+compare_size = 40
+[units.characterobject-release-auxiliary-renderer.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7IColor@@6B@" = 0x00857658
+
+[units.cnumber-dtor]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1CNumber@th123@@UAE@XZ"
+target_address = 0x0040B0D0
+size = 40
+compare_size = 40
+[units.cnumber-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CNumber@th123@@6B@" = 0x00858C2C
+"??_7IColor@@6B@" = 0x00857658
+
+[units.uitilea4-set-texture]
+artifact_kind = "coff"
+source = "src/ui/UiTileTexture.cpp"
+object = "build/ui/UiTileTexture.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_texture@CTile@@QAEXIHHHH@Z"
+target_address = 0x00409CB0
+size = 37
+compare_size = 37
+[units.uitilea4-set-texture.symbols]
+"?set_texture_options@CTile@@QAEXIHHHHHH@Z" = 0x00409CE0
+
+[units.spelldataowner-initialize-side-payload]
+artifact_kind = "coff"
+source = "src/battle/SpellDataInputSetup.cpp"
+object = "build/battle/SpellDataInputSetup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_side_payload@CharacterSpellResources@th123@@QAEXPBUShortDeque8@2@@Z"
+target_address = 0x00435D50
+size = 35
+compare_size = 35
+[units.spelldataowner-initialize-side-payload.symbols]
+"??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z" = 0x0042DBB0
+
+[units.cinfomanager-emit-effect-46f820]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerBaseBinding.cpp"
+object = "build/battle/InfoManagerBaseBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_effect_46f820@CInfoManagerNormalEffectView@th123@@QAEXHHH@Z"
+target_address = 0x0047EB70
+size = 35
+compare_size = 35
+[units.cinfomanager-emit-effect-46f820.symbols]
+"?emit_group_effect_46f9f0@BattleInfoRecordEffectRuntimeView@th123@@QAEXHH@Z" = 0x0047ED40
+
+[units.profileeditor168-ctor]
+artifact_kind = "coff"
+source = "src/ui/ProfileEditorConstructor.cpp"
+object = "build/ui/ProfileEditorConstructor.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0ProfileEditor168@th123@@QAE@XZ"
+target_address = 0x0042A2A0
+size = 33
+compare_size = 33
+[units.profileeditor168-ctor.symbols]
+"??_7CTile@@6B@" = 0x0085775C
+
+[units.infoshortrecord34-bind-46a620]
+artifact_kind = "coff"
+source = "src/battle/InfoShortRecordBinding.cpp"
+object = "build/battle/InfoShortRecordBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_46a620@InfoShortRecord34Bind@th123@@QAEXPAXPAUFighter@2@@Z"
+target_address = 0x00478C50
+size = 31
+compare_size = 31
+
+[units.cinfomanagerstory-emit-effect-472060]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerStoryBinding.cpp"
+object = "build/battle/InfoManagerStoryBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_effect_472060@CInfoManagerStoryBindingView@th123@@QAEXHHH@Z"
+target_address = 0x00481760
+size = 31
+compare_size = 31
+[units.cinfomanagerstory-emit-effect-472060.symbols]
+"?emit_group_effect_46f9f0@BattleInfoRecordEffectRuntimeView@th123@@QAEXHH@Z" = 0x0047ED40
+
+[units.animationobject-set-sprite-uv-size]
+artifact_kind = "coff"
+source = "src/battle/AnimationSpriteUv.cpp"
+object = "build/battle/AnimationSpriteUv.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_sprite_uv_size@AnimationRenderObjectView@th123@@QAEXMM@Z"
+target_address = 0x00439020
+size = 29
+compare_size = 29
+[units.animationobject-set-sprite-uv-size.symbols]
+"?set_uv_size@CSpriteEx@@QAEXMM@Z" = 0x00406E40
+
+[units.profilemenubasedata-cleanup]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuCleanup.cpp"
+object = "build/ui/ProfileMenuCleanup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?cleanup@ProfileMenuBaseData@th123@@QAEXXZ"
+target_address = 0x00434BD0
+size = 29
+compare_size = 29
+[units.profilemenubasedata-cleanup.symbols]
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+
+[units.dispatch-indexed-event]
+artifact_kind = "coff"
+source = "src/battle/BattleEvents.cpp"
+object = "build/battle/BattleEvents.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_indexed_event@th123@@YAXI@Z"
+target_address = 0x0043E1E0
+size = 28
+compare_size = 28
+[units.dispatch-indexed-event.symbols]
+"?dispatch_wave_handle@OpaqueWaveHandleService@th123@@QAEXI@Z" = 0x00401D50
+"?g_indexed_event_handles@th123@@3PAIA" = 0x00899D60
+"?g_wave_handle_service@th123@@3UOpaqueWaveHandleService@1@A" = 0x0089F9F8
+
+[units.fighter-zero-velocity-acceleration]
+artifact_kind = "coff"
+source = "src/characters/FighterMotionReset.cpp"
+object = "build/characters/FighterMotionReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?Fighter_zero_velocity_acceleration@FighterMotionResetView@?A0x3f0ab8d5@th123@@QAEXXZ"
+target_address = 0x004636B0
+size = 27
+compare_size = 27
+
+[units.reset-info-manager-indexed-entry]
+artifact_kind = "coff"
+source = "src/battle/HitScratchEntry.cpp"
+object = "build/battle/HitScratchEntry.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_info_manager_indexed_entry@HitExchangeIndexedEntry@th123@@QAEXXZ"
+target_address = 0x00478ED0
+size = 26
+compare_size = 26
+[units.reset-info-manager-indexed-entry.symbols]
+"?release_owned_pointer_buffer@th123@@YIXPAX@Z" = 0x00433A50
+
+[units.map-battle-setup-state-to-scene]
+artifact_kind = "coff"
+source = "src/engine/SceneBase.cpp"
+object = "build/engine/SceneBase.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?map_battle_setup_state_to_scene@CSceneBase@th123@@QAEHXZ"
+target_address = 0x004283F0
+size = 26
+compare_size = 26
+[units.map-battle-setup-state-to-scene.symbols]
+"?advance_battle_setup_state@CSceneBase@th123@@QAEHXZ" = 0x0041F5C0
+
+[units.selector-random-range]
+artifact_kind = "coff"
+source = "src/battle/OutcomeRandomRange.cpp"
+object = "build/battle/OutcomeRandomRange.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?selector_random_range@th123@@YGHHH@Z"
+target_address = 0x00438C40
+size = 26
+compare_size = 26
+[units.selector-random-range.symbols]
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+
+[units.cloadingcl-update-scene-mapping]
+artifact_kind = "coff"
+source = "src/ui/SelectNetworkRuntime.cpp"
+object = "build/ui/SelectNetworkRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_426490@LoadingClientStateView@th123@@QAEHXZ"
+target_address = 0x004286D0
+size = 26
+compare_size = 26
+[units.cloadingcl-update-scene-mapping.symbols]
+"?base_update_41f3f0@LoadingClientStateView@th123@@QAEHXZ" = 0x0041F5C0
+
+[units.networkreceivelock-ctor]
+artifact_kind = "coff"
+source = "src/network/NetworkWinsockReceiveThread.cpp"
+object = "build/network/NetworkWinsockReceiveThread.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0NetworkReceiveLock@th123@@QAE@PAUCriticalSectionWrapper@1@@Z"
+target_address = 0x00401850
+size = 25
+compare_size = 25
+[units.networkreceivelock-ctor.symbols]
+"__imp__EnterCriticalSection@4" = 0x0085711C
+
+[units.has-ui-selection-state-changed]
+artifact_kind = "coff"
+source = "src/ui/UiSelectionState.cpp"
+object = "build/ui/UiSelectionState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "_has_ui_selection_state_changed"
+target_address = 0x0043E740
+size = 24
+compare_size = 24
+[units.has-ui-selection-state-changed.symbols]
+"?g_ui_selection_snapshot@th123@@3EA" = 0x0089A456
+"?g_ui_selection_state@th123@@3IA" = 0x0089A88C
+
+[units.criticalsectionwrapper-ctor]
+artifact_kind = "coff"
+source = "src/engine/CriticalSectionWrapper.cpp"
+object = "build/engine/CriticalSectionWrapper.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0CriticalSectionWrapper@th123@@QAE@XZ"
+target_address = 0x0040AEC0
+size = 23
+compare_size = 23
+[units.criticalsectionwrapper-ctor.symbols]
+"??_7CriticalSectionWrapper@th123@@6B@" = 0x00871078
+"__imp__InitializeCriticalSection@4" = 0x00857114
+
+[units.initialize-collision-list]
+artifact_kind = "coff"
+source = "src/battle/CollisionListInit.cpp"
+object = "build/battle/CollisionListInit.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_collision_list@th123@@YIPAUCollisionList@1@PAU21@@Z"
+target_address = 0x0046B750
+size = 22
+compare_size = 22
+[units.initialize-collision-list.symbols]
+"?create_collision_list_sentinel@th123@@YAPAXXZ" = 0x00609410
+
+[units.cloadingwatch-on-scene-enter]
+artifact_kind = "coff"
+source = "src/ui/Title.cpp"
+object = "build/ui/Title.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?on_scene_enter@CLoadingWatch@th123@@UAEXH@Z"
+target_address = 0x004289F0
+size = 21
+compare_size = 21
+[units.cloadingwatch-on-scene-enter.symbols]
+"_play_bgm" = 0x0043FF10
+"_title_bgm_path" = 0x00857D7C
+
+[units.cscenariodata-advance-until-ready]
+artifact_kind = "coff"
+source = "src/battle/ScenarioAdvance.cpp"
+object = "build/battle/ScenarioAdvance.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?advance_until_ready_454f10@CScenarioData@th123@@QAECXZ"
+target_address = 0x0045C5C0
+size = 18
+compare_size = 18
+
+[units.effectobject-initialize-action]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectActionEntry.cpp"
+object = "build/battle/EffectObjectActionEntry.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_action@EffectObjectEntryView@th123@@QAEXXZ"
+target_address = 0x006D7400
+size = 2806
+compare_size = 3120
+[units.effectobject-initialize-action.symbols]
+"?dispatch_indexed_event_member@EffectObjectEntryView@th123@@QAEXI@Z" = 0x00439490
+"?emit_fighter_effect@EffectObjectEntryView@th123@@QAEXHMMHH@Z" = 0x00438CE0
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+"?mt19937_next_u32@th123@@YAIXZ" = 0x004098D0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@3dcccccd" = 0x0085AD14
+"__real@3f847ae140000000" = 0x00858C08
+"__real@3fb99999a0000000" = 0x00867840
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3fe6666660000000" = 0x0085A288
+"__real@3ff0000000000000" = 0x008677C8
+"__real@40000000" = 0x008589F0
+"__real@4000000000000000" = 0x00859910
+"__real@4010000000000000" = 0x00857F50
+"__real@4014000000000000" = 0x00858210
+"__real@4018000000000000" = 0x00857930
+"__real@401c000000000000" = 0x00858EC0
+"__real@4024000000000000" = 0x00871520
+"__real@4034000000000000" = 0x008581F8
+"__real@403e000000000000" = 0x00867830
+"__real@40400000" = 0x00871538
+"__real@4049000000000000" = 0x00857990
+"__real@404e000000000000" = 0x00858EF0
+"__real@4051800000000000" = 0x0085BC28
+"__real@4054000000000000" = 0x00857938
+"__real@4066800000000000" = 0x00871510
+"__real@41200000" = 0x0086782C
+"__real@42a00000" = 0x00857DD8
+"__real@42b40000" = 0x0085B984
+"__real@4f800000" = 0x00871554
+"__real@c049000000000000" = 0x0085CBD8
+"__real@c04e000000000000" = 0x0085C860
