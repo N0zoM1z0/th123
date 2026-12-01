@@ -1,4 +1,5 @@
 .analysis/
+.scratch/
 .tools/
 build/
 ghidra-project/
