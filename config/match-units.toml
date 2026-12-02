@@ -16801,3 +16801,47 @@ compare_size = 266
 "?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x405200
 "__real@4f800000" = 0x871554
 "__real@3f000000" = 0x8677a8
+
+[units.csprite-set-texture-options]
+artifact_kind = "coff"
+source = "src/ui/SpriteTextureOptions.cpp"
+inputs = ["src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp", "src/assets/ResourceHandleManager.hpp"]
+object = "build/ui/SpriteTextureOptions.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?set_texture_options@CSprite@@UAEXUDesignTextureHandle@th123@@HHHHHH@Z"
+target_address = 0x406590
+size = 334
+compare_size = 334
+[units.csprite-set-texture-options.symbols]
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x89ff08
+"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x405200
+"__real@3f000000" = 0x8677a8
+"__real@4f800000" = 0x871554
+
+[units.cspriteex-set-texture-options]
+artifact_kind = "coff"
+source = "src/battle/SpriteTextureSetup.cpp"
+inputs = ["src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp", "src/assets/ResourceHandleManager.hpp"]
+object = "build/battle/SpriteTextureSetup.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z"
+target_address = 0x406c60
+size = 193
+compare_size = 193
+[units.cspriteex-set-texture-options.symbols]
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x89ff08
+"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x405200
+"?transform_six@CSpriteEx@@QAEXMMMMMM@Z" = 0x406d30
+"__real@4f800000" = 0x871554
+
+[units.cspriteex-texture-rectangle]
+artifact_kind = "coff"
+source = "src/battle/SpriteTextureSetup.cpp"
+inputs = ["src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp", "src/assets/ResourceHandleManager.hpp"]
+object = "build/battle/SpriteTextureSetup.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?transform_six@CSpriteEx@@QAEXMMMMMM@Z"
+target_address = 0x406d30
+size = 261
+compare_size = 261
+[units.cspriteex-texture-rectangle.symbols]

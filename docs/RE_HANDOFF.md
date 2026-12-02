@@ -39,9 +39,9 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `910` |
-| Verified exact callable bytes | `930,230` |
-| Verified exact payload bytes (including switch tables) | `965,082` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `913` |
+| Verified exact callable bytes | `931,018` |
+| Verified exact payload bytes (including switch tables) | `965,870` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
@@ -49,8 +49,8 @@ files under `src/`):
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
 | `characters` | 356 | 757,689 | 787,824 |
-| `battle` | 298 | 134,200 | 138,608 |
-| `ui` | 136 | 24,237 | 24,334 |
+| `battle` | 300 | 134,654 | 139,062 |
+| `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
 | `input` | 18 | 2,568 | 2,568 |
 | `network` | 21 | 1,939 | 2,042 |
