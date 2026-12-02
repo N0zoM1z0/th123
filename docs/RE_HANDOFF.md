@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting card readiness, current-card selection and
-the ScoreData accessor.
+Updated 2026-12-02 after accepting both score-observation updates and correcting
+the native record-array layout.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,010 |
-| Exact callable bytes | 993,394 |
-| Exact owned bytes, including switch tables | 1,033,499 |
+| Registered exact functions | 1,012 |
+| Exact callable bytes | 993,744 |
+| Exact owned bytes, including switch tables | 1,033,849 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,36 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 43 functions, 10,499 callable / 10,529 owned bytes.
-Latest: card readiness, current-card selection and the ScoreData accessor,
-301 callable/owned bytes.
+Resumed reconstruction adds 45 functions, 10,849 callable / 10,879 owned bytes.
+Latest: sequence-result and observed-maximum score updates, 350 callable/owned
+bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Score-observation providers and record layout accepted
+
+Two complete providers add 350 bytes: sequence-result update `42F5E0` (159 B)
+and observed-count/maximum update `42F680` (191 B). Natural checked-vector C++
+matches every byte, including all original iterator checks and all 20 external
+relocations. Only these two and the three existing ScoreData-header units were
+cold-replayed: five owners, 651 bytes, 30 external relocations and four defined
+literals across four objects. Full native boundaries, following CC and cold
+input hashes were independently audited. Evidence:
+`.analysis/score-observations-next/accepted.json`; no all-unit replay ran.
+
+Both providers skip nonzero game mode or session option two. They select the
+native vector at `1A4 + selector * 10`, compare record keys `00/08`, and stop at
+the first match. One increments `0C`; the other increments `10` and stores the
+signed maximum at `14` only when the new value is greater. The header now models
+the additional set at `198` before the 20 record vectors at `1A4`. The complete
+351-byte native constructor independently confirms this layout and count.
+
+Lifecycle investigation also found that the automatic destructor inventory
+ends at an ordinary `free` call. The actual owner is `440DB0` through `440F6D`,
+446 bytes. Genuine `/GS` produces exact 351/446-byte root candidates, but the
+associated 148-byte EH sections require two distinct vector-destructor families
+where the current nominal header provides one. Neither lifecycle is registered;
+no per-site alias or shortened owner is used to hide this. Full evidence and
+pending candidates are in `.analysis/score-observations-next/CURRENT.md`.
 
 ## Card readiness, selection and ScoreData accessor accepted
 
@@ -55,10 +81,10 @@ index into InfoManager's `1D4` records with stride `154`. The score accessor
 returns the actual object address `899F60`, with its DIR32 verified.
 
 Complete dependent provider reads establish the three-int score method/RET12
-and two-int callback/RET8. They remain imported dependencies. No ScoreData fields
-are accessed by these accepted sources; the accessor does not prove the full
-inherited nominal ScoreData layout. Native statistics bodies use records at
-`1A4`, while that existing header still models `198` for future correction.
+and two-int callback/RET8. The score method is now accepted above; the callback
+remains imported. No ScoreData fields are accessed by these three sources;
+the accessor does not prove the full nominal layout. The record-array offset
+has since been corrected to `1A4` using its real providers and constructor.
 
 The complete 346-byte consumption candidate has 59 actual unequal bytes in
 the latter half. Return-width and record-local controls leave them unchanged.

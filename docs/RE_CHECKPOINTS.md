@@ -1,9 +1,39 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through card readiness, selection and the ScoreData accessor
+These notes describe the accepted work through both score-observation providers and their record layout
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Score observations and native record layout
+
+Two complete owners add 350 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Sequence-result counter update | `42F5E0` | 159 |
+| Observed-count and maximum update | `42F680` | 191 |
+
+Natural C++ preserves the original checked-vector iteration, including every
+invalid-parameter call and the self-owner check. All 20 new external relocations
+match. Only these two and the three existing ScoreData-header units were cold
+replayed: five owners, 651 bytes and 30 relocations. Complete boundaries,
+following CC, cold input hashes and all four defined literals across four
+objects were independently checked with the unchanged oracle. New owners have
+no tables or EH payload. Evidence: `.analysis/score-observations-next/accepted.json`.
+
+Both routines bypass nonzero game mode/session option two, select a vector at
+`1A4 + selector * 10`, and compare keys at record `00/08`. They update the first
+match only: sequence counter `0C`, or update counter `10` followed by the signed
+maximum at `14`. Full constructor reads independently confirm the actual set
+at `198` and the 20 vector records at `1A4`; the inherited header is corrected.
+
+The lifecycle investigation preserves a complete 446-byte destructor beyond
+the inventory's false 117-byte non-return boundary. Its 351-byte constructor
+and 446-byte destructor candidates reach zero root-byte differences under
+native `/GS`, but associated EH vector types are unresolved. These candidates
+remain unregistered and add no coverage; no per-site symbol substitution is
+used to force their distinct native vector-destructor families into one type.
 
 ## Card readiness, selection and ScoreData accessor
 

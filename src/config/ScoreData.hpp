@@ -38,7 +38,8 @@ struct ScoreData {
     std::vector<int> auxiliary_indices_8c;
     std::map<int, int> common_counts_9c;
     std::map<int, int> character_counts_a8[20];
-    std::vector<ObservedRecord24> records_198[20];
+    std::set<unsigned> record_keys_198;
+    std::vector<ObservedRecord24> records_1a4[20];
 
     void record_sequence_result_42c060(
         int range_selector,
@@ -58,9 +59,19 @@ typedef char ScoreData_common_counts_offset[
 typedef char ScoreData_character_counts_offset[
     offsetof(ScoreData, character_counts_a8) == 0xa8 ? 1 : -1];
 typedef char ScoreData_records_offset[
-    offsetof(ScoreData, records_198) == 0x198 ? 1 : -1];
+    offsetof(ScoreData, records_1a4) == 0x1a4 ? 1 : -1];
+typedef char ScoreData_record_keys_offset[
+    offsetof(ScoreData, record_keys_198) == 0x198 ? 1 : -1];
 typedef char ScoreData_record_vector_size[
     sizeof(std::vector<ObservedRecord24>) == 0x10 ? 1 : -1];
+typedef char ScoreData_observed_record_size[
+    sizeof(ObservedRecord24) == 0x18 ? 1 : -1];
+typedef char ScoreData_sequence_count_offset[
+    offsetof(ObservedRecord24, sequence_result_count_0c) == 0x0c ? 1 : -1];
+typedef char ScoreData_update_count_offset[
+    offsetof(ObservedRecord24, update_count_10) == 0x10 ? 1 : -1];
+typedef char ScoreData_maximum_observed_offset[
+    offsetof(ObservedRecord24, maximum_observed_14) == 0x14 ? 1 : -1];
 
 ScoreData *get_score_data();
 

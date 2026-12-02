@@ -18576,3 +18576,33 @@ size = 6
 compare_size = 6
 [units.get-score-data.symbols]
 "?g_score_data@th123@@3UScoreData@1@A" = 0x00899F60
+
+[units.score-record-sequence-result]
+artifact_kind = "coff"
+source = "src/config/ScoreSequenceResult.cpp"
+object = "build/config/ScoreSequenceResult.obj"
+inputs = ["src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?record_sequence_result_42c060@ScoreData@th123@@QAEXHHH@Z"
+target_address = 0x0042F5E0
+size = 159
+compare_size = 159
+[units.score-record-sequence-result.symbols]
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.score-update-observed-record]
+artifact_kind = "coff"
+source = "src/config/ScoreObservations.cpp"
+object = "build/config/ScoreObservations.obj"
+inputs = ["src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_observed_record_statistics@ScoreData@th123@@QAEXHHHH@Z"
+target_address = 0x0042F680
+size = 191
+compare_size = 191
+[units.score-update-observed-record.symbols]
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"__invalid_parameter_noinfo" = 0x0081FF70
