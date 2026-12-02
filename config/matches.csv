@@ -899,3 +899,4 @@ weather-emission,0x006DCF60,16500,16648,src/battle/WeatherEmission.cpp,?update_w
 weather-effect-update,0x006E1070,5674,6139,src/battle/WeatherEffectUpdate.cpp,?update@WeatherEffectUpdateView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 info-effect-update,0x006D8030,18455,19176,src/battle/InfoEffectUpdate.cpp,?update@InfoEffectUpdateView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 effect-object-update,0x006D4EA0,9006,9560,src/battle/EffectObjectUpdate.cpp,?update_action_state@EffectObjectUpdateView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+common-fighter-action-initialization,0x0048B210,4519,5176,src/battle/CommonFighterActionInitialization.cpp,?initialize_common_action_entry@CommonActionEntryView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
