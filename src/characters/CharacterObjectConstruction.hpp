@@ -6,6 +6,9 @@
 #include "battle/AnimationSpriteState.hpp"
 
 namespace th123 {
+
+class SecondaryAnimationRenderRuntimeView;
+
 namespace construction {
 
 // Constructor-visible prefix views with the native RTTI ancestry.
@@ -23,7 +26,7 @@ class Environment {};
 class AnimationObject : public AnimationObjectBase, public Environment {
 public:
     AnimationObject();
-    virtual ~AnimationObject() throw();
+    virtual ~AnimationObject();
     virtual int set_action_sequence(short action, int sequence);
     virtual int set_action(short action);
     virtual int select_sequence(int sequence);
@@ -49,7 +52,9 @@ public:
 class AttackObject : public AnimationObject {
 public:
     AttackObject();
-    virtual ~AttackObject() throw();
+    // Native destructor callers retain body-unwind state across this final
+    // base call. This imported summary does not constrain derived bodies.
+    __declspec(nothrow) virtual ~AttackObject();
     virtual int set_action_sequence(short action, int sequence);
     virtual int set_action(short action);
     virtual int select_sequence(int sequence);
@@ -85,16 +90,14 @@ public:
     ObjectHandleValue handle_004;
 };
 
-class CharacterObjectRenderer;
-
 // RTTI direct-base order is CObjectBase then AttackObject. MSVC places the
 // primary polymorphic AttackObject at0 and the nonpoly lifetime base at34C.
 class CharacterObject : public CObjectBase, public AttackObject {
 public:
     CharacterObject();
-    virtual ~CharacterObject() throw();
+    virtual ~CharacterObject();
 
-    CharacterObjectRenderer *renderer_354;
+    SecondaryAnimationRenderRuntimeView *renderer_354;
     unsigned char unknown_358[4];
     unsigned *copied_words_35c;
     short field_360;
@@ -106,7 +109,7 @@ public:
 // This does not establish the original nominal byte/signedness spellings.
 class CharacterObjectExBase : public CharacterObject {
 public:
-    virtual ~CharacterObjectExBase() throw();
+    virtual ~CharacterObjectExBase();
     virtual CharacterObjectExBase *spawn_unparented(
         int action, float x, float y, int facing_slot, int layer_slot,
         const unsigned *copied_words, int copied_word_count) = 0;

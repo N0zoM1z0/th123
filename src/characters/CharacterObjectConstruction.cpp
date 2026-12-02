@@ -14,7 +14,7 @@ CharacterObject::CharacterObject()
     health_186 = 0;
 }
 
-CharacterObjectExBase::~CharacterObjectExBase() throw()
+CharacterObjectExBase::~CharacterObjectExBase()
 {
 }
 

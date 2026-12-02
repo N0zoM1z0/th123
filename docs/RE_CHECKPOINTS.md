@@ -1,8 +1,36 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through `9b89d17` (2026-12-02).
+These notes describe the accepted work through the CharacterObject normal
+destructor checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Character object normal destruction
+
+The complete normal destructor at `4ADAA0` is accepted: 145 callable/payload B,
+seven external relocations and zero unequal bytes. Its new TU is
+`src/characters/CharacterObjectDestruction.cpp`, compiled with the native `/GS`
+profile. Genuine packet-array and renderer deletion precede automatic base
+cleanup; the renderer reuses the existing nonpolymorphic 0x54-byte runtime view.
+
+Removing blanket `throw()` from the construction hierarchy and keeping only the
+imported AttackObject destructor's `__declspec(nothrow)` summary preserves the
+native EH state and cookie. The four prior units sharing that header were
+cold-replayed with the new destructor: all five passed, totaling 300 bytes and
+16 external relocations. No unrelated or full replay was run.
+
+A supplemental audit relocated and compared all 35 independent generated EH code
+bytes, all 44 metadata bytes and their six relocations. The main's full boundary
+and its following 15 CC alignment bytes were independently re-read. Associated
+sections add no extra function credit; the comparator remains unchanged. The TU's
+complete defined-literal inventory is the 15-byte `bad allocation` string, which
+the existing comparator verified against `870F7C` including its terminator.
+
+Private evidence: `.analysis/characterobject-destructor-next/accepted.json` and
+`promoted-associated-audit.json`; cold result: `.analysis/exact/characterobject-dtor.json`.
+The Attack constructor/destructor remain external providers. The no-throw summary
+models the observed caller permission, not the behavior of an arbitrary throwing
+custom invalid-parameter handler.
 
 ## Character object construction and virtual destruction
 

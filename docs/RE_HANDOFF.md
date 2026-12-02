@@ -1,8 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 for transfer to another agent. Reconstruction is stopped at
-accepted checkpoint `9b89d17`; the handoff cleanup changes documentation and
-private storage only. Public repository: https://github.com/N0zoM1z0/th123.
+Updated 2026-12-02 after resuming reconstruction and accepting the normal
+CharacterObject destructor. Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
 
@@ -19,12 +18,12 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 
 ## Accepted baseline
 
-| Measure | Value at `9b89d17` |
+| Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 967 |
-| Exact callable bytes | 982,895 |
-| Exact owned bytes, including switch tables | 1,022,970 |
+| Registered exact functions | 968 |
+| Exact callable bytes | 983,040 |
+| Exact owned bytes, including switch tables | 1,023,115 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,55 +31,39 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-The latest checkpoint adds four CharacterObject construction/deletion functions,
-155 bytes and nine external relocations. Selected cold replay passed for all four.
-Their source is `src/characters/CharacterObjectConstruction.{cpp,hpp}`. They use
-real inheritance, constructors and compiler-generated scalar deleting destructors.
-The normal CharacterObject destructor and Attack constructor/destructor remain
-external providers in the public recipes.
+The latest checkpoint adds the complete normal CharacterObject destructor at
+`0x004ADAA0`: 145 callable/payload bytes and seven external relocations. Selected
+cold replay passed this new unit plus all four construction/deletion units
+sharing the revised header (300 bytes and 16 relocations in total).
 
-## Immediate pending candidate: normal CharacterObject destructor
+## CharacterObject destructor accepted
 
-This was privately matched immediately before the transfer request. **It is not
-public, registered, cold-replayed or counted.** Preserve the exact candidate and
-promote it as a separate reconstruction change after resuming.
+`src/characters/CharacterObjectDestruction.cpp` uses genuine `delete[]` for the
+owned DWORD packet, `delete` for the existing nonvirtual 0x54-byte
+`SecondaryAnimationRenderRuntimeView`, and automatic AttackObject base cleanup.
+The renderer's offset zero is its owner pointer. No duplicate renderer layout,
+virtual slot, explicit vptr store or ABI wrapper is needed.
 
-| Item | Retained path or result |
-| --- | --- |
-| Investigation | `.analysis/characterobject-destructor-next/README.md` |
-| Source | `base_nothrow.cpp`, `base_nothrow.hpp`, `BaseNothrowConstruction.hpp` in that directory |
-| Complete target | `0x004ADAA0`, 145 bytes; next 15 bytes are outside-owner CC alignment |
-| Strict recipe / result | `base_nothrow.toml`, `base_nothrow.results.json`: 145/145 bytes, all seven relocations |
-| Compiler profile | `/O2 /GS /GR /EHsc /MT` for this TU |
-| Existing four-function control | `ctor_base_nothrow.toml` / `.results.json`: all 155 bytes and nine relocations still exact |
+The construction header now removes the earlier blanket `throw()` declarations.
+Only the imported AttackObject destructor has `__declspec(nothrow)`, modeling the
+native final-base-call summary. This does not promise recovery from exceptions
+in an arbitrary custom invalid-parameter handler; original declaration spelling
+is not established. The destructor TU uses its evidenced `/GS` profile; the
+construction TU keeps its existing `/GS-` profile.
 
-The current public construction header's blanket `throw()` declarations are too
-strong for this provider. The exact private model removes those exception specs
-and applies **`__declspec(nothrow)` only to the imported AttackObject destructor**.
-That models the native caller's observed base-call summary, not a guarantee for
-arbitrary corrupt containers or a custom invalid-parameter handler. Blanket
-`throw()` loses the required EH/cookie; removing every promise without the base
-summary produces an extra eight-byte unwind-state store. The causal 84/153/141-byte
-rejections are retained. Do not repeat an exception-specification grid.
+The complete main has 145 bytes; all 15 following CC bytes are outside-owner
+alignment. Its independent generated EH code at `8520B0` (35 bytes) and metadata
+at `87D1F4` (44 bytes) were also fully relocated and compared, including all six
+relocations. They add no extra exact-unit credit: the unchanged comparator cannot
+separate the two functions in their shared `.text$x` section without definition
+extents. Every defined literal was inventoried; the sole `bad allocation` literal
+is verified by the existing comparator against `870F7C`, including its NUL.
 
-Renderer at `+0x354` is a real **nonvirtual 0x54-byte object**; its `+0` is an owner
-pointer. Use genuine `delete[]` for the owned words at `+0x35C`, `delete` for the
-renderer, and automatic base destruction. Never introduce a virtual slot for it.
-The full native EH graph, owned array allocation and dependencies are audited.
-
-`eh-associated-audit.json` independently verifies the complete external 35-byte
-code bundle and 44-byte metadata bundle with all six relocations. The unchanged
-COFF comparator cannot separate the two generated functions in their shared
-section because definition extents are missing. This associated audit grants no
-additional exact-unit credit; do not trim or change the comparator to admit it.
-
-To promote: update the public exception model, add the genuine destructor and
-renderer view, register the 145-byte main, then cold-replay **the new destructor
-and all four existing construction units** affected by that shared header.
-Audit COFF literals, including any unreferenced `bad allocation` literal emitted
-from the standard headers; that supplemental inventory was not completed before
-the handoff. Update ledgers/progress and commit only after those checks.
-Do not silently promote a private model as part of documentation cleanup.
+Local provenance is in `.analysis/characterobject-destructor-next/accepted.json`,
+`promoted-associated-audit.json`, and `.analysis/exact/characterobject-dtor.json`.
+The earlier rejected 84/153/141-byte hypotheses remain private. AttackObject's
+296-byte normal destructor and its constructor remain external dependencies and
+are available as a subsequent reconstruction lead.
 
 ## Active large private candidates
 

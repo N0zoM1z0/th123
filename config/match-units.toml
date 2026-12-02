@@ -17914,3 +17914,22 @@ compare_size = 36
 "??_7CharacterObjectExBase@construction@th123@@6B@" = 0x0085BE14
 "??1CharacterObject@construction@th123@@UAE@XZ" = 0x004ADAA0
 "??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.characterobject-dtor]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectDestruction.cpp"
+object = "build/characters/CharacterObjectDestruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SecondaryAnimationRender.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CharacterObject@construction@th123@@UAE@XZ"
+target_address = 0x004ADAA0
+size = 145
+compare_size = 145
+[units.characterobject-dtor.symbols]
+"__ehhandler$??1CharacterObject@construction@th123@@UAE@XZ" = 0x008520B8
+"___security_cookie" = 0x008943B8
+"??_7CharacterObject@construction@th123@@6B@" = 0x0085BDCC
+"??_V@YAXPAX@Z" = 0x00820846
+"??1SecondaryAnimationRenderRuntimeView@th123@@QAE@XZ" = 0x00433C60
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??1AttackObject@construction@th123@@UAE@XZ" = 0x0046B600
