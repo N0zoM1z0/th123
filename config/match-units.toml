@@ -17303,3 +17303,51 @@ compare_size = 4260
 "__real@0000000000000000" = 0x008677B0
 "__real@4076800000000000" = 0x008581E8
 "__real@3ff0000000000000" = 0x008677C8
+
+[units.utsuho-control-mode]
+artifact_kind = "coff"
+source = "src/characters/UtsuhoControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/UtsuhoControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@UtsuhoControlModeView@th123@@UAEXXZ"
+target_address = 0x7b5490
+size = 1450
+compare_size = 1724
+[units.utsuho-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?is_in_hitstun@UtsuhoControlModeView@th123@@QAEEXZ" = 0x00469EF0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?face_opponent_and_flip_horizontal_velocity@UtsuhoControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@44200000" = 0x008575A4
+"__real@4f800000" = 0x00871554
+"__real@4000000000000000" = 0x00859910
+"__real@4024000000000000" = 0x00871520
+"__real@3f847ae140000000" = 0x00858C08
+"__real@3fd6666660000000" = 0x0085B938
+"__real@40a00000" = 0x0085B870
+"__real@c0a00000" = 0x0085B858
+
+[units.sanae-control-mode]
+artifact_kind = "coff"
+source = "src/characters/SanaeControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/SanaeControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@SanaeControlModeView@th123@@UAEXXZ"
+target_address = 0x74ada0
+size = 1403
+compare_size = 1436
+[units.sanae-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?is_in_hitstun@SanaeControlModeView@th123@@QAEEXZ" = 0x00469EF0
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?face_opponent_and_flip_horizontal_velocity@SanaeControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@44200000" = 0x008575A4
+"__real@4f800000" = 0x00871554
+"__real@4008000000000000" = 0x00857F80
+"__real@c008000000000000" = 0x0085C258
+"__real@3fb99999a0000000" = 0x00867840
+"__real@4020000000000000" = 0x00858EB8
+"__real@3f000000" = 0x008677A8
