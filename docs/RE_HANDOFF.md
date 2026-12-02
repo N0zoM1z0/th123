@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `934` |
-| Verified exact callable bytes | `973,892` |
-| Verified exact payload bytes (including switch tables) | `1,013,332` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `936` |
+| Verified exact callable bytes | `979,214` |
+| Verified exact payload bytes (including switch tables) | `1,019,272` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 377 | 800,563 | 835,286 |
+| `characters` | 379 | 805,885 | 841,226 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -156,7 +156,7 @@ Additional notes:
   (1,700 B, two switch jump/index table pairs, 33 relocations) and `0x004FD720`
   (2,116 B, five complete switch tables, 61 relocations). Their policy motion
   fields are TH123 `+0x854/+0x858`; Sakuya's match identifier is `0x008971D4`.
-  Independently audited primary vtables now identify 17 of 21 control modes as exact.
+  Independently audited primary vtables now identify 19 of 21 control modes as exact.
 - **Aya and Yuyuko control modes (`+0x5C`) are exact** at `0x0067BB90`
   (2,004 B, 58 relocations) and `0x005B7AD0` (1,688 B, 62 relocations).
   Each includes its complete switch payload; Yuyuko's object emission loop,
@@ -184,6 +184,11 @@ Additional notes:
   69 relocations. It includes integer-truncated distance, all biased random
   selectors, state fallthrough and dead-opponent handling; no switch payload
   exists outside this complete callable owner.
+- **Alice and Patchouli control modes (`+0x5C`) are exact** at `0x005229B0`
+  (3,032 B, 102 relocations) and `0x00554110` (2,908 B, 87 relocations).
+  Both include all four switch tables, periodic state toggles and complete
+  movement policies. Patchouli's health-dependent emission and cooldown scaling
+  are also covered. Chirno and Suika are the two remaining control owners.
 
 ---
 
@@ -325,7 +330,7 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
 4. **Wave 7 — New TH123 Characters, Parked WIPs, Engine/UI/Network, & Origins**:
    - 5 new playable characters (`Chirno`, `Meirin`, `Sanae`, `Suwako`, `Utsuho`) + `Namazu` boss.
    - Revisit parked micro-hoist WIPs (`AyaObjectActionState`, `UtsuhoActionInitialization`, `SuwakoActionInitialization`).
-   - Remaining 4 fighter `+0x5C` control modes; see local
+   - Remaining 2 fighter `+0x5C` control modes; see local
      `.analysis/control-mode-roster-audit.json` for independently verified targets.
      Returning targets can differ substantially from TH105 (Reimu/Marisa do).
    - Remaining TH105 structural leads in `.analysis/th105-leads.json` & Ghidra-identified engine/UI/network functions.

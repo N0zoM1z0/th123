@@ -17412,3 +17412,67 @@ compare_size = 2846
 "__real@3fb99999a0000000" = 0x00867840
 "__real@4014000000000000" = 0x00858210
 "__real@3f000000" = 0x008677A8
+
+[units.alice-control-mode]
+artifact_kind = "coff"
+source = "src/characters/AliceControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/AliceControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@AliceControlModeView@th123@@UAEXXZ"
+target_address = 0x5229b0
+size = 2724
+compare_size = 3032
+[units.alice-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?is_in_hitstun@AliceControlModeView@th123@@QAEEXZ" = 0x00469EF0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?face_opponent_and_flip_horizontal_velocity@AliceControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@44200000" = 0x008575A4
+"__real@4f800000" = 0x00871554
+"__real@4020000000000000" = 0x00858EB8
+"__real@c020000000000000" = 0x0085C260
+"__real@3fb99999a0000000" = 0x00867840
+"__real@401c000000000000" = 0x00858EC0
+"__real@3f000000" = 0x008677A8
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"__real@4010000000000000" = 0x00857F50
+"__real@c010000000000000" = 0x0085C440
+"__real@3e99999a" = 0x0085AAE8
+"__real@4018000000000000" = 0x00857930
+"__real@c018000000000000" = 0x0085C8E0
+"__real@4024000000000000" = 0x00871520
+
+[units.patchouli-control-mode]
+artifact_kind = "coff"
+source = "src/characters/PatchouliControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/PatchouliControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@PatchouliControlModeView@th123@@UAEXXZ"
+target_address = 0x554110
+size = 2598
+compare_size = 2908
+[units.patchouli-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?is_in_hitstun@PatchouliControlModeView@th123@@QAEEXZ" = 0x00469EF0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?face_opponent_and_flip_horizontal_velocity@PatchouliControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@44200000" = 0x008575A4
+"__real@4f800000" = 0x00871554
+"__real@4018000000000000" = 0x00857930
+"__real@c018000000000000" = 0x0085C8E0
+"__real@3fb99999a0000000" = 0x00867840
+"__real@401c000000000000" = 0x00858EC0
+"__real@3e99999a" = 0x0085AAE8
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"__real@4024000000000000" = 0x00871520
+"__real@3fe8000000000000" = 0x00858820
+"__real@40400000" = 0x00871538
+"__real@c3480000" = 0x00867814
+"?spawn_owned_object@PatchouliControlModeView@th123@@QAEHHMMEHPBXH@Z" = 0x0046EB30
+"__real@3fd0000000000000" = 0x00858EA0
+"__real@3fd51eb860000000" = 0x0085BA48
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3fe51eb860000000" = 0x0085CC18
+"__ftol2_sse" = 0x00820230
