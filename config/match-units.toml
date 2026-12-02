@@ -18532,3 +18532,47 @@ compare_size = 188
 "__real@4059000000000000" = 0x00857B20
 "?emit_resource_effect@PhaseFighter@collision_phase@th123@@QAEXHMMHH@Z" = 0x00438CE0
 "?advance_resource_sequence@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468D10
+
+[units.fighter-card-entry-ready]
+artifact_kind = "coff"
+source = "src/battle/FighterCardRuntime.cpp"
+object = "build/battle/FighterCardRuntime.obj"
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/config/ScoreData.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_card_entry_ready@FighterCardRuntimeView@th123@@QAE_NC@Z"
+target_address = 0x00468E80
+size = 141
+compare_size = 141
+[units.fighter-card-entry-ready.symbols]
+"??A?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAEAAUFighterSequenceSlot@th123@@I@Z" = 0x00456C80
+
+[units.fighter-card-select-front]
+artifact_kind = "coff"
+source = "src/battle/FighterCardRuntime.cpp"
+object = "build/battle/FighterCardRuntime.obj"
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/config/ScoreData.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?select_front_card@FighterCardRuntimeView@th123@@QAEXH@Z"
+target_address = 0x00468DE0
+size = 154
+compare_size = 154
+[units.fighter-card-select-front.symbols]
+"??A?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAEAAUFighterSequenceSlot@th123@@I@Z" = 0x00456C80
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?record_sequence_result_42c060@ScoreData@th123@@QAEXHHH@Z" = 0x0042F5E0
+"?reset_and_set_color@FighterSequenceEffectView@th123@@QAEXXZ" = 0x0046EC50
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?invoke_indexed_record@PlayerIndexedCallbackView@th123@@QAEXHH@Z" = 0x004366E0
+
+[units.get-score-data]
+artifact_kind = "coff"
+source = "src/config/ScoreData.cpp"
+object = "build/config/ScoreData.obj"
+inputs = ["src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_score_data@th123@@YAPAUScoreData@1@XZ"
+target_address = 0x0043DF50
+size = 6
+compare_size = 6
+[units.get-score-data.symbols]
+"?g_score_data@th123@@3UScoreData@1@A" = 0x00899F60

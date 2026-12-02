@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting capped resource adjustment, scalar-table
-refresh and guard-crush damage.
+Updated 2026-12-02 after accepting card readiness, current-card selection and
+the ScoreData accessor.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,007 |
-| Exact callable bytes | 993,093 |
-| Exact owned bytes, including switch tables | 1,033,198 |
+| Registered exact functions | 1,010 |
+| Exact callable bytes | 993,394 |
+| Exact owned bytes, including switch tables | 1,033,499 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,39 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 40 functions, 10,198 callable / 10,228 owned bytes.
-Latest: capped resource adjustment, scalar-table refresh and guard-crush damage,
-325 callable/owned bytes.
+Resumed reconstruction adds 43 functions, 10,499 callable / 10,529 owned bytes.
+Latest: card readiness, current-card selection and the ScoreData accessor,
+301 callable/owned bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Card readiness, selection and ScoreData accessor accepted
+
+Three complete owners add 301 bytes: readiness `468E80` (141 B), current-card
+selection `468DE0` (154 B), and static ScoreData access `43DF50` (6 B).
+Only these three new units/two new TUs were cold-replayed. All ten external
+relocations, both defined literals, complete RET boundaries and following CC
+were independently verified. Existing source, shared headers, profile and
+comparator are unchanged. Evidence: `.analysis/card-readiness-next/accepted.json`.
+
+Readiness uses a signed byte index/count and an unsigned WORD cost. Actual
+`__max(1, cost - (weather == 2))` preserves the repeated checked lookup on its
+non-clamped arm. Positive count/weather eleven is the second success case.
+Selection preserves its nonzero-count gate, full DWORD source token, statistic
+capture at `6EC/6F0`, real effect receiver `+3EC`, and the signed player `350`
+index into InfoManager's `1D4` records with stride `154`. The score accessor
+returns the actual object address `899F60`, with its DIR32 verified.
+
+Complete dependent provider reads establish the three-int score method/RET12
+and two-int callback/RET8. They remain imported dependencies. No ScoreData fields
+are accessed by these accepted sources; the accessor does not prove the full
+inherited nominal ScoreData layout. Native statistics bodies use records at
+`1A4`, while that existing header still models `198` for future correction.
+
+The complete 346-byte consumption candidate has 59 actual unequal bytes in
+the latter half. Return-width and record-local controls leave them unchanged.
+It receives zero credit; full relocated diagnostics and source controls are
+in `.analysis/card-readiness-next/CURRENT.md`. Queue advancement, general-hit,
+selector and geometry work remain open.
 
 ## Capped resource, scalar refresh and guard-crush providers accepted
 

@@ -1,9 +1,40 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through capped resource, scalar refresh and guard-crush providers
+These notes describe the accepted work through card readiness, selection and the ScoreData accessor
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Card readiness, selection and ScoreData accessor
+
+Three complete owners add 301 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Card entry readiness | `468E80` | 141 |
+| Current-card selection | `468DE0` | 154 |
+| Static ScoreData accessor | `43DF50` | 6 |
+
+Only these three new units/two new TUs were cold-replayed. Existing source,
+shared headers, compiler profile and comparator were unchanged. All ten
+external relocations, both COFF-defined literals, complete RET boundaries,
+following CC and cold input hashes passed independent audit. No owner contains
+tables or EH payload. Evidence: `.analysis/card-readiness-next/accepted.json`.
+
+Readiness preserves the actual signed-byte count/index, unsigned WORD cost,
+weather-two discount and minimum-one clamp, including the repeated real deque
+lookup on the unclamped arm. Two explicit success returns retain the target's
+AL results and branch order; the OR-expression and negative-guard controls
+remain rejected. Selection keeps the native nonzero-count gate and full DWORD
+source token. It records the two `34C` keys and signed card ID through the real
+three-int score method, resets the effect at receiver `+3EC`, and invokes the
+actual InfoManager indexed callback with two ints and RET8.
+
+The accessor returns the address `899F60` without an indirection or allocation.
+It does not establish the inherited ScoreData layout, which these new sources
+never dereference. Dependent statistics/callback functions were independently
+read in full and remain imported. The 346-byte consumption candidate retains
+59 unequal bytes and receives no new coverage.
 
 ## Capped resource, scalar refresh and guard-crush providers
 
