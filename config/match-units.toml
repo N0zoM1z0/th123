@@ -18061,7 +18061,7 @@ target_address = 0x0047CB70
 size = 686
 compare_size = 686
 [units.collision-family1-dispatch.symbols]
-"?resolve_group_b_object_clash@CollisionPhase@collision_phase@th123@@QAEXPAX0@Z" = 0x0047B750
+"?resolve_group_b_object_clash@CollisionPhase@collision_phase@th123@@QAE_NPAX0@Z" = 0x0047B750
 "__invalid_parameter_noinfo" = 0x0081FF70
 
 [units.collision-family2-dispatch]
@@ -18093,7 +18093,7 @@ compare_size = 302
 "??9?$_Const_iterator@$00@?$list@PAUPhaseObject@collision_phase@th123@@V?$allocator@PAUPhaseObject@collision_phase@th123@@@std@@@std@@QBE_NABV012@@Z" = 0x0044DAE0
 "??D?$_Iterator@$00@?$list@PAUPhaseObject@collision_phase@th123@@V?$allocator@PAUPhaseObject@collision_phase@th123@@@std@@@std@@QBEAAPAUPhaseObject@collision_phase@th123@@XZ" = 0x00464DD0
 "??E?$_Iterator@$00@?$list@PAUPhaseObject@collision_phase@th123@@V?$allocator@PAUPhaseObject@collision_phase@th123@@@std@@@std@@QAE?AV012@H@Z" = 0x00464E00
-"?is_positive_y_and_state_window@PhaseFighter@collision_phase@th123@@QAECXZ" = 0x0046A200
+"?is_positive_y_and_state_window@PhaseFighter@collision_phase@th123@@QAEHXZ" = 0x0046A200
 "?propagate_hit_result@PhaseObject@collision_phase@th123@@QAEXPAU123@@Z" = 0x00465020
 "?try_resolve_attack@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z" = 0x0047C770
 
@@ -18147,4 +18147,91 @@ target_address = 0x00464E00
 size = 57
 compare_size = 57
 [units.collision-child-iterator-postincrement.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.collision-try-resolve-attack]
+artifact_kind = "coff"
+source = "src/battle/CollisionResponses.cpp"
+object = "build/battle/CollisionResponses.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?try_resolve_attack@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z"
+target_address = 0x0047C770
+size = 234
+compare_size = 234
+[units.collision-try-resolve-attack.symbols]
+"?dispatch_outcome_path@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z" = 0x0047C590
+"?resolve_general_attack_hit@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseObject@23@PAUPhaseFighter@23@@Z" = 0x0047AA50
+"?test_group_a_against_group_b@CollisionPhase@collision_phase@th123@@QAEHPAX0@Z" = 0x0047A5B0
+"?test_group_a_against_primary_box@CollisionPhase@collision_phase@th123@@QAEHPAX0@Z" = 0x0047A040
+"?try_candidate_flag_outcome@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z" = 0x0047B490
+"?try_frame_flag_pair_outcome@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z" = 0x0047B5D0
+
+[units.collision-resolve-group-b-clash]
+artifact_kind = "coff"
+source = "src/battle/CollisionResponses.cpp"
+object = "build/battle/CollisionResponses.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?resolve_group_b_object_clash@CollisionPhase@collision_phase@th123@@QAE_NPAX0@Z"
+target_address = 0x0047B750
+size = 237
+compare_size = 237
+[units.collision-resolve-group-b-clash.symbols]
+"?reset_collision_extents@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x00479D20
+"?set_compound_clash_result@PhaseObject@collision_phase@th123@@QAEXH@Z" = 0x00464F70
+"?test_group_b_against_group_b@CollisionPhase@collision_phase@th123@@QAEHPAX0@Z" = 0x0047A740
+
+[units.collision-group-a-vs-b-response]
+artifact_kind = "coff"
+source = "src/battle/CollisionResponses.cpp"
+object = "build/battle/CollisionResponses.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?try_group_a_vs_group_b_interaction@CollisionPhase@collision_phase@th123@@QAE_NPAX0@Z"
+target_address = 0x0047C990
+size = 213
+compare_size = 213
+[units.collision-group-a-vs-b-response.symbols]
+"?propagate_hit_result@PhaseObject@collision_phase@th123@@QAEXPAU123@@Z" = 0x00465020
+"?try_group_a_response@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@0@Z" = 0x0047B660
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.collision-group-b-pair-response]
+artifact_kind = "coff"
+source = "src/battle/CollisionResponses.cpp"
+object = "build/battle/CollisionResponses.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?try_group_b_pair_response@CollisionPhase@collision_phase@th123@@QAE_NPAX0@Z"
+target_address = 0x0047CA70
+size = 247
+compare_size = 247
+[units.collision-group-b-pair-response.symbols]
+"??E?$_Iterator@$00@?$list@PAUPhaseObject@collision_phase@th123@@V?$allocator@PAUPhaseObject@collision_phase@th123@@@std@@@std@@QAE?AV012@H@Z" = 0x00464E00
+"?try_group_b_response@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@0@Z" = 0x0047B6F0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.collision-positive-y-state-window]
+artifact_kind = "coff"
+source = "src/battle/CollisionResponses.cpp"
+object = "build/battle/CollisionResponses.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_positive_y_and_state_window@PhaseFighter@collision_phase@th123@@QAEHXZ"
+target_address = 0x0046A200
+size = 53
+compare_size = 53
+
+[units.collision-set-compound-clash-result]
+artifact_kind = "coff"
+source = "src/battle/CollisionResultPropagation.cpp"
+object = "build/battle/CollisionResultPropagation.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_compound_clash_result@PhaseObject@collision_phase@th123@@QAEXH@Z"
+target_address = 0x00464F70
+size = 166
+compare_size = 166
+[units.collision-set-compound-clash-result.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70

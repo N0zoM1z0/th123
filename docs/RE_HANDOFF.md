@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 982 |
-| Exact callable bytes | 987,278 |
-| Exact owned bytes, including switch tables | 1,027,353 |
+| Registered exact functions | 988 |
+| Exact callable bytes | 988,428 |
+| Exact owned bytes, including switch tables | 1,028,503 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,36 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 15 functions and 4,383 callable/payload bytes.
-Latest: collision family dispatch, compound-hit resolution/propagation and their
-three genuine STL iterator helpers, seven functions and 1,865 bytes.
+Resumed reconstruction adds 21 functions and 5,533 callable/payload bytes.
+Latest: six complete collision response/predicate/root-result functions, 1,150 B.
 All checkpoints passed only selected new/affected cold replay.
+
+## Collision response providers accepted
+
+`CollisionResponses.cpp` supplies the attack gate `47C770` (234 B), group-B clash
+`47B750` (237 B), group-A wrapper `47C990` (213 B), group-B wrapper `47CA70`
+(247 B), and positive-Y predicate `46A200` (53 B). Root result assignment at
+`464F70` (166 B) is added to `CollisionResultPropagation.cpp`. All complete bytes,
+38 new external relocations, following CC gaps and defined literals match.
+
+Cold replay passed these six and eight prior units sharing the expanded runtime
+header: 14 owners, 4,575 bytes, 159 relocations. No unrelated or full replay ran.
+The header now verifies actual current frame `158`, window `4BA`, outcome byte
+`4AC`, word gates `51C/51E/520`, object gates `1A1/1AC`, and sequence `1C4` fields.
+Evidence: `.analysis/collision-response-next/accepted.json`.
+
+Clash outcomes 4/5/8 use the root setter, which walks parents then updates the
+root and immediate child list from each member's own snapshot. Ordinary tail
+recursion generates the original 166-byte walk; the larger while-pointer control
+was rejected. Distinct flag-800/1000 and early guard statements restore native
+control flow without padding or masks. The clash's actual bool return and the
+predicate's full-EAX int return now have coherent declarations; the existing
+resolver explicitly consumes a signed-char cast to retain its native TEST AL.
+
+Remaining bounded-read dependencies are overlap helpers `47A040/47A5B0/47A740`,
+flag outcomes `47B490/47B5D0`, dispatch `47C590`, general hit `47AA50`, and leaf
+responses `47B660/47B6F0`. They receive no extra credit. The separate 2,138-byte
+frame preparation candidate still has 160 unequal bytes.
 
 ## Collision family dispatch and result propagation accepted
 
@@ -62,8 +88,8 @@ or child's live slot from its own snapshot. The rejected no-argument/child-recei
 hypothesis was corrected before acceptance; genuine C++ now emits the full native
 RET4 provider and caller stack/receiver sequence.
 
-Direct providers `47B750`, `47CA70`, `47C990`, `47C770` and `46A200` were decoded
-as dependencies but remain uncredited reconstruction leads. The 2,138-byte frame
+Direct providers `47B750`, `47CA70`, `47C990`, `47C770` and `46A200` are now
+accepted above, with the actual root setter `464F70`. The 2,138-byte frame
 preparation candidate still has its original 160 unequal bytes.
 
 ## Attack/projectile collision phase accepted

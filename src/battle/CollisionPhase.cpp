@@ -155,7 +155,7 @@ void CollisionPhase::resolve_attack_candidate_against_fighter(void *raw_candidat
 {
     PhaseObject *candidate = static_cast<PhaseObject *>(raw_candidate);
     if (candidate->source_168->state_575 != 0 || fighter->state_575 == 2 ||
-        fighter->is_positive_y_and_state_window() != 0 || fighter->limit_4be >= 100)
+        static_cast<signed char>(fighter->is_positive_y_and_state_window()) != 0 || fighter->limit_4be >= 100)
         return;
     if (candidate->source_168 == fighter &&
         (candidate->prepared_frame_1c0->flags_50 & 0x100000) != 0 &&

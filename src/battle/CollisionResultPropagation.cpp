@@ -19,5 +19,20 @@ void PhaseObject::propagate_hit_result(PhaseObject *source)
     }
 }
 
+void PhaseObject::set_compound_clash_result(int result)
+{
+    if (parent_174) {
+        parent_174->set_compound_clash_result(result);
+        return;
+    }
+    result_190 = result;
+    result_194 = static_cast<signed char>(snapshot_result_slot_1bc - 1);
+    for (std::list<PhaseObject *>::iterator child = children_178.begin();
+         child != children_178.end(); ++child) {
+        (*child)->result_190 = result;
+        (*child)->result_194 = static_cast<signed char>((*child)->snapshot_result_slot_1bc - 1);
+    }
+}
+
 } // namespace collision_phase
 } // namespace th123

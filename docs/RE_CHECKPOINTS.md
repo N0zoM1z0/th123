@@ -1,9 +1,39 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the collision families and result propagation
+These notes describe the accepted work through the collision response providers
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Collision response providers and root assignment
+
+Six additional complete owners, 1,150 callable/payload bytes, are accepted:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Fighter attack gate and outcome dispatch | `47C770` | 234 |
+| Group-B clash selection | `47B750` | 237 |
+| Group-A compound wrapper | `47C990` | 213 |
+| Group-B compound wrapper | `47CA70` | 247 |
+| Positive-Y/state-window predicate | `46A200` | 53 |
+| Root clash-result assignment | `464F70` | 166 |
+
+Natural C++ in `CollisionResponses.cpp` and `CollisionResultPropagation.cpp`
+passes all new 38 relocation sites. Selected cold replay also covers the eight
+prior shared-header units: 14 complete owners, 4,575 bytes, 159 relocations. All
+following CC intervals and every defined literal in the three COFF objects were
+verified through the unchanged oracle. No switch or associated EH is hidden.
+
+The predicates use independently verified TH123 fields, including actual window
+`4BA` rather than the old legacy `49E` view. Compound clash codes reach the root
+and update its immediate child list. A tail-recursive source emits the exact
+parent walk. Explicit distinct 800/1000 checks and early guard returns preserve
+original scheduling; the 226/220/168-byte controls remain rejected private inputs.
+The real bool clash return and full-EAX predicate return are reflected in both
+provider declarations and existing caller bindings; the latter caller keeps its
+observed low-byte test with an explicit cast. No adjusted receiver or synthetic
+stack parameter was introduced. Private native/cold proof is retained in
+`.analysis/collision-response-next/accepted.json`.
 
 ## Collision families and compound-hit result propagation
 

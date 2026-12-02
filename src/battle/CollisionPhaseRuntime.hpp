@@ -20,6 +20,13 @@ struct PhaseFrame {
     unsigned char unknown_88[0x20];
 };
 
+struct PhaseSequence {
+    std::vector<PhaseFrame> frames_00;
+    short value_10;
+    short value_12;
+    unsigned char unknown_14[0x0c];
+};
+
 struct PhaseFighter;
 struct PhaseObject {
     unsigned char unknown_000[0x158];
@@ -35,12 +42,18 @@ struct PhaseObject {
     signed char result_194;
     unsigned char unknown_195;
     short counter_196;
-    unsigned char unknown_198[0x18];
+    unsigned char unknown_198[9];
+    unsigned char gate_1a1;
+    unsigned char unknown_1a2[0x0a];
+    unsigned char gate_1ac;
+    unsigned char unknown_1ad[3];
     void *extension_1b0;
     unsigned char unknown_1b4[8];
     signed char snapshot_result_slot_1bc;
     unsigned char unknown_1bd[3];
     PhaseFrame *prepared_frame_1c0;
+    PhaseSequence *sequence_1c4;
+    void set_compound_clash_result(int result);
     void propagate_hit_result(PhaseObject *source);
 };
 struct PhaseManager {
@@ -52,7 +65,13 @@ struct PhaseManager {
     virtual std::list<PhaseObject *> *collision_objects_24();
 };
 struct PhaseFighter {
-    unsigned char unknown_000[0x170];
+    unsigned char unknown_000[0xf0];
+    float y_f0;
+    unsigned char unknown_0f4[0x48];
+    short action_13c;
+    unsigned char unknown_13e[0x1a];
+    PhaseFrame *frame_158;
+    unsigned char unknown_15c[0x14];
     PhaseFighter *other_170;
     unsigned char unknown_174[0x10];
     short health_184, max_health_186;
@@ -63,9 +82,17 @@ struct PhaseFighter {
     unsigned char active_1cb;
     unsigned char unknown_1cc[0x184];
     signed char player_350;
-    unsigned char unknown_351[0x16d];
+    unsigned char unknown_351[0x15b];
+    unsigned char outcome_4ac;
+    unsigned char unknown_4ad[0x0d];
+    short window_4ba;
+    unsigned char unknown_4bc[2];
     short limit_4be;
-    unsigned char unknown_4c0[0xb4];
+    unsigned char unknown_4c0[0x5c];
+    short gate_51c;
+    short gate_51e;
+    short gate_520;
+    unsigned char unknown_522[0x52];
     unsigned char state_574, state_575;
     unsigned char unknown_576[0x182];
     PhaseManager *manager_6f8;
@@ -73,7 +100,7 @@ struct PhaseFighter {
     // This view preserves the caller's word negation and four-byte stack slot.
     void apply_guard_crush_damage(short amount);
     void add_health(short amount);
-    signed char is_positive_y_and_state_window();
+    int is_positive_y_and_state_window();
 };
 struct CollisionPhase {
     unsigned char unknown_00[0x0c];
@@ -83,13 +110,36 @@ struct CollisionPhase {
     int deferred_74[2], deferred_7c[2];
     void run_attack_projectile_collision_phase();
     void dispatch_family1_object_clashes();
-    void resolve_group_b_object_clash(void *first, void *second);
+    bool resolve_group_b_object_clash(void *first, void *second);
     bool try_group_b_pair_response(void *first, void *second);
     bool try_resolve_attack(PhaseObject *candidate, PhaseFighter *fighter);
     bool try_group_a_vs_group_b_interaction(void *first, void *second);
+    int test_group_a_against_primary_box(void *first, void *second);
+    int test_group_a_against_group_b(void *first, void *second);
+    int test_group_b_against_group_b(void *first, void *second);
+    bool try_frame_flag_pair_outcome(PhaseObject *candidate, PhaseFighter *fighter);
+    bool try_candidate_flag_outcome(PhaseObject *candidate, PhaseFighter *fighter);
+    bool dispatch_outcome_path(PhaseObject *candidate, PhaseFighter *fighter);
+    void resolve_general_attack_hit(PhaseObject *candidate, PhaseFighter *fighter);
+    bool try_group_b_response(PhaseObject *source, PhaseObject *other);
+    bool try_group_a_response(PhaseObject *source, PhaseObject *other);
+    void reset_collision_extents();
     void dispatch_family2_against_family1();
     void resolve_attack_candidate_against_fighter(void *candidate, PhaseFighter *fighter);
 };
+typedef char CheckSequenceSize[sizeof(PhaseSequence) == 0x20 ? 1 : -1];
+typedef char CheckSequenceValue[offsetof(PhaseSequence, value_12) == 0x12 ? 1 : -1];
+typedef char CheckSequenceSnapshot[offsetof(PhaseObject, sequence_1c4) == 0x1c4 ? 1 : -1];
+typedef char CheckObjectGateA[offsetof(PhaseObject, gate_1a1) == 0x1a1 ? 1 : -1];
+typedef char CheckObjectGateB[offsetof(PhaseObject, gate_1ac) == 0x1ac ? 1 : -1];
+typedef char CheckFighterY[offsetof(PhaseFighter, y_f0) == 0xf0 ? 1 : -1];
+typedef char CheckFighterAction[offsetof(PhaseFighter, action_13c) == 0x13c ? 1 : -1];
+typedef char CheckFighterFrame[offsetof(PhaseFighter, frame_158) == 0x158 ? 1 : -1];
+typedef char CheckFighterOutcome[offsetof(PhaseFighter, outcome_4ac) == 0x4ac ? 1 : -1];
+typedef char CheckFighterWindow[offsetof(PhaseFighter, window_4ba) == 0x4ba ? 1 : -1];
+typedef char CheckFighterPrimaryGate[offsetof(PhaseFighter, gate_51c) == 0x51c ? 1 : -1];
+typedef char CheckFighterSecondaryGate[offsetof(PhaseFighter, gate_520) == 0x520 ? 1 : -1];
+
 typedef char CheckSourceFighter[offsetof(PhaseObject, source_168) == 0x168 ? 1 : -1];
 typedef char CheckChildList[offsetof(PhaseObject, children_178) == 0x178 ? 1 : -1];
 typedef char CheckLiveCounter[offsetof(PhaseObject, counter_196) == 0x196 ? 1 : -1];
