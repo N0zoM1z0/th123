@@ -18647,3 +18647,50 @@ compare_size = 446
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ" = 0x0041F210
 "?erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0043A180
+
+[units.spell-display-indexed-callback]
+artifact_kind = "coff"
+source = "src/battle/SpellDisplayCallback.cpp"
+object = "build/battle/SpellDisplayCallback.obj"
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?invoke_indexed_record@PlayerIndexedCallbackView@th123@@QAEXHH@Z"
+target_address = 0x004366E0
+size = 234
+compare_size = 234
+[units.spell-display-indexed-callback.symbols]
+"__real@43b40000" = 0x00857D98
+"__real@41400000" = 0x00858830
+"__real@40e00000" = 0x0085882C
+"__real@41a80000" = 0x00858828
+"?find_local_then_common_spell_record@SpellDataOwner@th123@@QAEPAUSpellRecordView@2@H@Z" = 0x00436620
+
+[units.score-data-global-initialize]
+artifact_kind = "coff"
+source = "src/config/ScoreData.cpp"
+object = "build/config/ScoreData.obj"
+inputs = ["src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??__Eg_score_data@th123@@YAXXZ"
+target_address = 0x008556C0
+size = 22
+compare_size = 22
+[units.score-data-global-initialize.symbols]
+"?g_score_data@th123@@3UScoreData@1@A" = 0x00899F60
+"??0ScoreData@th123@@QAE@XZ" = 0x00441070
+"??__Fg_score_data@th123@@YAXXZ" = 0x00855DA0
+"_atexit" = 0x00820DAF
+
+[units.score-data-global-terminate]
+artifact_kind = "coff"
+source = "src/config/ScoreData.cpp"
+object = "build/config/ScoreData.obj"
+inputs = ["src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??__Fg_score_data@th123@@YAXXZ"
+target_address = 0x00855DA0
+size = 10
+compare_size = 10
+[units.score-data-global-terminate.symbols]
+"?g_score_data@th123@@3UScoreData@1@A" = 0x00899F60
+"??1ScoreData@th123@@QAE@XZ" = 0x00440DB0

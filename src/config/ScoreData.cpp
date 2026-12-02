@@ -2,7 +2,7 @@
 
 namespace th123 {
 
-extern ScoreData g_score_data;
+ScoreData g_score_data;
 
 ScoreData *get_score_data()
 {

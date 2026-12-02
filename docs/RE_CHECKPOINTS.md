@@ -1,9 +1,34 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through complete ScoreData construction and destruction
+These notes describe the accepted work through spell display and ScoreData global startup/exit
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Spell display callback and ScoreData global startup/exit
+
+Three complete owners add 266 callable/owned bytes: indexed callback `4366E0`
+(234 B), global initialization `8556C0` (22 B), and global destruction `855DA0`
+(10 B). Only these three and the same-TU six-byte getter were cold-replayed:
+four owners, 272 bytes, 12 relocations and seven defined literals in two objects.
+All complete boundaries/following CC and cold hashes passed the unchanged oracle.
+Evidence: `.analysis/spell-display-next/accepted.json`.
+
+Display uses actual TH123 record resources `54/5C`, the original four float
+cells, name-based width capped at 272, and both real CSprite virtual slot `10`
+calls with seven DWORD arguments/RET28. The pointer-only display view allocates
+no record and preserves the callback's full two-int/RET8 interface.
+
+The actual global ScoreData definition also reproduces 740 zero-initialized
+bytes and the natural eight-byte BSS alignment before native object `89A248`.
+The source CRT relocation resolves exactly to the original initializer pointer
+at `85732C`. Its constructor call, `atexit` registration and destructor tail
+jump are all exact. This separately verified data adds no function coverage.
+
+The complete 1,672-byte loader candidate retains six actual unequal SIB bytes
+and receives zero credit. Its full ordinary-delete cleanup is retained beyond
+the automatic inventory boundary. Rejected controls and complete relocated
+comparisons are preserved in `.analysis/score-load-next/CURRENT.md`.
 
 ## Complete ScoreData construction and destruction
 

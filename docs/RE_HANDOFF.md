@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting complete ScoreData construction/destruction,
-including independent verification of their associated exception code/data.
+Updated 2026-12-02 after accepting the spell display callback and actual
+ScoreData global storage/startup/exit registration.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,014 |
-| Exact callable bytes | 994,541 |
-| Exact owned bytes, including switch tables | 1,034,646 |
+| Registered exact functions | 1,017 |
+| Exact callable bytes | 994,807 |
+| Exact owned bytes, including switch tables | 1,034,912 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,9 +32,41 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 47 functions, 11,646 callable / 11,676 owned bytes.
-Latest: complete ScoreData constructor/destructor, 797 callable/owned bytes.
+Resumed reconstruction adds 50 functions, 11,912 callable / 11,942 owned bytes.
+Latest: spell display callback and ScoreData startup/exit, 266 callable/owned
+bytes; native static storage/CRT data verified separately.
 All checkpoints passed only selected new/affected cold replay.
+
+## Spell display callback and ScoreData global lifetime accepted
+
+Three complete owners add 266 bytes: indexed spell display `4366E0` (234 B),
+global ScoreData initialization `8556C0` (22 B), and exit destruction `855DA0`
+(10 B). Only these three and the existing six-byte getter sharing the changed
+global TU were cold-replayed: four owners, 272 bytes, 12 relocations and seven
+defined literals across two objects. Boundaries, following CC, the real sprite
+virtual slot/provider ABI, and every cold input hash pass independent audit.
+Evidence: `.analysis/spell-display-next/accepted.json`; no all-unit replay ran.
+
+The callback keeps its two-int/RET8 contract, token-zero bypass, exact float
+cells 360/12/7/21, width clamp at 272 and both real sprite slot `10` calls.
+TH123 display resources are at record `54/5C`; a pointer-only view consumes
+those actual fields. Alternate pivot uses name length times seven minus ten.
+The active flag and full DWORD source token are published in native order.
+
+`ScoreData.cpp` now defines the real global object. All 740 bytes of source BSS
+match native zero initialization at `899F60`. Its natural eight-byte alignment
+fits the independently constructed next object at `89A248`. The original CRT
+cell at `85732C` matches the source `.CRT$XCU` relocation to initializer
+`8556C0`; that initializer calls the accepted constructor and registers the
+accepted destructor through the real `atexit` path. Storage/CRT evidence is
+in `.analysis/score-global-next/data-exact.json`, with no extra function credit.
+
+The whole score loader is now retained at `.analysis/score-load-next/`: actual
+`433330` ends at `4339B7`, 1,672 B, beyond the inventory's ordinary-delete
+non-return error. Its complete candidate matches 1,666 bytes; six SIB bytes
+in the record-copy loop remain unequal. A genuine shared buffer-read helper
+fixed the seventh comparison SIB. No loader coverage is credited; all source
+controls, bindings and complete relocated diagnostics remain private.
 
 ## Complete ScoreData lifecycle accepted
 
@@ -106,8 +138,8 @@ index into InfoManager's `1D4` records with stride `154`. The score accessor
 returns the actual object address `899F60`, with its DIR32 verified.
 
 Complete dependent provider reads establish the three-int score method/RET12
-and two-int callback/RET8. The score method is now accepted above; the callback
-remains imported. No ScoreData fields are accessed by these three sources;
+and two-int callback/RET8. Both providers are now accepted above.
+No ScoreData fields are accessed by these three sources;
 the accessor does not prove the full nominal layout. The record-array offset
 has since been corrected to `1A4` using its real providers and constructor.
 
