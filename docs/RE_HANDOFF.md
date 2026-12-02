@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `916` |
-| Verified exact callable bytes | `942,573` |
-| Verified exact payload bytes (including switch tables) | `978,717` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `920` |
+| Verified exact callable bytes | `944,762` |
+| Verified exact payload bytes (including switch tables) | `981,454` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 359 | 769,244 | 800,671 |
+| `characters` | 363 | 771,433 | 803,408 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -139,6 +139,11 @@ Additional notes:
   Its four directional arms independently calculate both horizontal and vertical
   policy values before the shared scale/state/action footer. Moving the vertical
   calculation to a common footer changes both call placement and tail merging.
+- **Remilia and Youmu control modes (`+0x5C`) are exact** at `0x0059A520`
+  (1,368 B) and `0x00579650` (1,300 B), each including both switch jump/index
+  table pairs. Every callee, literal and field was verified against TH123.
+  Remilia and Namazu character resets (`+0x44`, 26 B and 43 B) are also exact,
+  including the shared `0x0048B000` thiscall tail and the `-6.0f` literal.
 
 ---
 

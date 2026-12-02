@@ -16936,3 +16936,65 @@ compare_size = 1728
 "__real@4010000000000000" = 0x00857F50
 "__real@3e4ccccd" = 0x0085BAE8
 "__real@4f800000" = 0x00871554
+
+[units.remilia-control-mode]
+artifact_kind = "coff"
+source = "src/characters/RemiliaControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/RemiliaControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@RemiliaControlModeView@th123@@UAEXXZ"
+target_address = 0x0059A520
+size = 1093
+compare_size = 1368
+[units.remilia-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@RemiliaControlModeView@th123@@QAEXXZ" = 0x00487C20
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@402e000000000000" = 0x008579B0
+"__real@3f400000" = 0x0085B9C0
+"__real@4f800000" = 0x00871554
+
+[units.youmu-control-mode]
+artifact_kind = "coff"
+source = "src/characters/YoumuControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/YoumuControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@YoumuControlModeView@th123@@UAEXXZ"
+target_address = 0x00579650
+size = 1027
+compare_size = 1300
+[units.youmu-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@YoumuControlModeView@th123@@QAEXXZ" = 0x00487C20
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4024000000000000" = 0x00871520
+"__real@3f000000" = 0x008677A8
+"__real@4f800000" = 0x00871554
+
+[units.remilia-character-reset]
+artifact_kind = "coff"
+source = "src/characters/RosterRoundReset.cpp"
+object = "build/characters/RosterRoundReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_character_state@RemiliaRoundResetView@th123@@QAEXXZ"
+target_address = 0x0059AA80
+size = 26
+compare_size = 26
+[units.remilia-character-reset.symbols]
+"?reset_common_character_state@RemiliaRoundResetView@th123@@QAEXXZ" = 0x0048B000
+"__real@c0c00000" = 0x0085B9CC
+
+[units.namazu-character-reset]
+artifact_kind = "coff"
+source = "src/characters/RosterRoundReset.cpp"
+object = "build/characters/RosterRoundReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_character_state@NamazuRoundResetView@th123@@QAEXXZ"
+target_address = 0x007EAE90
+size = 43
+compare_size = 43
+[units.namazu-character-reset.symbols]
+"?reset_common_character_state@NamazuRoundResetView@th123@@QAEXXZ" = 0x0048B000
+"__real@c0c00000" = 0x0085B9CC
