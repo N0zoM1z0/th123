@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-// Current 1.06a RTTI for CSelectObject and InfoEffectObject proves a shared
+// TH123 JP1.10a RTTI for CSelectObject and InfoEffectObject proves a shared
 // completed-object hierarchy: polymorphic AnimationObject is the primary base
 // at +0, while the non-polymorphic CObjectBase handle state is laid out at
 // +0x158.  Keeping the source declaration order CObjectBase, AnimationObject

@@ -2,7 +2,7 @@
 
 namespace th123 {
 
-// Current 1.06a package lookup @41BFA0 fixes the three scalar roles.
+// TH123 JP1.10a package file index node; lookup fixes the three scalar roles.
 struct PackageFileIndexNode {
     char *path_00;
     unsigned int archive_index_04;

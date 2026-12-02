@@ -49,7 +49,7 @@ typedef char UiDesignTree_size_must_be_0x14[
 // Texture loaders return the same four-byte handle class the binder takes.
 typedef DesignTextureHandle TextureHandleResult;
 
-// In the pinned 1.06a target, 0x00702798 is the concrete
+// In the pinned TH123 JP1.10a target, 0x0089FF08 is the concrete
 // CHandleManager<IDirect3DTexture9 *> instance.
 // In particular, its eight cache cells begin at +0x64.
 struct TitleResourceManager : CHandleManager4 {

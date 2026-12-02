@@ -2,7 +2,7 @@
 
 #include <string>
 
-// Current 1.06a RTTI exposes one shared polymorphic command base followed by
+// TH123 JP1.10a RTTI exposes one shared polymorphic command base followed by
 // concrete TCommandN specializations.  The base contributes only the vptr;
 // every concrete command stores the numeric registry id at +0x04 and parsed
 // payload beginning at +0x08.

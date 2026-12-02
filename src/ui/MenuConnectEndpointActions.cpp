@@ -1,4 +1,4 @@
-// JP1.06a endpoint action wrappers. The genuine VC8 swprintf header supplies its private count argument.
+// TH123 JP1.10a endpoint action wrappers. The genuine VC8 swprintf header supplies its private count argument.
 #include "ui/MenuConnectStateRuntime.hpp"
 #include <wchar.h>
 #include <string.h>

@@ -1,4 +1,4 @@
-// Complete JP1.06a SuikaObject update candidate, 005b0460.
+// Complete TH123 JP1.10a SuikaObject update (0x0060C200, 57980 payload bytes).
 #include "characters/SuikaObjectUpdate.hpp"
 
 namespace th123 {

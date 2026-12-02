@@ -4,8 +4,8 @@ class CSpriteEx;
 
 namespace th123 {
 
-// Current 1.06a global battle-setup/background layout object at 0x006FBCC0.
-// The sprite-placement helper at 0x00427200 directly exercises these fields.
+// TH123 JP1.10a global battle-setup/background layout object at 0x00898600.
+// The sprite-placement helper at 0x00429440 directly exercises these fields.
 struct BattleBackgroundLayoutView {
     unsigned char reserved_00[0x14];
     float scale_14;

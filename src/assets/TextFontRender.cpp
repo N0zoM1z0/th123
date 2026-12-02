@@ -1,4 +1,4 @@
-// JP1.06a native font rendering and actual file-local providers.
+// TH123 JP1.10a native font rendering and actual file-local providers.
 // Hex, blend and surface helpers are exact; other complete comparisons remain open.
 #include "TextFontRuntime.hpp"
 
@@ -368,7 +368,7 @@ void TextTextureFontView::render_text(const char *text, unsigned *width_out, uns
         unsigned character;
         unsigned char consumed;
         if ((lead >= 0x81 && lead < 0xa0) || (lead >= 0xe0 && lead < 0xff)) {
-            // JP1.06a reads a DWORD before exchanging its low two bytes.
+            // TH123 JP1.10a reads a DWORD before exchanging its low two bytes.
             unsigned packed;
             memcpy(&packed, text + offset, sizeof(packed));
             character = static_cast<unsigned char>(packed >> 8)

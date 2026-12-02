@@ -7,7 +7,7 @@ namespace th123 {
 
 struct FighterPhaseObjectView;
 
-// Current 1.06a checked-vector owner.  VC8's debug/checked std::vector object
+// TH123 JP1.10a checked-vector owner.  VC8's debug/checked std::vector object
 // begins at +0x38; its begin/end pointers therefore appear at +0x3c/+0x40 in
 // target code.  Keep this layout shared by the phase caller and phase methods.
 struct FighterPhaseContext {

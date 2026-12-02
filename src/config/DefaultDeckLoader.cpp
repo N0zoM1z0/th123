@@ -1,4 +1,4 @@
-// JP1.06a default character deck CSV loader; complete target463-byte body.
+// TH123 JP1.10a 0x004356F0 default character deck CSV loader; complete 463-byte body.
 #include "assets/CsvReader.hpp"
 #include <deque>
 #include <string>

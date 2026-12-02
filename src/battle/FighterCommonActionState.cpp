@@ -16,7 +16,7 @@ struct FighterActionScratchView { void reset(); };
 typedef std::deque<FighterSequenceSlot> CommonNativeSequenceDeque;
 typedef char CommonNativeSequenceDeque_size[(sizeof(CommonNativeSequenceDeque)==0x14)?1:-1];
 
-// Canonical 1.06a RTTI names this shared Fighter layer CharacterEx.
+// Canonical TH123 JP1.10a RTTI names this shared Fighter layer CharacterEx.
 struct PairEmbeddedModeView {
     void select_pair_mode(int mode, int flag);
 };

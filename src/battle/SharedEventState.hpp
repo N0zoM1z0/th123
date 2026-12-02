@@ -3,7 +3,7 @@
 namespace th123 {
 
 // Narrow current-target contract shared by the roster event bridges.  The
-// represented fields are only those independently established by 1.06a code.
+// represented fields are only those independently established by TH123 JP1.10a code.
 struct SharedEventState {
     float source_00;
     float source_04;

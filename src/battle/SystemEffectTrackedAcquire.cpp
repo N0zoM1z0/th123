@@ -1,4 +1,4 @@
-// JP1.06a 0x00457110. Typed handle publication and checked-list ownership.
+// TH123 JP1.10a 0x0045F290. Typed handle publication and checked-list ownership.
 #include "battle/SystemEffectManager.hpp"
 #include "EffectManagerTrackedState.hpp"
 #include <list>

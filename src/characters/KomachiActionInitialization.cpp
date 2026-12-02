@@ -1,4 +1,4 @@
-// JP1.06a5F6700: complete action initializer, independently reviewed.
+// TH123 JP1.10a 0x00656D20: complete action initializer, independently reviewed.
 #include "battle/CommonFighterActionInitialization.hpp"
 namespace th123 { struct KomachiActionEntryView : CommonActionEntryView { void initialize_action_entry(); }; }
 

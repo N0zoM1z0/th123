@@ -1,4 +1,4 @@
-// JP1.06a 0x00454C70. Constructor-facing owned result resource.
+// TH123 JP1.10a 0x0045C2C0. Constructor-facing owned result resource.
 #include "ui/DesignBaseLifetime.hpp"
 #include "ui/Title.hpp"
 #include "ui/UiPrimitives.hpp"

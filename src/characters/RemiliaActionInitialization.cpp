@@ -1,4 +1,4 @@
-// JP1.06a554D50: complete action initializer, independently reviewed.
+// TH123 JP1.10a 0x0059AAA0: complete action initializer, independently reviewed.
 #include "battle/CommonFighterActionInitialization.hpp"
 namespace th123 { struct RemiliaActionEntryView : CommonActionEntryView { void initialize_action_entry(); }; }
 

@@ -1,4 +1,4 @@
-// JP1.06a scene interpolation. Easing is a real member call preserving ECX.
+// TH123 JP1.10a 0x00456260 scene interpolation. Easing is a real member call preserving ECX.
 // Float root is exact; byte root retains a pointer-register scheduling residual.
 #include "SceneInterpolationRuntime.hpp"
 namespace th123 {

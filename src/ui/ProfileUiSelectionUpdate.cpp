@@ -1,4 +1,4 @@
-// JP1.06a 0x4400D0: per-frame profile UI selection fade and menu-stack update.
+// TH123 JP1.10a 0x004446E5: per-frame profile UI selection fade and menu-stack update.
 #include "input/InputCluster.hpp"
 #include <list>
 

@@ -1,4 +1,4 @@
-// JP1.06a 0x0041EC10. Release owned texture handles before deque cleanup.
+// TH123 JP1.10a 0x0041ED60. Release owned texture handles before deque cleanup.
 #include "RenderTimeline.hpp"
 #include "ui/Title.hpp"
 namespace th123 {

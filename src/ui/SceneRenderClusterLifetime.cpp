@@ -1,4 +1,4 @@
-// JP1.06a 0x0041F1F0. Implicit destruction of the observed owned members.
+// TH123 JP1.10a 0x0041F340. Implicit destruction of the observed owned members.
 // Trailing-byte ownership in containing scenes is not inferred by this view.
 #include "battle/ScriptCommandRegistry.hpp"
 #include "ui/RenderTimeline.hpp"

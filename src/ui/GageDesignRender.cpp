@@ -1,4 +1,4 @@
-// JP1.06a CDesignGage rendering and CDesignSprite scale entry40AEE0.
+// TH123 JP1.10a CDesignGage rendering and CDesignSprite scale entries (0x0040B1B0..0x0040B230).
 // Complete canonical matches.
 #include <stddef.h>
 #include "DesignObjects.hpp"

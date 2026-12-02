@@ -1,6 +1,6 @@
 #include "battle/CharacterWaveHandle.hpp"
 #include "characters/CharacterSpellResource.hpp"
-// Complete JP1.06a Character destruction, including both cold range-error tails.
+// Complete TH123 JP1.10a Character destruction, including both cold range-error tails.
 #include "battle/AttackObjectLifetime.cpp"
 #include "battle/PatResourceContracts.hpp"
 #include "ui/Title.hpp"

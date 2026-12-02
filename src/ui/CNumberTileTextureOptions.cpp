@@ -1,4 +1,4 @@
-// JP1.06a CTile texture options4098E0; complete canonical266-byte match.
+// TH123 JP1.10a CTile texture options helper included by CNumberRuntime.cpp.
 #include "CNumberRuntime.hpp"
 #include "Title.hpp"
 using namespace th123;
