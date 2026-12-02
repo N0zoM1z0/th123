@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
 Updated 2026-12-02 after resuming reconstruction and accepting the normal
-CharacterObject destructor. Public repository: https://github.com/N0zoM1z0/th123.
+CharacterObject destructor and AttackObject construction. Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
 
@@ -21,9 +21,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 968 |
-| Exact callable bytes | 983,040 |
-| Exact owned bytes, including switch tables | 1,023,115 |
+| Registered exact functions | 971 |
+| Exact callable bytes | 983,383 |
+| Exact owned bytes, including switch tables | 1,023,458 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -31,10 +31,32 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-The latest checkpoint adds the complete normal CharacterObject destructor at
-`0x004ADAA0`: 145 callable/payload bytes and seven external relocations. Selected
-cold replay passed this new unit plus all four construction/deletion units
-sharing the revised header (300 bytes and 16 relocations in total).
+Two resumed checkpoints add four functions and 488 callable/payload bytes:
+normal CharacterObject destruction (145 B), AttackObject construction (287 B),
+its generated scalar deleting destructor (30 B), and its list sentinel allocator
+(26 B). Both checkpoints passed only the selected new/affected cold replays.
+
+## AttackObject construction accepted
+
+`src/characters/AttackObjectConstruction.cpp` models the real base/member
+construction order, direct `std::list<AttackObject *>` at `178`, parent link at
+`174`, a 40-byte zero-fill at `320`, and the independent scalar at `348`. Compiler
+offset assertions cover every written field. The earlier scalar-store spelling
+lost the original XOR-EAX zero-fill sequence; natural `memset` restores all
+287 bytes without padding. The source also emits the real scalar deleting
+destructor and standard list sentinel allocator, adding 30 and 26 bytes.
+
+Selected cold replay passed all three new units and all five units affected by
+the shared construction header: 643 bytes and 24 external relocations. The new
+constructor's independent EH code (35 B), metadata (44 B), six associated
+relocations and sole 15-byte `bad allocation` literal also compare exactly.
+Associated sections add no extra exact-function credit; comparator unchanged.
+Native boundaries and all following CC intervals were independently read.
+
+Evidence: `.analysis/attackobject-destructor-next/accepted-construction.json`,
+`promoted-associated-audit.json`, and `native-lifetime-audit.json`.
+The separate legacy `src/battle/AttackObject.hpp` still has its earlier short
+tail model; it was not merged into this independently checked hierarchy.
 
 ## CharacterObject destructor accepted
 
@@ -62,8 +84,22 @@ is verified by the existing comparator against `870F7C`, including its NUL.
 Local provenance is in `.analysis/characterobject-destructor-next/accepted.json`,
 `promoted-associated-audit.json`, and `.analysis/exact/characterobject-dtor.json`.
 The earlier rejected 84/153/141-byte hypotheses remain private. AttackObject's
-296-byte normal destructor and its constructor remain external dependencies and
-are available as a subsequent reconstruction lead.
+296-byte normal destructor remains an external dependency. Its new private
+candidate is documented below; its constructor is now accepted above.
+
+## Pending AttackObject normal destructor
+
+`.analysis/attackobject-destructor-next/CURRENT.md` retains a natural complete
+296-byte target hypothesis. The current candidate is 358 bytes because STL
+`_Tidy` inlines instead of calling the native 72-byte provider at `72DB10`.
+The parent-removal and child-unlink body follows the actual native iterator
+checks; cleanup expansion also changes save/restore placement. The strict
+comparator rejects the full COFF extent. No normal-dtor body or count is added.
+
+Completed `/Ob1`, `/GS`, exception-specification, companion-ctor and state-group
+controls do not close this difference; do not repeat that grid. The genuine
+constructor's `memset` correction does not fix destruction. Source/object hashes,
+rejections and native/Ghidra evidence are retained in the private directory.
 
 ## Active large private candidates
 

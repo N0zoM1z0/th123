@@ -1,9 +1,40 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the CharacterObject normal
-destructor checkpoint (2026-12-02).
+These notes describe the accepted work through the AttackObject construction
+checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Attack object construction and list sentinel
+
+Three complete functions are accepted, totaling 343 callable/payload bytes and
+eight external relocations:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| AttackObject constructor | `46B7F0` | 287 |
+| Compiler-generated scalar deleting destructor | `46B730` | 30 |
+| Standard pointer-list sentinel allocator | `609410` | 26 |
+
+The new TU is `src/characters/AttackObjectConstruction.cpp`, using `/O2 /GS /GR
+/EHsc /MT`. The real list at `178` constructs after the animation base and before
+the constructor body. A genuine 40-byte `memset` initializes the ten DWORD words
+at `320`; field `348` follows the two flag stores independently. Direct repeated
+scalar assignments were two bytes short and are retained only as a rejected
+private control. All recovered fields have physical offset assertions.
+
+Cold replay passed all three new units and the five prior units sharing the
+construction header: all 643 bytes and 24 external relocations. The independent
+constructor EH code (35 bytes) and metadata (44 bytes) also match with all six
+relocations; no associated-unit credit is added. The unchanged comparator
+verified the sole 15-byte COFF string literal against the target, including NUL.
+Complete native owners and following CC intervals were independently checked.
+
+The normal AttackObject destructor remains external: its private natural model
+is 358 versus 296 bytes because list cleanup over-inlines. No extent was trimmed
+and no padding, assembly or replacement ABI was added. Its rejection and the
+accepted constructor provenance are in `.analysis/attackobject-destructor-next/`.
+This checkpoint leaves the older separate battle/AttackObject.hpp model intact.
 
 ## Character object normal destruction
 

@@ -17933,3 +17933,47 @@ compare_size = 145
 "??1SecondaryAnimationRenderRuntimeView@th123@@QAE@XZ" = 0x00433C60
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??1AttackObject@construction@th123@@UAE@XZ" = 0x0046B600
+
+[units.attackobject-ctor]
+artifact_kind = "coff"
+source = "src/characters/AttackObjectConstruction.cpp"
+object = "build/characters/AttackObjectConstruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0AttackObject@construction@th123@@QAE@XZ"
+target_address = 0x0046B7F0
+size = 287
+compare_size = 287
+[units.attackobject-ctor.symbols]
+"??0AnimationSpriteState@@QAE@XZ" = 0x004232F0
+"??_7AttackObject@construction@th123@@6B@" = 0x0085A3C4
+"?_Buynode@?$list@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0AttackObject@construction@th123@@QAE@XZ" = 0x00851428
+
+[units.attackobject-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/characters/AttackObjectConstruction.cpp"
+object = "build/characters/AttackObjectConstruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GAttackObject@construction@th123@@UAEPAXI@Z"
+target_address = 0x0046B730
+size = 30
+compare_size = 30
+[units.attackobject-scalar-deleting-dtor.symbols]
+"??1AttackObject@construction@th123@@UAE@XZ" = 0x0046B600
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.attackobject-list-allocate-sentinel]
+artifact_kind = "coff"
+source = "src/characters/AttackObjectConstruction.cpp"
+object = "build/characters/AttackObjectConstruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$list@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@2@XZ"
+target_address = 0x00609410
+size = 26
+compare_size = 26
+[units.attackobject-list-allocate-sentinel.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
