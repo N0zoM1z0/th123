@@ -1,9 +1,50 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the complete collision outcome handlers and exchange reset
+These notes describe the accepted work through hit multipliers, resource steps and the forwarded-hit pair
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Hit multipliers, resource steps and forwarded-hit pair
+
+Four complete owners add 1,331 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Snapshot/base hit multiplier | `463F50` | 342 |
+| Live-frame hit multiplier | `463D90` | 435 |
+| Signed-byte resource-step consumption | `463A00` | 149 |
+| Forwarded-hit pair application | `47B1D0` | 405 |
+
+Natural first builds match all 26 new external relocation sites. Selected cold
+replay passed these four, the 26 prior shared-header units and two affected
+animation-wrapper TU units: 32 owners, 9,024 owned bytes and 266 relocations
+(258 external, eight internal). Full boundaries, following CC, original tables
+and external tail jumps, and all 31 defined literals across 16 COFF objects were
+independently verified using the unchanged oracle. No new owner contains tables
+or EH payload. Evidence: `.analysis/collision-quantity-next/accepted.json`.
+
+Both multiplier functions preserve their actual float stores and promoted-float
+double cells. The snapshot function uses signed `1B4` life before the signed
+`18C` index / source table `6A4`, prepared-frame flags and owner status multipliers.
+The live function uses frame `158` and applies current life `184` after the status
+multipliers, retaining both real flag-`1000` control arms. Bit `10` multiplies
+0.925f; no rounded double-decimal replacements or manual instruction padding
+are used to force agreement.
+
+Resource consumption retains the real signed-byte request/RET4 and signed
+200-point word arithmetic, then invokes InfoManager slot `18` with three ints.
+Normal/story tables resolve that slot to the already accepted `47EB70`/`481760`
+providers; their complete code confirms RET12. The forwarded pair keeps its six
+real arguments/RET18, conditional dynamic multiplier, exact resource recovery
+predicate, native short health-credit overwrite, Windows min/max clamp, virtual
+terminal marking and statistic factor `55C`.
+
+The existing 42-byte forwarding wrapper now names the actual phase provider and
+verified pointer views. Its two target addresses remain `47B1D0` and `8985E4`;
+its same-TU 37-byte wave dispatch also remains exact. Their recipe inputs and
+caller binding were updated without additional function credit. Other private
+collision candidates remain rejected and receive no new coverage.
 
 ## Complete outcome A/B, resource exhaustion and exchange reset
 

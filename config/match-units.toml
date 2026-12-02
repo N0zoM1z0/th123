@@ -7551,13 +7551,14 @@ compare_size = 42
 artifact_kind = "coff"
 source = "src/characters/AnimationSequenceDispatch.cpp"
 object = "build/characters/AnimationSequenceDispatch.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?forward_hit_quantity@AnimationSequenceObjectView@th123@@QAEXHHFC@Z"
 target_address = 0x004649B0
 size = 42
 compare_size = 42
 [units.attackobject-forward-hit-quantity.symbols]
-"?apply_forwarded_quantity_to_pair@CollisionContext@th123@@QAEXPAUAttackCandidate@2@PAUFighter@2@HHFC@Z" = 0x0047B1D0
+"?apply_forwarded_quantity_to_pair@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseObject@23@PAUPhaseFighter@23@HHFC@Z" = 0x0047B1D0
 "?g_scene_renderer@th123@@3PAUSceneRendererView@1@A" = 0x008985E4
 
 [units.profileeditor168-read-profile-name]
@@ -17585,7 +17586,7 @@ compare_size = 41
 artifact_kind = "coff"
 source = "src/characters/AnimationSequenceDispatch.cpp"
 object = "build/characters/AnimationSequenceDispatch.obj"
-inputs = ["src/characters/AnimationSequenceVirtuals.hpp"]
+inputs = ["src/battle/CollisionPhaseRuntime.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?dispatch_character_wave_handle@AnimationSequenceObjectView@th123@@QAEXI@Z"
 target_address = 0x00464980
@@ -18424,3 +18425,72 @@ compare_size = 93
 [units.collision-reset-hit-exchange.symbols]
 "?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
 "?reset_info_manager_indexed_entry@HitExchangeIndexedEntry@th123@@QAEXXZ" = 0x00478ED0
+
+[units.collision-base-hit-quantity]
+artifact_kind = "coff"
+source = "src/battle/CollisionHitScalars.cpp"
+object = "build/battle/CollisionHitScalars.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?calculate_base_hit_quantity@PhaseObject@collision_phase@th123@@QAEMXZ"
+target_address = 0x00463F50
+size = 342
+compare_size = 342
+[units.collision-base-hit-quantity.symbols]
+"__real@3fe6666660000000" = 0x0085A288
+"__real@3fd3333340000000" = 0x0085A280
+"__real@4024000000000000" = 0x00871520
+"__real@3ff0000000000000" = 0x008677C8
+"__real@3fe99999a0000000" = 0x008579D8
+"__real@3feb333340000000" = 0x0085A298
+"__real@3fed9999a0000000" = 0x0085A290
+
+[units.collision-live-frame-hit-quantity]
+artifact_kind = "coff"
+source = "src/battle/CollisionHitScalars.cpp"
+object = "build/battle/CollisionHitScalars.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?calculate_forwarded_quantity@PhaseObject@collision_phase@th123@@QAEMXZ"
+target_address = 0x00463D90
+size = 435
+compare_size = 435
+[units.collision-live-frame-hit-quantity.symbols]
+"__real@4024000000000000" = 0x00871520
+"__real@3ff0000000000000" = 0x008677C8
+"__real@3fe99999a0000000" = 0x008579D8
+"__real@3feb333340000000" = 0x0085A298
+"__real@3fed9999a0000000" = 0x0085A290
+"__real@3fe6666660000000" = 0x0085A288
+"__real@3fd3333340000000" = 0x0085A280
+
+[units.collision-consume-resource-steps]
+artifact_kind = "coff"
+source = "src/battle/CollisionResourceSteps.cpp"
+object = "build/battle/CollisionResourceSteps.obj"
+inputs = ["src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?consume_resource_steps@PhaseFighter@collision_phase@th123@@QAEXD@Z"
+target_address = 0x00463A00
+size = 149
+compare_size = 149
+[units.collision-consume-resource-steps.symbols]
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+
+[units.collision-forwarded-quantity-pair]
+artifact_kind = "coff"
+source = "src/battle/CollisionForwardedHit.cpp"
+object = "build/battle/CollisionForwardedHit.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_forwarded_quantity_to_pair@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseObject@23@PAUPhaseFighter@23@HHFC@Z"
+target_address = 0x0047B1D0
+size = 405
+compare_size = 405
+[units.collision-forwarded-quantity-pair.symbols]
+"?is_in_hitstun@PhaseFighter@collision_phase@th123@@QAEHXZ" = 0x00469EF0
+"?reset_hit_exchange_scratch@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseFighter@23@0@Z" = 0x004799B0
+"?calculate_forwarded_quantity@PhaseObject@collision_phase@th123@@QAEMXZ" = 0x00463D90
+"__ftol2_sse" = 0x00820230
+"?adjust_capped_resource@PhaseFighter@collision_phase@th123@@QAEXF@Z" = 0x00468B00
+"__real@408f400000000000" = 0x0085B3A8

@@ -1,6 +1,6 @@
 #include "AnimationSequenceVirtuals.hpp"
 
-#include "battle/Collision.hpp"
+#include "battle/CollisionPhaseRuntime.hpp"
 
 namespace th123 {
 
@@ -24,10 +24,10 @@ void AnimationSequenceObjectView::forward_hit_quantity(
     short forwarded_counter_delta,
     signed char use_dynamic_scalar)
 {
-    reinterpret_cast<CollisionContext *>(g_scene_renderer)->
+    reinterpret_cast<collision_phase::CollisionPhase *>(g_scene_renderer)->
         apply_forwarded_quantity_to_pair(
-            reinterpret_cast<AttackCandidate *>(this),
-            reinterpret_cast<Fighter *>(related_170),
+            reinterpret_cast<collision_phase::PhaseObject *>(this),
+            reinterpret_cast<collision_phase::PhaseFighter *>(related_170),
             quantity,
             scalar_per_thousand,
             forwarded_counter_delta,

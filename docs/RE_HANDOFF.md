@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting the complete outcome handlers,
-resource-exhaustion path and hit-exchange reset.
+Updated 2026-12-02 after accepting snapshot/live hit multipliers, resource
+step consumption and the complete forwarded-hit pair path.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,000 |
-| Exact callable bytes | 991,437 |
-| Exact owned bytes, including switch tables | 1,031,542 |
+| Registered exact functions | 1,004 |
+| Exact callable bytes | 992,768 |
+| Exact owned bytes, including switch tables | 1,032,873 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,43 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 33 functions, 8,542 callable / 8,572 owned bytes.
-Latest: complete outcome A/B, resource-exhaustion and hit-exchange reset,
-1,886 callable/owned bytes.
+Resumed reconstruction adds 37 functions, 9,873 callable / 9,903 owned bytes.
+Latest: snapshot/live hit multipliers, resource steps and forwarded pair,
+1,331 callable/owned bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Hit multipliers, resource steps and forwarded pair accepted
+
+Four whole owners add 1,331 bytes: snapshot/base multiplier `463F50` (342 B),
+live-frame multiplier `463D90` (435 B), resource-step consumption `463A00`
+(149 B), and forwarded-hit pair `47B1D0` (405 B). All 26 new external relocations
+and all defined literals match. Only these four, 26 prior shared-header units,
+and two affected caller-TU units were cold-replayed: 32 owners, 9,024 owned bytes,
+258 external plus eight internal relocations. Complete boundaries, following CC,
+all switch entries/tail jumps, 31 literal definitions and real InfoManager slot
+`18` targets were independently audited across the 16 objects. Evidence:
+`.analysis/collision-quantity-next/accepted.json`; no full replay ran.
+
+`CollisionHitScalars.cpp` preserves the original float stores and promoted-float
+constants, including bit `10`'s 0.925f multiplier. Snapshot life `1B4` is applied
+before the `18C`/`6A4` signed table and prepared-frame modifiers; live life `184`
+is applied after the live-frame/status modifiers, retaining both actual flag
+`1000` arms. Steps consume the signed byte request, subtract 200 from `4A0`,
+clamp negatives, copy `49E`, clear `4A2`, and invoke the actual three-int virtual
+InfoManager effect slot. The forwarded pair preserves the native conditional
+resource recovery, short health-credit assignment, min/max life clamp and
+scaled statistic update. No source bytes, padding or fake ABI are introduced.
+
+The existing 42-byte animation-object wrapper now calls this actual provider
+through the verified phase/object/fighter views; its imported binding and input
+provenance were updated coherently. Its original bytes and the same-TU 37-byte
+wave dispatch remain exact, adding no duplicate credit.
+
+The general-hit `47AA50`, selector `469F70`, capped resource `468B00`, group-A
+leaf and geometry candidates remain unaccepted. Their earlier full source
+controls are unchanged; see `.analysis/collision-quantity-next/CURRENT.md` for
+current accepted providers and `.analysis/collision-hit-next/` for the rejected
+large-path hypotheses. Base quantity and signed-byte consumption are now exact.
 
 ## Outcome A/B, resource exhaustion and exchange reset accepted
 
@@ -67,8 +100,8 @@ The general-hit, selector, capped-resource and geometry candidates remain
 unaccepted. A new ordinary-boolean selector control emits 628 vs 642 B; using the
 shared PAT prefix in group-A leaf remains 142/144 equal bytes. These rejected
 controls and the earlier source investigations are retained in
-`.analysis/collision-hit-refine-next/CURRENT.md`. Remaining direct providers
-include `469F70`, `468B00`, `463A00` and base quantity `463F50`.
+`.analysis/collision-hit-refine-next/CURRENT.md`. Remaining direct providers include `469F70` and `468B00`; `463A00` and base
+quantity `463F50` are now accepted above.
 
 ## Outcome dispatch, quantity and terminal providers accepted
 
