@@ -27,6 +27,9 @@ struct ScoreData {
     ScoreData();
     ~ScoreData();
     void persist_score_data();
+    void refresh_story_progress();
+    void record_story_event(int event_id, int selected_column);
+    void clear_record_keys();
 
     unsigned char initialized_00;
     unsigned char unknown_01[3];

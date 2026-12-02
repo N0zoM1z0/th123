@@ -1,9 +1,45 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through ScoreData persistence and file-writer lifetime
+These notes describe the accepted work through story-event publication and unsigned-set providers
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Story-event publication, key clearing and set providers
+
+Six complete owners add 465 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Story-event publication | `431C20` | 66 |
+| Record-key clearing | `42F740` | 50 |
+| Unsigned-set recursive node deletion | `42F340` | 53 |
+| Unsigned-set lookup | `42F780` | 105 |
+| Unsigned-set insertion | `430450` | 185 |
+| Raw replay-version flag | `43DC10` | 6 |
+
+Publication preserves two complete DWORD arguments/RET8, offline guards,
+aggregate and per-event masks, actual refresh `431250` and accepted save
+`42FA10` in native order. It has no TH105 dirty-byte or event-14 additions.
+Clearing operates on the actual set at `198` and restores its sentinel/count.
+The set providers use ordinary source instantiations, checked unsigned key
+comparisons and the actual allocator. The six-byte getter returns the raw AL
+flag from `88291C`, shared with the accepted header-code provider.
+
+Only these six and 19 affected units were cold-replayed: 25 complete owners,
+3,720 bytes, 128 external plus one recursive internal relocation, nine objects
+and 12 literals. All boundaries, branches, following CC and cold hashes passed
+independent audit. The affected lifecycle EH, save EH/RTTI and global zero/CRT
+storage were rechecked in full. Music recipe inputs now include the actual
+header and shared hash source. Evidence: `.analysis/score-progress-next/accepted.json`.
+No shared compiler profile or comparator changed; no all-unit replay ran.
+
+The full 2,507-byte refresh routine remains unaccepted. Four-byte enum vectors
+reproduce the native nonscalar fill/append/insert providers, unlike the current
+int hypothesis, but the whole refresh still differs in erase inlining and size.
+The private provider evidence adds no coverage and does not uniquely establish
+the original nominal type. Public vector layout is unchanged pending complete
+implementation and associated verification.
 
 ## Complete score persistence and file-writer lifetime
 

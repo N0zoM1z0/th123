@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting complete ScoreData persistence, its byte
-buffer cleanup, four file-writer methods and the replay-header provider.
+Updated 2026-12-02 after accepting story-event publication, record-key clearing,
+three unsigned-set providers and the raw replay-version flag getter.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,024 |
-| Exact callable bytes | 996,104 |
-| Exact owned bytes, including switch tables | 1,036,209 |
+| Registered exact functions | 1,030 |
+| Exact callable bytes | 996,569 |
+| Exact owned bytes, including switch tables | 1,036,674 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,48 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 57 functions, 13,209 callable / 13,239 owned bytes.
-Latest: seven complete persistence/writer/header owners, 1,297 callable/owned
-bytes; associated EH and writer RTTI verified separately.
+Resumed reconstruction adds 63 functions, 13,674 callable / 13,704 owned bytes.
+Latest: six complete story-event/key-set/header owners, 465 callable/owned
+bytes; shared-header affected lifetime, persistence and storage rechecked.
 All checkpoints passed only selected new/affected cold replay.
+
+## Story-event publication and unsigned-set providers accepted
+
+Six complete owners add 465 bytes: story-event publication `431C20` (66 B),
+record-key clearing `42F740` (50 B), recursive unsigned-set node erasure
+`42F340` (53 B), unsigned-set lookup `42F780` (105 B), insertion `430450`
+(185 B), and raw version flag `43DC10` (6 B). The set providers are actual
+compiler instantiations from the ordinary score/music sources. Their complete
+boundaries and all ten relocations, including the recursive internal REL32,
+match without masks. Existing music recipes now record their actual local
+header/hash-source inputs.
+
+Only these six and 19 affected units were cold-replayed: 25 owners, 3,720 bytes,
+128 external plus one internal relocation, and 12 defined literals in nine
+objects. Lifetime EH, save EH/RTTI, global zero storage/alignment and the CRT
+initializer cell were independently rechecked against the current objects.
+All cold hashes, full branches and following CC pass audit. Evidence:
+`.analysis/score-progress-next/accepted.json`; no all-unit replay ran.
+
+Event publication bypasses setup option two and active network sessions, sets
+the aggregate DWORD bit and the event byte bit, then calls the actual refresh
+and accepted persistence providers in order. Unlike TH105, this function does
+not add dirty bytes or a special event-14 mask. Record-key clearing operates on
+the independently established set at `198`; node deletion uses the original
+ordinary allocator. The raw flag getter returns byte `88291C` through AL,
+without boolean normalization or an invented global definition.
+
+Whole progress refresh `431250` remains private and unaccepted. Its TH123
+version branches, 31 actual music strings, character/item unlocks and vector
+rebuild have been read in full. The natural int-vector source emits 2,742 B;
+four-byte character-enum vectors emit 2,473 B versus native 2,507 B, retaining
+extra out-of-line erase calls. Three enum providers independently match native
+37/130/137-byte fill/append/insert routines, including the nonscalar placement
+construction path absent from int vectors. This strengthens the type evidence
+but does not uniquely recover the original nominal type. No public vector-type
+change or extra enum-provider coverage is credited yet. Real ScoreData peer-TU
+context is neutral; a rebuild helper adds an unproven call and is rejected.
+Read `.analysis/score-progress-next/CURRENT.md` before continuing those controls.
 
 ## Score persistence, buffer cleanup and file writer accepted
 

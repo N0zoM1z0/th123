@@ -3044,6 +3044,7 @@ compare_size = 76
 artifact_kind = "coff"
 source = "src/config/ScoreMusicLookup.cpp"
 object = "build/config/ScoreMusicLookup.obj"
+inputs = ["src/assets/CaseInsensitivePathHash.cpp", "src/config/ScoreMusicLookup.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?case_insensitive_crc32@th123@@YAIPBEH@Z"
 target_address = 0x00409B50
@@ -3056,6 +3057,7 @@ compare_size = 293
 artifact_kind = "coff"
 source = "src/config/ScoreMusicLookup.cpp"
 object = "build/config/ScoreMusicLookup.obj"
+inputs = ["src/assets/CaseInsensitivePathHash.cpp", "src/config/ScoreMusicLookup.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?contains_bgm_path@ScoreMusicLookupView@th123@@QAE_NPBD@Z"
 target_address = 0x0042FEF0
@@ -3070,6 +3072,7 @@ compare_size = 99
 artifact_kind = "coff"
 source = "src/config/ScoreMusicLookup.cpp"
 object = "build/config/ScoreMusicLookup.obj"
+inputs = ["src/assets/CaseInsensitivePathHash.cpp", "src/config/ScoreMusicLookup.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?publish_bgm_path@ScoreMusicLookupView@th123@@QAEXPBD@Z"
 target_address = 0x00430CA0
@@ -18798,4 +18801,84 @@ target_address = 0x0043DC20
 size = 20
 compare_size = 20
 [units.get-current-replay-header-code.symbols]
+"?g_replay_header_variant@th123@@3EA" = 0x0088291C
+
+[units.score-clear-record-keys]
+artifact_kind = "coff"
+source = "src/config/ScoreStoryEvents.cpp"
+object = "build/config/ScoreStoryEvents.obj"
+inputs = ["src/config/ScoreData.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?clear_record_keys@ScoreData@th123@@QAEXXZ"
+target_address = 0x0042F740
+size = 50
+compare_size = 50
+[units.score-clear-record-keys.symbols]
+"?_Erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@@Z" = 0x0042F340
+
+[units.score-record-story-event]
+artifact_kind = "coff"
+source = "src/config/ScoreStoryEvents.cpp"
+object = "build/config/ScoreStoryEvents.obj"
+inputs = ["src/config/ScoreData.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?record_story_event@ScoreData@th123@@QAEXHH@Z"
+target_address = 0x00431C20
+size = 66
+compare_size = 66
+[units.score-record-story-event.symbols]
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?get_network_session@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
+"?refresh_story_progress@ScoreData@th123@@QAEXXZ" = 0x00431250
+"?persist_score_data@ScoreData@th123@@QAEXXZ" = 0x0042FA10
+
+[units.score-unsigned-set-erase-nodes]
+artifact_kind = "coff"
+source = "src/config/ScoreStoryEvents.cpp"
+object = "build/config/ScoreStoryEvents.obj"
+inputs = ["src/config/ScoreData.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?_Erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@@Z"
+target_address = 0x0042F340
+size = 53
+compare_size = 53
+[units.score-unsigned-set-erase-nodes.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.score-unsigned-set-find]
+artifact_kind = "coff"
+source = "src/config/ScoreMusicLookup.cpp"
+object = "build/config/ScoreMusicLookup.obj"
+inputs = ["src/assets/CaseInsensitivePathHash.cpp", "src/config/ScoreMusicLookup.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?find@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z"
+target_address = 0x0042F780
+size = 105
+compare_size = 105
+
+[units.score-unsigned-set-insert]
+artifact_kind = "coff"
+source = "src/config/ScoreMusicLookup.cpp"
+object = "build/config/ScoreMusicLookup.obj"
+inputs = ["src/assets/CaseInsensitivePathHash.cpp", "src/config/ScoreMusicLookup.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z"
+target_address = 0x00430450
+size = 185
+compare_size = 185
+[units.score-unsigned-set-insert.symbols]
+"?_Insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@ABI@Z" = 0x0042FF90
+"?_Dec@const_iterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAEXXZ" = 0x0044DB50
+
+[units.get-replay-header-variant]
+artifact_kind = "coff"
+source = "src/assets/ReplayHeader.cpp"
+object = "build/assets/ReplayHeader.obj"
+inputs = ["src/assets/ReplayHeader.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_replay_header_variant@th123@@YAEXZ"
+target_address = 0x0043DC10
+size = 6
+compare_size = 6
+[units.get-replay-header-variant.symbols]
 "?g_replay_header_variant@th123@@3EA" = 0x0088291C
