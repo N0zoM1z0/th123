@@ -17385,3 +17385,30 @@ compare_size = 2232
 "__real@3fe0000000000000" = 0x008677A0
 "__real@3fe51eb860000000" = 0x0085CC18
 "__ftol2_sse" = 0x00820230
+
+[units.meirin-control-mode]
+artifact_kind = "coff"
+source = "src/characters/MeirinControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/MeirinControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@MeirinControlModeView@th123@@UAEXXZ"
+target_address = 0x72c5d0
+size = 2846
+compare_size = 2846
+[units.meirin-control-mode.symbols]
+"__ftol2_sse" = 0x00820230
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?is_in_hitstun@MeirinControlModeView@th123@@QAEEXZ" = 0x00469EF0
+"__real@44160000" = 0x0085B948
+"__real@43960000" = 0x0085BCE8
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4f800000" = 0x00871554
+"__real@41a00000" = 0x0085AE94
+"__real@4034000000000000" = 0x008581F8
+"__real@4044000000000000" = 0x00858990
+"?face_opponent_and_flip_horizontal_velocity@MeirinControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@4024000000000000" = 0x00871520
+"__real@3fb99999a0000000" = 0x00867840
+"__real@4014000000000000" = 0x00858210
+"__real@3f000000" = 0x008677A8

@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `933` |
-| Verified exact callable bytes | `971,046` |
-| Verified exact payload bytes (including switch tables) | `1,010,486` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `934` |
+| Verified exact callable bytes | `973,892` |
+| Verified exact payload bytes (including switch tables) | `1,013,332` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 376 | 797,717 | 832,440 |
+| `characters` | 377 | 800,563 | 835,286 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -156,7 +156,7 @@ Additional notes:
   (1,700 B, two switch jump/index table pairs, 33 relocations) and `0x004FD720`
   (2,116 B, five complete switch tables, 61 relocations). Their policy motion
   fields are TH123 `+0x854/+0x858`; Sakuya's match identifier is `0x008971D4`.
-  Independently audited primary vtables now identify 16 of 21 control modes as exact.
+  Independently audited primary vtables now identify 17 of 21 control modes as exact.
 - **Aya and Yuyuko control modes (`+0x5C`) are exact** at `0x0067BB90`
   (2,004 B, 58 relocations) and `0x005B7AD0` (1,688 B, 62 relocations).
   Each includes its complete switch payload; Yuyuko's object emission loop,
@@ -180,6 +180,10 @@ Additional notes:
   all three owned switch tables and 58 relocations. Its object emission guard
   reads both fighter health values and `+0x888`; cooldown scaling uses the
   original promoted `0.33f`/`0.66f` constants at quarter/half health thresholds.
+- **Meirin control mode (`+0x5C`) is exact** at `0x0072C5D0`, 2,846 B and
+  69 relocations. It includes integer-truncated distance, all biased random
+  selectors, state fallthrough and dead-opponent handling; no switch payload
+  exists outside this complete callable owner.
 
 ---
 
@@ -321,7 +325,7 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
 4. **Wave 7 — New TH123 Characters, Parked WIPs, Engine/UI/Network, & Origins**:
    - 5 new playable characters (`Chirno`, `Meirin`, `Sanae`, `Suwako`, `Utsuho`) + `Namazu` boss.
    - Revisit parked micro-hoist WIPs (`AyaObjectActionState`, `UtsuhoActionInitialization`, `SuwakoActionInitialization`).
-   - Remaining 5 fighter `+0x5C` control modes; see local
+   - Remaining 4 fighter `+0x5C` control modes; see local
      `.analysis/control-mode-roster-audit.json` for independently verified targets.
      Returning targets can differ substantially from TH105 (Reimu/Marisa do).
    - Remaining TH105 structural leads in `.analysis/th105-leads.json` & Ghidra-identified engine/UI/network functions.
