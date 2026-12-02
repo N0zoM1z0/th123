@@ -17476,3 +17476,51 @@ compare_size = 2908
 "__real@3fe0000000000000" = 0x008677A0
 "__real@3fe51eb860000000" = 0x0085CC18
 "__ftol2_sse" = 0x00820230
+
+[units.object-secondary-set-alpha]
+artifact_kind = "coff"
+source = "src/characters/ObjectSecondaryAnimation.cpp"
+object = "build/characters/ObjectSecondaryAnimation.obj"
+inputs = ["src/characters/ObjectSecondaryAnimation.hpp", "src/battle/SecondaryAnimationRender.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?set_secondary_alpha@ObjectSecondaryAnimationView@th123@@QAEXE@Z"
+target_address = 0x004B0EF0
+size = 35
+compare_size = 35
+[units.object-secondary-set-alpha.symbols]
+"?set_vertex_color@SecondaryAnimationRenderRuntimeView@th123@@QAEXI@Z" = 0x004339C0
+
+[units.object-secondary-release]
+artifact_kind = "coff"
+source = "src/characters/ObjectSecondaryAnimation.cpp"
+object = "build/characters/ObjectSecondaryAnimation.obj"
+inputs = ["src/characters/ObjectSecondaryAnimation.hpp", "src/battle/SecondaryAnimationRender.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?release_secondary@ObjectSecondaryAnimationView@th123@@QAEXXZ"
+target_address = 0x004B0F20
+size = 43
+compare_size = 43
+[units.object-secondary-release.symbols]
+"??1SecondaryAnimationRenderRuntimeView@th123@@QAE@XZ" = 0x00433C60
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.object-secondary-replace]
+artifact_kind = "coff"
+source = "src/characters/ObjectSecondaryAnimation.cpp"
+object = "build/characters/ObjectSecondaryAnimation.obj"
+inputs = ["src/characters/ObjectSecondaryAnimation.hpp", "src/battle/SecondaryAnimationRender.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?replace_secondary@ObjectSecondaryAnimationView@th123@@QAEXHMHHH@Z"
+target_address = 0x004B0F50
+size = 274
+compare_size = 274
+[units.object-secondary-replace.symbols]
+"__ehhandler$?replace_secondary@ObjectSecondaryAnimationView@th123@@QAEXHMHHH@Z" = 0x0085218B
+"___security_cookie" = 0x008943B8
+"??1SecondaryAnimationRenderRuntimeView@th123@@QAE@XZ" = 0x00433C60
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??0SecondaryAnimationRenderRuntimeView@th123@@QAE@XZ" = 0x00433C30
+"?find@?$_Tree@V?$_Tmap_traits@HPAUObjectSecondarySequenceView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUObjectSecondarySequenceView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?initialize@SecondaryAnimationRenderRuntimeView@th123@@QAEXPAUSecondaryAnimationOwnerRuntimeView@2@PBUSecondaryAnimationFrameRuntimeView@2@MHHH@Z" = 0x00433F90

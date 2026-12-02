@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `936` |
-| Verified exact callable bytes | `979,214` |
-| Verified exact payload bytes (including switch tables) | `1,019,272` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `939` |
+| Verified exact callable bytes | `979,566` |
+| Verified exact payload bytes (including switch tables) | `1,019,624` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 379 | 805,885 | 841,226 |
+| `characters` | 382 | 806,237 | 841,578 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -189,6 +189,13 @@ Additional notes:
   Both include all four switch tables, periodic state toggles and complete
   movement policies. Patchouli's health-dependent emission and cooldown scaling
   are also covered. Chirno and Suika are the two remaining control owners.
+- **Object secondary-animation helpers are exact**: alpha/color update at
+  `0x004B0EF0` (35 B), conditional release at `0x004B0F20` (43 B), and default-frame
+  replacement at `0x004B0F50` (274 B). Replacement uses genuine checked VC8
+  `std::map`/`std::vector` access, the independently verified `0xA8` object-frame
+  stride, renderer pointer `+0x354`, constructor cleanup, and original `/GS`
+  handling. All 14 relocations across the three complete functions are replayed.
+  The separate indexed-frame replacement at `0x00501AB0` remains private WIP.
 
 ---
 
@@ -317,7 +324,10 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    Resolve the remaining code-generation differences, then verify every relocation and literal
    across all 60,756 B before registering it.
 2. **Wave 5E — Remaining 7 returning `O+28` (`ObjectUpdate`) roots (~368 KB)**:
-   Every one has a 100%-exact TH105 source with small case deltas:
+   Use the corresponding TH105 sources as structural references. Check their
+   recorded acceptance status and current source revision, then independently
+   establish the TH123 behavior and complete owned bytes. Case deltas alone do
+   not establish that the remaining behavior is unchanged:
    - `PatchouliObjectUpdate` (`0x00558DF0`, 63,436B callable): +7 `[812, 817, 822, 832, 862, 863, 970]`, -0
    - `TenshiObjectUpdate` (`0x006C3950`, 57,285B): +6 `[812, 817, 822, 827, 858, 859]`, -0
    - `SakuyaObjectUpdate` (`0x00501BE0`, 45,090B): +7 `[820, 821, 822, 823, 860, 861, 862]`, -0
@@ -326,13 +336,22 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    - `YoumuObjectUpdate` (`0x0057D0B0`, 33,899B)
    - `AliceObjectUpdate` (`0x00527280`, 87,760B)
 3. **Wave 6 — Returning 15 `F+28` (`ActionState`) roots (~1.1 MB)**:
-   Port from exact TH105 `src/characters/*ActionState.{hpp,cpp}` starting with lowest switch-case delta.
+   Inspect TH105 `src/characters/*ActionState.{hpp,cpp}` references, starting with
+   the lowest switch-case delta and verifying every TH123 branch and layout.
 4. **Wave 7 — New TH123 Characters, Parked WIPs, Engine/UI/Network, & Origins**:
    - 5 new playable characters (`Chirno`, `Meirin`, `Sanae`, `Suwako`, `Utsuho`) + `Namazu` boss.
    - Revisit parked micro-hoist WIPs (`AyaObjectActionState`, `UtsuhoActionInitialization`, `SuwakoActionInitialization`).
    - Remaining 2 fighter `+0x5C` control modes; see local
      `.analysis/control-mode-roster-audit.json` for independently verified targets.
      Returning targets can differ substantially from TH105 (Reimu/Marisa do).
+     Suika's low-group counter-4 center path uses RNG4 plus **10.0**, while its
+     four edge paths use **12.0**; the TH105 reference source used `12.0` everywhere
+     and is itself recorded non-exact. The corrected TH123 private candidate is
+     `.analysis/suika-control-audit-next/center10.cpp` (3,592 B versus 3,568 B);
+     see its path proof and call ledger before continuing. Chirno's two PUSH8
+     arguments are merged before its facing comparison by an early c2 head-DAG
+     pass; the observed predicate and rejected control are recorded in
+     `.analysis/chirno-push-next/README.md`.
    - Remaining TH105 structural leads in `.analysis/th105-leads.json` & Ghidra-identified engine/UI/network functions.
    - CRT/SDK/game origin classification in `config/origins.csv`.
 
