@@ -17857,3 +17857,60 @@ symbol = "?is_in_action_range_95_99@FighterObjectQueryView@th123@@QAEHXZ"
 target_address = 0x00469F50
 size = 28
 compare_size = 28
+
+[units.characterobject-ctor]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectConstruction.cpp"
+object = "build/characters/CharacterObjectConstruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??0CharacterObject@construction@th123@@QAE@XZ"
+target_address = 0x004ADCC0
+size = 78
+compare_size = 78
+[units.characterobject-ctor.symbols]
+"??0AttackObject@construction@th123@@QAE@XZ" = 0x0046B7F0
+"??_7CharacterObject@construction@th123@@6B@" = 0x0085BDCC
+
+[units.characterobject-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectConstruction.cpp"
+object = "build/characters/CharacterObjectConstruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCharacterObject@construction@th123@@UAEPAXI@Z"
+target_address = 0x004ADB40
+size = 30
+compare_size = 30
+[units.characterobject-scalar-deleting-dtor.symbols]
+"??1CharacterObject@construction@th123@@UAE@XZ" = 0x004ADAA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.characterobjectexbase-dtor]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectConstruction.cpp"
+object = "build/characters/CharacterObjectConstruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1CharacterObjectExBase@construction@th123@@UAE@XZ"
+target_address = 0x004ADB60
+size = 11
+compare_size = 11
+[units.characterobjectexbase-dtor.symbols]
+"??_7CharacterObjectExBase@construction@th123@@6B@" = 0x0085BE14
+"??1CharacterObject@construction@th123@@UAE@XZ" = 0x004ADAA0
+
+[units.characterobjectexbase-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectConstruction.cpp"
+object = "build/characters/CharacterObjectConstruction.obj"
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCharacterObjectExBase@construction@th123@@UAEPAXI@Z"
+target_address = 0x004ADB70
+size = 36
+compare_size = 36
+[units.characterobjectexbase-scalar-deleting-dtor.symbols]
+"??_7CharacterObjectExBase@construction@th123@@6B@" = 0x0085BE14
+"??1CharacterObject@construction@th123@@UAE@XZ" = 0x004ADAA0
+"??3@YAXPAX@Z" = 0x0081F6FA

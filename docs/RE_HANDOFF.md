@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `963` |
-| Verified exact callable bytes | `982,740` |
-| Verified exact payload bytes (including switch tables) | `1,022,815` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `967` |
+| Verified exact callable bytes | `982,895` |
+| Verified exact payload bytes (including switch tables) | `1,022,970` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 394 | 808,753 | 844,094 |
+| `characters` | 398 | 808,908 | 844,249 |
 | `battle` | 308 | 135,232 | 139,657 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 33 | 3,086 | 3,195 |
@@ -60,6 +60,39 @@ files under `src/`):
 | `config` | 4 | 941 | 941 |
 
 ---
+
+## Character object construction and virtual destruction
+
+Four complete shared functions passed strict comparison and new-only cold
+replay, adding 155 callable/payload B and verifying all nine external relocations:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| CharacterObject constructor | `4ADCC0` | 78 |
+| CharacterObject scalar deleting destructor | `4ADB40` | 30 |
+| CharacterObjectExBase destructor | `4ADB60` | 11 |
+| CharacterObjectExBase scalar deleting destructor | `4ADB70` | 36 |
+
+`src/characters/CharacterObjectConstruction.cpp` contains two ordinary C++
+definitions: the constructor and an empty virtual destructor. VC8 emits both
+scalar deleting destructors naturally from the real virtual hierarchy. Their
+conditional flag-mask-1 delete, returned receiver and RET4 are compiler output.
+The constructor preserves zero-handle-at350 before lifetime34C=1, calls the real
+AttackObject constructor, and clears the packet/render fields, two bookkeeping
+words and health words with the original vptr/store order.
+
+The isolated `th123::construction` prefix views retain checked physical offsets
+and the actual RTTI ancestry. Original primary vtables have 17/19 slots; ExBase
+first adds the two pure spawn interfaces. Allocation spans remain separately
+modeled by the roster pools. The base Attack constructor and CharacterObject
+normal destructor remain independently read external dependencies; these four
+accepted callers do not establish those providers as reconstructed. Function
+owners contain no jump tables or literals; referenced vtables were independently
+read and bound. RTTI and vtable data have separate verification scopes.
+
+Only these four new units were cold-replayed, sharing one new translation unit.
+Existing headers, compiler profile and comparator are unchanged. Native and
+cold provenance: `.analysis/characterobject-construction-next/accepted.json`.
 
 ## Inclusive action-range query
 
@@ -427,27 +460,29 @@ load. The observation preserves all owner bytes and relocation descriptors.
 Inlining the real arithmetic, binding field addresses, and extracting the paired
 orbit operation were whole-owner neutral. A double step instead changes native
 DWORD spills to QWORD and is rejected. Do not repeat these source/type/helper
-controls. The exact baseline is 963 functions, including the four independently
-accepted dependencies above and the later inclusive-range query; the Tenshi update root still receives no credit.
+controls. The exact baseline is 967 functions, including the four independently
+accepted dependencies above, the inclusive-range query and four construction/
+destruction units; the Tenshi update root still receives no credit.
 
 **PatchouliObjectUpdate has a complete private TH123 hypothesis** at
-`.analysis/patchouli-object-next/work/reviewed.cpp`, with checked MI/owner fields
-and hashes in `CURRENT.json`. All 37 actions, including seven added actions,
-were independently reviewed. The native complete owner is 64,496 B: 63,436
-callable B plus 27 jump/index tables and their alignment. It immediately abuts
-the independently accepted initializer at `5689E0`.
+`.analysis/patchouli-object-next/work/positive_fades.cpp`, with the checked
+`PatchouliObjectUpdate.geometry.hpp` hierarchy and hashes in `CURRENT.json`.
+All 37 actions were independently reviewed. The fixed complete native owner
+is 64,496 B: 63,436 callable B plus 27 tables/alignment, immediately abutting
+accepted initializer `5689E0`. The candidate remains nonexact at 64,308 B;
+full-owner comparison finds 58,973 raw unequal bytes. Its 188-byte extent gap
+is not a mismatch count. All 1,924 relocations and 1,142 literal sites are
+resolved/verified; all 31 direct-helper counts and 164 indirect calls agree.
 
-The candidate is still nonexact: its full extent is 64,396 B, and comparison
-across the unchanged complete owner finds 58,808 raw unequal bytes. The 100-byte
-extent gap is not a mismatch count; shifted instructions and table destinations
-propagate differences. Diagnostic replay resolves all 1,924 relocations and
-verifies all 1,142 literal sites; all 31 direct-helper call counts agree. The
-920 guarded loops restore the actual F32 bounds, and direct typed params reads
-restore 970's three native pointer-copy sequences. Remaining work concerns
-shared-tail host choice, commutative x87 operands and 900's parent member-slot
-lifetime. Rejected/neutral source-shape controls are indexed in `CURRENT.md`;
-use selected compiler observations before further rewrites. This root has no
-registered match unit and receives no exact credit.
+Actual RTTI independently confirms the nine-node ancestry and spawn-slot
+ownership. A full-TU hardware-breakpoint observation captures real C2 tail-merge
+decisions while preserving every byte and raw relocation of the former source.
+The compatible hierarchy model covers the full +4 rendering receiver; one
+positive-arm fade correction aligns the affected 827/860/862/970 control-flow
+shapes. Remaining work concerns 801's early shared-motion placement, commutative
+x87 operand ranks and 900's parent member-slot lifetime. The previous source,
+neutral/rejected controls and bounded-trace limitations are retained locally.
+Neither candidate has a registered match unit or receives exact credit.
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
