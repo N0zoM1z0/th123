@@ -11,7 +11,7 @@ analyzer databases, toolchains, Wine prefixes, or scratch builds.
   compile early, compare the complete function (including switch jump/index
   tables and every relocation) with zero byte differences, update ledgers, and
   commit coherent checkpoints.
-- Use commit prefix `gemini-4-neon: <summary>`.
+- Use commit prefix `gpt-6.1-sol: <summary>`.
 - Only cold-replay affected units (`python3 scripts/replay-exact-units.py --unit NAME ...`).
   Do not run full `--all` cold replay on routine changes unless a shared header,
   compiler profile, or comparator change affects all units.
