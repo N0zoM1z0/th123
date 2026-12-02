@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `951` |
-| Verified exact callable bytes | `980,585` |
-| Verified exact payload bytes (including switch tables) | `1,020,660` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `958` |
+| Verified exact callable bytes | `982,630` |
+| Verified exact payload bytes (including switch tables) | `1,022,705` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 387 | 806,708 | 842,049 |
+| `characters` | 394 | 808,753 | 844,094 |
 | `battle` | 303 | 135,122 | 139,547 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 33 | 3,086 | 3,195 |
@@ -58,6 +58,54 @@ files under `src/`):
 | `assets` | 15 | 1,962 | 1,962 |
 | `audio` | 16 | 1,719 | 1,719 |
 | `config` | 4 | 941 | 941 |
+
+---
+
+## Object motion and shared spawn helpers
+
+Seven further complete helpers are accepted, totaling 2,045 callable/payload B:
+
+| Purpose | Entry | Whole B |
+| --- | --- | ---: |
+| Ellipse/ribbon heading and magnitude | `48C650` | 248 |
+| Six-segment hue conversion | `48C750` | 553 |
+| Ping-pong motion and periodic child spawn | `48C980` | 452 |
+| Ping-pong initialization | `48CB50` | 323 |
+| Heading toward related target | `48CCA0` | 314 |
+| Shared unparented/parented spawn forwarding | `59B6C0` / `5B8ED0` | 78 / 77 |
+
+The five motion units passed selected cold replay, then the two new forwarding
+units passed their selected cold replay. No existing source, shared header,
+profile or comparator changed, and no all-unit replay was run. All 50 external
+relocation sites and every COFF-defined literal in the five motion helpers are
+resolved and verified. These helpers own no switch tables; their complete RET
+boundaries and following outside-owner alignment were independently read.
+
+The ribbon helper computes length from the scaled **unrotated** vector. The
+rotated coordinates round separately before atan2; their length is not reused.
+Real double partial products preserve the observed call and square/add order.
+The hue helper uses signed phase modulo 360 and double arithmetic followed by
+natural unsigned-byte conversion; it needs no hand-emitted conversion code.
+
+The initializer's virtual slot `+0C` targets `4652A0` in independently read
+AttackObject/CharacterObject/SakuyaObject/RemiliaObject primary vtables. Its one
+DWORD argument load feeds only `TEST AX`, `STORE AX` to `13E`, and a decrement
+loop tested through AX; upper bits have no reachable consumer. A local `short`
+sequence view therefore models the independently established word contract,
+while retaining the real four-byte stack argument/RET4. It restores the six
+remaining call-setup byte differences. This does not uniquely recover the
+original nominal source declaration. The existing shared `int` view has the
+same low-word sequence behavior and was not changed.
+
+All 42 examined roster Object primary vtables share spawn slots `44/48` at
+`59B6C0/5B8ED0`. The wrappers forward complete DWORD argument slots through
+owner `398` -> manager `6F8`, with related `16C` and parent zero/self. The typed
+manager interface calls real slot `04` and returns the new object pointer.
+Downstream managers store facing/layer bytes; that does not establish the
+original nominal formal widths of the DWORD-preserving forwarding wrappers.
+Cold-replay records are in `.analysis/exact/<unit>.json`. Each source investigation
+has its corresponding ignored `.analysis/object-*-next/` directory; the
+initializer's accepted candidate is `object-motion-init-next/word-sequence/`.
 
 ---
 
@@ -392,7 +440,14 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    establish the TH123 behavior and complete owned bytes. Case deltas alone do
    not establish that the remaining behavior is unchanged:
    - `PatchouliObjectUpdate` (`0x00558DF0`, 63,436B callable): +7 `[812, 817, 822, 832, 862, 863, 970]`, -0
-   - `TenshiObjectUpdate` (`0x006C3950`, 57,285B): +6 `[812, 817, 822, 827, 858, 859]`, -0
+   - `TenshiObjectUpdate` (`0x006C3950`, 57,285 callable /58,412 owner B):
+     +6 `[812, 817, 822, 827, 858, 859]`, -0. Start from
+     `.analysis/tenshi-object-next/CURRENT.md`. The pinned native pass closes
+     30 switch tables, 224 pointer entries, 225 remap bytes and six alignment
+     bytes through `6D1D7C`; the independent initializer starts at `6D1D80`.
+     The 34 nondefault outer actions and all six added-action CFGs are mapped,
+     including shared tails. Default calls `48DB20`, not frame advance.
+     No Tenshi update source or partial exact unit is accepted yet.
    - `SakuyaObjectUpdate` (`0x00501BE0`, 45,090B): complete private hypothesis;
      resume `.analysis/sakuya-object-next/CURRENT.md`. Seven added actions
      `[820, 821, 822, 823, 860, 861, 862]` and changes within older actions are

@@ -17686,3 +17686,114 @@ symbol = "?position_relative_to_owner_offsets@CharacterObjectAdjacentView@th123@
 target_address = 0x0048CF60
 size = 82
 compare_size = 82
+
+[units.object-hue-color]
+artifact_kind = "coff"
+source = "src/characters/ObjectHueColor.cpp"
+object = "build/characters/ObjectHueColor.obj"
+inputs = ["src/characters/ObjectHueColor.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_hue_color@ObjectHueColorView@th123@@QAEXH@Z"
+target_address = 0x0048C750
+size = 553
+compare_size = 553
+[units.object-hue-color.symbols]
+"__real@404e000000000000" = 0x00858EF0
+"__real@406fe00000000000" = 0x00857928
+"__real@405e000000000000" = 0x0085B900
+"__real@4066800000000000" = 0x00871510
+"__real@406e000000000000" = 0x0085B8F8
+"__real@4072c00000000000" = 0x008591F8
+
+[units.object-ribbon-arc]
+artifact_kind = "coff"
+source = "src/characters/ObjectRibbonArc.cpp"
+object = "build/characters/ObjectRibbonArc.obj"
+inputs = ["src/characters/ObjectRibbonArc.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?setup_ribbon_arc@ObjectRibbonArcView@th123@@QAEXMMMMM@Z"
+target_address = 0x0048C650
+size = 248
+compare_size = 248
+[units.object-ribbon-arc.symbols]
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+"?atan2_degrees@th123@@YAMMM@Z" = 0x00409760
+"__CIsqrt" = 0x008200F0
+
+[units.object-pingpong-update]
+artifact_kind = "coff"
+source = "src/characters/ObjectPingPong.cpp"
+object = "build/characters/ObjectPingPong.obj"
+inputs = ["src/characters/ObjectPingPong.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_ping_pong_motion_and_periodic_spawn@ObjectPingPongView@th123@@QAEXXZ"
+target_address = 0x0048C980
+size = 452
+compare_size = 452
+[units.object-pingpong-update.symbols]
+"__real@3f647ae140000000" = 0x0085B850
+"__real@4000000000000000" = 0x00859910
+"__real@3fefae1480000000" = 0x0085BA10
+"__real@3f847ae140000000" = 0x00858C08
+"__real@40000000" = 0x008589F0
+"__real@4008000000000000" = 0x00857F80
+"__real@3fa99999a0000000" = 0x00857F90
+
+[units.character-object-turn-heading-toward-related]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectSteering.cpp"
+object = "build/characters/CharacterObjectSteering.obj"
+inputs = ["src/characters/CharacterObjectSteering.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?turn_heading_toward_related@CharacterObjectSteeringView@th123@@QAEXMMM@Z"
+target_address = 0x0048CCA0
+size = 314
+compare_size = 314
+[units.character-object-turn-heading-toward-related.symbols]
+"?atan2_degrees@th123@@YAMMM@Z" = 0x00409760
+"__ftol2_sse" = 0x00820230
+"__real@43340000" = 0x0087153C
+"__real@4076800000000000" = 0x008581E8
+"__real@c3340000" = 0x0085BA18
+
+[units.characterobject-initialize-ping-pong-motion]
+artifact_kind = "coff"
+source = "src/characters/ObjectMotionInitializer.cpp"
+object = "build/characters/ObjectMotionInitializer.obj"
+inputs = ["src/characters/ObjectMotionInitializer.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_ping_pong_motion@ObjectMotionInitializerView@th123@@QAEXXZ"
+target_address = 0x0048CB50
+size = 323
+compare_size = 323
+[units.characterobject-initialize-ping-pong-motion.symbols]
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?set_oriented_components@ObjectMotionInitializerComponentsView@th123@@QAEXMM@Z" = 0x00438C00
+"__ftol2_sse" = 0x00820230
+"__real@4f800000" = 0x00871554
+"__real@3f847ae140000000" = 0x00858C08
+"__real@4000000000000000" = 0x00859910
+"__real@3fc99999a0000000" = 0x00857F78
+
+[units.character-object-spawn-unparented-forward]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectSpawnForward.cpp"
+object = "build/characters/CharacterObjectSpawnForward.obj"
+inputs = ["src/characters/CharacterObjectSpawnForward.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_unparented_related_object@CharacterObjectSpawnForwardView@th123@@QAEPAU12@HMMHHPBIH@Z"
+target_address = 0x0059B6C0
+size = 78
+compare_size = 78
+
+[units.character-object-spawn-parented-forward]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectSpawnForward.cpp"
+object = "build/characters/CharacterObjectSpawnForward.obj"
+inputs = ["src/characters/CharacterObjectSpawnForward.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spawn_parented_related_object@CharacterObjectSpawnForwardView@th123@@QAEPAU12@HMMHHPBIH@Z"
+target_address = 0x005B8ED0
+size = 77
+compare_size = 77
