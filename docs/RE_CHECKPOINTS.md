@@ -1,9 +1,47 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the collision outcome dispatch and quantity providers
+These notes describe the accepted work through the complete collision outcome handlers and exchange reset
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Complete outcome A/B, resource exhaustion and exchange reset
+
+Four complete business functions add 1,886 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Outcome path A | `47BF90` | 840 |
+| Outcome path B | `47C2E0` | 678 |
+| Resource-exhaustion outcome | `47B370` | 275 |
+| Hit-exchange scratch reset | `4799B0` | 93 |
+
+All 38 new external relocation sites match. Only these four and the 22 existing
+shared-header units were cold-replayed: 26 owners, 7,614 owned bytes and
+236 relocations (228 external, eight internal). Native boundaries, following CC
+and all defined literals across 12 COFF objects pass independent audit through
+the unchanged comparator. No new owner contains tables or associated EH payload.
+Evidence: `.analysis/collision-hit-refine-next/accepted.json`.
+
+The outcomes retain TH123's target-owner `558` health reduction, source `56D`
+terminal gate and repeated current-frame byte `48` recovery checks. Path A uses
+three distinct recovery arms and a signed scaled/narrowed frame `34` quantity;
+path B and exhaustion use raw signed frame `34` for deferred half-quantity
+subtraction. Signed-short float conversion fixes A's rejected 870-byte control:
+the genuine `_ftol2_sse` call restores the native scheduling and complete 840 B.
+The source introduces no manual bytes, padding, volatile or synthetic ABI.
+
+Exhaustion conditionally invokes real signed-byte `consume(1)` before exchange
+reset, result/frame output assignment, owner flag `4AD:4`, window `4BA4000`,
+resource forwarding and event/effect/reset. The full 149-byte external consume
+provider confirms the argument and RET4, adding no acceptance credit. Exchange
+reset uses the existing InfoManager indexed-entry view and actual `8985E8`
+global, snapshots target health and resets owner accumulators/factor before
+calling entry `16C + signed player350*34`.
+
+Full general-hit, selector, resource and geometry candidates remain private and
+unaccepted. The new boolean-selector and shared-PAT-leaf controls also reject;
+size gaps and partial byte matches do not add coverage.
 
 ## Outcome dispatch, frame quantities and normal terminal marking
 

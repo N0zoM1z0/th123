@@ -5,6 +5,7 @@
 #include <stddef.h>
 
 namespace th123 {
+void dispatch_indexed_event(unsigned index);
 void __fastcall prepare_collision_geometry_from_frame(void *object);
 namespace collision_phase {
 // Pointer-only frame prefix. These views never allocate frames or owners.
@@ -76,43 +77,65 @@ struct PhaseManager {
 struct PhaseFighter {
     unsigned char unknown_000[0xf0];
     float y_f0;
-    unsigned char unknown_0f4[0x48];
+    unsigned char unknown_0f4[0x10];
+    unsigned char facing_104;
+    unsigned char unknown_105[0x37];
     short action_13c;
     unsigned char unknown_13e[0x1a];
     PhaseFrame *frame_158;
-    unsigned char unknown_15c[0x14];
+    unsigned char unknown_15c[0x10];
+    PhaseFighter *owner_16c;
     PhaseFighter *other_170;
     unsigned char unknown_174[0x10];
     short health_184, max_health_186;
     unsigned char unknown_188[8];
     int result_190;
     signed char result_194;
-    unsigned char unknown_195[0x36];
+    unsigned char unknown_195;
+    unsigned short counter_196;
+    unsigned char unknown_198[0x0c];
+    float response_1a4, response_1a8;
+    unsigned char unknown_1ac[0x1f];
     unsigned char active_1cb;
     unsigned char unknown_1cc[0x184];
     signed char player_350;
-    unsigned char unknown_351[0x14d];
+    unsigned char unknown_351[0x147];
+    short snapshot_health_498;
+    unsigned char unknown_49a[3];
+    unsigned char outcome_gate_49d;
     short resource_49e;
     unsigned char unknown_4a0[2];
     short recovery_4a2;
     unsigned char unknown_4a4[8];
     unsigned char outcome_4ac;
-    unsigned char unknown_4ad[0x0d];
+    unsigned char flags_4ad;
+    unsigned char unknown_4ae[2];
+    float quantity_factor_4b0;
+    short hit_count_4b4, hit_quantity_4b6, published_limit_4b8;
     short window_4ba;
     unsigned char unknown_4bc[2];
     short limit_4be;
-    unsigned char unknown_4c0[8];
+    short hold_4c0;
+    unsigned char unknown_4c2[6];
     int repeat_count_4c8;
     unsigned char unknown_4cc[0x50];
     short gate_51c;
     short gate_51e;
     short gate_520;
-    unsigned char unknown_522[0x52];
+    unsigned char unknown_522[0x2a];
+    float resource_factor_54c, deferred_health_factor_550;
+    float deferred_resource_factor_554, target_health_factor_558;
+    unsigned char unknown_55c[0x11];
+    unsigned char terminal_gate_56d;
+    unsigned char unknown_56e[6];
     unsigned char state_574, state_575;
     unsigned char unknown_576[0x182];
     PhaseManager *manager_6f8;
     int select_outcome_path_from_frame_flags(unsigned flags);
     int is_grounded_input();
+    int is_in_hitstun();
+    void adjust_capped_resource(short amount);
+    void consume_resource_steps(char count);
     void spend_response_resource(int amount, int recovery);
     // The native provider compares CX and stores only AX from its arithmetic.
     // This view preserves the caller's word negation and four-byte stack slot.
@@ -149,10 +172,32 @@ struct CollisionPhase {
     bool try_group_a_response(PhaseObject *source, PhaseObject *other);
     bool try_outcome_path_a(PhaseObject *candidate, PhaseFighter *fighter);
     bool try_outcome_path_b(PhaseObject *candidate, PhaseFighter *fighter);
+    void apply_terminal_outcome(PhaseObject *candidate, PhaseFighter *fighter);
+    void reset_hit_exchange_scratch(PhaseFighter *owner, PhaseFighter *fighter);
+    void emit_effect_at_collision_center(int effect, int facing);
     void reset_collision_extents();
     void dispatch_family2_against_family1();
     void resolve_attack_candidate_against_fighter(void *candidate, PhaseFighter *fighter);
 };
+typedef char CheckFighter_facing_104[offsetof(PhaseFighter, facing_104) == 0x104 ? 1 : -1];
+typedef char CheckFighter_owner_16c[offsetof(PhaseFighter, owner_16c) == 0x16c ? 1 : -1];
+typedef char CheckFighter_counter_196[offsetof(PhaseFighter, counter_196) == 0x196 ? 1 : -1];
+typedef char CheckFighter_response_1a4[offsetof(PhaseFighter, response_1a4) == 0x1a4 ? 1 : -1];
+typedef char CheckFighter_response_1a8[offsetof(PhaseFighter, response_1a8) == 0x1a8 ? 1 : -1];
+typedef char CheckFighter_snapshot_health_498[offsetof(PhaseFighter, snapshot_health_498) == 0x498 ? 1 : -1];
+typedef char CheckFighter_outcome_gate_49d[offsetof(PhaseFighter, outcome_gate_49d) == 0x49d ? 1 : -1];
+typedef char CheckFighter_flags_4ad[offsetof(PhaseFighter, flags_4ad) == 0x4ad ? 1 : -1];
+typedef char CheckFighter_quantity_factor_4b0[offsetof(PhaseFighter, quantity_factor_4b0) == 0x4b0 ? 1 : -1];
+typedef char CheckFighter_hit_count_4b4[offsetof(PhaseFighter, hit_count_4b4) == 0x4b4 ? 1 : -1];
+typedef char CheckFighter_hit_quantity_4b6[offsetof(PhaseFighter, hit_quantity_4b6) == 0x4b6 ? 1 : -1];
+typedef char CheckFighter_published_limit_4b8[offsetof(PhaseFighter, published_limit_4b8) == 0x4b8 ? 1 : -1];
+typedef char CheckFighter_hold_4c0[offsetof(PhaseFighter, hold_4c0) == 0x4c0 ? 1 : -1];
+typedef char CheckFighter_resource_factor_54c[offsetof(PhaseFighter, resource_factor_54c) == 0x54c ? 1 : -1];
+typedef char CheckFighter_deferred_health_factor_550[offsetof(PhaseFighter, deferred_health_factor_550) == 0x550 ? 1 : -1];
+typedef char CheckFighter_deferred_resource_factor_554[offsetof(PhaseFighter, deferred_resource_factor_554) == 0x554 ? 1 : -1];
+typedef char CheckFighter_target_health_factor_558[offsetof(PhaseFighter, target_health_factor_558) == 0x558 ? 1 : -1];
+typedef char CheckFighter_terminal_gate_56d[offsetof(PhaseFighter, terminal_gate_56d) == 0x56d ? 1 : -1];
+
 typedef char CheckFrameActionOffset[offsetof(PhaseFrame, action_offset_48) == 0x48 ? 1 : -1];
 typedef char CheckObjectFacing[offsetof(PhaseObject, facing_104) == 0x104 ? 1 : -1];
 typedef char CheckReflectedOwner[offsetof(PhaseObject, reflected_owner_170) == 0x170 ? 1 : -1];

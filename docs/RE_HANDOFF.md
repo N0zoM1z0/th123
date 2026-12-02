@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after resuming reconstruction and accepting the normal
-CharacterObject/AnimationObject destruction and AttackObject construction.
+Updated 2026-12-02 after accepting the complete outcome handlers,
+resource-exhaustion path and hit-exchange reset.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 996 |
-| Exact callable bytes | 989,551 |
-| Exact owned bytes, including switch tables | 1,029,656 |
+| Registered exact functions | 1,000 |
+| Exact callable bytes | 991,437 |
+| Exact owned bytes, including switch tables | 1,031,542 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,43 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 29 functions, 6,656 callable / 6,686 owned bytes.
-Latest: complete outcome dispatch, two quantity providers and terminal marking,
-544 callable / 574 owned bytes.
+Resumed reconstruction adds 33 functions, 8,542 callable / 8,572 owned bytes.
+Latest: complete outcome A/B, resource-exhaustion and hit-exchange reset,
+1,886 callable/owned bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Outcome A/B, resource exhaustion and exchange reset accepted
+
+Four complete business owners add 1,886 bytes: outcome A `47BF90` (840 B),
+outcome B `47C2E0` (678 B), resource-exhaustion handling `47B370` (275 B), and
+hit-exchange reset `4799B0` (93 B). New natural C++ TUs reproduce every byte and
+all 38 external relocations. Selected cold replay passed these four and the
+22 prior runtime-header units: 26 complete owners, 7,614 owned bytes,
+228 external plus eight internal relocations. All native boundaries, following
+CC intervals and defined literals across the 12 objects were checked separately.
+Evidence: `.analysis/collision-hit-refine-next/accepted.json`.
+
+Both outcomes preserve the target-owner `558` deferred-health reduction and
+signed resource exhaustion test. A's distinct 60/60/75, 60/60/60, and 60/75/90
+recovery arms use independently reloaded current-frame byte `48`; B uses
+60/60/90 and checks source gate `56D` before ordinary processing. A's deferred
+resource quantity uses the signed narrowed/scaled intermediate; B and the
+exhaustion handler use raw signed frame `34`. The initial unsigned-float A
+control emitted 870 B with x87 control-word expansion. Real signed-short
+conversion restores `_ftol2_sse` and all 840 bytes without padding or ABI tricks.
+
+The exhaustion handler can skip signed-byte `consume(1)` based on source `56D`.
+The complete 149-byte consume provider was read to verify its argument/RET4,
+without claiming it exact. Exchange reset snapshots health `184` to `498`, clears
+target/owner accumulators, restores factor `4B0` to 1, and invokes the existing
+InfoManager indexed-entry reset through actual global `8985E8` and stride `34`.
+
+The general-hit, selector, capped-resource and geometry candidates remain
+unaccepted. A new ordinary-boolean selector control emits 628 vs 642 B; using the
+shared PAT prefix in group-A leaf remains 142/144 equal bytes. These rejected
+controls and the earlier source investigations are retained in
+`.analysis/collision-hit-refine-next/CURRENT.md`. Remaining direct providers
+include `469F70`, `468B00`, `463A00` and base quantity `463F50`.
 
 ## Outcome dispatch, quantity and terminal providers accepted
 

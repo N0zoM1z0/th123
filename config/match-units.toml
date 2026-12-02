@@ -18345,3 +18345,82 @@ size = 24
 compare_size = 24
 [units.collision-mark-terminal-pending.symbols]
 "?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+
+[units.collision-outcome-path-a]
+artifact_kind = "coff"
+source = "src/battle/CollisionOutcomePathA.cpp"
+object = "build/battle/CollisionOutcomePathA.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?try_outcome_path_a@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z"
+target_address = 0x0047BF90
+size = 840
+compare_size = 840
+[units.collision-outcome-path-a.symbols]
+"?is_in_hitstun@PhaseFighter@collision_phase@th123@@QAEHXZ" = 0x00469EF0
+"?reset_hit_exchange_scratch@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseFighter@23@0@Z" = 0x004799B0
+"?calculate_descriptor_scaled_quantity_20@PhaseObject@collision_phase@th123@@QAEHXZ" = 0x00464AB0
+"__ftol2_sse" = 0x00820230
+"?select_outcome_path_from_frame_flags@PhaseFighter@collision_phase@th123@@QAEHI@Z" = 0x00469F70
+"?apply_terminal_outcome@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseObject@23@PAUPhaseFighter@23@@Z" = 0x0047B370
+"?adjust_capped_resource@PhaseFighter@collision_phase@th123@@QAEXF@Z" = 0x00468B00
+"?update_fighter_facing_from_other_x@collision_phase@th123@@YI_NPAUPhaseFighter@12@@Z" = 0x00469E80
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?emit_effect_at_collision_center@CollisionPhase@collision_phase@th123@@QAEXHH@Z" = 0x00479CB0
+"?reset_collision_extents@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x00479D20
+
+[units.collision-outcome-path-b]
+artifact_kind = "coff"
+source = "src/battle/CollisionOutcomePathB.cpp"
+object = "build/battle/CollisionOutcomePathB.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?try_outcome_path_b@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z"
+target_address = 0x0047C2E0
+size = 678
+compare_size = 678
+[units.collision-outcome-path-b.symbols]
+"?is_in_hitstun@PhaseFighter@collision_phase@th123@@QAEHXZ" = 0x00469EF0
+"?reset_hit_exchange_scratch@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseFighter@23@0@Z" = 0x004799B0
+"?calculate_descriptor_scaled_quantity_20@PhaseObject@collision_phase@th123@@QAEHXZ" = 0x00464AB0
+"__ftol2_sse" = 0x00820230
+"?adjust_capped_resource@PhaseFighter@collision_phase@th123@@QAEXF@Z" = 0x00468B00
+"?update_fighter_facing_from_other_x@collision_phase@th123@@YI_NPAUPhaseFighter@12@@Z" = 0x00469E80
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?emit_effect_at_collision_center@CollisionPhase@collision_phase@th123@@QAEXHH@Z" = 0x00479CB0
+"?reset_collision_extents@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x00479D20
+"?apply_terminal_outcome@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseObject@23@PAUPhaseFighter@23@@Z" = 0x0047B370
+
+[units.collision-terminal-outcome]
+artifact_kind = "coff"
+source = "src/battle/CollisionTerminalOutcome.cpp"
+object = "build/battle/CollisionTerminalOutcome.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_terminal_outcome@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseObject@23@PAUPhaseFighter@23@@Z"
+target_address = 0x0047B370
+size = 275
+compare_size = 275
+[units.collision-terminal-outcome.symbols]
+"?consume_resource_steps@PhaseFighter@collision_phase@th123@@QAEXD@Z" = 0x00463A00
+"?reset_hit_exchange_scratch@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseFighter@23@0@Z" = 0x004799B0
+"?adjust_capped_resource@PhaseFighter@collision_phase@th123@@QAEXF@Z" = 0x00468B00
+"__ftol2_sse" = 0x00820230
+"?update_fighter_facing_from_other_x@collision_phase@th123@@YI_NPAUPhaseFighter@12@@Z" = 0x00469E80
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?emit_effect_at_collision_center@CollisionPhase@collision_phase@th123@@QAEXHH@Z" = 0x00479CB0
+"?reset_collision_extents@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x00479D20
+
+[units.collision-reset-hit-exchange]
+artifact_kind = "coff"
+source = "src/battle/CollisionHitExchangeReset.cpp"
+object = "build/battle/CollisionHitExchangeReset.obj"
+inputs = ["src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_hit_exchange_scratch@CollisionPhase@collision_phase@th123@@QAEXPAUPhaseFighter@23@0@Z"
+target_address = 0x004799B0
+size = 93
+compare_size = 93
+[units.collision-reset-hit-exchange.symbols]
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?reset_info_manager_indexed_entry@HitExchangeIndexedEntry@th123@@QAEXXZ" = 0x00478ED0
