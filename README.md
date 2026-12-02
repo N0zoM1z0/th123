@@ -44,9 +44,11 @@ section and exact functions relative to the Ghidra candidate inventory. These
 measures include library code and unreviewed candidate boundaries; they do not
 establish authored-only coverage or a runnable reconstructed product.
 
-Accepted units live in `src/`. Incomplete candidates stay in ignored analysis
-state and receive no exact credit. See [ORACLES.md](docs/ORACLES.md) for the
-acceptance boundary and [RE_WORKFLOW.md](docs/RE_WORKFLOW.md) for the exact loop.
+Accepted units live in `src/`; headers can be partial views for particular
+functions, so check their ledger scope before reusing a layout. Incomplete
+candidates stay in ignored analysis state and receive no exact credit.
+See [ORACLES.md](docs/ORACLES.md) for the acceptance boundary and
+[RE_WORKFLOW.md](docs/RE_WORKFLOW.md) for the exact loop.
 
 ## Local setup and verification
 
@@ -112,7 +114,9 @@ evidence. Reference repositories are read-only.
 - [config/match-units.toml](config/match-units.toml) — build recipes and symbol bindings.
 - [src/](src/) — accepted reconstruction sources, grouped by subsystem.
 - [docs/PROGRESS.md](docs/PROGRESS.md) — generated exact counts and unit list.
-- [docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) — current priorities and resume evidence.
+- [docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) — current candidates and resume evidence.
+- [docs/RE_REFERENCE.md](docs/RE_REFERENCE.md) — roster matrix and layout caveats.
+- [docs/RE_CHECKPOINTS.md](docs/RE_CHECKPOINTS.md) — accepted checkpoint details.
 - [docs/RE_WORKFLOW.md](docs/RE_WORKFLOW.md) — short exact-first workflow.
 - [docs/ORACLES.md](docs/ORACLES.md) — complete comparison and acceptance rules.
 - [docs/TOOLS.md](docs/TOOLS.md) — isolated local tools and commands.

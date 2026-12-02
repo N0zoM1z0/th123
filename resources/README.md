@@ -6,9 +6,11 @@
 - `title-screen.png` is an actual title-screen capture of the pinned Japanese
   TH123 1.10a executable, run under Wine on an isolated headless X display.
   The capture uses the 640×480 game client area and is not a generated imitation.
-  Runtime inputs, the Wine prefix, and full-screen evidence remain private under
-  `.analysis/title-capture/`. Original game artwork is outside the repository's
-  MIT license.
+  Capture provenance, scripts, window evidence and the final full-screen image
+  remain private under `.analysis/title-capture/`. The disposable extracted game
+  copy, runtime Wine prefix and intermediate screenshots were removed during
+  the 2026-12-02 storage cleanup; the original input archive was retained.
+  Original game artwork is outside the repository's MIT license.
 
 Capture date: 2026-12-02. Runtime: Wine 9.0, Xvfb, Mesa llvmpipe. The original
 executable and isolated runtime copy had the same pinned hash before/after the

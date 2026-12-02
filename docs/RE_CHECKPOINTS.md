@@ -1,0 +1,154 @@
+# TH123 accepted checkpoint notes
+
+These notes describe the accepted work through `9b89d17` (2026-12-02).
+For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
+[PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Character object construction and virtual destruction
+
+Four complete shared functions passed strict comparison and new-only cold
+replay, adding 155 callable/payload B and verifying all nine external relocations:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| CharacterObject constructor | `4ADCC0` | 78 |
+| CharacterObject scalar deleting destructor | `4ADB40` | 30 |
+| CharacterObjectExBase destructor | `4ADB60` | 11 |
+| CharacterObjectExBase scalar deleting destructor | `4ADB70` | 36 |
+
+`src/characters/CharacterObjectConstruction.cpp` contains two ordinary C++
+definitions: the constructor and an empty virtual destructor. VC8 emits both
+scalar deleting destructors naturally from the real virtual hierarchy. Their
+conditional flag-mask-1 delete, returned receiver and RET4 are compiler output.
+The constructor preserves zero-handle-at350 before lifetime34C=1, calls the real
+AttackObject constructor, and clears the packet/render fields, two bookkeeping
+words and health words with the original vptr/store order.
+
+The isolated `th123::construction` prefix views retain checked physical offsets
+and the actual RTTI ancestry. Original primary vtables have 17/19 slots; ExBase
+first adds the two pure spawn interfaces. Allocation spans remain separately
+modeled by the roster pools. The base Attack constructor and CharacterObject
+normal destructor remain independently read external dependencies; these four
+accepted callers do not establish those providers as reconstructed. Function
+owners contain no jump tables or literals; referenced vtables were independently
+read and bound. RTTI and vtable data have separate verification scopes.
+
+Only these four new units were cold-replayed, sharing one new translation unit.
+Existing headers, compiler profile and comparator are unchanged. Native and
+cold provenance: `.analysis/characterobject-construction-next/accepted.json`.
+
+## Inclusive action-range query
+
+The complete signed action predicate at `469F50` is now accepted: 28 callable/
+payload B, no calls, relocations, literals or tables. It reads signed word `13C`
+and returns full-EAX one for `[95,99]`, zero otherwise. Its two Patchouli816
+callers consume AL; the provider defines all of EAX.
+
+Natural VC8 C++ was added to `src/battle/FighterObjectQueries.cpp`. Selected
+cold replay passed the new unit and both existing queries sharing that source.
+No other cold replay was run. Following four CC bytes lie outside the complete
+callable. Local native and cold evidence:
+`.analysis/patchouli-shared-query-next/accepted.json`.
+
+## Fighter queries and layout scalar publication
+
+Four complete shared functions passed strict comparison and selected cold replay,
+adding 82 callable/payload bytes:
+
+| Purpose | Entry | Whole B |
+| --- | --- | ---: |
+| Signed action range `[50, 150)` | `469EF0` | 28 |
+| Surface result combined with byte `4C4` | `463530` | 23 |
+| Background layout scalar setter | `4294C0` | 10 |
+| Global scalar publication forwarder | `439470` | 21 |
+
+The new source is `src/battle/FighterObjectQueries.cpp`. The two scalar helpers
+were already implemented in unchanged translation units; their complete owners
+are now registered and verified. Grounded input always calls the independently
+accepted surface test before reading byte `4C4`, then combines the normalized
+full-EAX result with the byte's zero test using bitwise AND. The action predicate
+uses signed word comparisons and returns full-EAX zero or one. Existing caller
+declarations that consume only AL were not changed.
+
+The publisher ignores its incoming receiver and forwards to the global layout
+at `898600`, whose setter writes the float at `+40`. All three relocation sites
+were independently resolved and replayed. These four functions own no tables.
+Only these four new units were cold-replayed; no shared header, profile or
+comparator changed. Local native evidence is indexed by
+`.analysis/tenshi-shared-query-next/accepted.json`.
+
+## Object motion and shared spawn helpers
+
+Seven further complete helpers are accepted, totaling 2,045 callable/payload B:
+
+| Purpose | Entry | Whole B |
+| --- | --- | ---: |
+| Ellipse/ribbon heading and magnitude | `48C650` | 248 |
+| Six-segment hue conversion | `48C750` | 553 |
+| Ping-pong motion and periodic child spawn | `48C980` | 452 |
+| Ping-pong initialization | `48CB50` | 323 |
+| Heading toward related target | `48CCA0` | 314 |
+| Shared unparented/parented spawn forwarding | `59B6C0` / `5B8ED0` | 78 / 77 |
+
+The five motion units passed selected cold replay, then the two new forwarding
+units passed their selected cold replay. No existing source, shared header,
+profile or comparator changed, and no all-unit replay was run. All 50 external
+relocation sites and every COFF-defined literal in the five motion helpers are
+resolved and verified. These helpers own no switch tables; their complete RET
+boundaries and following outside-owner alignment were independently read.
+
+The ribbon helper computes length from the scaled **unrotated** vector. The
+rotated coordinates round separately before atan2; their length is not reused.
+Real double partial products preserve the observed call and square/add order.
+The hue helper uses signed phase modulo 360 and double arithmetic followed by
+natural unsigned-byte conversion; it needs no hand-emitted conversion code.
+
+The initializer's virtual slot `+0C` targets `4652A0` in independently read
+AttackObject/CharacterObject/SakuyaObject/RemiliaObject primary vtables. Its one
+DWORD argument load feeds only `TEST AX`, `STORE AX` to `13E`, and a decrement
+loop tested through AX; upper bits have no reachable consumer. A local `short`
+sequence view therefore models the independently established word contract,
+while retaining the real four-byte stack argument/RET4. It restores the six
+remaining call-setup byte differences. This does not uniquely recover the
+original nominal source declaration. The existing shared `int` view has the
+same low-word sequence behavior and was not changed.
+
+All 42 examined roster Object primary vtables share spawn slots `44/48` at
+`59B6C0/5B8ED0`. The wrappers forward complete DWORD argument slots through
+owner `398` -> manager `6F8`, with related `16C` and parent zero/self. The typed
+manager interface calls real slot `04` and returns the new object pointer.
+Downstream managers store facing/layer bytes; that does not establish the
+original nominal formal widths of the DWORD-preserving forwarding wrappers.
+Cold-replay records are in `.analysis/exact/<unit>.json`. Each source investigation
+has its corresponding ignored `.analysis/object-*-next/` directory; the
+initializer's accepted candidate is `object-motion-init-next/word-sequence/`.
+
+---
+
+## Adjacent animation and object helpers
+
+Seven additional complete functions are accepted: animation color dispatch
+`439040` (315 callable /332 owned B, including its four-entry switch table and
+alignment), crop setup `438FC0` (88 B), position-based stage height `439360`
+(65 B), and the four object helpers `48CDE0/48CE30/48CE90/48CF60`
+(66/86/200/82 B). Their pinned-profile cold replay passed, together with the
+12 existing units affected by the animation-frame header and StageGeometry TU.
+Every relocation and COFF literal uses the unchanged strict comparator.
+
+Independent TH123 reads establish that phase 4 at `48CE30` clears index `194` and
+returns 1 while preserving phase `190` and counter `396`; only phase 8 increments
+the counter. The common owner link in `48CE90/48CF60` is `364`, distinct from
+the roster object link `398`. Color dispatch supports 0/1/2/3; the TH105 five-mode reference does
+not apply unchanged. Crop source offsets are signed WORDs at frame `C/E`; height
+lookup rounds with double 0.5 and clamps the two outer bounds.
+
+Two other complete animation transform hypotheses remain private at
+`.analysis/animation-render-transforms-next/`:438E00 (439 B) and439190 (456 B).
+Each has the same five-byte FILD/PUSH-EDI ordering mismatch as its already
+nonexact TH105 reference; all subsequent bytes agree. This is not acceptance.
+The reference's prior local/type/LTCG experiments and the independent TH123
+stack-equivalence audit are linked in
+`.analysis/adjacent-leaves-next/render-scheduling-audit.md`. Do not repeat that
+grid or publish these functions as exact.
+
+---

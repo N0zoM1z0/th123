@@ -1,0 +1,279 @@
+# TH123 root and layout reference
+
+Read [RE_HANDOFF.md](RE_HANDOFF.md) for active candidates and pending work.
+This reference keeps the roster map, independently reviewed offsets and source
+observations out of the resume checklist. Exact rows refer to the ledgers at
+`9b89d17`; consult [PROGRESS.md](PROGRESS.md) before choosing new work.
+
+A header is a checked view for its registered functions, not a recovered universal
+class definition. In particular, legacy `battle/AttackObject.hpp` models a 0x330
+view; native construction evidence places the TH123 lifetime base at 0x34C.
+Use the isolated `construction` view for that evidence, not a wholesale layout
+replacement. `Collision.hpp::Fighter` also retains legacy offsets described below.
+Changing a shared header requires replay of every affected registered unit.
+
+The direct RTTI ancestry is CharacterObjectEx<T> -> CharacterObjectExBase ->
+CharacterObject, whose direct bases are nonpolymorphic CObjectBase and primary
+polymorphic AttackObject. Native table sizes are AnimationObject 15 slots,
+AttackObject/CharacterObject 17 and CharacterObjectExBase/template/concrete 19.
+The +4 render base spans 0x12C; a smaller motion-only prefix is insufficient for
+its real velocity writes. Private audit: `.analysis/patchouli-hierarchy-next/`.
+RTTI does not uniquely recover original member declaration boundaries, the
+complete sizeof of ExBase, or ownership of float378.
+
+## Verified Vtable Slots & 21-Character Root Matrix
+
+Verified directly against `.analysis/rtti-vtables.json`, `config/functions.csv`,
+and `config/matches.csv`.
+
+### Vtable Slot Offsets (`sub_offset == 0`)
+
+- **Fighter (`CharacterEx` / `.?AV<Char>@@`)**:
+  - `+0x28` (slot 10): `ActionState` (`update_action_state`)
+  - `+0x2C` (slot 11): `animationobject-render-main` (`0x00438D20`, exact, 213B)
+  - `+0x3C` (slot 15): `ActionInitialization`
+  - `+0x50` (slot 20): `InputPolicy`
+  - `+0x58` (slot 22): `CpuActionPolicy` (`update_cpu_action_policy`)
+  - `+0x5C` (slot 23): `ControlMode` (`update_control_mode`)
+- **CharacterObject (`.?AV<Char>Object@@`)**:
+  - `+0x28` (slot 10): `ObjectUpdate` (`update_action_state`)
+  - `+0x3C` (slot 15): `ObjectActionEntry`
+  - `+0x44` (slot 17): `spawn_unparented`
+  - `+0x48` (slot 18): `spawn_parented`
+
+The two spawn slots first appear in **CharacterObjectExBase**, above the 17-slot
+AttackObject/CharacterObject tables; template CharacterObjectEx implements them.
+The accepted forwarders preserve complete DWORD argument slots. Byte-facing/
+layer declarations in some caller views reproduce those call sites, but do not
+uniquely establish the original nominal parameter types.
+
+### 21-Character Matrix (TODO shows Ghidra callable B; EXACT shows verified payload B)
+
+| Character (RTTI) | `F+28` ActionState | `F+3C` ActionInit | `F+50` InputPolicy | `F+58` CpuPolicy | `O+28` ObjectUpdate | `O+3C` ObjEntry |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Reimu` | `0x00490490` (95,139B) | EXACT (5,154B) | EXACT (10,184B) | EXACT (16,573B) | `0x004B1070` (39,397B) | EXACT (8,136B) |
+| `Marisa` | `0x004BD430` (77,297B) | EXACT (3,590B) | EXACT (10,744B) | EXACT (16,907B) | `0x004D5200` (59,624B, WIP; not exact) | EXACT (12,776B) |
+| `Sakuya` | `0x004E7650` (89,054B) | EXACT (3,096B) | EXACT (9,524B) | EXACT (16,541B) | `0x00501BE0` (45,090B) | EXACT (11,640B) |
+| `Alice` | `0x005100B0` (57,538B) | EXACT (2,392B) | EXACT (9,984B) | EXACT (17,009B) | `0x00527280` (87,760B) | EXACT (16,000B) |
+| `Patchouli` | `0x00541290` (76,244B) | EXACT (3,530B) | EXACT (10,616B) | EXACT (16,541B) | `0x00558DF0` (63,436B) | EXACT (15,676B) |
+| `Youmu` | `0x0056CBE0` (49,959B) | EXACT (2,330B) | EXACT (8,264B) | EXACT (16,541B) | `0x0057D0B0` (33,899B) | EXACT (7,472B) |
+| `Remilia` | `0x005879A0` (75,288B) | EXACT (2,836B) | EXACT (8,096B) | EXACT (16,541B) | **EXACT (23,316B)** | EXACT (6,232B) |
+| `Yuyuko` | `0x005A5800` (73,286B) | EXACT (3,102B) | EXACT (8,980B) | EXACT (16,541B) | **EXACT (45,724B)** | EXACT (14,063B) |
+| `Yukari` | `0x005CA930` (70,138B) | EXACT (4,737B) | EXACT (10,320B) | EXACT (16,541B) | **EXACT (41,644B)** | EXACT (10,008B) |
+| `Suika` | `0x005EE620` (101,293B) | EXACT (3,439B) | EXACT (9,268B) | EXACT (16,541B) | **EXACT (57,980B)** | EXACT (11,120B) |
+| `Udonge` | `0x0061D570` (81,058B) | EXACT (5,314B) | EXACT (9,292B) | EXACT (16,541B) | `0x00636360` (44,079B) | EXACT (12,552B) |
+| `Komachi` | `0x006448B0` (72,012B) | EXACT (2,656B) | EXACT (8,052B) | EXACT (16,541B) | **EXACT (35,720B)** | EXACT (7,692B) |
+| `Aya` | `0x00665160` (74,884B) | EXACT (2,843B) | EXACT (10,380B) | EXACT (16,661B) | `0x006800F0` (22,930B, WIP; not exact) | EXACT (5,999B) |
+| `Iku` | `0x00687970` (74,973B) | EXACT (3,360B) | EXACT (9,208B) | EXACT (16,541B) | **EXACT (41,156B)** | EXACT (8,515B) |
+| `Tenshi` | `0x006AB320` (62,695B) | EXACT (3,899B) | EXACT (9,620B) | EXACT (16,541B) | `0x006C3950` (57,285B) | EXACT (10,898B) |
+| `Chirno` | `0x006E31A0` (74,523B) | EXACT (3,188B) | EXACT (10,046B) | EXACT (16,907B) | `0x006FDFF0` (80,537B) | `0x007120D0` (31,345B) |
+| `Meirin` | `0x0071A5E0` (72,397B) | EXACT (2,590B) | EXACT (8,148B) | EXACT (16,907B) | `0x007304D0` (34,486B) | `0x00738F70` (10,566B) |
+| `Sanae` | `0x0073C1B0` (59,101B) | EXACT (2,862B) | EXACT (9,900B) | EXACT (16,907B) | `0x0074F190` (71,594B) | `0x00760E10` (16,172B) |
+| `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
+| `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B, WIP; not exact) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
+| `Namazu` | `0x007D4400` (89,358B) | EXACT (3,163B) | EXACT (7,956B) | EXACT (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
+
+### Shared Battle, Effect & Weather Roots — All 11 Exact
+
+| Root | Target VA | Callable B | Payload B | Source |
+| --- | --- | ---: | ---: | --- |
+| `FighterCommonActionState` | `0x00483F40` | 11,837 | 12,379 | `src/battle/FighterCommonActionState.cpp` |
+| `CommonFighterActionInitialization` | `0x0048B210` | 4,519 | 5,176 | `src/battle/CommonFighterActionInitialization.cpp` |
+| `CommonObjectActionEntry` | `0x0048D000` | 2,536 | 2,834 | `src/battle/CommonObjectActionEntry.cpp` |
+| `CommonObjectUpdate` | `0x0048DB20` | 10,224 | 10,608 | `src/battle/CommonObjectUpdate.cpp` |
+| `EffectObjectUpdate` | `0x006D4EA0` | 9,006 | 9,560 | `src/battle/EffectObjectUpdate.cpp` |
+| `EffectObjectActionEntry` | `0x006D7400` | 2,806 | 3,120 | `src/battle/EffectObjectActionEntry.cpp` |
+| `InfoEffectUpdate` | `0x006D8030` | 18,455 | 19,176 | `src/battle/InfoEffectUpdate.cpp` |
+| `SystemEffectObject::update_state` | `0x006DCE30` | 248 | 248 | `src/battle/SystemEffectObject.cpp` |
+| `WeatherEmission` | `0x006DCF60` | 16,500 | 16,648 | `src/battle/WeatherEmission.cpp` |
+| `WeatherEffectUpdate` | `0x006E1070` | 5,674 | 6,139 | `src/battle/WeatherEffectUpdate.cpp` |
+| `WeatherEffectActionEntry` | `0x006E2870` | 1,832 | 2,139 | `src/battle/WeatherEffectActionEntry.cpp` |
+
+Additional notes:
+- **All 21 fighter input policies (`+0x50`) are exact.** Each primary RTTI vtable
+  slot resolves to its complete accepted owner, including Namazu at `0x007EC540`.
+  Namazu passed 7,956 B with all three jump tables, 231 relocations and literals.
+- All `CHandleManagerEx` / `TObjectManagerBase` / `CharacterObjectManager` template
+  instantiations (161 exact units) and roster constructors/pools/spawns across all 21
+  characters are exact.
+- **CPU+58 sharing**: `Reimu`, `Marisa` (shared by all 5 new playable characters),
+  `Alice`, `Default` (shared by 11 returning characters), and `Aya` are 100% exact;
+  `Namazu`'s separate 212B override (`0x007EA6F0`) is now exact too.
+  Every distinct roster CPU policy implementation has a complete strict replay.
+- **Namazu control mode (`+0x5C`) is exact** at `0x007EA7D0`: 1,452 callable B,
+  1,728 B with both switch jump/index tables, and 42 verified relocations.
+  Its four directional arms independently calculate both horizontal and vertical
+  policy values before the shared scale/state/action footer. Moving the vertical
+  calculation to a common footer changes both call placement and tail merging.
+- **Remilia and Youmu control modes (`+0x5C`) are exact** at `0x0059A520`
+  (1,368 B) and `0x00579650` (1,300 B), each including both switch jump/index
+  table pairs. Every callee, literal and field was verified against TH123.
+  Remilia and Namazu character resets (`+0x44`, 26 B and 43 B) are also exact,
+  including the shared `0x0048B000` thiscall tail and the `-6.0f` literal.
+- **Reimu control mode (`+0x5C`) is exact** at `0x004ABEE0`, 1,748 B with both
+  switch jump/index table pairs and 46 verified relocations. TH123 adds hitstun
+  gates, active-policy guards, randomized movement and a separate cycle counter;
+  these differ substantially from TH105 and were reconstructed from TH123.
+- **Marisa control mode (`+0x5C`) is exact** at `0x004D07B0`, 2,124 B including
+  the switch jump/index table pair and 83 verified relocations. Its TH123 policy
+  includes three hitstun gates, 33 random calls, four directional movement arms
+  per policy group, and distance-dependent action selection.
+- **Komachi and Sakuya control modes (`+0x5C`) are exact** at `0x00656640`
+  (1,700 B, two switch jump/index table pairs, 33 relocations) and `0x004FD720`
+  (2,116 B, five complete switch tables, 61 relocations). Their policy motion
+  fields are TH123 `+0x854/+0x858`; Sakuya's match identifier is `0x008971D4`.
+  Independently audited primary vtables now identify 19 of 21 control modes as exact.
+- **Aya and Yuyuko control modes (`+0x5C`) are exact** at `0x0067BB90`
+  (2,004 B, 58 relocations) and `0x005B7AD0` (1,688 B, 62 relocations).
+  Each includes its complete switch payload; Yuyuko's object emission loop,
+  parameter array, derived counters `+0x890/+0x894/+0x898`, spawn call and wave
+  dispatch are reconstructed as ordinary VC8 C++.
+- **Udonge and Tenshi control modes (`+0x5C`) are exact** at `0x006316A0`
+  (1,816 B, 59 relocations) and `0x006BED60` (3,268 B, 61 relocations).
+  The comparison includes Udonge's angle-query/object emission path and Tenshi's
+  full health-dependent phase machine, all owned switch tables, and literals.
+- **Iku and Yukari control modes (`+0x5C`) are exact** at `0x0069A310`
+  (2,916 B, 98 relocations) and `0x005DC030` (4,260 B, 151 relocations).
+  Iku's burst loops and Yukari's health-dependent emission paths are included.
+  Yukari's last counter moved to TH123 `+0x8D0`; do not apply a uniform TH105
+  layout shift to that field.
+- **Utsuho and Sanae control modes (`+0x5C`) are exact** at `0x007B5490`
+  (1,724 B, 42 relocations) and `0x0074ADA0` (1,436 B, 44 relocations).
+  Utsuho preserves the early health guard that determines the shared action
+  footer; Sanae's random state selection casts the comparison to `short` before
+  adding one. Both include every owned jump table and literal.
+- **Suwako control mode (`+0x5C`) is exact** at `0x00782090`, 2,232 B with
+  all three owned switch tables and 58 relocations. Its object emission guard
+  reads both fighter health values and `+0x888`; cooldown scaling uses the
+  original promoted `0.33f`/`0.66f` constants at quarter/half health thresholds.
+- **Meirin control mode (`+0x5C`) is exact** at `0x0072C5D0`, 2,846 B and
+  69 relocations. It includes integer-truncated distance, all biased random
+  selectors, state fallthrough and dead-opponent handling; no switch payload
+  exists outside this complete callable owner.
+- **Alice and Patchouli control modes (`+0x5C`) are exact** at `0x005229B0`
+  (3,032 B, 102 relocations) and `0x00554110` (2,908 B, 87 relocations).
+  Both include all four switch tables, periodic state toggles and complete
+  movement policies. Patchouli's health-dependent emission and cooldown scaling
+  are also covered. Chirno and Suika are the two remaining control owners.
+- **Object secondary-animation helpers are exact**: alpha/color update at
+  `0x004B0EF0` (35 B), conditional release at `0x004B0F20` (43 B), and default-frame
+  replacement at `0x004B0F50` (274 B). Replacement uses genuine checked VC8
+  `std::map`/`std::vector` access, the independently verified `0xA8` object-frame
+  stride, renderer pointer `+0x354`, constructor cleanup, and original `/GS`
+  handling. All 14 relocations across the three complete functions are replayed.
+  The separate indexed-frame replacement at `0x00501AB0` remains private WIP.
+- **Character-wave dispatch is exact** at `0x00464980` (37 B). Its unsigned
+  index guard accepts `0..255`, verified directly from TH123; the previous
+  source-only method retained a `0..63` guard. The sibling forwarded-hit method
+  remains exact after the affected translation unit's cold replay.
+- **Critical-section wrapper lifecycle is exact**, including the previously
+  accepted constructor and now the destructor at `0x0040AF10`, compiler-emitted
+  scalar deleting destructor at `0x0040AEE0`, and enter/leave at
+  `0x0040AF30`/`0x0040AF40` (80 new B). Native IAT entries independently identify
+  the four Win32 critical-section functions; the vptr and `+4` member offset
+  agree with the accepted constructor.
+
+---
+
+## Verified TH105 -> TH123 Struct Layout Shifts
+
+Confirmed across exact-matched `FighterCommonActionState.cpp`, `SuikaObjectUpdate.hpp`,
+`KomachiObjectUpdate.hpp`, `YukariObjectUpdate.hpp`, `IkuObjectUpdate.hpp`,
+`YuyukoObjectUpdate.hpp`, `CpuActionPolicies.hpp`, and `MarisaObjectUpdate.hpp`:
+
+### `CharacterObject` / `AttackObject` (`O+28` / `O+3C`)
+
+| Field (TH105 name) | TH105 offset | TH123 offset | Delta |
+| --- | --- | --- | --- |
+| `x_ec`, `y_f0`, `velocity_x_f4`, `velocity_y_f8`, `gravity_100`, `facing_104`, `color_*_110..113`, `blend_mode_114`, `add_b/g/r_118..11a`, `scale_11c..120`, `rotation_12c`, `action_13c..time_counter_144`, `frame_data_158`, `target_170` | `+0x000..+0x170` | `+0x000..+0x170` | `+0x00` |
+| `word_174` (health), `byte_17c`, `field_180` (hit state), `byte_184`, `word_186` | `+0x174..+0x186` | `+0x184..+0x196` | `+0x10` |
+| `lifetime_330` (`CObjectBase`), `byte_33c` (`byte_358`), `params_340`, `word_344` | `+0x330..+0x344` | `+0x34c..+0x360` | `+0x1c` |
+| `word_364`, `word_366`, `word_368`, `word_374`, `field_370..380`, `word_384` | `+0x364..+0x384` | `+0x36c..+0x38c` | `+0x08` |
+| `owner_348`, `related_34c` | `+0x348..+0x34c` | `+0x398..+0x39c` | `+0x50` |
+
+- `spawn_unparented` (`+0x44`) and `spawn_parented` (`+0x48`) are first declared
+  by CharacterObjectExBase, not AttackObject. A signed-byte layer is an evidenced
+  call-site view for several accepted callers; the original nominal formal type
+  is not uniquely recovered from the DWORD-preserving forwarders.
+- `FrameData` hit/anchor offsets verified in TH123: `offset_x_88`, `offset_y_8c`,
+  `offset_x_98`, `offset_y_9c`, `type_a0` (`short`).
+- The `default:` branch of `O+28` (`ObjectUpdate`) calls `update_default_action()`
+  (`0x0048DB20`), **not** `advance_frame()` (`0x00438C60`).
+
+### `CharacterEx` (Fighter / Owner)
+
+| Field (TH105 name) | TH105 offset | TH123 offset | Delta |
+| --- | --- | --- | --- |
+| Base fields through `target_170` | `+0x000..+0x170` | `+0x000..+0x170` | `+0x00` |
+| `health` (`word_174`), `max_health` (`word_176`), `phase_state` (`field_180`), `word_186` | `+0x174..+0x186` | `+0x184..+0x196` | `+0x10` |
+| `byte_47e` | `+0x47e` | `+0x49a` | `+0x1c` |
+| `counter_482`, `word_484`, `word_488`, `unknown_490` | `+0x482..+0x490` | `+0x4a0`, `+0x4a4`, `+0x4a6`, `+0x4ac` | `+0x1c..+0x20` |
+| `gate_48c` (Sakuya 818 owner gate) | `+0x48c` | `+0x4a8` | `+0x1c` |
+| `word_4a8`, `word_4ac`, `word_4b2`, `word_4b4`, `byte_4b6`, `weather` (`field_4b8`) | `+0x4a8..+0x4b8` | `+0x51c..+0x52c` | `+0x74` |
+| `field_4dc` | `+0x4dc` | `+0x564` | `+0x88` |
+| `terminal_pending_4e9`, `terminal_finalize_4eb`, `byte_4ec` | `+0x4e9..+0x4ec` | `+0x574..+0x577` | `+0x8b` |
+| `counter_558..55c` | `+0x558..+0x55c` | `+0x5e4..+0x5e8` | `+0x8c` |
+| `skill_604..60f`, `peer_component_6ac`, `field_6b4..6c8`, `state_72c..73c` (`word_730` at `0x7d0`, `field_7dc` at `0x7dc`) | `+0x604..+0x73c` | `+0x6a4..+0x7dc` | `+0xa0` |
+| `byte_751` | `+0x751` | `+0x7f5` | `+0xa4` |
+| `policy_counter_764..76e`, `flag_776` | `+0x764..+0x776` | `+0x818..+0x82a` | `+0xb4` |
+| `motion_x_778..policy_scale_788` | `+0x778..+0x788` | `+0x854..+0x864` | `+0xdc` |
+| `word_78c`, `word_78e` | `+0x78c..+0x78e` | `+0x86c..+0x86e` | `+0xe0` |
+| `word_7a0..7a8`, `field_7ac`, `field_8a0..8a4`, `byte_8a8` | `+0x7a0..+0x7ac` | `+0x88c..+0x8a8` | `+0xec` |
+
+Check a shared view's compiled layout before reusing it. In particular,
+`Collision.hpp::Fighter` still has legacy health/gate/skill-table offsets
+`0x174/0x48C/0x604`; the Sakuya update reads `0x184/0x4A8/0x6A4` through its
+independently verified private owner view. Native accesses and explicit VC8
+`offsetof` checks establish these locations.
+
+---
+
+## Observed VC8 SP1 source patterns
+
+These are observations from specific functions and compiler contexts, including
+private nonexact Marisa work. They are hypotheses when applied elsewhere. A
+matching local shape never replaces complete strict acceptance.
+
+1. **`fild; fmul 8.0; fadd [esi+off]` vs `fld [esi+off]; fild; fmul 8.0; faddp`**:
+   When `int t` has lower `sym->id` than `float f`, VC8 compiles `t * 8.0 + f` to
+   `fld f; fild t; fmul 8.0; faddp`. Writing `static_cast<float>(t) * 8.0 + f` inserts
+   a `CVT_I2F` node (still folded into `fild` with 0 extra instructions) and flips
+   `RankAndSortExpr` to emit `fild t; fmul 8.0; fadd f`.
+2. **`fild; fchs; fmul 6.0`**:
+   Write `(-static_cast<float>(time_counter_144)) * 6.0` (negate the `float` before
+   multiplying by `double 6.0`). `-t * 6.0` gives `neg eax; fild; fmul`; `-(t * 6.0)`
+   gives `fild; fmul; fchs`; `-static_cast<double>(t) * 6.0` folds to `-6.0`.
+3. **Positive guard polarity (`if (ptr != 0) { ... } else { retire(); return; }`)**:
+   Moves the `return;` block to the end of the last `case` in a `switch`, preventing
+   fallthrough into post-switch `STEP()` so `LayoutBlocks` places the shared post-switch
+   block at an earlier `case`.
+4. **Separate `if (ENTRY(k)) { retire(); return; }` statements** (with last one `if (ENTRY(last)) retire();`):
+   Selects the shared earlier `retire(); return;` host instead of local `je rel8`, and
+   prevents VC8 from merging `seq == a || seq == b` into a single `movzx eax, [esi+0x13e]` chain.
+5. **Local pointer caching across calls (`MarisaSpawnOwnerView *owner = owner_348; FrameData *fd = owner->frame_data_158;`)**:
+   Prevents VC8 from reloading `this->owner_348` and `owner->frame_data_158` after
+   non-intrinsic calls like `abs_float(...)` when PE keeps them live in callee-saved registers.
+6. **Signed-byte layer call view at particular spawn callers**:
+   Makes `lookup_orientation_sine_quantized_abs(...) > 0.0 ? -1 : 1` compile to VC8's
+   `add al, al; mov ecx, 1; sub cl, al; push ecx` byte arithmetic automatically.
+7. **`int limit` vs `short limit`**:
+   `int limit` emits `movsx edx, dx; cmp edx, ecx`; `short limit` emits `cmp dx, cx`.
+8. **Call-bearing guard nesting can change constant hoisting**:
+   In `SuwakoInputPolicy`, preserving four non-call conditions in the outer `if`
+   and putting `window <= command_window(418)` in its own inner `if` restores
+   the target `mov ebp, 2` and subsequent word comparisons. Verified by strict
+   13,500 B cold replay, including all 366 relocations and COFF literals.
+9. **Preserve source order before late instruction scheduling**:
+   Namazu initialization's `510/511` writes `field_7e0 = 0` after the three
+   control-state stores. The final x87 store moves earlier, but that source order
+   prevents VC8's pre-register-allocation DAG tail merge from absorbing the three
+   stores into `500/501`. Keeping the extra float reset last restores the complete
+   native block. In `414/416`, horizontal decay must precede the counter clears.
+   The complete Namazu owner passed 3,163 B, including all four switch tables and
+   122 relocations; no shared header or comparator changed.
+10. **Length equality is only a diagnostic**:
+   Matching per-case lengths, a matching COMDAT extent, or an instruction comparison
+   that normalizes stack operands/branch destinations is not byte-exact acceptance.
+   Use the complete strict comparator before adding an `exact` ledger row.
+
+---
