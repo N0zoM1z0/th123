@@ -37,16 +37,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `906` |
-| Verified exact callable bytes | `915,852` |
-| Verified exact payload bytes (including switch tables) | `950,494` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `907` |
+| Verified exact callable bytes | `929,142` |
+| Verified exact payload bytes (including switch tables) | `963,994` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 354 | 744,187 | 774,112 |
+| `characters` | 355 | 757,477 | 787,612 |
 | `battle` | 298 | 134,200 | 138,608 |
 | `ui` | 134 | 23,361 | 23,458 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -100,7 +100,7 @@ and `config/matches.csv`.
 | `Chirno` | `0x006E31A0` (74,523B) | EXACT (3,188B) | EXACT (10,046B) | EXACT (16,907B) | `0x006FDFF0` (80,537B) | `0x007120D0` (31,345B) |
 | `Meirin` | `0x0071A5E0` (72,397B) | EXACT (2,590B) | EXACT (8,148B) | EXACT (16,907B) | `0x007304D0` (34,486B) | `0x00738F70` (10,566B) |
 | `Sanae` | `0x0073C1B0` (59,101B) | EXACT (2,862B) | EXACT (9,900B) | EXACT (16,907B) | `0x0074F190` (71,594B) | `0x00760E10` (16,172B) |
-| `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | `0x00784210` (13,290B, WIP 99.97%) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
+| `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
 | `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B, WIP 58/59) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
 | `Namazu` | `0x007D4400` (89,358B) | `0x007EAEC0` (2,258B) | `0x007EC540` (7,845B) | `0x007EA6F0` (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
 
@@ -185,7 +185,6 @@ back into `src/characters/` (or a scratch dir) when resuming:
 | --- | --- | --- | --- |
 | `MarisaObjectUpdate.{hpp,cpp}` | `0x004D5200` | 59,624 / 60,756 B | **99.76% matched (`60,612 / 60,756 B`, `-144 B`) — fastest next win, crosses 1,011,000 payload B!** 24/41 cases already `+0 B` (`800, 804, 810, 812, 821, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 861, 900, 970, 980, 989, 990, 998, 999`). Remaining: stack frame `sub esp, 0x3b8` vs PE `0x340` (reuse `float packet[3]` arrays in `case 865`/`910` instead of separate `p9`/`p10`/`p2`/`p3` locals), check `turn_heading` in `case 801 seq 1` (`+18 B`), and close small per-case deltas in `802, 803, 811, 817, 820, 822, 825, 826, 827, 859, 862, 864, 865, 869, 910, 920`. |
 | `AyaObjectActionState.{hpp,cpp}` | `0x006800F0` | 22,930 / 23,456 B | **99.45% exact** (`23,327 / 23,456 B`). Zero diffs outside `0x630..0x6cc` (`case 810`); only remaining diff is `mov edi, 5` hoist at `0x630`. |
-| `SuwakoInputPolicy.cpp` | `0x00784210` | 13,290 / 13,500 B | **99.97% exact** (`13,496 / 13,500 B`); one `mov ebp, 2` hoist diff. |
 | `UtsuhoActionInitialization.cpp` | `0x007B5F10` | 3,549 / 4,220 B | **58/59 blocks exact** (`4,200 / 4,220 B`). |
 | `SuwakoActionInitialization.cpp` | `0x007829F0` | 2,893 / 3,601 B | `3,617 / 3,601 B` (close). |
 
@@ -240,7 +239,7 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    Port from exact TH105 `src/characters/*ActionState.{hpp,cpp}` starting with lowest switch-case delta.
 4. **Wave 7 — New TH123 Characters, Parked WIPs, Engine/UI/Network, & Origins**:
    - 5 new playable characters (`Chirno`, `Meirin`, `Sanae`, `Suwako`, `Utsuho`) + `Namazu` boss.
-   - Revisit parked micro-hoist WIPs (`AyaObjectActionState`, `SuwakoInputPolicy`, `UtsuhoActionInitialization`, `SuwakoActionInitialization`).
+   - Revisit parked micro-hoist WIPs (`AyaObjectActionState`, `UtsuhoActionInitialization`, `SuwakoActionInitialization`).
    - Remaining TH105 structural leads in `.analysis/th105-leads.json` & Ghidra-identified engine/UI/network functions.
    - CRT/SDK/game origin classification in `config/origins.csv`.
 

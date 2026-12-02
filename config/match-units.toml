@@ -16714,3 +16714,41 @@ compare_size = 45724
 "__real@c1000000" = 0x0085AC54
 "__real@c1200000" = 0x0085B908
 "__real@c4160000" = 0x0085B980
+
+
+[units.suwako-input-policy]
+source = "src/characters/SuwakoInputPolicy.cpp"
+object = "build/SuwakoInputPolicy.obj"
+inputs = ["src/characters/FighterInputPolicy.hpp"]
+symbol = "?dispatch_input@SuwakoInputPolicyView@th123@@UAEXXZ"
+target_address = 0x00784210
+size = 13290
+compare_size = 13500
+[units.suwako-input-policy.symbols]
+"?at@FighterInputSequenceView@th123@@QAEPAFI@Z" = 0x00456C80
+"?call_487c20@SuwakoInputPolicyView@th123@@QAEXXZ" = 0x00487C20
+"?can_use_skill@FighterInputPolicyView@th123@@QAEEXZ" = 0x004878C0
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?consume_skill_card@FighterInputPolicyView@th123@@QAEXXZ" = 0x00489660
+"?finalize_command@FighterInputPolicyView@th123@@QAEHHH@Z" = 0x00487B60
+"?finalize_skill@FighterInputPolicyView@th123@@QAEHHH@Z" = 0x00487BA0
+"?finalize_skill_with_sub@SuwakoInputPolicyView@th123@@QAEHHHH@Z" = 0x00487BE0
+"?front_ready@FighterInputPolicyView@th123@@QAEEC@Z" = 0x00468E80
+"?gate_487890@FighterInputPolicyView@th123@@QAEEXZ" = 0x00487890
+"?gate_487900@FighterInputPolicyView@th123@@QAEEXZ" = 0x00487900
+"?gate_487990@FighterInputPolicyView@th123@@QAEEXZ" = 0x00487990
+"?gate_487ab0@FighterInputPolicyView@th123@@QAEEXZ" = 0x00487AB0
+"?gate_489e90@FighterInputPolicyView@th123@@QAEEHH@Z" = 0x00489E90
+"?gate_48a220@FighterInputPolicyView@th123@@QAEEHH@Z" = 0x0048A220
+"?gate_48a380@FighterInputPolicyView@th123@@QAEEHHHH@Z" = 0x0048A380
+"?gate_48a470@FighterInputPolicyView@th123@@QAEEHHHH@Z" = 0x0048A470
+"?gate_48a700@FighterInputPolicyView@th123@@QAEEH@Z" = 0x0048A700
+"?is_at_stage_surface@FighterInputPolicyView@th123@@QAE_NXZ" = 0x00439850
+"?is_grounded_input@FighterInputPolicyView@th123@@QAEEXZ" = 0x00463530
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+"?rand_mod@th123@@YAHH@Z" = 0x004099F0
+"?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ" = 0x0046CAC0
+"?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ" = 0x00483CE0
+"__real@4059000000000000" = 0x00857B20
+"__real@42b40000" = 0x0085B984
+"__real@bf800000" = 0x0087150C

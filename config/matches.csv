@@ -905,3 +905,4 @@ common-object-update,0x0048DB20,10224,10608,src/battle/CommonObjectUpdate.cpp,?u
 yukari-object-update,0x005E1670,40710,41644,src/characters/YukariObjectUpdate.cpp,?update_action_state@YukariObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 iku-object-update,0x0069E9D0,40147,41156,src/characters/IkuObjectUpdate.cpp,?update_action_state@IkuObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 yuyuko-object-update,0x005BBB00,44787,45724,src/characters/YuyukoObjectUpdate.cpp,?update_action_state@YuyukoObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+suwako-input-policy,0x00784210,13290,13500,src/characters/SuwakoInputPolicy.cpp,?dispatch_input@SuwakoInputPolicyView@th123@@UAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 13500/13500 B (callable 13290 B + switch tables); all 366 relocations and COFF literals verified
