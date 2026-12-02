@@ -1,9 +1,43 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through hit multipliers, resource steps and the forwarded-hit pair
+These notes describe the accepted work through capped resource, scalar refresh and guard-crush providers
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Capped resource, scalar refresh and guard-crush providers
+
+Three complete owners add 325 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Capped resource adjustment | `468B00` | 59 |
+| Scalar modifier table refresh | `468B50` | 78 |
+| Guard-crush damage | `4691F0` | 188 |
+
+The first two live in `CollisionResourceState.cpp`; guard crush lives in
+`CollisionGuardCrush.cpp`. All five new external relocations match. Only these
+three and the 32 existing runtime-header units were cold-replayed: 35 owners,
+9,349 owned bytes, 263 external and eight internal relocations. The independent
+audit verifies full native boundaries, following CC, all original tables/tail
+jumps, cold input hashes and all 34 defined literals across 18 objects using
+the unchanged oracle. No new owner contains tables or EH payload. Evidence:
+`.analysis/collision-gates-refine-next/accepted.json`.
+
+Capped adjustment uses signed level/limit bytes and signed amount arithmetic,
+the actual control-`7CC` gate, and VC8's genuine `__min` intrinsic for 500.
+Scalar refresh walks both complete 32-byte tables through the receiver's
+unsigned-character representation. It keeps negative baseline entries zero;
+nonnegatives become four under override `56E` or retain their baseline value.
+The explicit zero-extended local preserves the native branchless selection.
+
+Guard crush retains each original signed comparison and narrowing store,
+borrows 500 only with a positive card level, reduces timer `8971CC` using
+integer multiplication/division under weather seven, emits effect 160 at
+`xEC/yF0 + 100.0`, and advances the queue. Its effect declaration preserves the
+real full DWORD argument slots/RET20; the byte facing is naturally promoted.
+The full 198-byte queue provider was independently read but remains unaccepted.
+Rejected general-hit, selector and queue candidates add no coverage.
 
 ## Hit multipliers, resource steps and forwarded-hit pair
 

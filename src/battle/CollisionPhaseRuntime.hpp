@@ -78,7 +78,8 @@ struct PhaseManager {
     virtual std::list<PhaseObject *> *collision_objects_24();
 };
 struct PhaseFighter {
-    unsigned char unknown_000[0xf0];
+    unsigned char unknown_000[0xec];
+    float x_ec;
     float y_f0;
     unsigned char unknown_0f4[0x10];
     unsigned char facing_104;
@@ -128,7 +129,8 @@ struct PhaseFighter {
     short gate_51c;
     short gate_51e;
     short gate_520;
-    unsigned char unknown_522[0x0e];
+    unsigned char unknown_522[0x0a];
+    int weather_52c;
     float source_factor_530, target_factor_534;
     unsigned char unknown_538[0x0c];
     float source_modifier_544, source_modifier_548;
@@ -137,16 +139,27 @@ struct PhaseFighter {
     float statistic_factor_55c;
     unsigned char unknown_560[0x0d];
     unsigned char terminal_gate_56d;
-    unsigned char unknown_56e[6];
+    unsigned char scalar_override_56e;
+    unsigned char unknown_56f[5];
     unsigned char state_574, state_575;
-    unsigned char unknown_576[0x12e];
+    unsigned char unknown_576[0x6e];
+    short capped_resource_5e4;
+    signed char resource_level_5e6, resource_limit_5e7;
+    unsigned char unknown_5e8[0xbc];
     signed char scalar_modifier_table_6a4[0x20];
-    unsigned char unknown_6c4[0x34];
+    signed char scalar_baseline_table_6c4[0x20];
+    unsigned char unknown_6e4[0x14];
     PhaseManager *manager_6f8;
+    unsigned char unknown_6fc[0xd0];
+    signed char control_state_7cc;
     int select_outcome_path_from_frame_flags(unsigned flags);
     int is_grounded_input();
     int is_in_hitstun();
     void adjust_capped_resource(short amount);
+    void refresh_scalar_modifiers();
+    void advance_resource_sequence();
+    void emit_resource_effect(int effect, float x, float y,
+        int facing, int layer);
     void consume_resource_steps(char count);
     void spend_response_resource(int amount, int recovery);
     // The native provider compares CX and stores only AX from its arithmetic.
@@ -200,6 +213,14 @@ typedef char Check_PhaseFighter_target_factor_534[offsetof(PhaseFighter, target_
 typedef char Check_PhaseFighter_source_modifier_544[offsetof(PhaseFighter, source_modifier_544) == 0x544 ? 1 : -1];
 typedef char Check_PhaseFighter_source_modifier_548[offsetof(PhaseFighter, source_modifier_548) == 0x548 ? 1 : -1];
 typedef char Check_PhaseFighter_scalar_modifier_table_6a4[offsetof(PhaseFighter, scalar_modifier_table_6a4) == 0x6a4 ? 1 : -1];
+typedef char Check_PhaseFighter_x_ec[offsetof(PhaseFighter, x_ec) == 0xec ? 1 : -1];
+typedef char Check_PhaseFighter_weather_52c[offsetof(PhaseFighter, weather_52c) == 0x52c ? 1 : -1];
+typedef char Check_PhaseFighter_scalar_override_56e[offsetof(PhaseFighter, scalar_override_56e) == 0x56e ? 1 : -1];
+typedef char Check_PhaseFighter_capped_resource_5e4[offsetof(PhaseFighter, capped_resource_5e4) == 0x5e4 ? 1 : -1];
+typedef char Check_PhaseFighter_resource_level_5e6[offsetof(PhaseFighter, resource_level_5e6) == 0x5e6 ? 1 : -1];
+typedef char Check_PhaseFighter_resource_limit_5e7[offsetof(PhaseFighter, resource_limit_5e7) == 0x5e7 ? 1 : -1];
+typedef char Check_PhaseFighter_scalar_baseline_table_6c4[offsetof(PhaseFighter, scalar_baseline_table_6c4) == 0x6c4 ? 1 : -1];
+typedef char Check_PhaseFighter_control_state_7cc[offsetof(PhaseFighter, control_state_7cc) == 0x7cc ? 1 : -1];
 typedef char Check_PhaseFighter_accumulated_hit_quantity_188[offsetof(PhaseFighter, accumulated_hit_quantity_188) == 0x188 ? 1 : -1];
 typedef char Check_PhaseFighter_statistic_factor_55c[offsetof(PhaseFighter, statistic_factor_55c) == 0x55c ? 1 : -1];
 

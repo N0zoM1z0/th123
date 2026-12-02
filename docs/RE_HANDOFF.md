@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting snapshot/live hit multipliers, resource
-step consumption and the complete forwarded-hit pair path.
+Updated 2026-12-02 after accepting capped resource adjustment, scalar-table
+refresh and guard-crush damage.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,004 |
-| Exact callable bytes | 992,768 |
-| Exact owned bytes, including switch tables | 1,032,873 |
+| Registered exact functions | 1,007 |
+| Exact callable bytes | 993,093 |
+| Exact owned bytes, including switch tables | 1,033,198 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,41 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 37 functions, 9,873 callable / 9,903 owned bytes.
-Latest: snapshot/live hit multipliers, resource steps and forwarded pair,
-1,331 callable/owned bytes.
+Resumed reconstruction adds 40 functions, 10,198 callable / 10,228 owned bytes.
+Latest: capped resource adjustment, scalar-table refresh and guard-crush damage,
+325 callable/owned bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Capped resource, scalar refresh and guard-crush providers accepted
+
+Three complete owners add 325 bytes: capped adjustment `468B00` (59 B),
+scalar-table refresh `468B50` (78 B), and guard-crush damage `4691F0` (188 B).
+All five new relocation sites match. Selected cold replay passed these three
+and the 32 existing shared-header units: 35 owners, 9,349 owned bytes,
+263 external plus eight internal relocations. Full native boundaries, following
+CC, existing tables/tail jumps, every cold input hash, and all 34 COFF-defined
+literals across 18 objects were independently verified. Evidence:
+`.analysis/collision-gates-refine-next/accepted.json`; no all-unit replay ran.
+
+The genuine VC8 `__min` intrinsic fixes the two prior capped-adjustment opcode
+differences. TH123 adds the requested signed amount and caps at 500; the extra
+TH105 level-based amount scaling does not apply. Refresh tests signed baseline
+bytes at `6C4`: negatives become zero, while nonnegatives become four under
+gate `56E`, or retain their value otherwise. Its unsigned-byte receiver view
+keeps the two adjacent tables within the complete object representation.
+
+Guard crush preserves the signed word comparison, the control-`7CC` bypass,
+level `5E6` test, borrowed 500, and actual integer timer multiplication by 3/4
+for weather seven. The effect provider takes the real full DWORD facing
+argument/RET20; the source naturally promotes byte `104`. The double 100 cell
+at `857B20` and both timer references at `8971CC` are verified individually.
+Queue advancement `468D10` remains an imported provider, with zero new credit.
+
+The complete general-hit and selector controls remain rejected (1,902/1,906
+versus 1,910 B; 628/634 versus 642 B). The checked-queue advance candidate emits
+190 versus 198 B with constant reuse and register differences. Sizes alone do
+not measure agreement. Full candidates, rejected source controls and native
+reads are retained in `.analysis/collision-gates-refine-next/CURRENT.md`.
 
 ## Hit multipliers, resource steps and forwarded pair accepted
 
@@ -64,11 +95,10 @@ through the verified phase/object/fighter views; its imported binding and input
 provenance were updated coherently. Its original bytes and the same-TU 37-byte
 wave dispatch remain exact, adding no duplicate credit.
 
-The general-hit `47AA50`, selector `469F70`, capped resource `468B00`, group-A
-leaf and geometry candidates remain unaccepted. Their earlier full source
-controls are unchanged; see `.analysis/collision-quantity-next/CURRENT.md` for
-current accepted providers and `.analysis/collision-hit-next/` for the rejected
-large-path hypotheses. Base quantity and signed-byte consumption are now exact.
+The general-hit `47AA50`, selector `469F70`, group-A leaf and geometry candidates
+remain unaccepted. Their earlier full source controls are retained; see
+`.analysis/collision-gates-refine-next/CURRENT.md` for the latest controls and
+`.analysis/collision-hit-next/` for the frozen large-path hypotheses.
 
 ## Outcome A/B, resource exhaustion and exchange reset accepted
 
@@ -96,12 +126,13 @@ without claiming it exact. Exchange reset snapshots health `184` to `498`, clear
 target/owner accumulators, restores factor `4B0` to 1, and invokes the existing
 InfoManager indexed-entry reset through actual global `8985E8` and stride `34`.
 
-The general-hit, selector, capped-resource and geometry candidates remain
-unaccepted. A new ordinary-boolean selector control emits 628 vs 642 B; using the
+The general-hit, selector and geometry candidates remain unaccepted.
+An ordinary-boolean selector control emits 628 vs 642 B; using the
 shared PAT prefix in group-A leaf remains 142/144 equal bytes. These rejected
 controls and the earlier source investigations are retained in
-`.analysis/collision-hit-refine-next/CURRENT.md`. Remaining direct providers include `469F70` and `468B00`; `463A00` and base
-quantity `463F50` are now accepted above.
+`.analysis/collision-hit-refine-next/CURRENT.md`. Remaining direct providers
+include `469F70` and `468D10`; `463A00`, base quantity `463F50` and capped
+resource `468B00` are now accepted above.
 
 ## Outcome dispatch, quantity and terminal providers accepted
 
@@ -128,8 +159,9 @@ The complete general-hit and selector hypotheses are retained in
 `469F70` emits 634 vs 642 B. These size differences do not count unequal bytes;
 branch layout, register ranks and stack-slot reuse still differ. Full relocated
 owners, literals, rejected controls and input hashes are retained. The related
-59-byte resource provider has two unequal opcode bytes and also receives zero
-credit. Current general source includes independently read TH123 boost, weather,
+59-byte resource provider is now accepted above; its original two-opcode
+mismatch is retained as a rejected source control. Current general source
+includes independently read TH123 boost, weather,
 limit/quantity modifiers, target-owner reduction and statistic paths. Resume
 those complete sources rather than retyping the nonexact TH105 reference.
 

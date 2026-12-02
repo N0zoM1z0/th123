@@ -18494,3 +18494,41 @@ compare_size = 405
 "__ftol2_sse" = 0x00820230
 "?adjust_capped_resource@PhaseFighter@collision_phase@th123@@QAEXF@Z" = 0x00468B00
 "__real@408f400000000000" = 0x0085B3A8
+
+[units.collision-adjust-capped-resource]
+artifact_kind = "coff"
+source = "src/battle/CollisionResourceState.cpp"
+object = "build/battle/CollisionResourceState.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?adjust_capped_resource@PhaseFighter@collision_phase@th123@@QAEXF@Z"
+target_address = 0x00468B00
+size = 59
+compare_size = 59
+
+[units.collision-refresh-scalar-modifiers]
+artifact_kind = "coff"
+source = "src/battle/CollisionResourceState.cpp"
+object = "build/battle/CollisionResourceState.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?refresh_scalar_modifiers@PhaseFighter@collision_phase@th123@@QAEXXZ"
+target_address = 0x00468B50
+size = 78
+compare_size = 78
+
+[units.collision-guard-crush-damage]
+artifact_kind = "coff"
+source = "src/battle/CollisionGuardCrush.cpp"
+object = "build/battle/CollisionGuardCrush.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_guard_crush_damage@PhaseFighter@collision_phase@th123@@QAEXF@Z"
+target_address = 0x004691F0
+size = 188
+compare_size = 188
+[units.collision-guard-crush-damage.symbols]
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"__real@4059000000000000" = 0x00857B20
+"?emit_resource_effect@PhaseFighter@collision_phase@th123@@QAEXHMMHH@Z" = 0x00438CE0
+"?advance_resource_sequence@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468D10
