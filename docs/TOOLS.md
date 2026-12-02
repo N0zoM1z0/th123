@@ -54,7 +54,7 @@ a local cold build to check its refusal paths; it skips without private artifact
 
 
 The fixed string-iterator CIL contract uses the ordinary `/GS-` linked profile,
-real SDK member definitions and a normal 131-byte erase provider. Its additional
+real SDK member definitions and normal 131/253/89/88-byte providers. Its additional
 C++ runtime/literal lock is `config/string-iterator-inputs.json`. Run
 `scripts/test-string-iterators-pe.py` against a local cold build; without private
 artifacts it reports a skip. The shared direct-call PE proof retains all existing

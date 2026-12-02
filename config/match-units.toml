@@ -19849,7 +19849,8 @@ size = 90
 compare_size = 90
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
 provider_source_lock = "config/string-iterator-inputs.json"
-inputs = ["config/string-iterator-inputs.json", "src/assets/String28Erase.cpp", "src/assets/String28.hpp"]
+inputs = ["config/string-iterator-inputs.json", "src/assets/String28Erase.cpp", "src/assets/String28Insert.cpp", "src/assets/String28.hpp"]
+
 [units.string28-end.symbols]
 "__invalid_parameter_noinfo" = 8519536
 [units.string28-end.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
@@ -19867,7 +19868,8 @@ size = 257
 compare_size = 257
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
 provider_source_lock = "config/string-iterator-inputs.json"
-inputs = ["config/string-iterator-inputs.json", "src/assets/String28Erase.cpp", "src/assets/String28.hpp"]
+inputs = ["config/string-iterator-inputs.json", "src/assets/String28Erase.cpp", "src/assets/String28Insert.cpp", "src/assets/String28.hpp"]
+
 [units.string28-erase-range.symbols]
 "__invalid_parameter_noinfo" = 8519536
 "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z" = 4203216
@@ -19888,3 +19890,66 @@ inputs = ["src/assets/String28.hpp"]
 [units.string28-erase-offset.symbols]
 "?_Xran@_String_base@std@@SAXXZ" = 8370490
 "_memmove_s" = 8518849
+
+[units.string28-insert-iterator]
+artifact_kind = "linked-pe"
+linked_contract = "string-iterators-v1"
+source = "src/assets/String28Iterators.cpp"
+object = "build/assets/String28Iterators.dll"
+symbol = "?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@D@Z"
+target_address = 4258816
+size = 244
+compare_size = 244
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/string-iterator-inputs.json"
+inputs = ["config/string-iterator-inputs.json", "src/assets/String28Erase.cpp", "src/assets/String28Insert.cpp", "src/assets/String28.hpp"]
+[units.string28-insert-iterator.symbols]
+"__invalid_parameter_noinfo" = 8519536
+"?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IID@Z" = 4260432
+"??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z" = 4261280
+[units.string28-insert-iterator.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 8851324
+size = 15
+
+[units.string28-insert-fill]
+artifact_kind = "coff"
+source = "src/assets/String28Insert.cpp"
+object = "build/assets/String28Insert.obj"
+symbol = "?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IID@Z"
+target_address = 4260432
+size = 253
+compare_size = 253
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-insert-fill.symbols]
+"?_Xran@_String_base@std@@SAXXZ" = 8370490
+"?_Xlen@_String_base@std@@SAXXZ" = 8370427
+"?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 4203744
+"_memmove_s" = 8518849
+"?_Chassign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXIID@Z" = 4261040
+
+[units.string28-iterator-advance]
+artifact_kind = "coff"
+source = "src/assets/String28Insert.cpp"
+object = "build/assets/String28Insert.obj"
+symbol = "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z"
+target_address = 4261280
+size = 89
+compare_size = 89
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-iterator-advance.symbols]
+"__invalid_parameter_noinfo" = 8519536
+
+[units.string28-assign-fill]
+artifact_kind = "coff"
+source = "src/assets/String28Insert.cpp"
+object = "build/assets/String28Insert.obj"
+symbol = "?_Chassign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXIID@Z"
+target_address = 4261040
+size = 88
+compare_size = 88
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-assign-fill.symbols]
+"_memset" = 8520112

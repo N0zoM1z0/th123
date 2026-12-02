@@ -121,29 +121,32 @@ python3 scripts/test-file-loading-pe.py
 
 ## Fixed SDK string iterator owners
 
-`string-iterators-v1` in `scripts/string_iterators_pe.py` accepts exactly two
+`string-iterators-v1` in `scripts/string_iterators_pe.py` accepts exactly three
 public SDK member entries from `src/assets/String28Iterators.cpp`: complete
-90-byte end and 257-byte iterator range erase. It reuses the existing strict
-PE body proof after validating the fixed recipe, extents, source/include set,
+90-byte end, 257-byte iterator range erase and 244-byte iterator insert. It
+reuses the existing strict PE body proof after validating the fixed recipe, extents, source/include set,
 callee bindings and literal contract. Codec validation still precedes the same
 proof. EH, indirect calls/jumps, switches and unqualified pointers remain refused.
 
-Actual `/GL /LTCG` member instantiations link against a real normal-COFF
-`String28Erase.cpp` provider and pinned static C/C++ runtimes. The provider's
-complete 131 bytes and both relocations are verified independently; it is also
-registered once as a COFF owner. All COFF-defined literals in both normal input
-objects are checked by `compare-coff-function.py`, and the actual complete
-read-only CIL literal must match. There are no hand-coded SDK implementations,
+Actual `/GL /LTCG` member instantiations link against real normal-COFF providers
+in `String28Erase.cpp` and `String28Insert.cpp`, plus pinned static C/C++ runtimes. All four normal providers (131/253/89/88 bytes) and every relocation
+are verified independently against native. Their actual linked bytes must also
+equal the real compiler-produced COFF with all MAP-resolved calls, exact normal
+object ownership, complete extent/padding and no unexpected PE relocation.
+Each provider is registered once as a COFF owner; associated checks add no credit.
+All COFF-defined literals in the three normal input objects are checked by
+`compare-coff-function.py`, and the actual complete read-only CIL literal must
+match. There are no hand-coded SDK implementations,
 fake function ABIs, link stubs, synthetic COFF or byte masks.
 
 `config/string-iterator-inputs.json` pins the additional C++ runtime and native
 literal. Receipts include every source/header/manifest/script, CIL and normal
 objects, DLL/MAP, compiler/SDK headers and libraries. The DLL is never executed.
-Thirteen focused tests mutate copies to exercise code/branch/callee/relocation,
+Fifteen focused tests mutate copies to exercise code/branch/callee/relocation,
 MAP/export, recipe/literal/provider and provenance refusal paths.
 
 ```bash
-python3 scripts/replay-exact-units.py --unit string28-end --unit string28-erase-range --unit string28-erase-offset
+python3 scripts/replay-exact-units.py --unit string28-end --unit string28-erase-range --unit string28-insert-iterator --unit string28-insert-fill --unit string28-iterator-advance --unit string28-assign-fill
 python3 scripts/test-string-iterators-pe.py
 ```
 

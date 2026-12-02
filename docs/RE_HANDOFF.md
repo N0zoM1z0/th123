@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-03 after accepting the complete checked-string end/range/
-offset erase members through real SDK definitions.
+Updated 2026-12-03 after accepting the complete checked-string iterator
+insert and its three real normal SDK providers.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,080 |
-| Exact callable bytes | 1,010,315 |
-| Exact owned bytes, including switch tables | 1,050,420 |
+| Registered exact functions | 1,084 |
+| Exact callable bytes | 1,010,989 |
+| Exact owned bytes, including switch tables | 1,051,094 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,40 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 113 functions, 27,420 callable / 27,450 owned bytes.
-Latest: checked-string end/range/offset erase members, 478 bytes / eight
-relocations. The prior complete CSV caller and seven file roots remain exact.
+Resumed reconstruction adds 117 functions, 28,094 callable / 28,124 owned bytes.
+Latest: iterator insert and three SDK providers, 674 bytes /14 relocations.
+The prior end/range erase and complete CSV file caller remain exact.
 All checkpoints passed only selected new/affected cold replay.
+
+## Checked-string iterator insertion and exact normal providers accepted
+
+Four complete owners add 674 callable/owned bytes and 14 relocations: iterator
+insert `40FC00/244`, offset/count/character insert `410250/253`, protected
+character fill `_Chassign` `4104B0/88`, and checked const-iterator `operator+=`
+`4105A0/89`. The latter three come from genuine normal SDK member instantiations
+in `String28Insert.cpp`. Their actual public call boundaries close the complete
+244-byte CIL iterator insert. No SDK implementation is rewritten or replaced
+with ABI shims, stubs, attributes, assembly, bytes or padding.
+
+The existing fixed string contract now covers three CIL entries. All four
+normal providers (including prior 131-byte offset erase) are verified completely
+against native, and their actual DLL code is checked against real COFF bytes
+with every actual MAP-resolved call. Owner/extent/padding and zero in-provider
+PE relocation coverage are enforced. This adds 561 associated provider bytes /
+11 relocation fields with no duplicate coverage. New mutation tests alter each
+provider object and actual linked provider instructions.
+
+Only four new plus two affected SDK entries were cold-replayed: six functions,
+1,021 bytes and 20 relocations. All 15 focused SDK tests pass after sequential
+replay; all defined literals and cold input/artifact hashes are verified. Shared
+PE code, dispatch/replay scripts, COFF oracle, profiles and headers are unchanged;
+old codec/file graphs were not rebuilt. Current proof:
+`.analysis/csv-insert-next/accepted.json` / `CURRENT.md`.
+
+CSV stream parsing remains unaccepted at 583/635 owned source/native bytes.
+The new iterator insert is independently exact in the SDK recipe; the separate
+file graph still has its previous normal context providers. Do not claim an
+exact parser or whole product from these four owners.
 
 ## Actual SDK checked-string iterator and erase members accepted
 

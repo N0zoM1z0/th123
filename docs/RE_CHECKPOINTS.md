@@ -1022,3 +1022,37 @@ identity, full comparisons, provenance and remaining controls:
 `.analysis/csv-sdk-next/accepted.json` and `CURRENT.md`.
 
 ---
+
+## Complete checked-string insertion and provider code closure
+
+Four complete owners add 674 callable/owned bytes and 14 relocations: iterator
+insert `40FC00/244`, offset/count/character insert `410250/253`, character fill
+`4104B0/88`, and checked const-iterator add `4105A0/89`. The final three are
+ordinary SDK member definitions instantiated by `String28Insert.cpp`. Their
+observed public member boundaries close the natural CIL iterator insert. Every
+instruction, branch, return and call field matches without masks, owner cuts,
+handwritten SDK code, ABI shims, forced attributes or inert padding.
+
+The fixed string contract now accepts three CIL owners. All four real normal
+providers, including previous offset erase, match complete native bodies and
+all 11 relocation fields: 561 bytes total with no duplicate credit. The actual
+DLL provider bytes also match the compiler-produced COFF after all actual named
+MAP call resolutions, with exact normal object ownership, complete extents and
+alignment, and no unaccounted PE relocation. Object/source provenance alone is
+not substituted for checking actual linked provider code.
+
+Only four new plus two affected SDK roots were cold-replayed: six functions,
+1,021 bytes /20 relocation sites. Fifteen focused tests pass, including new
+mutations of all insert-provider definitions and actual DLL provider code.
+An initial test launch overlapped the cold build and saw temporary missing
+objects; it was rerun sequentially after the cold process completed, without
+relaxing any verification rule. All current hashes and defined literals match.
+
+Shared PE body/dispatcher/replay scripts, compiler profiles, headers and the
+COFF oracle are unchanged; no codec/file graph or full-corpus cold replay ran.
+CSV stream parsing is still unaccepted (583 source/635 native owned bytes),
+and these independent SDK owners do not establish a runnable reconstructed
+product. Full boundaries, actual object/DLL provider proofs and provenance:
+`.analysis/csv-insert-next/accepted.json` and `CURRENT.md`.
+
+---

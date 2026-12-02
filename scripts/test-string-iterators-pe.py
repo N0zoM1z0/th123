@@ -49,9 +49,10 @@ class StringIteratorTests(unittest.TestCase):
             self.assertEqual(result['result'], 'exact')
             self.assertEqual(result['matched_compared_bytes'], result['compared_size'])
             self.assertEqual(result['exact_erase_provider_bytes'], 131)
+            self.assertEqual(result['exact_insert_provider_bytes'], 430)
             self.assertEqual(len(result['verified_literals']), 1)
             total += result['size']; relocs += result['relocation_count']
-        self.assertEqual((total, relocs), (347, 6))
+        self.assertEqual((total, relocs), (591, 11))
         self.assertEqual(s.common.coff().compare_unit('string28-erase-offset')['result'], 'exact')
 
     def test_instruction_difference_not_masked(self):
@@ -136,6 +137,25 @@ class StringIteratorTests(unittest.TestCase):
                 s.verify_provider(copy, self.target)
         with patch.dict(s.ERASE_BINDINGS, {'_memmove_s': 0x81fcc2}), self.assertRaisesRegex(ValueError, 'provider differs'):
             self.compare()
+
+    def test_actual_linked_provider_instructions_checked(self):
+        for symbol in s.PROVIDERS:
+            address = self.syms[symbol]['address']
+            raw = s.common.pe_bytes(self.pe, address, 1)
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, 'actual linked SDK provider'):
+                self.compare(image=self.mutate(address, bytes([raw[0] ^ 1])))
+
+    def test_each_insert_provider_definition_checked(self):
+        obj = self.path.with_suffix('.insert.obj')
+        original, secs, syms = s.common.coff().coff_object(obj)
+        for name in (s.INSERT_OFFSET, s.ITERATOR_ADVANCE, s.CHAR_ASSIGN):
+            symbol = next(v for v in syms.values() if v['name'] == name and v['section'] > 0)
+            data = bytearray(original)
+            data[secs[symbol['section'] - 1]['raw_offset'] + symbol['value']] ^= 1
+            with tempfile.TemporaryDirectory(prefix='th123-string-insert-') as folder:
+                copy = Path(folder) / 'insert.obj'; copy.write_bytes(data)
+                with self.subTest(symbol=name), self.assertRaises(ValueError):
+                    s.verify_provider(copy, self.target, name)
 
     def test_receipt_missing_extra_stale_tool_and_parser_rejected(self):
         # Current digests isolate receipt validation from build timestamp differences.
