@@ -1,9 +1,42 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through full profile lifetime and guide rendering
+These notes describe the accepted work through complete default data and owning-string providers
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Complete profile/score defaults and owning-string primitives
+
+Four complete owners add 3,186 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Profile default bindings and 80 decks | `4358C0` | 372 |
+| ScoreData default maps/records and publication | `4329E0` | 2,384 |
+| Actual std::string byte assignment | `402200` | 193 |
+| Actual std::string byte append | `408620` | 237 |
+
+The real extern-template member declarations and separate explicit instantiation
+TU restore native owning-string call boundaries. Actual std::basic_string types,
+reference returns and RET8 contracts are preserved; no fake view, ABI replacement,
+forced-inline attribute, padding or machine bytes are used. Both provider bodies
+are independently whole-byte exact. Source organization is a reconstruction,
+not a uniquely recovered original declaration arrangement.
+
+Score defaults uses the actual `7EC` profile temporary, 20 character maps and
+complete 24-byte records at `1A4`. Native signed deck keys, CSV-load success guard,
+difficulty/key filtering, duplicate suppression, zero counters, legacy import,
+flag/column resets, refresh and initialized publication remain in native order.
+The source's missing CSV-success guard explained the initial 2,368-byte candidate;
+the complete guarded function matches 2,384 bytes through the final RET.
+
+All 112 EH-code bytes and 84 metadata bytes also match, with 17 relocations and
+the actual two cookie checks. The five-byte local CSV destructor is checked with
+no extra credit. Only four new and 19 header-affected units were cold-replayed:
+23 owners/6,155 bytes/216 relocations, 11 objects/25 defined literals. Current
+hashes, complete new boundaries and existing related EH/static data all pass
+independent audit. No all-unit replay or compiler/comparator/profile change ran.
+Evidence: `.analysis/score-defaults-next/accepted.json`.
 
 ## Full 80-deck profile lifetime and native guide rendering
 

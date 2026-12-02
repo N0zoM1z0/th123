@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting the full 80-deck profile lifetime and the
-actual single-draw guide renderer, with canonical input-class identities.
+Updated 2026-12-02 after accepting complete profile/ScoreData defaults and the
+actual owning-string assign/append providers. Exact callable bytes exceed one million.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,035 |
-| Exact callable bytes | 997,337 |
-| Exact owned bytes, including switch tables | 1,037,442 |
+| Registered exact functions | 1,039 |
+| Exact callable bytes | 1,000,523 |
+| Exact owned bytes, including switch tables | 1,040,628 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,49 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 68 functions, 14,442 callable / 14,472 owned bytes.
-Latest: three complete profile/guide owners, 464 callable/owned bytes; affected
-replay unwind and actual input-class RTTI verified separately.
+Resumed reconstruction adds 72 functions, 17,628 callable / 17,658 owned bytes.
+Latest: four complete default-data/string owners, 3,186 callable/owned bytes;
+new 196-byte unwind payload and existing related data verified separately.
 All checkpoints passed only selected new/affected cold replay.
+
+## Complete default data and real string providers accepted
+
+Four complete owners add 3,186 bytes: profile defaults `4358C0` (372 B), ScoreData
+defaults `4329E0` (2,384 B), byte-string assignment `402200` (193 B), and byte-string
+append `408620` (237 B). All 97 new relocations and complete owned boundaries
+match. Score defaults ends immediately before the still-unaccepted loader at
+`433330`; no part of that loader is credited.
+
+`String28Operations.hpp` uses VC8's real extern-template declarations for the
+actual std::basic_string members. `String28Operations.cpp` supplies their real
+explicit instantiations, preserving the native RET8 owning-string contracts.
+This reproduces the original call boundaries with no substituted string class,
+changed return type, fake ABI or code stubs. VC8 rejects simultaneous suppression
+and forced instantiation in one TU, so the provider includes the owning-type
+header instead of the consumer suppression header. Unique original source
+organization is not established by machine-code equality.
+
+Profile defaults initializes the actual key blocks and clears/loads all 80 decks.
+Score defaults uses the verified `7EC` temporary, both sets, auxiliary buffers,
+common/character maps, and 20 vectors of complete 24-byte records at `1A4`.
+Deck words are consumed as signed keys, matching MOVSX. Story CSV parsing is
+conditional on load success; difficulty 0..3, key filtering and duplicate-key
+suppression preserve native behavior. The three counters start at zero. Legacy
+import `4308B0` precedes clearing flags/three 20-byte arrays, then actual refresh
+`431250` and initialized-byte publication. Import and refresh remain unaccepted
+external providers and add no coverage here.
+
+The complete 112-byte unwind/dual-cookie handler and 84-byte funcinfo/table also
+match, including all 17 relocations. The actual five-byte local CSV cleanup is
+separately checked without credit. Existing lifecycle EH, save EH/RTTI and global
+zero/CRT data were rechecked against fresh affected objects.
+
+Only these four and 19 ScoreData-header dependents were cold-replayed: 23 owners,
+6,155 bytes, 215 external plus one internal relocation, and 25 defined literals
+in 11 objects. Normalized recursive dependencies include the MenuResult update.
+All cold hashes and native new-owner branches/RET/following boundaries pass
+independent audit. Evidence: `.analysis/score-defaults-next/accepted.json`.
+No all-unit replay or shared compiler/profile/comparator change ran.
 
 ## Full profile lifetime and guide rendering accepted
 
@@ -76,10 +115,9 @@ specifications; every other input/object hash is current. Recursive dependency
 discovery includes normalized `../` header paths. Evidence:
 `.analysis/profile-defaults-next/accepted.json`; no all-unit replay ran.
 
-The natural profile-default initializer remains private at 532 B versus native
-372 B; its string assignments inline differently. No fabricated string ABI is
-used to force the original calls. Score defaults `4329E0` is still pending;
-its prerequisite temporary profile layout is now established. The separate
+The earlier 532-byte profile initializer is now superseded by the accepted
+372-byte real-template-boundary source above. Score defaults `4329E0` is also
+accepted in full. The separate
 legacy full menu declaration in ProfileMenu.hpp still requires construction
 and following-field review; do not infer its full layout from prefix-only users.
 

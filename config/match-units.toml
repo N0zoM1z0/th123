@@ -19027,3 +19027,100 @@ inputs = ["src/input/InputManager.hpp"]
 "?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
 "?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
 "__real@43e80000" = 0x00858E6C
+
+[units.profile-initialize-defaults]
+artifact_kind = "coff"
+object = "build/ui/ProfileDefaultInitialization.obj"
+symbol = "?initialize_defaults@ProfileMenuBaseDataLifetime@th123@@QAEXXZ"
+target_address = 0x004358C0
+size = 372
+compare_size = 372
+source = "src/ui/ProfileDefaultInitialization.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.profile-initialize-defaults.symbols]
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"_memset" = 0x008201B0
+"?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ" = 0x00433A50
+"?load_character_deck@ProfileMenuBaseDataLifetime@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z" = 0x004356F0
+
+[units.score-initialize-defaults]
+artifact_kind = "coff"
+object = "build/config/ScoreDefaults.obj"
+symbol = "?initialize_defaults@ScoreData@th123@@QAEXXZ"
+target_address = 0x004329E0
+size = 2384
+compare_size = 2384
+source = "src/config/ScoreDefaults.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/config/ScoreData.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.score-initialize-defaults.symbols]
+"__ehhandler$?initialize_defaults@ScoreData@th123@@QAEXXZ" = 0x0084E122
+"___security_cookie" = 0x008943B8
+"??0ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F880
+"?initialize_defaults@ProfileMenuBaseDataLifetime@th123@@QAEXXZ" = 0x004358C0
+"?_Erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@@Z" = 0x0042F340
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?erase@?$vector@IV?$allocator@I@std@@@std@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@2@V32@0@Z" = 0x0040E240
+"??0ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431D40
+"?g_common_spell_tree@th123@@3USpellTree@1@A" = 0x008971B4
+"?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z" = 0x00457BE0
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x0042F220
+"?_Erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z" = 0x00439950
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?load_spell_csv_via_32e20@SpellDataOwner@th123@@QAEEHCE@Z" = 0x00438450
+"?clear_spell_entries@SpellDataOwner@th123@@QAEXXZ" = 0x004373B0
+"?load_character_deck@ProfileMenuBaseDataLifetime@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z" = 0x004356F0
+"?find@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"??_C@_09JJDIOHNM@data?1csv?1?$AA@" = 0x00858718
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00408620
+"??_C@_0L@BHIMHHKN@?1story?4csv?$AA@" = 0x0085870C
+"?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
+"?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
+"?advance_row@CsvReader@th123@@QAE_NXZ" = 0x0040F8A0
+"?next_string@CsvReader@th123@@QAEPAXPAX@Z" = 0x0040F7A0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?resolve_scenario_event_name@th123@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0043F440
+"?push_back@?$vector@UObservedRecord24@th123@@V?$allocator@UObservedRecord24@th123@@@std@@@std@@QAEXABUObservedRecord24@th123@@@Z" = 0x00430E20
+"?clear_rows@CsvReader@th123@@QAEXXZ" = 0x0040FFD0
+"?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ" = 0x00433A50
+"?import_legacy_score_data@ScoreData@th123@@QAEXXZ" = 0x004308B0
+"?refresh_story_progress@ScoreData@th123@@QAEXXZ" = 0x00431250
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"??1ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F940
+"@__security_check_cookie@4" = 0x0081FB35
+
+[units.string28-assign-bytes]
+artifact_kind = "coff"
+object = "build/assets/String28Operations.obj"
+symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z"
+target_address = 0x00402200
+size = 193
+compare_size = 193
+source = "src/assets/String28Operations.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-assign-bytes.symbols]
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?_Xlen@_String_base@std@@SAXXZ" = 0x007FB8FB
+"?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
+"_memcpy_s" = 0x0081FC46
+
+[units.string28-append-bytes]
+artifact_kind = "coff"
+object = "build/assets/String28Operations.obj"
+symbol = "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z"
+target_address = 0x00408620
+size = 237
+compare_size = 237
+source = "src/assets/String28Operations.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-append-bytes.symbols]
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004087B0
+"?_Xlen@_String_base@std@@SAXXZ" = 0x007FB8FB
+"?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
+"_memcpy_s" = 0x0081FC46
