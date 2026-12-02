@@ -16752,3 +16752,52 @@ compare_size = 13500
 "__real@4059000000000000" = 0x00857B20
 "__real@42b40000" = 0x0085B984
 "__real@bf800000" = 0x0087150C
+
+[units.namazu-cpu-action-policy]
+artifact_kind = "coff"
+source = "src/characters/NamazuCpuActionPolicy.cpp"
+inputs = ["src/characters/NamazuCpuActionPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/NamazuCpuActionPolicy.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_cpu_action_policy@NamazuCpuActionPolicyView@th123@@QAEXXZ"
+target_address = 0x7ea6f0
+size = 212
+compare_size = 212
+[units.namazu-cpu-action-policy.symbols]
+"?mt19937_next_u32@th123@@YAIXZ" = 0x4098d0
+"?selector_random_roll@th123@@YAHH@Z" = 0x4099f0
+
+[units.csprite-render-fvf4142]
+artifact_kind = "coff"
+source = "src/ui/SpriteRender.cpp"
+inputs = ["src/engine/Sprite.hpp", "src/engine/RenderModeManager.hpp", "src/engine/D3DBackend.hpp", "src/assets/ResourceHandleManager.hpp", "src/battle/EffectSprite.hpp"]
+object = "build/ui/SpriteRender.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?render_fvf4142@CSprite@@UAEXMM@Z"
+target_address = 0x406950
+size = 610
+compare_size = 610
+[units.csprite-render-fvf4142.symbols]
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x896b4c
+"?g_sprite_texture_device@th123@@3PAUD3DDevice9@1@A" = 0x8a0e30
+"?g_sprite_texture_manager@th123@@3UCHandleManager4@1@A" = 0x89ff08
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x4095f0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x409580
+"?lookup_token@CHandleManager4@th123@@QAEPAPAXI@Z" = 0x405400
+"__real@3f000000" = 0x8677a8
+
+[units.ctile-set-texture-options]
+artifact_kind = "coff"
+source = "src/ui/CNumberRuntime.cpp"
+inputs = ["src/ui/CNumberTileTextureOptions.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp"]
+object = "build/ui/CNumberRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_texture_options@CTile@@QAEXIHHHHHH@Z"
+target_address = 0x409ce0
+size = 266
+compare_size = 266
+[units.ctile-set-texture-options.symbols]
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x89ff08
+"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x405200
+"__real@4f800000" = 0x871554
+"__real@3f000000" = 0x8677a8

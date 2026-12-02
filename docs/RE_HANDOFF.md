@@ -39,18 +39,18 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `907` |
-| Verified exact callable bytes | `929,142` |
-| Verified exact payload bytes (including switch tables) | `963,994` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `910` |
+| Verified exact callable bytes | `930,230` |
+| Verified exact payload bytes (including switch tables) | `965,082` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 355 | 757,477 | 787,612 |
+| `characters` | 356 | 757,689 | 787,824 |
 | `battle` | 298 | 134,200 | 138,608 |
-| `ui` | 134 | 23,361 | 23,458 |
+| `ui` | 136 | 24,237 | 24,334 |
 | `engine` | 29 | 3,006 | 3,115 |
 | `input` | 18 | 2,568 | 2,568 |
 | `network` | 21 | 1,939 | 2,042 |
@@ -85,7 +85,7 @@ and `config/matches.csv`.
 | Character (RTTI) | `F+28` ActionState | `F+3C` ActionInit | `F+50` InputPolicy | `F+58` CpuPolicy | `O+28` ObjectUpdate | `O+3C` ObjEntry |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Reimu` | `0x00490490` (95,139B) | EXACT (5,154B) | EXACT (10,184B) | EXACT (16,573B) | `0x004B1070` (39,397B) | EXACT (8,136B) |
-| `Marisa` | `0x004BD430` (77,297B) | EXACT (3,590B) | EXACT (10,744B) | EXACT (16,907B) | `0x004D5200` (59,624B, WIP 99.8%) | EXACT (12,776B) |
+| `Marisa` | `0x004BD430` (77,297B) | EXACT (3,590B) | EXACT (10,744B) | EXACT (16,907B) | `0x004D5200` (59,624B, WIP; not exact) | EXACT (12,776B) |
 | `Sakuya` | `0x004E7650` (89,054B) | EXACT (3,096B) | EXACT (9,524B) | EXACT (16,541B) | `0x00501BE0` (45,090B) | EXACT (11,640B) |
 | `Alice` | `0x005100B0` (57,538B) | EXACT (2,392B) | EXACT (9,984B) | EXACT (17,009B) | `0x00527280` (87,760B) | EXACT (16,000B) |
 | `Patchouli` | `0x00541290` (76,244B) | EXACT (3,530B) | EXACT (10,616B) | EXACT (16,541B) | `0x00558DF0` (63,436B) | EXACT (15,676B) |
@@ -96,7 +96,7 @@ and `config/matches.csv`.
 | `Suika` | `0x005EE620` (101,293B) | EXACT (3,439B) | EXACT (9,268B) | EXACT (16,541B) | **EXACT (57,980B)** | EXACT (11,120B) |
 | `Udonge` | `0x0061D570` (81,058B) | EXACT (5,314B) | EXACT (9,292B) | EXACT (16,541B) | `0x00636360` (44,079B) | EXACT (12,552B) |
 | `Komachi` | `0x006448B0` (72,012B) | EXACT (2,656B) | EXACT (8,052B) | EXACT (16,541B) | **EXACT (35,720B)** | EXACT (7,692B) |
-| `Aya` | `0x00665160` (74,884B) | EXACT (2,843B) | EXACT (10,380B) | EXACT (16,661B) | `0x006800F0` (22,930B, WIP 99.5%) | EXACT (5,999B) |
+| `Aya` | `0x00665160` (74,884B) | EXACT (2,843B) | EXACT (10,380B) | EXACT (16,661B) | `0x006800F0` (22,930B, WIP; not exact) | EXACT (5,999B) |
 | `Iku` | `0x00687970` (74,973B) | EXACT (3,360B) | EXACT (9,208B) | EXACT (16,541B) | **EXACT (41,156B)** | EXACT (8,515B) |
 | `Tenshi` | `0x006AB320` (62,695B) | EXACT (3,899B) | EXACT (9,620B) | EXACT (16,541B) | `0x006C3950` (57,285B) | EXACT (10,898B) |
 | `Chirno` | `0x006E31A0` (74,523B) | EXACT (3,188B) | EXACT (10,046B) | EXACT (16,907B) | `0x006FDFF0` (80,537B) | `0x007120D0` (31,345B) |
@@ -104,7 +104,7 @@ and `config/matches.csv`.
 | `Sanae` | `0x0073C1B0` (59,101B) | EXACT (2,862B) | EXACT (9,900B) | EXACT (16,907B) | `0x0074F190` (71,594B) | `0x00760E10` (16,172B) |
 | `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
 | `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B, WIP 58/59) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
-| `Namazu` | `0x007D4400` (89,358B) | `0x007EAEC0` (2,258B) | `0x007EC540` (7,845B) | `0x007EA6F0` (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
+| `Namazu` | `0x007D4400` (89,358B) | `0x007EAEC0` (2,258B) | `0x007EC540` (7,845B) | EXACT (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
 
 ### Shared Battle, Effect & Weather Roots — All 11 Exact
 
@@ -128,7 +128,8 @@ Additional notes:
   characters are exact.
 - **CPU+58 sharing**: `Reimu`, `Marisa` (shared by all 5 new playable characters),
   `Alice`, `Default` (shared by 11 returning characters), and `Aya` are 100% exact;
-  only `Namazu` (`0x007EA6F0`, 212B) has a separate small override.
+  `Namazu`'s separate 212B override (`0x007EA6F0`) is now exact too.
+  Every distinct roster CPU policy implementation has a complete strict replay.
 
 ---
 
