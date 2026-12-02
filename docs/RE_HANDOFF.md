@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `921` |
-| Verified exact callable bytes | `946,236` |
-| Verified exact payload bytes (including switch tables) | `983,202` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `922` |
+| Verified exact callable bytes | `948,344` |
+| Verified exact payload bytes (including switch tables) | `985,326` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 364 | 772,907 | 805,156 |
+| `characters` | 365 | 775,015 | 807,280 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -148,6 +148,10 @@ Additional notes:
   switch jump/index table pairs and 46 verified relocations. TH123 adds hitstun
   gates, active-policy guards, randomized movement and a separate cycle counter;
   these differ substantially from TH105 and were reconstructed from TH123.
+- **Marisa control mode (`+0x5C`) is exact** at `0x004D07B0`, 2,124 B including
+  the switch jump/index table pair and 83 verified relocations. Its TH123 policy
+  includes three hitstun gates, 33 random calls, four directional movement arms
+  per policy group, and distance-dependent action selection.
 
 ---
 
@@ -211,7 +215,7 @@ back into `src/characters/` (or a scratch dir) when resuming:
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
-Parse the actual dispatch tables: `921` difficulty 1/2/3 uses intervals **6/3/2**;
+Parse the actual dispatch tables: `922` difficulty 1/2/3 uses intervals **6/3/2**;
 an earlier physical-block-order inference incorrectly reversed 1 and 3.
 In `865`, keeping `double dy` but directly expanding the float horizontal
 distance square restores the target x87 evaluation and comparison flags. Binding
