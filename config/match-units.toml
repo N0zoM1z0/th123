@@ -18606,3 +18606,44 @@ compare_size = 191
 "?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
 "?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.score-data-constructor]
+artifact_kind = "coff"
+source = "src/config/ScoreDataLifecycle.cpp"
+object = "build/config/ScoreDataLifecycle.obj"
+inputs = ["src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0ScoreData@th123@@QAE@XZ"
+target_address = 0x00441070
+size = 351
+compare_size = 351
+[units.score-data-constructor.symbols]
+"__ehhandler$??0ScoreData@th123@@QAE@XZ" = 0x0084EED9
+"___security_cookie" = 0x008943B8
+"?_Buynode@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@XZ" = 0x0044E010
+"?_Buynode@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@XZ" = 0x0041EC90
+"??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ" = 0x0041F210
+"??0?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ" = 0x00440F70
+"??_L@YGXPAXIHP6EX0@Z1@Z" = 0x0082008B
+"??1?$vector@UObservedRecord24@th123@@V?$allocator@UObservedRecord24@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??0?$vector@UObservedRecord24@th123@@V?$allocator@UObservedRecord24@th123@@@std@@@std@@QAE@XZ" = 0x00440610
+
+[units.score-data-destructor]
+artifact_kind = "coff"
+source = "src/config/ScoreDataLifecycle.cpp"
+object = "build/config/ScoreDataLifecycle.obj"
+inputs = ["src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScoreData@th123@@QAE@XZ"
+target_address = 0x00440DB0
+size = 446
+compare_size = 446
+[units.score-data-destructor.symbols]
+"__ehhandler$??1ScoreData@th123@@QAE@XZ" = 0x0084EE39
+"___security_cookie" = 0x008943B8
+"??1?$vector@UObservedRecord24@th123@@V?$allocator@UObservedRecord24@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"?erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x00430510
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ" = 0x0041F210
+"?erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0043A180

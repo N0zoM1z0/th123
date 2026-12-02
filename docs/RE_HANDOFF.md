@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting both score-observation updates and correcting
-the native record-array layout.
+Updated 2026-12-02 after accepting complete ScoreData construction/destruction,
+including independent verification of their associated exception code/data.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,012 |
-| Exact callable bytes | 993,744 |
-| Exact owned bytes, including switch tables | 1,033,849 |
+| Registered exact functions | 1,014 |
+| Exact callable bytes | 994,541 |
+| Exact owned bytes, including switch tables | 1,034,646 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,35 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 45 functions, 10,849 callable / 10,879 owned bytes.
-Latest: sequence-result and observed-maximum score updates, 350 callable/owned
-bytes.
+Resumed reconstruction adds 47 functions, 11,646 callable / 11,676 owned bytes.
+Latest: complete ScoreData constructor/destructor, 797 callable/owned bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Complete ScoreData lifecycle accepted
+
+Two complete owners add 797 bytes: constructor `441070` (351 B) and destructor
+`440DB0` (446 B, ending at `440F6D`). Native `/GS` produces the real cookie
+setup/checking; the new lifecycle TU alone uses that profile. Default `/GS-`
+controls emitted 339/434 bytes and remain rejected. The destructor retains all
+normal cleanup beyond the inventory's false non-return boundary at `free`.
+
+Both associated 148-byte EH code sections and 108-byte funcinfo/unwind sections
+also replay byte-for-byte, with all 46 relocations consistently bound. These
+512 extra verified bytes receive no additional ledger coverage from the two
+root rows. Nine unwind states preserve all three sets, four scalar buffers,
+the map and 20-map array; the record-vector array uses the real native helper.
+
+Native auxiliary erase `40E240` proves four-byte elements. Unsigned DWORD
+representation for `7C/8C` retains the distinct cleanup family `40C550`, while
+the primary signed-index buffers use `5B8F20`. No per-site symbol aliases are
+needed. Lifecycle operations do not uniquely establish the original nominal
+C++ typedef; every covered operation, physical offset and relocation is exact.
+
+Only these two and the five existing ScoreData-header units were cold-replayed:
+seven owners, 1,448 bytes and 60 root relocations. All seven defined literals
+across five objects, complete boundaries, following CC and cold input hashes
+were independently verified with the unchanged oracle. Evidence:
+`.analysis/score-lifecycle-next/accepted.json`; no all-unit replay ran.
 
 ## Score-observation providers and record layout accepted
 
@@ -57,11 +82,11 @@ the additional set at `198` before the 20 record vectors at `1A4`. The complete
 
 Lifecycle investigation also found that the automatic destructor inventory
 ends at an ordinary `free` call. The actual owner is `440DB0` through `440F6D`,
-446 bytes. Genuine `/GS` produces exact 351/446-byte root candidates, but the
-associated 148-byte EH sections require two distinct vector-destructor families
-where the current nominal header provides one. Neither lifecycle is registered;
-no per-site alias or shortened owner is used to hide this. Full evidence and
-pending candidates are in `.analysis/score-observations-next/CURRENT.md`.
+446 bytes. Initial `/GS` candidates reached exact roots but exposed two distinct
+vector-destructor families in their associated EH sections. They were withheld
+until the auxiliary DWORD representation restored consistent complete EH replay;
+both lifecycles are now accepted above. The rejected single-family control is
+retained in `.analysis/score-observations-next/CURRENT.md`.
 
 ## Card readiness, selection and ScoreData accessor accepted
 

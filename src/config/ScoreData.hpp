@@ -24,6 +24,9 @@ struct ObservedRecordRange16 {
 };
 
 struct ScoreData {
+    ScoreData();
+    ~ScoreData();
+
     unsigned char initialized_00;
     unsigned char unknown_01[3];
     unsigned flags_04;
@@ -34,8 +37,9 @@ struct ScoreData {
     std::set<unsigned> available_items_50;
     std::vector<int> primary_indices_5c;
     std::vector<int> secondary_indices_6c;
-    std::vector<int> auxiliary_indices_7c;
-    std::vector<int> auxiliary_indices_8c;
+    // Native auxiliary buffers use DWORD elements and a distinct cleanup family.
+    std::vector<unsigned> auxiliary_indices_7c;
+    std::vector<unsigned> auxiliary_indices_8c;
     std::map<int, int> common_counts_9c;
     std::map<int, int> character_counts_a8[20];
     std::set<unsigned> record_keys_198;
@@ -58,6 +62,14 @@ typedef char ScoreData_common_counts_offset[
     offsetof(ScoreData, common_counts_9c) == 0x9c ? 1 : -1];
 typedef char ScoreData_character_counts_offset[
     offsetof(ScoreData, character_counts_a8) == 0xa8 ? 1 : -1];
+typedef char ScoreData_primary_indices_offset[
+    offsetof(ScoreData, primary_indices_5c) == 0x5c ? 1 : -1];
+typedef char ScoreData_secondary_indices_offset[
+    offsetof(ScoreData, secondary_indices_6c) == 0x6c ? 1 : -1];
+typedef char ScoreData_first_auxiliary_offset[
+    offsetof(ScoreData, auxiliary_indices_7c) == 0x7c ? 1 : -1];
+typedef char ScoreData_second_auxiliary_offset[
+    offsetof(ScoreData, auxiliary_indices_8c) == 0x8c ? 1 : -1];
 typedef char ScoreData_records_offset[
     offsetof(ScoreData, records_1a4) == 0x1a4 ? 1 : -1];
 typedef char ScoreData_record_keys_offset[

@@ -1,9 +1,32 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through both score-observation providers and their record layout
+These notes describe the accepted work through complete ScoreData construction and destruction
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Complete ScoreData construction and destruction
+
+The constructor `441070` (351 B) and full destructor `440DB0` (446 B) add 797
+callable/owned bytes. The latter ends at the real RET at `440F6D`, retaining all
+cleanup after the inventory's falsely non-returning `free`. Natural C++ uses
+ordinary container lifetimes and clears only initialized byte `00`. Genuine
+`/GS` reproduces native cookie `8943B8` setup and the EH handlers; `/GS-` emits
+339/434-byte rejected controls. No shared compiler profile was changed.
+
+The two complete 148-byte associated EH code sections and two 108-byte
+funcinfo/unwind sections are separately byte-exact, with all 46 relocations
+resolved consistently. The 512 associated bytes receive no extra ledger credit.
+Native auxiliary erase proves four-byte elements. Unsigned DWORD representation
+for `7C/8C` retains the second cleanup family, while primary signed-index buffers
+use the first. The covered lifecycle behavior does not uniquely recover the
+original nominal C++ typedef; physical offsets, operations and every byte agree.
+
+Only these two and the five existing ScoreData-header units were cold-replayed:
+seven owners, 1,448 bytes and 60 root relocations. All seven defined literals
+across five objects, full RET/following-CC boundaries, and all cold input hashes
+pass independent audit with the unchanged comparator. Evidence:
+`.analysis/score-lifecycle-next/accepted.json` and `eh-exact.json`.
 
 ## Score observations and native record layout
 
@@ -31,9 +54,9 @@ at `198` and the 20 vector records at `1A4`; the inherited header is corrected.
 The lifecycle investigation preserves a complete 446-byte destructor beyond
 the inventory's false 117-byte non-return boundary. Its 351-byte constructor
 and 446-byte destructor candidates reach zero root-byte differences under
-native `/GS`, but associated EH vector types are unresolved. These candidates
-remain unregistered and add no coverage; no per-site symbol substitution is
-used to force their distinct native vector-destructor families into one type.
+native `/GS`. The initial associated EH vector-family mismatch was withheld
+at this checkpoint and subsequently resolved as recorded above; no per-site
+symbol substitution is used to force two native families into one type.
 
 ## Card readiness, selection and ScoreData accessor
 
