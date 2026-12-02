@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 973 |
-| Exact callable bytes | 983,509 |
-| Exact owned bytes, including switch tables | 1,023,584 |
+| Registered exact functions | 974 |
+| Exact callable bytes | 983,853 |
+| Exact owned bytes, including switch tables | 1,023,928 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,9 +32,34 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds six functions and 614 callable/payload bytes across
-three checkpoints. Latest: AnimationObject normal/scalar deletion, 126 bytes.
+Resumed reconstruction adds seven functions and 958 callable/payload bytes.
+Latest: complete auxiliary sprite replacement at `466670`, 344 bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Auxiliary sprite replacement accepted
+
+`src/battle/AnimationAuxiliaryReplacement.cpp` reconstructs all 344 bytes and ten
+external relocations of `466670`. It deletes the existing wrapper, allocates
+`108` bytes, finds the signed resource ID, indexes frame zero, reads the texture
+handle with `vector::at`, and publishes the frame pivot, unit scales and zero angle.
+The existing owner view incorrectly used the `88`-byte frame type. Native size
+arithmetic proves `A8`-byte frames and subscript `[0]`, with a single secure size
+check. The corrected pointer-only frame/sequence views do not allocate records.
+Dimensions are cached before the texture lookup to preserve their native lifetime.
+
+Cold replay passed the new unit and all 84 prior units whose source transitively
+includes the changed header; no full replay was run. The ordinary/scalar base
+destructors remain exact. The audit checks the complete owner, following eight
+CC bytes, all bindings and the TU's four defined literals via the unchanged oracle.
+Local evidence: `.analysis/auxiliary-replacement-next/accepted.json`.
+
+Affected replay also found a pre-existing stale recipe: `systemeffectobject-
+handlemanager-release-handle` pointed to `CHandleManagerEx.cpp`, which no longer
+emitted its implementation. The original natural template body from `5cce0a9`
+is restored in `src/characters/CHandleManagerRelease.cpp`. Its complete 170 bytes
+and seven relocations pass cold replay; the old ledger row now points to this
+source. It adds no new exact-function credit. All defined literals in the restored
+TU and its following native CC gap were checked as well.
 
 ## AnimationObject destruction accepted
 
@@ -51,9 +76,8 @@ actual AnimationObject vtable slot zero, and all defined literals were checked.
 Evidence: `.analysis/animationobject-destructor-next/accepted.json`.
 
 Independent TH123 evidence establishes auxiliary replacement at `466670` (344 B),
-allocation of `108` bytes and store to owner `154`. The historical `45CD70`
-comments in the older auxiliary/legacy Attack headers are stale reference
-addresses; use the native audit above. The replacement provider is not credited.
+allocation of `108` bytes and store to owner `154`. The older legacy Attack header still has a stale `45CD70` reference
+comment. The auxiliary header is now corrected, and replacement is accepted above.
 
 ## AttackObject construction accepted
 

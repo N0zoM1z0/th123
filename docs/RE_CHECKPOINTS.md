@@ -1,9 +1,29 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the AnimationObject destruction
+These notes describe the accepted work through the auxiliary sprite replacement
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Auxiliary sprite replacement and handle recipe repair
+
+Complete auxiliary replacement `466670` is accepted: 344 callable/payload bytes,
+ten external relocations, no tables or EH payload. The natural source is
+`src/battle/AnimationAuxiliaryReplacement.cpp`. Actual TH123 arithmetic proves
+frame stride `A8`, subscript `[0]` and signed frame prefix fields; the prior owner
+view incorrectly declared `88`-byte frames. The pointer-only frame/sequence views
+now match this provider. Width/height survive the texture lookup in their native
+registers, while texture X/Y spill. Texture setup and pivot/scale/angle stores
+then match every original byte.
+
+Selected cold replay passed this unit and all 84 prior units transitively including
+the changed auxiliary header. It exposed a stale existing handle-release recipe:
+the old TU no longer emitted the declared specialization. Restoring the original
+natural body to `src/characters/CHandleManagerRelease.cpp` and updating the recipe
+recovers its complete 170 bytes/seven relocations without adding unit credit.
+Both TUs' entire defined-literal inventories were verified by the unchanged
+comparator, as were native boundaries and following CC gaps. Provenance and failed
+source controls are in `.analysis/auxiliary-replacement-next/`.
 
 ## Animation object normal and scalar destruction
 

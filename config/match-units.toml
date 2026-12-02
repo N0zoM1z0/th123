@@ -5851,8 +5851,9 @@ compare_size = 20
 
 [units.systemeffectobject-handlemanager-release-handle]
 artifact_kind = "coff"
-source = "src/characters/CHandleManagerEx.cpp"
-object = "build/characters/CHandleManagerEx.obj"
+source = "src/characters/CHandleManagerRelease.cpp"
+object = "build/characters/CHandleManagerRelease.obj"
+inputs = ["src/battle/CollisionList.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/CriticalSectionWrapper.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?release_handle@?$CHandleManagerEx@VSystemEffectObject@@@@QAEXI@Z"
 target_address = 0x0045ED10
@@ -18007,3 +18008,23 @@ compare_size = 73
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??_7AnimationObject@construction@th123@@6B@" = 0x00857A94
 "??_7IColor@@6B@" = 0x00857658
+
+[units.animation-auxiliary-replace-sprite]
+artifact_kind = "coff"
+source = "src/battle/AnimationAuxiliaryReplacement.cpp"
+object = "build/battle/AnimationAuxiliaryReplacement.obj"
+inputs = ["src/battle/AnimationAuxiliarySprite.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?replace_auxiliary_sprite@AnimationAuxiliarySpriteOwnerView@th123@@QAEXF@Z"
+target_address = 0x00466670
+size = 344
+compare_size = 344
+[units.animation-auxiliary-replace-sprite.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CSpriteEx@@6B@" = 0x0085772C
+"??_7IColor@@6B@" = 0x00857658
+"?at@?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z" = 0x0040C410
+"?find@?$_Tree@V?$_Tmap_traits@HPAUAuxiliarySpriteSequenceView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUAuxiliarySpriteSequenceView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
+"__invalid_parameter_noinfo" = 0x0081FF70
