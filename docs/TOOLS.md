@@ -1,0 +1,36 @@
+# TH123 local tools
+
+The target is the Japanese 1.10a executable pinned in `config/target.toml`.
+Tool identities and hashes are pinned in `config/tools.lock.toml`.
+
+- Compiler: VC8 SP1, `14.00.50727.762`, via `scripts/compile-unit.sh`.
+- Default profile: `/O2 /GS- /GR /EHsc /MT`.
+- Compiler runtime: TH123's own `.tools/wine-msvc8` Wine prefix, serialized by
+  `.tools/heavy-tool.lock`.
+- Analyzer: local headless Ghidra 12.1.3 and JDK 21, via `scripts/ghidra.py`,
+  using `ghidra-project/` and `.analysis/ghidra/`.
+
+```bash
+python3 scripts/bootstrap-local-tools.py
+python3 scripts/verify-target.py
+python3 scripts/verify-toolchain.py
+python3 scripts/ghidra.py decompile .analysis/selected-function.c 0x004D5200
+```
+
+Verify the target and tools on bootstrap or tool changes. Do not reuse another
+game's compiler Wine prefix or analyzer project. Run game captures in independent
+ignored runtime state, never in the compiler prefix.
+
+`compile-unit.sh SOURCE OUTPUT.obj [MSVC_FLAG...]` takes positional paths.
+Passing any flags replaces the entire default profile. For a private WIP include
+root, use `TH123_EXTRA_INCLUDE_DIRS` without changing the baseline flags:
+
+```bash
+TH123_EXTRA_INCLUDE_DIRS="$PWD/.analysis/wip" \
+  scripts/compile-unit.sh .analysis/wip/characters/MarisaObjectUpdate.cpp \
+  .analysis/MarisaObjectUpdate.obj
+```
+
+Python 3.11+ and Git suffice for `scripts/ci.py`, `scripts/validate-tracking.py`,
+and progress generation. Native exact checks additionally need the private target,
+pinned tools, and Wine. See [RE_ARTIFACTS.md](RE_ARTIFACTS.md) for retained state.
