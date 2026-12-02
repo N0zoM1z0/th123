@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `920` |
-| Verified exact callable bytes | `944,762` |
-| Verified exact payload bytes (including switch tables) | `981,454` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `921` |
+| Verified exact callable bytes | `946,236` |
+| Verified exact payload bytes (including switch tables) | `983,202` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 363 | 771,433 | 803,408 |
+| `characters` | 364 | 772,907 | 805,156 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -144,6 +144,10 @@ Additional notes:
   table pairs. Every callee, literal and field was verified against TH123.
   Remilia and Namazu character resets (`+0x44`, 26 B and 43 B) are also exact,
   including the shared `0x0048B000` thiscall tail and the `-6.0f` literal.
+- **Reimu control mode (`+0x5C`) is exact** at `0x004ABEE0`, 1,748 B with both
+  switch jump/index table pairs and 46 verified relocations. TH123 adds hitstun
+  gates, active-policy guards, randomized movement and a separate cycle counter;
+  these differ substantially from TH105 and were reconstructed from TH123.
 
 ---
 
@@ -207,7 +211,7 @@ back into `src/characters/` (or a scratch dir) when resuming:
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
-Parse the actual dispatch tables: `920` difficulty 1/2/3 uses intervals **6/3/2**;
+Parse the actual dispatch tables: `921` difficulty 1/2/3 uses intervals **6/3/2**;
 an earlier physical-block-order inference incorrectly reversed 1 and 3.
 In `865`, keeping `double dy` but directly expanding the float horizontal
 distance square restores the target x87 evaluation and comparison flags. Binding
