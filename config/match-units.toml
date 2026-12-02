@@ -17593,3 +17593,96 @@ compare_size = 37
 [units.attackobject-dispatch-character-wave.symbols]
 "?dispatch_wave_handle@OpaqueWaveHandleService@th123@@QAEXI@Z" = 0x00401D50
 "?g_wave_handle_service@th123@@3UOpaqueWaveHandleService@1@A" = 0x0089F9F8
+
+[units.animationrenderobject-render-color-mode]
+artifact_kind = "coff"
+source = "src/battle/AnimationRenderColor.cpp"
+object = "build/battle/AnimationRenderColor.obj"
+inputs = ["src/battle/AnimationRenderVirtuals.hpp", "src/battle/AnimationSpriteState.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_color_mode@AnimationRenderObjectView@th123@@UAEXXZ"
+target_address = 0x00439040
+size = 315
+compare_size = 332
+[units.animationrenderobject-render-color-mode.symbols]
+"?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
+"__real@3de978d5" = 0x00858988
+"__real@3f1645a2" = 0x00858984
+"__real@3e991687" = 0x00858980
+"?render_luma@SpriteRenderEffectView@th123@@QAEXMMM@Z" = 0x007FB200
+"__real@406fe00000000000" = 0x00857928
+"?render_alpha_rgb@SpriteRenderEffectView@th123@@QAEXMMMM@Z" = 0x007FB150
+"?render_rgb@SpriteRenderEffectView@th123@@QAEXMMM@Z" = 0x007FB080
+
+[units.animationrenderobject-set-crop-rect]
+artifact_kind = "coff"
+source = "src/battle/AnimationSpriteCrop.cpp"
+object = "build/battle/AnimationSpriteCrop.obj"
+inputs = ["src/battle/AnimationRenderVirtuals.hpp", "src/battle/AnimationSpriteState.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_crop_rect@AnimationRenderObjectView@th123@@QAEXMMMM@Z"
+target_address = 0x00438FC0
+size = 88
+compare_size = 88
+[units.animationrenderobject-set-crop-rect.symbols]
+"?transform_six@CSpriteEx@@QAEXMMMMMM@Z" = 0x00406D30
+
+[units.sample-stage-surface-height]
+artifact_kind = "coff"
+source = "src/battle/StageGeometry.cpp"
+object = "build/battle/StageGeometry.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?sample_stage_surface_height@th123@@YGMM@Z"
+target_address = 0x00439360
+size = 65
+compare_size = 65
+[units.sample-stage-surface-height.symbols]
+"?stage_surface_heights@@3PAMA" = 0x008971D8
+"__real@3fe0000000000000" = 0x008677A0
+"__ftol2_sse" = 0x00820230
+
+[units.object-adjacent-six-counter]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectAdjacentLeaves.cpp"
+object = "build/characters/CharacterObjectAdjacentLeaves.obj"
+inputs = ["src/characters/CharacterObjectAdjacentLeaves.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?advance_state_six_counter_conditional@CharacterObjectAdjacentView@th123@@QAEEH@Z"
+target_address = 0x0048CDE0
+size = 66
+compare_size = 66
+
+[units.object-adjacent-phase-counter]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectAdjacentLeaves.cpp"
+object = "build/characters/CharacterObjectAdjacentLeaves.obj"
+inputs = ["src/characters/CharacterObjectAdjacentLeaves.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?advance_phase_counter_conditional@CharacterObjectAdjacentView@th123@@QAEEH@Z"
+target_address = 0x0048CE30
+size = 86
+compare_size = 86
+
+[units.object-adjacent-repeat-effects]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectAdjacentLeaves.cpp"
+object = "build/characters/CharacterObjectAdjacentLeaves.obj"
+inputs = ["src/characters/CharacterObjectAdjacentLeaves.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_repeated_effects_for_owner_state@CharacterObjectAdjacentView@th123@@QAEEHHH@Z"
+target_address = 0x0048CE90
+size = 200
+compare_size = 200
+[units.object-adjacent-repeat-effects.symbols]
+"?emit_effect@CharacterObjectAdjacentView@th123@@QAEXHMMHH@Z" = 0x00438CE0
+
+[units.object-adjacent-owner-position]
+artifact_kind = "coff"
+source = "src/characters/CharacterObjectAdjacentLeaves.cpp"
+object = "build/characters/CharacterObjectAdjacentLeaves.obj"
+inputs = ["src/characters/CharacterObjectAdjacentLeaves.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?position_relative_to_owner_offsets@CharacterObjectAdjacentView@th123@@QAEPAUCharacterObjectLeafOwnerView@2@HH@Z"
+target_address = 0x0048CF60
+size = 82
+compare_size = 82

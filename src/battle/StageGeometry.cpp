@@ -6,6 +6,16 @@ float stage_surface_heights[0x500] = {0.0f};
 
 namespace th123 {
 
+float __stdcall sample_stage_surface_height(float x)
+{
+    if (x <= 0.0f)
+        return stage_surface_heights[0];
+    const int index = static_cast<int>(x + 0.5);
+    if (index >= 0x500)
+        return stage_surface_heights[0x4ff];
+    return stage_surface_heights[index];
+}
+
 signed char Fighter::classify_fighter_x_boundary()
 {
     if (x_ec - 40.0 <= 0.0) {

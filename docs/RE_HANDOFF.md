@@ -39,17 +39,17 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `944` |
-| Verified exact callable bytes | `979,683` |
-| Verified exact payload bytes (including switch tables) | `1,019,741` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `951` |
+| Verified exact callable bytes | `980,585` |
+| Verified exact payload bytes (including switch tables) | `1,020,660` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 383 | 806,274 | 841,615 |
-| `battle` | 300 | 134,654 | 139,062 |
+| `characters` | 387 | 806,708 | 842,049 |
+| `battle` | 303 | 135,122 | 139,547 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 33 | 3,086 | 3,195 |
 | `input` | 18 | 2,568 | 2,568 |
@@ -58,6 +58,34 @@ files under `src/`):
 | `assets` | 15 | 1,962 | 1,962 |
 | `audio` | 16 | 1,719 | 1,719 |
 | `config` | 4 | 941 | 941 |
+
+---
+
+## Adjacent animation and object helpers
+
+Seven additional complete functions are accepted: animation color dispatch
+`439040` (315 callable /332 owned B, including its four-entry switch table and
+alignment), crop setup `438FC0` (88 B), position-based stage height `439360`
+(65 B), and the four object helpers `48CDE0/48CE30/48CE90/48CF60`
+(66/86/200/82 B). Their pinned-profile cold replay passed, together with the
+12 existing units affected by the animation-frame header and StageGeometry TU.
+Every relocation and COFF literal uses the unchanged strict comparator.
+
+Independent TH123 reads establish that phase 4 at `48CE30` clears index `194` and
+returns 1 while preserving phase `190` and counter `396`; only phase 8 increments
+the counter. The common owner link in `48CE90/48CF60` is `364`, distinct from
+the roster object link `398`. Color dispatch supports 0/1/2/3; the TH105 five-mode reference does
+not apply unchanged. Crop source offsets are signed WORDs at frame `C/E`; height
+lookup rounds with double 0.5 and clamps the two outer bounds.
+
+Two other complete animation transform hypotheses remain private at
+`.analysis/animation-render-transforms-next/`:438E00 (439 B) and439190 (456 B).
+Each has the same five-byte FILD/PUSH-EDI ordering mismatch as its already
+nonexact TH105 reference; all subsequent bytes agree. This is not acceptance.
+The reference's prior local/type/LTCG experiments and the independent TH123
+stack-equivalence audit are linked in
+`.analysis/adjacent-leaves-next/render-scheduling-audit.md`. Do not repeat that
+grid or publish these functions as exact.
 
 ---
 
@@ -286,6 +314,9 @@ has 639 literal references because 823's two deceleration bodies remain separate
 Actual c2 tracing found early alpha DAG extraction followed by suffix merging;
 a single positive-arm control restored both deceleration bodies but still failed
 the complete owner check. Hoisting all 41 real packet arrays was byte-neutral.
+A narrowly justified803 explicit-float-facing cast was also whole-function
+byte-neutral, including all1,124 relocation descriptors; see the ignored
+`.analysis/sakuya-fp-memory-next/facing-float803-neutral.json`.
 Use the independent action/field/constant reviews and rejected-candidate ledger
 in `CURRENT.md`; keep this source private until full strict acceptance.
 

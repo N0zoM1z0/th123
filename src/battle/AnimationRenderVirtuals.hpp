@@ -16,7 +16,13 @@ struct SecondaryAnimationRenderView {
 };
 
 struct AnimationRenderFrameView {
-    unsigned char unknown_00[0x14];
+    unsigned char unknown_00[4];
+    short pivot_x_04;
+    short pivot_y_06;
+    unsigned char unknown_08[4];
+    short crop_x_0c;
+    short crop_y_0e;
+    unsigned char unknown_10[4];
     signed char render_mode_14;
     unsigned char unknown_15[3];
     unsigned *mode_values_18;
@@ -50,6 +56,7 @@ struct AnimationRenderObjectView {
     virtual void render_color_mode();
 
     void set_sprite_uv_size(float width, float height);
+    void set_crop_rect(float a, float b, float c, float d);
     void render_group_callback(signed char group);
 
     AnimationSpriteState sprite_004;
@@ -63,6 +70,10 @@ struct AnimationRenderObjectView {
 
 typedef char AnimationRenderFrame_size_must_be_0x88[
     sizeof(AnimationRenderFrameView) == 0x88 ? 1 : -1];
+typedef char AnimationRenderFrame_crop_x_offset_must_be_0x0c[
+    offsetof(AnimationRenderFrameView, crop_x_0c) == 0x0c ? 1 : -1];
+typedef char AnimationRenderFrame_crop_y_offset_must_be_0x0e[
+    offsetof(AnimationRenderFrameView, crop_y_0e) == 0x0e ? 1 : -1];
 typedef char AnimationRenderObject_sprite_offset_must_be_0x04[
     offsetof(AnimationRenderObjectView, sprite_004) == 0x04 ? 1 : -1];
 typedef char AnimationRenderObject_frame_offset_must_be_0x150[
