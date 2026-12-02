@@ -98,6 +98,8 @@ def main() -> int:
                                  str(Path(unit["object"]).with_suffix(".link.json"))]
             if unit.get("linked_contract") == "file-loading-v1":
                 provenance_files += ["scripts/file_loading_pe.py"]
+            if unit.get("linked_contract") == "string-iterators-v1":
+                provenance_files += ["scripts/string_iterators_pe.py"]
         result["sha256"] = {
             f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in provenance_files
         }

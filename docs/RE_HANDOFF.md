@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-03 after closing the complete CSV file-load caller and its
-GS/EH context through real SDK member providers.
+Updated 2026-12-03 after accepting the complete checked-string end/range/
+offset erase members through real SDK definitions.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,077 |
-| Exact callable bytes | 1,009,837 |
-| Exact owned bytes, including switch tables | 1,049,942 |
+| Registered exact functions | 1,080 |
+| Exact callable bytes | 1,010,315 |
+| Exact owned bytes, including switch tables | 1,050,420 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,41 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 110 functions, 26,942 callable / 26,972 owned bytes.
-Latest: complete CSV file-load caller, 170 bytes / seven relocations, and all
-79 associated EH bytes. All seven linked roots remain exact.
+Resumed reconstruction adds 113 functions, 27,420 callable / 27,450 owned bytes.
+Latest: checked-string end/range/offset erase members, 478 bytes / eight
+relocations. The prior complete CSV caller and seven file roots remain exact.
 All checkpoints passed only selected new/affected cold replay.
+
+## Actual SDK checked-string iterator and erase members accepted
+
+Three complete owners add 478 callable/owned bytes and eight relocations:
+`string::end` `40FE10/90`, iterator range erase `40FD00/257`, and offset/count
+erase `4022D0/131`. The two iterator members require actual `/GL /LTCG`;
+offset/count erase is independently exact through ordinary COFF. Sources are
+genuine SDK explicit member instantiations, with real checked 28-byte strings
+and eight-byte iterators. No handwritten SDK bodies, ABI shims, source padding,
+forced attributes, assembly or machine bytes are used.
+
+A fixed `string-iterators-v1` contract shares the existing strict direct-call/
+RET/CFG/literal proof. Codec recipe validation is unchanged. The normal 131-byte
+erase provider is linked from real source and checked in full, with both native
+bindings; no extra provider credit. The native range-error destination `7FB93A`
+was independently identified by its invalid-string-position/out_of_range throw.
+The additional C++ runtime and complete bad-allocation literal are pinned in
+`config/string-iterator-inputs.json`; all actual objects and tools enter receipts.
+
+Only three new plus nine affected linked roots were cold-replayed: 12 complete
+owners, 1,971 bytes and 54 relocations. The nine old roots cover shared linked
+script provenance, including both codecs and the file graph. All 13 new SDK,
+16 codec and 25 file mutation tests pass. The ordinary COFF oracle, shared
+headers and compiler profiles are unchanged; no full replay. Private proof:
+`.analysis/csv-sdk-next/accepted.json` / `CURRENT.md`.
+
+CSV parsing remains unaccepted (583 source/635 native owned bytes). Its file
+graph still uses three nonexact normal SDK context providers; the new iterator
+owners are independently accepted through a separate real CIL recipe. Earlier
+separate-clear and begin-first-helper controls did not close the parser and
+remain private. Do not infer a parser match from these independent member roots.
 
 ## Complete CSV caller and natural private file-loading entries accepted
 

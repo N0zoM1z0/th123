@@ -117,3 +117,35 @@ full EH, exact callers, MAP ownership and stale inputs:
 python3 scripts/replay-exact-units.py --unit filebuffer-load-plain --unit filebuffer-load-encoded --unit filebuffer-load-csv --unit filereader-owner-open --unit csvreader-reset --unit filebuffer-destructor --unit csvreader-load
 python3 scripts/test-file-loading-pe.py
 ```
+
+
+## Fixed SDK string iterator owners
+
+`string-iterators-v1` in `scripts/string_iterators_pe.py` accepts exactly two
+public SDK member entries from `src/assets/String28Iterators.cpp`: complete
+90-byte end and 257-byte iterator range erase. It reuses the existing strict
+PE body proof after validating the fixed recipe, extents, source/include set,
+callee bindings and literal contract. Codec validation still precedes the same
+proof. EH, indirect calls/jumps, switches and unqualified pointers remain refused.
+
+Actual `/GL /LTCG` member instantiations link against a real normal-COFF
+`String28Erase.cpp` provider and pinned static C/C++ runtimes. The provider's
+complete 131 bytes and both relocations are verified independently; it is also
+registered once as a COFF owner. All COFF-defined literals in both normal input
+objects are checked by `compare-coff-function.py`, and the actual complete
+read-only CIL literal must match. There are no hand-coded SDK implementations,
+fake function ABIs, link stubs, synthetic COFF or byte masks.
+
+`config/string-iterator-inputs.json` pins the additional C++ runtime and native
+literal. Receipts include every source/header/manifest/script, CIL and normal
+objects, DLL/MAP, compiler/SDK headers and libraries. The DLL is never executed.
+Thirteen focused tests mutate copies to exercise code/branch/callee/relocation,
+MAP/export, recipe/literal/provider and provenance refusal paths.
+
+```bash
+python3 scripts/replay-exact-units.py --unit string28-end --unit string28-erase-range --unit string28-erase-offset
+python3 scripts/test-string-iterators-pe.py
+```
+
+These member owners add no credit for the still-nonexact stream parser, other
+linked SDK bodies, CRT/library code, or a runnable reconstructed product.

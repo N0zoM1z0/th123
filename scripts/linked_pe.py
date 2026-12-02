@@ -53,6 +53,9 @@ def backend(name):
     if unit.get("linked_contract") == "file-loading-v1":
         import file_loading_pe
         return file_loading_pe
+    if unit.get("linked_contract") == "string-iterators-v1":
+        import string_iterators_pe
+        return string_iterators_pe
     require("linked_contract" not in unit, "unsupported linked contract")
     from types import SimpleNamespace
     return SimpleNamespace(build=build, compare_unit=compare_unit)
@@ -252,6 +255,11 @@ def closed_body(raw, start):
 def compare_artifact(unit, image_data, map_text, target):
     """Compare actual linked bytes; also used by destructive negative tests on copies."""
     validate(unit)
+    return compare_body(unit, image_data, map_text, target)
+
+
+def compare_body(unit, image_data, map_text, target):
+    """Shared strict byte/CFG/literal proof after a backend's recipe validation."""
     pe = pefile.PE(data=image_data)
     require(pe.FILE_HEADER.Machine == 0x14c and pe.OPTIONAL_HEADER.Magic == 0x10b, "non-i386 linked image")
     symbols = map_symbols(map_text)

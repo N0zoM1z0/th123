@@ -19837,3 +19837,54 @@ compare_size = 170
 profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
 provider_source_lock = "config/file-loading-inputs.json"
 inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/CsvStringOperations.cpp", "src/assets/CsvStringOperations.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+
+[units.string28-end]
+artifact_kind = "linked-pe"
+linked_contract = "string-iterators-v1"
+source = "src/assets/String28Iterators.cpp"
+object = "build/assets/String28Iterators.dll"
+symbol = "?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+target_address = 4259344
+size = 90
+compare_size = 90
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/string-iterator-inputs.json"
+inputs = ["config/string-iterator-inputs.json", "src/assets/String28Erase.cpp", "src/assets/String28.hpp"]
+[units.string28-end.symbols]
+"__invalid_parameter_noinfo" = 8519536
+[units.string28-end.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 8851324
+size = 15
+
+[units.string28-erase-range]
+artifact_kind = "linked-pe"
+linked_contract = "string-iterators-v1"
+source = "src/assets/String28Iterators.cpp"
+object = "build/assets/String28Iterators.dll"
+symbol = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@0@Z"
+target_address = 4259072
+size = 257
+compare_size = 257
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/string-iterator-inputs.json"
+inputs = ["config/string-iterator-inputs.json", "src/assets/String28Erase.cpp", "src/assets/String28.hpp"]
+[units.string28-erase-range.symbols]
+"__invalid_parameter_noinfo" = 8519536
+"?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z" = 4203216
+[units.string28-erase-range.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 8851324
+size = 15
+
+[units.string28-erase-offset]
+artifact_kind = "coff"
+source = "src/assets/String28Erase.cpp"
+object = "build/assets/String28Erase.obj"
+symbol = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z"
+target_address = 4203216
+size = 131
+compare_size = 131
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-erase-offset.symbols]
+"?_Xran@_String_base@std@@SAXXZ" = 8370490
+"_memmove_s" = 8518849

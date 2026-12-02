@@ -51,3 +51,11 @@ additional VC8 static C++ runtime and native literal witnesses. Existing
 Receipts include this contract, the COFF literal verifier, provider objects and
 all consumed tool/header hashes. Run `scripts/test-file-loading-pe.py` against
 a local cold build to check its refusal paths; it skips without private artifacts.
+
+
+The fixed string-iterator CIL contract uses the ordinary `/GS-` linked profile,
+real SDK member definitions and a normal 131-byte erase provider. Its additional
+C++ runtime/literal lock is `config/string-iterator-inputs.json`. Run
+`scripts/test-string-iterators-pe.py` against a local cold build; without private
+artifacts it reports a skip. The shared direct-call PE proof retains all existing
+refusal rules; no COFF oracle or compiler-profile change is needed.

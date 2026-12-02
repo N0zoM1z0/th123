@@ -982,3 +982,43 @@ Private complete boundaries, provider checks, provenance and recorded source
 controls: `.analysis/csv-stream-next/accepted.json` and `CURRENT.md`.
 
 ---
+
+## Whole checked-string end and erase members
+
+Three complete SDK owners add 478 callable/owned bytes and eight relocations:
+end `40FE10/90`, iterator range erase `40FD00/257`, and offset/count erase
+`4022D0/131`. Their full native owners end at `40FE6A`, `40FE01`, `402353`,
+followed by six, fifteen and thirteen genuine CC bytes respectively. All
+instructions, branches, normal returns and named calls match. No owner is
+shortened and no relocation is masked.
+
+End and range erase use actual CIL SDK member instantiations with a real normal
+COFF offset-erase provider. Offset erase is separately registered once through
+COFF; the identical linked provider is checked completely without extra credit.
+The native `_String_base::_Xran` identity at `7FB93A` is independently supported
+by its invalid-string-position string and std::out_of_range construction/throw;
+`memmove_s` retains its existing verified native binding. No SDK body is copied
+or rewritten, and no fake ABI, code stub, byte source, forced attribute or inert
+padding is introduced.
+
+The fixed `string-iterators-v1` contract validates both SDK recipes before using
+the existing direct-call/RET/CFG/literal PE proof, extracted without relaxing its
+checks. Codec validation and the separate file-loading rules are unchanged.
+Every normal-object defined literal and the full actual read-only CIL literal
+match. Receipts pin source/header/provider/object/DLL/MAP/script/library and
+compiler/SDK header inputs; no comparison DLL is executed.
+
+Only three new plus nine affected linked owners were cold-replayed: twelve
+whole functions, 1,971 bytes and 54 relocation sites. All 42 defined literals in
+19 normal COFF objects and every current cold hash match. All 13 new SDK,
+16 codec and 25 file mutation tests pass. The ordinary COFF oracle and shared
+headers/profiles are unchanged; no full corpus replay occurred.
+
+CSV stream parsing remains unaccepted, as do the rejected private separate-clear
+and explicit begin-first-helper controls. These two iterator roots have their
+own real CIL recipe and do not establish an exact parser, complete CRT, authored-
+only coverage, or a linked runnable product. Private native boundaries, provider
+identity, full comparisons, provenance and remaining controls:
+`.analysis/csv-sdk-next/accepted.json` and `CURRENT.md`.
+
+---

@@ -1,0 +1,14 @@
+{
+  "schema": "th123-string-iterator-inputs-v1",
+  "cpp_runtime": {
+    "path": "lib/libcpmt.lib",
+    "size": 4983354,
+    "sha256": "e1b17cb213bfcf77e3c0988f8cb33ec8be143872d1c52de62c5da07ea1eb8031"
+  },
+  "literals": {
+    "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@": {
+      "address": 8851324,
+      "size": 15
+    }
+  }
+}
