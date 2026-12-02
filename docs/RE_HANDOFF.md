@@ -241,6 +241,7 @@ Confirmed across exact-matched `FighterCommonActionState.cpp`, `SuikaObjectUpdat
 | `health` (`word_174`), `max_health` (`word_176`), `phase_state` (`field_180`), `word_186` | `+0x174..+0x186` | `+0x184..+0x196` | `+0x10` |
 | `byte_47e` | `+0x47e` | `+0x49a` | `+0x1c` |
 | `counter_482`, `word_484`, `word_488`, `unknown_490` | `+0x482..+0x490` | `+0x4a0`, `+0x4a4`, `+0x4a6`, `+0x4ac` | `+0x1c..+0x20` |
+| `gate_48c` (Sakuya 818 owner gate) | `+0x48c` | `+0x4a8` | `+0x1c` |
 | `word_4a8`, `word_4ac`, `word_4b2`, `word_4b4`, `byte_4b6`, `weather` (`field_4b8`) | `+0x4a8..+0x4b8` | `+0x51c..+0x52c` | `+0x74` |
 | `field_4dc` | `+0x4dc` | `+0x564` | `+0x88` |
 | `terminal_pending_4e9`, `terminal_finalize_4eb`, `byte_4ec` | `+0x4e9..+0x4ec` | `+0x574..+0x577` | `+0x8b` |
@@ -251,6 +252,12 @@ Confirmed across exact-matched `FighterCommonActionState.cpp`, `SuikaObjectUpdat
 | `motion_x_778..policy_scale_788` | `+0x778..+0x788` | `+0x854..+0x864` | `+0xdc` |
 | `word_78c`, `word_78e` | `+0x78c..+0x78e` | `+0x86c..+0x86e` | `+0xe0` |
 | `word_7a0..7a8`, `field_7ac`, `field_8a0..8a4`, `byte_8a8` | `+0x7a0..+0x7ac` | `+0x88c..+0x8a8` | `+0xec` |
+
+Check a shared view's compiled layout before reusing it. In particular,
+`Collision.hpp::Fighter` still has legacy health/gate/skill-table offsets
+`0x174/0x48C/0x604`; the Sakuya update reads `0x184/0x4A8/0x6A4` through its
+independently verified private owner view. Native accesses and explicit VC8
+`offsetof` checks establish these locations.
 
 ---
 
@@ -266,6 +273,21 @@ back into `src/characters/` (or a scratch dir) when resuming:
 | `AyaObjectActionState.{hpp,cpp}` | `0x006800F0` | 22,930 / 23,456 B | Equal full extent; 129 non-relocation probe byte differences in `0x630..0x6cc` (`case 810` constant-5 hoist). Strict acceptance remains pending. Audited source-shape experiments in `.analysis/aya-work/SUMMARY.md`; original WIP unchanged. |
 | `UtsuhoActionInitialization.cpp` | `0x007B5F10` | 3,549 / 4,220 B | COFF 4,200 B versus target payload 4,220 B: `415/416` prefix over-shared with `404/406` (17 instruction B plus 3 alignment B). No strict exact claim. Experiments recorded in `.analysis/utsuho-work/SUMMARY.md`; original WIP unchanged. |
 | `SuwakoActionInitialization.cpp` | `0x007829F0` | 2,893 / 3,601 B | `3,617 / 3,601 B` (close). |
+
+**SakuyaObjectUpdate now has a complete private TH123 source hypothesis** at
+`.analysis/sakuya-object-next/blend_correct.cpp`, with its typed MI/owner header
+and resumable evidence indexed by `CURRENT.md` and `CURRENT.json` there.
+The target is `0x00501BE0`: 45,090 callable / 45,800 owned bytes, all 13 switch
+tables. The complete 45,784 B candidate is strictly rejected; all 1,124
+relocations and 638 object literal references resolve and verify, but branch,
+FP evaluation and stack-layout differences remain. Every direct helper call
+count agrees with native. These diagnostics grant no exact credit. The native
+has 639 literal references because 823's two deceleration bodies remain separate.
+Actual c2 tracing found early alpha DAG extraction followed by suffix merging;
+a single positive-arm control restored both deceleration bodies but still failed
+the complete owner check. Hoisting all 41 real packet arrays was byte-neutral.
+Use the independent action/field/constant reviews and rejected-candidate ledger
+in `CURRENT.md`; keep this source private until full strict acceptance.
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
@@ -340,7 +362,10 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    not establish that the remaining behavior is unchanged:
    - `PatchouliObjectUpdate` (`0x00558DF0`, 63,436B callable): +7 `[812, 817, 822, 832, 862, 863, 970]`, -0
    - `TenshiObjectUpdate` (`0x006C3950`, 57,285B): +6 `[812, 817, 822, 827, 858, 859]`, -0
-   - `SakuyaObjectUpdate` (`0x00501BE0`, 45,090B): +7 `[820, 821, 822, 823, 860, 861, 862]`, -0
+   - `SakuyaObjectUpdate` (`0x00501BE0`, 45,090B): complete private hypothesis;
+     resume `.analysis/sakuya-object-next/CURRENT.md`. Seven added actions
+     `[820, 821, 822, 823, 860, 861, 862]` and changes within older actions are
+     independently reviewed; full strict acceptance is pending.
    - `UdongeObjectUpdate` (`0x00636360`, 44,079B)
    - `ReimuObjectUpdate` (`0x004B1070`, 39,397B)
    - `YoumuObjectUpdate` (`0x0057D0B0`, 33,899B)
