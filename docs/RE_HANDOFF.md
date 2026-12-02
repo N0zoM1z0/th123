@@ -2,6 +2,8 @@
 
 ## Target & Toolchain
 
+- **Public repository**: https://github.com/N0zoM1z0/th123; README/title capture,
+  generated progress SVG, and target-free CI follow the TH10 repository template.
 - **Target binary**: Japanese `resources/th123.exe` v1.10a (`th123_110a`),
   `4,816,896` bytes, SHA-256
   `f0db93660ceb8635a1921e0ba4686fcfbd5c492311dee6ef7061b7bada16731e`,
@@ -183,10 +185,19 @@ back into `src/characters/` (or a scratch dir) when resuming:
 
 | File in `.analysis/wip/characters/` | Target VA | Callable / Payload B | Status & Remaining Diff |
 | --- | --- | --- | --- |
-| `MarisaObjectUpdate.{hpp,cpp}` | `0x004D5200` | 59,624 / 60,756 B | **Not exact.** The old 99.76% figure compared COFF length (60,612 B) with PE payload length, not matching bytes. Re-audited WIP restores the target `0x340` stack frame using shared parameter packets and fixes target-specific state guards, event receivers, layers, difficulty intervals, and float conversions. Remaining instruction/layout differences include `801, 826, 827, 862, 865, 869, 910, 920`; see ignored `.analysis/wip/marisa-audit-20261202/README.md` for evidence and diagnostic commands. |
+| `MarisaObjectUpdate.{hpp,cpp}` | `0x004D5200` | 59,624 / 60,756 B | **Not exact.** Current COFF extent 60,764 B; target frame `0x340` restored. All 1,370 external relocation sites resolve consistently to 173 symbols; all 890 COFF literal uses pass byte checks. The strict owner gate rejects the eight extra trailing bytes. Remaining instruction differences: `812, 827, 861, 862, 869, 910, 920`, plus resulting table/alignment drift. Current source, binding recipe, strict rejection, and experiments are documented in ignored `.analysis/wip/marisa-audit-20261202/README.md`. The former 99.76% figure was only a length ratio. |
 | `AyaObjectActionState.{hpp,cpp}` | `0x006800F0` | 22,930 / 23,456 B | Equal full extent; 129 non-relocation probe byte differences in `0x630..0x6cc` (`case 810` constant-5 hoist). Strict acceptance remains pending. Audited source-shape experiments in `.analysis/aya-work/SUMMARY.md`; original WIP unchanged. |
 | `UtsuhoActionInitialization.cpp` | `0x007B5F10` | 3,549 / 4,220 B | COFF 4,200 B versus target payload 4,220 B: `415/416` prefix over-shared with `404/406` (17 instruction B plus 3 alignment B). No strict exact claim. Experiments recorded in `.analysis/utsuho-work/SUMMARY.md`; original WIP unchanged. |
 | `SuwakoActionInitialization.cpp` | `0x007829F0` | 2,893 / 3,601 B | `3,617 / 3,601 B` (close). |
+
+The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
+`862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
+Parse the actual dispatch tables: `920` difficulty 1/2/3 uses intervals **6/3/2**;
+an earlier physical-block-order inference incorrectly reversed 1 and 3.
+In `865`, keeping `double dy` but directly expanding the float horizontal
+distance square restores the target x87 evaluation and comparison flags. Binding
+verification also caught two incorrect `854` literals (`0.025f` and `0.1f`, both
+double-promoted). None of these local checks grants exact credit to the root.
 
 ---
 
