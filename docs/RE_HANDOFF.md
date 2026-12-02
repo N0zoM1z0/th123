@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 992 |
-| Exact callable bytes | 989,007 |
-| Exact owned bytes, including switch tables | 1,029,082 |
+| Registered exact functions | 996 |
+| Exact callable bytes | 989,551 |
+| Exact owned bytes, including switch tables | 1,029,656 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,9 +32,40 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 25 functions and 6,112 callable/payload bytes.
-Latest: four complete collision leaf/ownership/resource functions, 579 B.
+Resumed reconstruction adds 29 functions, 6,656 callable / 6,686 owned bytes.
+Latest: complete outcome dispatch, two quantity providers and terminal marking,
+544 callable / 574 owned bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Outcome dispatch, quantity and terminal providers accepted
+
+Four complete owners add 544 callable / 574 owned bytes: outcome dispatch
+`47C590` (446 /476 B), frame quantity `1C` at `464A80` (37 B), quantity `20` at
+`464AB0` (37 B), and normal-manager terminal marking `481AA0` (24 B). All 20
+external and eight same-section relocations match. Only these four and the
+18 prior units sharing the runtime header were cold-replayed: 22 owners,
+5,728 owned bytes, 190 external plus eight internal relocations. Native boundaries,
+following CC and every defined literal in the eight TUs were checked separately.
+Evidence: `.analysis/collision-hit-next/accepted.json`.
+
+Dispatch includes the original seven-entry table and compiler-generated `8BFF`
+alignment between its 446-byte body and table. It calls the existing real action
+slot `08`, resets the scratch receiver at fighter+4, and explicitly consumes the
+grounded predicate's low byte. The two quantity providers preserve signed frame
+WORD multiplication and the real external tail jump to `_ftol2_sse`. The phase
+view now models its actual vptr while retaining all field offsets. Normal manager
+slot `2C` points to `481AA0`, which marks fighter `574` only outside practice
+mode 8; story slot `2C` has a separate override at `480080`.
+
+The complete general-hit and selector hypotheses are retained in
+`.analysis/collision-hit-next/CURRENT.md`: `47AA50` emits 1,900 vs 1,910 B;
+`469F70` emits 634 vs 642 B. These size differences do not count unequal bytes;
+branch layout, register ranks and stack-slot reuse still differ. Full relocated
+owners, literals, rejected controls and input hashes are retained. The related
+59-byte resource provider has two unequal opcode bytes and also receives zero
+credit. Current general source includes independently read TH123 boost, weather,
+limit/quantity modifiers, target-owner reduction and statistic paths. Resume
+those complete sources rather than retyping the nonexact TH105 reference.
 
 ## Collision leaf, ownership and resource providers accepted
 
@@ -63,8 +94,8 @@ Pending complete hypotheses are recorded in
 opcode bytes (MOV CX versus native MOVZX); candidate flag `47B490` emits 316 vs
 308 B; geometry `47A040/47A5B0/47A740` emits 178/352/352 vs 197/398/398 B. None
 is registered. Previous source/type/helper controls are retained to avoid
-repeating them. General hit `47AA50` and switch dispatch `47C590` remain larger
-unreconstructed providers. Full preparation still has its original 160 unequal B.
+repeating them. General hit `47AA50` remains unregistered; complete switch dispatch `47C590`
+is now accepted above. Full preparation still has its original 160 unequal B.
 
 ## Collision response providers accepted
 
@@ -89,7 +120,7 @@ predicate's full-EAX int return now have coherent declarations; the existing
 resolver explicitly consumes a signed-char cast to retain its native TEST AL.
 
 Remaining dependencies are overlap helpers `47A040/47A5B0/47A740`, candidate
-flag outcome `47B490`, dispatch `47C590`, general hit `47AA50`, and group-A leaf
+flag outcome `47B490`, general hit `47AA50`, and group-A leaf
 `47B660`. They receive no extra credit; frame-flag and group-B leaf providers
 are now accepted above. The separate 2,138-byte
 frame preparation candidate still has 160 unequal bytes.

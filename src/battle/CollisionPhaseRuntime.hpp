@@ -10,7 +10,9 @@ namespace collision_phase {
 // Pointer-only frame prefix. These views never allocate frames or owners.
 struct PhaseBox { int coordinates[4]; };
 struct PhaseFrame {
-    unsigned char unknown_00[0x4c];
+    unsigned char unknown_00[0x48];
+    signed char action_offset_48;
+    unsigned char unknown_49[3];
     unsigned flags_4c;
     unsigned flags_50;
     void *primary_54;
@@ -56,6 +58,9 @@ struct PhaseObject {
     unsigned char unknown_1bd[3];
     PhaseFrame *prepared_frame_1c0;
     PhaseSequence *sequence_1c4;
+    float calculate_base_hit_quantity();
+    int calculate_descriptor_scaled_quantity_1c();
+    int calculate_descriptor_scaled_quantity_20();
     void adopt_collision_owner(PhaseObject *source);
     void set_compound_clash_result(int result);
     void propagate_hit_result(PhaseObject *source);
@@ -106,6 +111,8 @@ struct PhaseFighter {
     unsigned char state_574, state_575;
     unsigned char unknown_576[0x182];
     PhaseManager *manager_6f8;
+    int select_outcome_path_from_frame_flags(unsigned flags);
+    int is_grounded_input();
     void spend_response_resource(int amount, int recovery);
     // The native provider compares CX and stores only AX from its arithmetic.
     // This view preserves the caller's word negation and four-byte stack slot.
@@ -114,7 +121,13 @@ struct PhaseFighter {
     int is_positive_y_and_state_window();
 };
 struct CollisionPhase {
-    unsigned char unknown_00[0x0c];
+    virtual void slot_00(); virtual void slot_04();
+    virtual void slot_08(); virtual void slot_0c();
+    virtual void slot_10(); virtual void slot_14();
+    virtual void slot_18(); virtual void slot_1c();
+    virtual void slot_20(); virtual void slot_24();
+    virtual void slot_28(); virtual void mark_terminal_pending(PhaseFighter *fighter);
+    unsigned char unknown_04[8];
     PhaseFighter *fighters[2];
     unsigned char unknown_14[0x18];
     std::list<void *> family_0[2], family_1[2], family_2[2];
@@ -134,10 +147,13 @@ struct CollisionPhase {
     void resolve_general_attack_hit(PhaseObject *candidate, PhaseFighter *fighter);
     bool try_group_b_response(PhaseObject *source, PhaseObject *other);
     bool try_group_a_response(PhaseObject *source, PhaseObject *other);
+    bool try_outcome_path_a(PhaseObject *candidate, PhaseFighter *fighter);
+    bool try_outcome_path_b(PhaseObject *candidate, PhaseFighter *fighter);
     void reset_collision_extents();
     void dispatch_family2_against_family1();
     void resolve_attack_candidate_against_fighter(void *candidate, PhaseFighter *fighter);
 };
+typedef char CheckFrameActionOffset[offsetof(PhaseFrame, action_offset_48) == 0x48 ? 1 : -1];
 typedef char CheckObjectFacing[offsetof(PhaseObject, facing_104) == 0x104 ? 1 : -1];
 typedef char CheckReflectedOwner[offsetof(PhaseObject, reflected_owner_170) == 0x170 ? 1 : -1];
 typedef char CheckResponseCount[offsetof(PhaseObject, response_count_1a0) == 0x1a0 ? 1 : -1];

@@ -1,9 +1,44 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the collision leaf and ownership providers
+These notes describe the accepted work through the collision outcome dispatch and quantity providers
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Outcome dispatch, frame quantities and normal terminal marking
+
+Four complete owners add 544 callable / 574 owned bytes:
+
+| Function | Entry | Callable / owned B |
+| --- | --- | ---: |
+| Outcome switch dispatch | `47C590` | 446 /476 |
+| Signed frame quantity `1C` | `464A80` | 37 /37 |
+| Signed frame quantity `20` | `464AB0` | 37 /37 |
+| Normal-manager terminal marking | `481AA0` | 24 /24 |
+
+All 28 new relocation sites match: 20 external, eight same-section. Selected cold
+replay passed these four and the 18 prior shared-header units, totaling 22 owners,
+5,728 bytes and 198 relocations. All complete owned bytes, following CC intervals
+and defined literals across eight TUs were independently checked through the
+unchanged comparator. Private proof: `.analysis/collision-hit-next/accepted.json`.
+
+The switch includes its actual two-byte `8BFF` compiler alignment and seven table
+entries at `47C750`; no source padding or table bytes are pasted. The source uses
+the existing action virtual slot `08` and scratch receiver at fighter+4, with
+explicit low-byte consumption of the full-EAX grounded predicate. Both quantity
+providers call the base-quantity function, multiply its x87 result by the signed
+frame word and tail-jump directly to the real `_ftol2_sse` conversion helper.
+
+The phase's pointer-only receiver view now models the real vptr and ordinal
+unused slots, preserving every offset. Normal constructor `438720` publishes
+`8588EC`, whose slot `2C` is `481AA0`: mark fighter `574` only outside mode 8.
+Story bootstrap `4387E0` publishes `858934`; its `480080` override is distinct.
+These TUs emit no new receiver object or vtable.
+
+Complete general-hit (`47AA50`) and selector (`469F70`) candidates still reject
+at 1,900 vs 1,910 B and 634 vs 642 B. Their full relocated owners, literals,
+field assertions and rejected controls remain private. The size gaps do not
+measure actual mismatching bytes; no partial coverage is claimed.
 
 ## Collision leaf outcomes, ownership and resource deduction
 
