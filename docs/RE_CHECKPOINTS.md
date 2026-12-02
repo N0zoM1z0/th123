@@ -1,9 +1,42 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through spell display and ScoreData global startup/exit
+These notes describe the accepted work through ScoreData persistence and file-writer lifetime
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Complete score persistence and file-writer lifetime
+
+Seven complete owners add 1,297 callable/owned bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| ScoreData persistence | `42FA10` | 1,155 |
+| Byte-buffer destruction | `42EE30` | 17 |
+| File-writer destruction | `4077D0` | 21 |
+| File-writer write | `4077F0` | 35 |
+| File-writer last-write size | `40D170` | 4 |
+| File-writer scalar-deleting destruction | `407840` | 45 |
+| Current replay-header code | `43DC20` | 20 |
+
+Natural C++ preserves the real serialization order, mutable 20-character loop
+bound, full 24-byte records, 512 KiB buffers, compression call and reverse/XOR
+output. The header flag is the actual byte at `88291C`; the provider preserves
+the complete integer return. Buffer cleanup clears the cursor before delete[],
+retaining the real normal return beyond the inventory's false boundary.
+
+Only these seven and nine ScoreData-header affected units were cold-replayed:
+16 complete owners, 2,777 bytes, 111 root relocations (45 new), nine literals
+and seven objects. All owner boundaries, branches, following CC and cold input
+hashes pass independent audit with the unchanged strict comparator. Evidence:
+`.analysis/score-persist-next/accepted.json`.
+
+Associated EH code (51 B), unwind/funcinfo (60 B) and writer vtable/RTTI (115 B)
+also match in full, including 22 relocations. The COFF weak external's actual
+fallback supplies the scalar-deleting vtable target. These 226 bytes add no
+function coverage. Writer seek is an existing accepted 25-byte reader alias;
+it was checked without duplicate credit. No unproven writer-constructor,
+loader or codec implementation is registered. No all-unit replay ran.
 
 ## Spell display callback and ScoreData global startup/exit
 

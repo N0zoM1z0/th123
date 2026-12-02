@@ -18694,3 +18694,108 @@ compare_size = 10
 [units.score-data-global-terminate.symbols]
 "?g_score_data@th123@@3UScoreData@1@A" = 0x00899F60
 "??1ScoreData@th123@@QAE@XZ" = 0x00440DB0
+
+[units.cfilewriter-dtor]
+artifact_kind = "coff"
+source = "src/config/ScorePersist.cpp"
+object = "build/config/ScorePersist.obj"
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CFileWriter@@UAE@XZ"
+target_address = 0x004077D0
+size = 21
+compare_size = 21
+[units.cfilewriter-dtor.symbols]
+"??_7CFileWriter@@6B@" = 0x00858254
+"__imp__CloseHandle@4" = 0x008570A4
+
+[units.cfilewriter-write]
+artifact_kind = "coff"
+source = "src/config/ScorePersist.cpp"
+object = "build/config/ScorePersist.obj"
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?write@CFileWriter@@UAE_NPBXK@Z"
+target_address = 0x004077F0
+size = 35
+compare_size = 35
+[units.cfilewriter-write.symbols]
+"__imp__WriteFile@20" = 0x00857070
+
+[units.cfilewriter-last-write-size]
+artifact_kind = "coff"
+source = "src/config/ScorePersist.cpp"
+object = "build/config/ScorePersist.obj"
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?last_write_size@CFileWriter@@UBEKXZ"
+target_address = 0x0040D170
+size = 4
+compare_size = 4
+
+[units.cfilewriter-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/config/ScorePersist.cpp"
+object = "build/config/ScorePersist.obj"
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCFileWriter@@UAEPAXI@Z"
+target_address = 0x00407840
+size = 45
+compare_size = 45
+[units.cfilewriter-scalar-deleting-dtor.symbols]
+"??_7CFileWriter@@6B@" = 0x00858254
+"__imp__CloseHandle@4" = 0x008570A4
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.score-save-buffer-dtor]
+artifact_kind = "coff"
+source = "src/config/ScorePersist.cpp"
+object = "build/config/ScorePersist.obj"
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScoreSaveBuffer@th123@@QAE@XZ"
+target_address = 0x0042EE30
+size = 17
+compare_size = 17
+[units.score-save-buffer-dtor.symbols]
+"??_V@YAXPAX@Z" = 0x00820846
+
+[units.score-persist-data]
+artifact_kind = "coff"
+source = "src/config/ScorePersist.cpp"
+object = "build/config/ScorePersist.obj"
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?persist_score_data@ScoreData@th123@@QAEXXZ"
+target_address = 0x0042FA10
+size = 1155
+compare_size = 1155
+[units.score-persist-data.symbols]
+"__ehhandler$?persist_score_data@ScoreData@th123@@QAEXXZ" = 0x0084DEF8
+"___security_cookie" = 0x008943B8
+"??_C@_0N@LDJLJKDA@score123?4dat?$AA@" = 0x00858454
+"??_7CFileWriter@@6B@" = 0x00858254
+"__imp__CreateFileA@28" = 0x0085709C
+"??_U@YAPAXI@Z" = 0x007FB991
+"?get_current_replay_header_code@th123@@YAHXZ" = 0x0043DC20
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAEXXZ" = 0x0042EF50
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x004203B0
+"?encode_score_payload@th123@@YAIPBEIPAEI@Z" = 0x00409A10
+"__imp__WriteFile@20" = 0x00857070
+"??_V@YAXPAX@Z" = 0x00820846
+"__imp__CloseHandle@4" = 0x008570A4
+
+[units.get-current-replay-header-code]
+artifact_kind = "coff"
+source = "src/assets/ReplayHeader.cpp"
+object = "build/assets/ReplayHeader.obj"
+inputs = ["src/assets/ReplayHeader.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_current_replay_header_code@th123@@YAHXZ"
+target_address = 0x0043DC20
+size = 20
+compare_size = 20
+[units.get-current-replay-header-code.symbols]
+"?g_replay_header_variant@th123@@3EA" = 0x0088291C

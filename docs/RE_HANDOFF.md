@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting the spell display callback and actual
-ScoreData global storage/startup/exit registration.
+Updated 2026-12-02 after accepting complete ScoreData persistence, its byte
+buffer cleanup, four file-writer methods and the replay-header provider.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,017 |
-| Exact callable bytes | 994,807 |
-| Exact owned bytes, including switch tables | 1,034,912 |
+| Registered exact functions | 1,024 |
+| Exact callable bytes | 996,104 |
+| Exact owned bytes, including switch tables | 1,036,209 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,45 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 50 functions, 11,912 callable / 11,942 owned bytes.
-Latest: spell display callback and ScoreData startup/exit, 266 callable/owned
-bytes; native static storage/CRT data verified separately.
+Resumed reconstruction adds 57 functions, 13,209 callable / 13,239 owned bytes.
+Latest: seven complete persistence/writer/header owners, 1,297 callable/owned
+bytes; associated EH and writer RTTI verified separately.
 All checkpoints passed only selected new/affected cold replay.
+
+## Score persistence, buffer cleanup and file writer accepted
+
+Seven complete owners add 1,297 bytes: persistence `42FA10` (1,155 B), byte-buffer
+destruction `42EE30` (17 B), file-writer destruction/write/last-size/deleting
+destruction `4077D0/4077F0/40D170/407840` (21/35/4/45 B), and header provider
+`43DC20` (20 B). Only these seven and nine existing ScoreData-header affected
+units were cold-replayed: 16 owners, 2,777 bytes, 111 root relocations (45 new),
+and nine defined literals across seven objects. Complete boundaries, following
+CC, branch targets and all cold input hashes pass independent audit. Evidence:
+`.analysis/score-persist-next/accepted.json`; no all-unit replay ran.
+
+Persistence writes the actual three 20-byte arrays, two sets, common map,
+20 character maps and complete 24-byte observed records. It uses the native
+512 KiB buffers, codec `409A10`, reverse/XOR sequence and unchecked file-write
+policy. The header provider reads byte `88291C`, returning full EAX `D2/100D2`.
+The real byte-buffer destructor resets its cursor before releasing the array;
+its normal return extends beyond the inventory's false 15-byte boundary.
+
+All 51 bytes of associated EH code, 60 bytes of unwind/funcinfo, and 115 bytes
+of writer vtable/RTTI also match, including all 22 relocations. The compiler's
+actual weak vector-deleting symbol resolves through its scalar-deleting
+fallback. These data/handler bytes add no function coverage. The 25-byte writer
+seek shares an already accepted reader address and receives no duplicate credit.
+An emitted writer constructor has no independently proven native owner and
+remains unregistered.
+
+The loader still has six unequal SIB bytes after applying the independently
+verified buffer cleanup; its full root remains unaccepted. The TH105 reference
+already traced the same LEA/cursor fold ordering, so do not repeat that grid or
+fold watch without new earlier-expression evidence. Private codec candidates
+at `.analysis/replay-codec-next/` emit 157/155 bytes versus native 153/151;
+their FPO/stack alignment differs. The reference codec uses genuine linked
+LTCG, which the current COFF-only oracle does not support. Neither codecs nor
+loader receive coverage from this checkpoint.
 
 ## Spell display callback and ScoreData global lifetime accepted
 

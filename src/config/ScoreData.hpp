@@ -26,6 +26,7 @@ struct ObservedRecordRange16 {
 struct ScoreData {
     ScoreData();
     ~ScoreData();
+    void persist_score_data();
 
     unsigned char initialized_00;
     unsigned char unknown_01[3];
