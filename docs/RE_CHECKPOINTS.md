@@ -1,9 +1,38 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through GL/LTCG memory codecs
+These notes describe the accepted work through full profile lifetime and guide rendering
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Full 80-deck profile lifetime and native guide rendering
+
+Three complete owners add 464 callable/owned bytes: profile constructor
+`42F880` (192 B), destructor `42F940` (205 B), and guide render `443260` (67 B).
+Construction and destruction establish the actual 80-deque array: 20 characters
+times four decks, stride `14`, offset `1AC`, total profile size `7EC`.
+The actual handle type and InputBindings blocks preserve every native store.
+
+The two complete EH code/funcinfo pairs add 296 separately verified bytes and
+24 relocations. Actual global CInputManagerEx/base RTTI and vtable add 192 B/16
+relocations; the affected replay constructor's unwind payload adds 137 B/11
+relocations. Associated 5/30-byte input destructor helpers also match, with no
+extra function credit. The existing 27-byte input constructor keeps its native
+unit/address while its nominal symbol now names the canonical global class.
+
+Guide rendering now matches the actual single virtual draw at `(0, 464)` and
+native alpha/mode handling. The previous unaccepted two-draw/456 body was
+contradicted by TH123 bytes. Every one of the 90 COFF-defined literals across
+34 affected objects has a verified native byte witness after this correction.
+
+Only new/affected units were cold-built: two new profile roots plus 55 header
+dependents, followed by the guide TU's three existing owners and new renderer.
+The 58 unique owners total 11,694 callable/11,723 owned bytes and 521
+relocations, including eight internal ones. All current source/object hashes
+and complete new boundaries pass independent audit. Unchanged older receipts
+retain a frozen manifest whose individual recipes equal the current ones.
+No all-unit replay, comparator change, fake string ABI or owner shrinking was
+used. Evidence: `.analysis/profile-defaults-next/accepted.json`.
 
 ## Memory codecs and bounded linked-PE oracle
 

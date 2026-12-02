@@ -42,8 +42,7 @@ void GuideOverlay::render()
         return;
 
     g_render_mode_manager.set_mode(2);
-    sprite_08.render(-scroll_9c, 456.0f);
-    sprite_08.render(wrap_width_a0 - scroll_9c, 456.0f);
+    sprite_08.render(0.0f, 464.0f);
     g_render_mode_manager.set_mode(1);
 }
 

@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting both memory-codec wrappers through real
-VC8 GL/LTCG and a bounded, independently tested linked-PE oracle.
+Updated 2026-12-02 after accepting the full 80-deck profile lifetime and the
+actual single-draw guide renderer, with canonical input-class identities.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,032 |
-| Exact callable bytes | 996,873 |
-| Exact owned bytes, including switch tables | 1,036,978 |
+| Registered exact functions | 1,035 |
+| Exact callable bytes | 997,337 |
+| Exact owned bytes, including switch tables | 1,037,442 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,56 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 65 functions, 13,978 callable / 14,008 owned bytes.
-Latest: two complete memory-codec owners, 304 callable/owned bytes; real
-linked providers are compilation context and receive no extra coverage.
+Resumed reconstruction adds 68 functions, 14,442 callable / 14,472 owned bytes.
+Latest: three complete profile/guide owners, 464 callable/owned bytes; affected
+replay unwind and actual input-class RTTI verified separately.
 All checkpoints passed only selected new/affected cold replay.
+
+## Full profile lifetime and guide rendering accepted
+
+Three complete owners add 464 bytes: profile construction `42F880` (192 B),
+destruction `42F940` (205 B), and guide rendering `443260` (67 B). The profile
+constructor ends immediately before the independently exact destructor; there
+is no intervening CC. Destruction ends at `42FA0D`, retaining its complete
+normal cleanup before three CC and accepted score persistence `42FA10`.
+
+The actual temporary profile owns 20 characters times four decks: 80 deque
+controls of stride `14` at `1AC`, giving size `7EC`. The former 20-deck/`33C`
+lifetime declaration was incomplete. The first resource is the actual handle
+value, and the two `34`-byte binding blocks use the recovered InputBindings.
+Lifetime aliases now use the actual global CInputManager/CInputManagerEx
+classes. Their ordinary constructor preserves the native uninitialized
+resolved-mask field. The existing 27-byte constructor keeps its address/unit
+and now uses the correct global symbol; it adds no coverage.
+
+Both 80-byte EH code sections and 68-byte funcinfo/unwind sections match in
+full (296 B/24 relocations). The canonical input class/base vtable and RTTI
+match all 192 bytes/16 relocations, including the compiler's real weak fallback.
+The affected replay constructor's 77+60-byte unwind payload also matches all
+11 relocations. Two associated input destructor helpers match 5/30 bytes and
+receive no extra coverage. No per-site symbol substitution is used.
+
+The literal audit exposed an unaccepted TH105-style guide render body: the
+actual TH123 owner draws once at `(0, 464)`, with its original alpha gate and
+mode 2/1 changes. It does not consume scroll or wrap width. Correcting this
+whole function removes the source's unsupported 456 constant; all 90 defined
+COFF literals across the 34 affected objects now have verified native bytes.
+
+Cold replay first covered the two new lifetime owners plus 55 header-affected
+units. After correcting guide rendering, only that TU's three existing owners
+and the new render owner were replayed. Total: 58 unique owners, 11,694 callable /
+11,723 owned bytes, 513 external plus eight internal relocations. Unchanged
+receipts retain their frozen original manifest hash and identical current unit
+specifications; every other input/object hash is current. Recursive dependency
+discovery includes normalized `../` header paths. Evidence:
+`.analysis/profile-defaults-next/accepted.json`; no all-unit replay ran.
+
+The natural profile-default initializer remains private at 532 B versus native
+372 B; its string assignments inline differently. No fabricated string ABI is
+used to force the original calls. Score defaults `4329E0` is still pending;
+its prerequisite temporary profile layout is now established. The separate
+legacy full menu declaration in ProfileMenu.hpp still requires construction
+and following-field review; do not infer its full layout from prefix-only users.
 
 ## Both memory-codec wrappers accepted through real LTCG
 
@@ -72,8 +118,10 @@ EH/RTTI also pass independent audit. Evidence:
 Direct absolute function bindings were rejected by the real linker and were
 abandoned without stubs or forced linking. The accepted build links actual C
 providers and the real DLL CRT entry. zlib/CRT bytes receive no coverage credit.
-Progress refresh remains unaccepted: GL/LTCG has not yet been tested with its
-genuine provider graph, and the bounded codec oracle does not accept it.
+Progress refresh remains unaccepted: a genuine GL/LTCG provider graph now emits
+2,717 B versus native 2,507 B. The bounded codec oracle does not accept it.
+Explicit-inline Ob1, four-byte value-key, RTM-header and inline-depth controls
+retain the 2,473-byte COFF candidate; do not repeat them without new evidence.
 
 ## Story-event publication and unsigned-set providers accepted
 

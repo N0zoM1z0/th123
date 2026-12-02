@@ -4,34 +4,15 @@
 #include <string>
 #include <stddef.h>
 #include "engine/Sprite.hpp"
+#include "input/InputManager.hpp"
 
 namespace th123 {
 
-class ProfileInputManagerLifetime {
-public:
-    ProfileInputManagerLifetime();
-    virtual ~ProfileInputManagerLifetime();
-    virtual void update_player_input_counters_from_raw();
-    unsigned char storage_004[0x5c];
-};
-
-class ProfileInputManagerExLifetime : public ProfileInputManagerLifetime {
-public:
-    ProfileInputManagerExLifetime() : ProfileInputManagerLifetime()
-    {
-        use_injected_input_064 = false;
-        injected_mask_060 = 0;
-    }
-    // RTTI table6C1154 has two entries: deleting dtor and update409F70.
-    virtual void update_player_input_counters_from_raw();
-    unsigned short injected_mask_060;
-    unsigned short resolved_mask_062;
-    bool use_injected_input_064;
-    unsigned char reserved_065[3];
-};
+typedef ::CInputManager ProfileInputManagerLifetime;
+typedef ::CInputManagerEx ProfileInputManagerExLifetime;
 
 struct ProfileMenuBaseDataLifetime {
-    unsigned int texture_000;
+    DesignTextureHandle texture_000;
     CSprite sprite_004;
     std::string string_098;
     std::string string_0b4;
@@ -39,15 +20,24 @@ struct ProfileMenuBaseDataLifetime {
     ProfileInputManagerExLifetime *input_owner_138;
     unsigned char flag_13c;
     unsigned char reserved_13d[3];
-    unsigned char block_140[0x34];
-    unsigned char block_174[0x34];
+    InputBindings bindings_140;
+    InputBindings bindings_174;
     unsigned char flag_1a8;
     unsigned char reserved_1a9[3];
-    std::deque<unsigned short> decks_1ac[20];
+    std::deque<unsigned short> decks_1ac[20][4];
 
     ProfileMenuBaseDataLifetime();
+    ~ProfileMenuBaseDataLifetime();
     void initialize_defaults();
-    int load_character_deck(std::deque<short> *, int);
+    std::deque<unsigned short> *load_character_deck(
+        std::deque<unsigned short> *, int);
 };
+
+typedef char ProfileBaseData_input_offset[
+    offsetof(ProfileMenuBaseDataLifetime, input_0d0) == 0xd0 ? 1 : -1];
+typedef char ProfileBaseData_decks_offset[
+    offsetof(ProfileMenuBaseDataLifetime, decks_1ac) == 0x1ac ? 1 : -1];
+typedef char ProfileBaseData_size[
+    sizeof(ProfileMenuBaseDataLifetime) == 0x7ec ? 1 : -1];
 
 } // namespace th123
