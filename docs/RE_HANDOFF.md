@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `922` |
-| Verified exact callable bytes | `948,344` |
-| Verified exact payload bytes (including switch tables) | `985,326` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `924` |
+| Verified exact callable bytes | `951,561` |
+| Verified exact payload bytes (including switch tables) | `989,142` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 365 | 775,015 | 807,280 |
+| `characters` | 367 | 778,232 | 811,096 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -152,6 +152,12 @@ Additional notes:
   the switch jump/index table pair and 83 verified relocations. Its TH123 policy
   includes three hitstun gates, 33 random calls, four directional movement arms
   per policy group, and distance-dependent action selection.
+- **Komachi and Sakuya control modes (`+0x5C`) are exact** at `0x00656640`
+  (1,700 B, two switch jump/index table pairs, 33 relocations) and `0x004FD720`
+  (2,116 B, five complete switch tables, 61 relocations). Their policy motion
+  fields are TH123 `+0x854/+0x858`; Sakuya's match identifier is `0x008971D4`.
+  Seven of the 21 distinct fighter control modes are now exact: Namazu, Remilia,
+  Youmu, Reimu, Marisa, Komachi and Sakuya.
 
 ---
 
@@ -215,7 +221,7 @@ back into `src/characters/` (or a scratch dir) when resuming:
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
-Parse the actual dispatch tables: `922` difficulty 1/2/3 uses intervals **6/3/2**;
+Parse the actual dispatch tables: `924` difficulty 1/2/3 uses intervals **6/3/2**;
 an earlier physical-block-order inference incorrectly reversed 1 and 3.
 In `865`, keeping `double dy` but directly expanding the float horizontal
 distance square restores the target x87 evaluation and comparison flags. Binding
@@ -293,6 +299,9 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
 4. **Wave 7 — New TH123 Characters, Parked WIPs, Engine/UI/Network, & Origins**:
    - 5 new playable characters (`Chirno`, `Meirin`, `Sanae`, `Suwako`, `Utsuho`) + `Namazu` boss.
    - Revisit parked micro-hoist WIPs (`AyaObjectActionState`, `UtsuhoActionInitialization`, `SuwakoActionInitialization`).
+   - Remaining 14 fighter `+0x5C` control modes; see local
+     `.analysis/control-mode-roster-audit.json` for independently verified targets.
+     Returning targets can differ substantially from TH105 (Reimu/Marisa do).
    - Remaining TH105 structural leads in `.analysis/th105-leads.json` & Ghidra-identified engine/UI/network functions.
    - CRT/SDK/game origin classification in `config/origins.csv`.
 

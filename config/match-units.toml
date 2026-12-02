@@ -17052,3 +17052,52 @@ compare_size = 2124
 "__real@c008000000000000" = 0x0085C258
 "__real@4014000000000000" = 0x00858210
 "__real@3e800000" = 0x0085AD04
+
+[units.komachi-control-mode]
+artifact_kind = "coff"
+source = "src/characters/KomachiControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/KomachiControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@KomachiControlModeView@th123@@UAEXXZ"
+target_address = 0x656640
+size = 1421
+compare_size = 1700
+[units.komachi-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@KomachiControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@43340000" = 0x0087153C
+"__real@40a00000" = 0x0085B870
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@40800000" = 0x00867860
+"__real@c0800000" = 0x0085BC70
+"__real@44898000" = 0x0085C5EC
+"__real@4f800000" = 0x00871554
+"__real@4024000000000000" = 0x00871520
+"__real@3f000000" = 0x008677A8
+
+[units.sakuya-control-mode]
+artifact_kind = "coff"
+source = "src/characters/SakuyaControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/SakuyaControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@SakuyaControlModeView@th123@@UAEXXZ"
+target_address = 0x4fd720
+size = 1796
+compare_size = 2116
+[units.sakuya-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@SakuyaControlModeView@th123@@QAEXXZ" = 0x00487C20
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4f800000" = 0x00871554
+"__real@4008000000000000" = 0x00857F80
+"__real@4028000000000000" = 0x00858010
+"__real@3f000000" = 0x008677A8
+"__real@43340000" = 0x0087153C
+"__real@40c00000" = 0x0085BCA4
+"__real@c0c00000" = 0x0085B9CC
+"__real@44898000" = 0x0085C5EC
+"__real@44988000" = 0x0085C5E8
+"__real@404e000000000000" = 0x00858EF0
+"?g_match_identifier@th123@@3HA" = 0x008971D4
