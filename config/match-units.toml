@@ -17101,3 +17101,61 @@ compare_size = 2116
 "__real@44988000" = 0x0085C5E8
 "__real@404e000000000000" = 0x00858EF0
 "?g_match_identifier@th123@@3HA" = 0x008971D4
+
+[units.aya-control-mode]
+artifact_kind = "coff"
+source = "src/characters/AyaControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/AyaControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@AyaControlModeView@th123@@UAEXXZ"
+target_address = 0x67bb90
+size = 1726
+compare_size = 2004
+[units.aya-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@AyaControlModeView@th123@@QAEXXZ" = 0x00487C20
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4f800000" = 0x00871554
+"__real@4024000000000000" = 0x00871520
+"__real@3f000000" = 0x008677A8
+"__real@4054000000000000" = 0x00857938
+"__real@41800000" = 0x00859F00
+"__real@3ecccccd" = 0x0085C110
+"__real@44200000" = 0x008575A4
+"__real@4020000000000000" = 0x00858EB8
+
+[units.yuyuko-control-mode]
+artifact_kind = "coff"
+source = "src/characters/YuyukoControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/YuyukoControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@YuyukoControlModeView@th123@@UAEXXZ"
+target_address = 0x5b7ad0
+size = 1653
+compare_size = 1688
+[units.yuyuko-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@YuyukoControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@43a00000" = 0x00858978
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4f800000" = 0x00871554
+"__real@4014000000000000" = 0x00858210
+"__real@c014000000000000" = 0x0085D410
+"__real@408e000000000000" = 0x008581B0
+"__real@4028000000000000" = 0x00858010
+"__real@3e99999a" = 0x0085AAE8
+"__real@4024000000000000" = 0x00871520
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"__real@40c00000" = 0x0085BCA4
+"__real@40800000" = 0x00867860
+"__real@40400000" = 0x00871538
+"__real@406e000000000000" = 0x0085B8F8
+"__real@4059000000000000" = 0x00857B20
+"__real@4084500000000000" = 0x0085D408
+"__real@403e000000000000" = 0x00867830
+"?spawn_owned_object@YuyukoControlModeView@th123@@QAEHHMMEHPBXH@Z" = 0x0046EB30
+"__real@3ff0000000000000" = 0x008677C8
+"__real@41400000" = 0x00858830
+"?dispatch_character_wave_handle@YuyukoControlModeView@th123@@QAEXI@Z" = 0x00464980
