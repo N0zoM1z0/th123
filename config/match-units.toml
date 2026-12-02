@@ -17524,3 +17524,72 @@ compare_size = 274
 "?find@?$_Tree@V?$_Tmap_traits@HPAUObjectSecondarySequenceView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUObjectSecondarySequenceView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
 "__invalid_parameter_noinfo" = 0x0081FF70
 "?initialize@SecondaryAnimationRenderRuntimeView@th123@@QAEXPAUSecondaryAnimationOwnerRuntimeView@2@PBUSecondaryAnimationFrameRuntimeView@2@MHHH@Z" = 0x00433F90
+
+[units.criticalsectionwrapper-dtor]
+artifact_kind = "coff"
+source = "src/engine/CriticalSectionWrapper.cpp"
+object = "build/engine/CriticalSectionWrapper.obj"
+inputs = ["src/engine/CriticalSectionWrapper.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1CriticalSectionWrapper@th123@@UAE@XZ"
+target_address = 0x0040AF10
+size = 17
+compare_size = 17
+[units.criticalsectionwrapper-dtor.symbols]
+"??_7CriticalSectionWrapper@th123@@6B@" = 0x00871078
+"__imp__DeleteCriticalSection@4" = 0x00857120
+
+[units.criticalsectionwrapper-enter]
+artifact_kind = "coff"
+source = "src/engine/CriticalSectionWrapper.cpp"
+object = "build/engine/CriticalSectionWrapper.obj"
+inputs = ["src/engine/CriticalSectionWrapper.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?enter@CriticalSectionWrapper@th123@@QAEXXZ"
+target_address = 0x0040AF30
+size = 11
+compare_size = 11
+[units.criticalsectionwrapper-enter.symbols]
+"__imp__EnterCriticalSection@4" = 0x0085711C
+
+[units.criticalsectionwrapper-leave]
+artifact_kind = "coff"
+source = "src/engine/CriticalSectionWrapper.cpp"
+object = "build/engine/CriticalSectionWrapper.obj"
+inputs = ["src/engine/CriticalSectionWrapper.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?leave@CriticalSectionWrapper@th123@@QAEXXZ"
+target_address = 0x0040AF40
+size = 11
+compare_size = 11
+[units.criticalsectionwrapper-leave.symbols]
+"__imp__LeaveCriticalSection@4" = 0x00857118
+
+[units.criticalsectionwrapper-scalar-dtor]
+artifact_kind = "coff"
+source = "src/engine/CriticalSectionWrapper.cpp"
+object = "build/engine/CriticalSectionWrapper.obj"
+inputs = ["src/engine/CriticalSectionWrapper.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCriticalSectionWrapper@th123@@UAEPAXI@Z"
+target_address = 0x0040AEE0
+size = 41
+compare_size = 41
+[units.criticalsectionwrapper-scalar-dtor.symbols]
+"??_7CriticalSectionWrapper@th123@@6B@" = 0x00871078
+"__imp__DeleteCriticalSection@4" = 0x00857120
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.attackobject-dispatch-character-wave]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceDispatch.cpp"
+object = "build/characters/AnimationSequenceDispatch.obj"
+inputs = ["src/characters/AnimationSequenceVirtuals.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_character_wave_handle@AnimationSequenceObjectView@th123@@QAEXI@Z"
+target_address = 0x00464980
+size = 37
+compare_size = 37
+[units.attackobject-dispatch-character-wave.symbols]
+"?dispatch_wave_handle@OpaqueWaveHandleService@th123@@QAEXI@Z" = 0x00401D50
+"?g_wave_handle_service@th123@@3UOpaqueWaveHandleService@1@A" = 0x0089F9F8

@@ -39,19 +39,19 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `939` |
-| Verified exact callable bytes | `979,566` |
-| Verified exact payload bytes (including switch tables) | `1,019,624` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `944` |
+| Verified exact callable bytes | `979,683` |
+| Verified exact payload bytes (including switch tables) | `1,019,741` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 382 | 806,237 | 841,578 |
+| `characters` | 383 | 806,274 | 841,615 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
-| `engine` | 29 | 3,006 | 3,115 |
+| `engine` | 33 | 3,086 | 3,195 |
 | `input` | 18 | 2,568 | 2,568 |
 | `network` | 21 | 1,939 | 2,042 |
 | `platform` | 17 | 1,969 | 1,969 |
@@ -196,6 +196,16 @@ Additional notes:
   stride, renderer pointer `+0x354`, constructor cleanup, and original `/GS`
   handling. All 14 relocations across the three complete functions are replayed.
   The separate indexed-frame replacement at `0x00501AB0` remains private WIP.
+- **Character-wave dispatch is exact** at `0x00464980` (37 B). Its unsigned
+  index guard accepts `0..255`, verified directly from TH123; the previous
+  source-only method retained a `0..63` guard. The sibling forwarded-hit method
+  remains exact after the affected translation unit's cold replay.
+- **Critical-section wrapper lifecycle is exact**, including the previously
+  accepted constructor and now the destructor at `0x0040AF10`, compiler-emitted
+  scalar deleting destructor at `0x0040AEE0`, and enter/leave at
+  `0x0040AF30`/`0x0040AF40` (80 new B). Native IAT entries independently identify
+  the four Win32 critical-section functions; the vptr and `+4` member offset
+  agree with the accepted constructor.
 
 ---
 

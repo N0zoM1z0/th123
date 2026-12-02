@@ -14,7 +14,7 @@ extern SceneRendererView *g_scene_renderer;
 
 void AnimationSequenceObjectView::dispatch_character_wave_handle(unsigned index)
 {
-    if (index <= 0x3f)
+    if (index <= 0xff)
         g_wave_handle_service.dispatch_wave_handle(wave_handles_164[index]);
 }
 
