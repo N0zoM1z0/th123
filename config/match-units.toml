@@ -1920,7 +1920,7 @@ compare_size = 20
 artifact_kind = "coff"
 source = "src/ui/MenuConnectHistoryRuntime.cpp"
 object = "build/ui/MenuConnectHistoryRuntime.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?finish_transition_443d70@CMenuConnectHistoryView@th123@@QAEXXZ"
 target_address = 0x00448340
@@ -1967,6 +1967,8 @@ symbol = "?serialize@ReplayPacket28@th123@@UAEIPAX@Z"
 target_address = 0x00453820
 size = 285
 compare_size = 285
+inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkReplayPacket.hpp", "src/network/NetworkReplayRequestPacket.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
+
 [units.replaypacket28-serialize.symbols]
 "@__security_check_cookie@4" = 0x0081FB35
 "___security_cookie" = 0x008943B8
@@ -1982,6 +1984,8 @@ symbol = "?parse@ReplayPacket28@th123@@UAEXPBE@Z"
 target_address = 0x004540E0
 size = 171
 compare_size = 171
+inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkReplayPacket.hpp", "src/network/NetworkReplayRequestPacket.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
+
 [units.replaypacket28-parse-compressed.symbols]
 "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
 "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
@@ -1998,6 +2002,8 @@ symbol = "?reset_locked_44d700@NetworkReplayStateView@th123@@QAEXXZ"
 target_address = 0x004535A0
 size = 106
 compare_size = 106
+inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkReplayPacket.hpp", "src/network/NetworkReplayRequestPacket.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
+
 [units.networkreplaystate-reset-locked.symbols]
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
 "?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
@@ -2014,6 +2020,8 @@ symbol = "?serialize@InputPacket24@th123@@UAEIPAX@Z"
 target_address = 0x004537B0
 size = 104
 compare_size = 104
+inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkReplayPacket.hpp", "src/network/NetworkReplayRequestPacket.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
+
 [units.inputpacket24-serialize.symbols]
 "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z" = 0x0042AEC0
 
@@ -2026,6 +2034,8 @@ symbol = "?parse@InputPacket24@th123@@UAEXPBE@Z"
 target_address = 0x00453FB0
 size = 78
 compare_size = 78
+inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkReplayPacket.hpp", "src/network/NetworkReplayRequestPacket.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
+
 [units.inputpacket24-parse.symbols]
 "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
 "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
@@ -2039,6 +2049,7 @@ symbol = "?serialize@NetworkRequestReplay10@th123@@UAEIPAX@Z"
 target_address = 0x004536D0
 size = 27
 compare_size = 27
+inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkReplayPacket.hpp", "src/network/NetworkReplayRequestPacket.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
 
 [units.networkrequestreplay10-parse]
 artifact_kind = "coff"
@@ -2049,12 +2060,13 @@ symbol = "?parse@NetworkRequestReplay10@th123@@UAEXPBE@Z"
 target_address = 0x004536F0
 size = 19
 compare_size = 19
+inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkReplayPacket.hpp", "src/network/NetworkReplayRequestPacket.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
 
 [units.cmenuconnect-ctor]
 artifact_kind = "coff"
 source = "src/ui/MenuConnectConstructorRuntime.cpp"
 object = "build/ui/MenuConnectConstructorRuntime.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??0CMenuConnect@th123@@QAE@XZ"
 target_address = 0x00448760
@@ -2576,6 +2588,8 @@ symbol = "?reload_common_resources@ProfileDeckRefreshFacade@th123@@QAEEEEE@Z"
 target_address = 0x00438500
 size = 332
 compare_size = 332
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/AttackObject.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScriptCommandRuntime.hpp", "src/battle/SpellData.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/SystemEffectObject.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObject.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+
 [units.profiledeckrefreshfacade-reload-common-resources.symbols]
 "?configure@ScenarioEffectOwner194@th123@@QAEXPBUScenarioEffectConfig128@2@@Z" = 0x00411840
 "?g_common_spell_extra_handle@th123@@3UDesignTextureHandle@1@A" = 0x0089701C
@@ -2602,6 +2616,8 @@ symbol = "?clear_common_resources@ProfileDeckRefreshFacade@th123@@QAEXXZ"
 target_address = 0x004372C0
 size = 235
 compare_size = 235
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/AttackObject.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScriptCommandRuntime.hpp", "src/battle/SpellData.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/SystemEffectObject.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObject.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+
 [units.profiledeckrefreshfacade-clear-common-resources.symbols]
 "?_Erase@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x004311D0
 "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ" = 0x00413C70
@@ -2837,6 +2853,8 @@ symbol = "?save_battle_setup_slot@BattleInputGate@th123@@QAEXCPAUMatchSetup@2@@Z
 target_address = 0x0042DEB0
 size = 305
 compare_size = 305
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.battleinputgate-save-battle-setup-slot.symbols]
 "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z" = 0x0042DBB0
 "?select_slot_4275e0@FixedSlotStoreView@th123@@QAEPAUFixedBattleSetupSlotView@2@H@Z" = 0x0042A8A0
@@ -2850,6 +2868,8 @@ symbol = "?configure_watch_player_42bc40@BattleInputGate@th123@@QAEXCPAUMatchSet
 target_address = 0x0042E140
 size = 140
 compare_size = 140
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.battleinputgate-configure-watch-player.symbols]
 "?save_battle_setup_slot@BattleInputGate@th123@@QAEXCPAUMatchSetup@2@@Z" = 0x0042DEB0
 
@@ -2862,6 +2882,8 @@ symbol = "?select_slot_4275e0@FixedSlotStoreView@th123@@QAEPAUFixedBattleSetupSl
 target_address = 0x0042A8A0
 size = 60
 compare_size = 60
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.fixedslotstoreview-select-slot.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
 
@@ -2869,7 +2891,7 @@ compare_size = 60
 artifact_kind = "coff"
 source = "src/ui/MenuConnectEndpointActions.cpp"
 object = "build/ui/MenuConnectEndpointActions.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update_digits_action@ConnectEndpointActionView@th123@@QAEXXZ"
 target_address = 0x004472B0
@@ -2889,7 +2911,7 @@ compare_size = 329
 artifact_kind = "coff"
 source = "src/ui/MenuConnectEndpointActions.cpp"
 object = "build/ui/MenuConnectEndpointActions.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update_history_action@ConnectEndpointActionView@th123@@QAEXXZ"
 target_address = 0x004476A0
@@ -2904,7 +2926,7 @@ compare_size = 85
 artifact_kind = "coff"
 source = "src/ui/MenuConnectEndpointActions.cpp"
 object = "build/ui/MenuConnectEndpointActions.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update_clipboard_action@ConnectEndpointActionView@th123@@QAEXXZ"
 target_address = 0x004469E0
@@ -3206,6 +3228,8 @@ symbol = "?render@CFade@th123@@UAE_NXZ"
 target_address = 0x0041E390
 size = 142
 compare_size = 142
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Fade.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.cfade-render.symbols]
 "?begin_frame@RenderModeManager@th123@@QAE_NXZ" = 0x00401000
 "?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
@@ -3223,6 +3247,8 @@ symbol = "?render@Ending@th123@@UAEEXZ"
 target_address = 0x0041EA40
 size = 132
 compare_size = 132
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Fade.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.ending-render.symbols]
 "?begin_frame@RenderModeManager@th123@@QAE_NXZ" = 0x00401000
 "?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
@@ -3244,6 +3270,8 @@ symbol = "?render@CLogo@th123@@UAE_NXZ"
 target_address = 0x0041F870
 size = 62
 compare_size = 62
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Fade.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.clogo-render.symbols]
 "?begin_frame@RenderModeManager@th123@@QAE_NXZ" = 0x00401000
 "?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
@@ -3261,6 +3289,8 @@ symbol = "?render@Opening@th123@@UAE_NXZ"
 target_address = 0x0041FA70
 size = 53
 compare_size = 53
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Fade.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.opening-render.symbols]
 "?begin_frame@RenderModeManager@th123@@QAE_NXZ" = 0x00401000
 "?finish_frame@RenderModeManager@th123@@QAEXXZ" = 0x00401040
@@ -3277,6 +3307,7 @@ symbol = "?update_fade@CFade@th123@@UAE_NXZ"
 target_address = 0x0041E350
 size = 30
 compare_size = 30
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Fade.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiSelectionState.hpp"]
 
 [units.cfade-advance-to-midpoint]
 artifact_kind = "coff"
@@ -3287,6 +3318,7 @@ symbol = "?advance_to_midpoint@CFade@th123@@UAE_NXZ"
 target_address = 0x0041E370
 size = 30
 compare_size = 30
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Fade.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiSelectionState.hpp"]
 
 [units.auxiliarysprite-render-auxiliary]
 artifact_kind = "coff"
@@ -3822,6 +3854,8 @@ symbol = "?publish_synchronized_control_bits_427ac0@BattleInputGate@th123@@QAEXX
 target_address = 0x0042ADB0
 size = 240
 compare_size = 240
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.battleinputgate-publish-synchronized-control-bits.symbols]
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
 "?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
@@ -3837,6 +3871,8 @@ symbol = "?pop_control_word@SynchronizedInputState@th123@@QAEGPAG@Z"
 target_address = 0x0042AD40
 size = 100
 compare_size = 100
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.synchronizedinputstate-pop-control-word.symbols]
 "?front_checked@ShortDeque8@th123@@QAEPAFXZ" = 0x0042AAC0
 
@@ -4042,7 +4078,7 @@ compare_size = 325
 artifact_kind = "coff"
 source = "src/ui/MenuConnectEndpointSelection.cpp"
 object = "build/ui/MenuConnectEndpointSelection.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?begin_endpoint_edit@ConnectEndpointSelectionView@th123@@QAEXXZ"
 target_address = 0x004468E0
@@ -4057,7 +4093,7 @@ compare_size = 165
 artifact_kind = "coff"
 source = "src/ui/MenuConnectEndpointSelection.cpp"
 object = "build/ui/MenuConnectEndpointSelection.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?update_history_selection@ConnectEndpointSelectionView@th123@@QAEHXZ"
 target_address = 0x00447600
@@ -4110,7 +4146,7 @@ compare_size = 67
 artifact_kind = "coff"
 source = "src/ui/MenuConnectLifetime.cpp"
 object = "build/ui/MenuConnectLifetime.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1CMenuConnectLifetime@th123@@UAE@XZ"
 target_address = 0x00448200
@@ -4177,6 +4213,8 @@ symbol = "?load_spell_csv_via_32e20@SpellDataOwner@th123@@QAEEHCE@Z"
 target_address = 0x00438450
 size = 161
 compare_size = 161
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.load-spell-csv-via-32e20.symbols]
 "??_C@_0BK@LLDEPKNL@data?1csv?1?$CFs?1spellcard?4csv?$AA@" = 0x00858850
 "??_C@_0BL@FDFMFODE@data?1csv?1?$CFs?1storySpell?4csv?$AA@" = 0x0085886C
@@ -4196,6 +4234,8 @@ symbol = "?load_spell_csv_via_325b0@SpellDataOwner@th123@@QAEEHCPAV?$deque@FV?$a
 target_address = 0x00437CB0
 size = 148
 compare_size = 148
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.load-spell-csv-via-325b0.symbols]
 "??_C@_0BK@LLDEPKNL@data?1csv?1?$CFs?1spellcard?4csv?$AA@" = 0x00858850
 "??_C@_0BL@FDFMFODE@data?1csv?1?$CFs?1storySpell?4csv?$AA@" = 0x0085886C
@@ -4694,7 +4734,7 @@ compare_size = 138
 artifact_kind = "coff"
 source = "src/ui/MenuConnectStateSix.cpp"
 object = "build/ui/MenuConnectStateSix.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update_state_six@CMenuConnectStateRuntimeView@th123@@QAE_NXZ"
 target_address = 0x00446EB0
@@ -4829,6 +4869,8 @@ symbol = "?copy_from@CBitmapData@th123@@UAEXPBUCBitmapSourceView@2@@Z"
 target_address = 0x0041ACE0
 size = 196
 compare_size = 196
+inputs = ["src/assets/CBitmapData.hpp", "src/assets/CBitmapFileLoad.cpp", "src/assets/FileReader.hpp", "src/assets/Png125Runtime.hpp"]
+
 [units.cbitmapdata-copy-from.symbols]
 "??_U@YAPAXI@Z" = 0x007FB991
 "_memcpy" = 0x00820850
@@ -4842,6 +4884,8 @@ symbol = "?CBitmapData_png_read@th123@@YAXPAUPngStruct@1@PAEK@Z"
 target_address = 0x0041A9F0
 size = 33
 compare_size = 33
+inputs = ["src/assets/CBitmapData.hpp", "src/assets/CBitmapFileLoad.cpp", "src/assets/FileReader.hpp", "src/assets/Png125Runtime.hpp"]
+
 [units.cbitmapdata-png-read.symbols]
 "_png_get_io_ptr" = 0x00804D40
 
@@ -4854,6 +4898,8 @@ symbol = "??0CBitmapData@th123@@QAE@XZ"
 target_address = 0x0041A090
 size = 23
 compare_size = 23
+inputs = ["src/assets/CBitmapData.hpp", "src/assets/CBitmapFileLoad.cpp", "src/assets/FileReader.hpp", "src/assets/Png125Runtime.hpp"]
+
 [units.cbitmapdata-ctor.symbols]
 "??_7CBitmapData@th123@@6B@" = 0x00871474
 
@@ -4866,6 +4912,8 @@ symbol = "??1CBitmapData@th123@@UAE@XZ"
 target_address = 0x0041A0E0
 size = 21
 compare_size = 21
+inputs = ["src/assets/CBitmapData.hpp", "src/assets/CBitmapFileLoad.cpp", "src/assets/FileReader.hpp", "src/assets/Png125Runtime.hpp"]
+
 [units.cbitmapdata-dtor.symbols]
 "??_7CBitmapData@th123@@6B@" = 0x00871474
 "??_V@YAXPAX@Z" = 0x00820846
@@ -4930,6 +4978,8 @@ symbol = "?flush_to@NetworkInputSinkView@th123@@QAEXPAV?$deque@FV?$allocator@F@s
 target_address = 0x0042DA40
 size = 262
 compare_size = 262
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.networkinputsink-flush-to.symbols]
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
 "?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
@@ -4947,6 +4997,8 @@ symbol = "?finalize_loaded_spell_data@SpellDataOwner@th123@@QAEXXZ"
 target_address = 0x00435A50
 size = 260
 compare_size = 260
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.spelldataowner-finalize-loaded-spell-data.symbols]
 "?find_local_then_common_spell_record@SpellDataOwner@th123@@QAEPAUSpellRecordView@2@H@Z" = 0x00436620
 "__invalid_parameter_noinfo" = 0x0081FF70
@@ -4960,6 +5012,8 @@ symbol = "?seek@CPackageFileReader@@UAEJJH@Z"
 target_address = 0x0041C260
 size = 124
 compare_size = 124
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.hpp", "src/engine/CriticalSectionWrapper.hpp"]
+
 [units.cpackagefilereader-seek.symbols]
 "__imp__SetFilePointer@16" = 0x00857094
 
@@ -4972,6 +5026,8 @@ symbol = "?read@CPackageFileReader@@UAE_NPAXK@Z"
 target_address = 0x0041C1F0
 size = 104
 compare_size = 104
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.hpp", "src/engine/CriticalSectionWrapper.hpp"]
+
 [units.cpackagefilereader-read.symbols]
 "__imp__ReadFile@20" = 0x00857098
 
@@ -4984,6 +5040,8 @@ symbol = "?seek@CFileReader@@UAEJJH@Z"
 target_address = 0x00407820
 size = 25
 compare_size = 25
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.hpp", "src/engine/CriticalSectionWrapper.hpp"]
+
 [units.cfilereader-seek.symbols]
 "__imp__SetFilePointer@16" = 0x00857094
 
@@ -5160,6 +5218,8 @@ symbol = "?collect_battle_control_bits_42a560@BattleInputGate@th123@@QAEXXZ"
 target_address = 0x0042D960
 size = 224
 compare_size = 224
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.battleinputgate-collect-battle-control-bits.symbols]
 "?get_network_session_for_control_collect@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
 "?is_menu_control_pressed@th123@@YAEEEEE@Z" = 0x0043DE30
@@ -5192,6 +5252,8 @@ symbol = "?initialize_story_managers@th123@@YAXXZ"
 target_address = 0x004387E0
 size = 158
 compare_size = 158
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.initialize-story-managers.symbols]
 "??0BattleManagerBaseBootstrap@th123@@QAE@XZ" = 0x00479910
 "??0InfoManagerStoryBootstrap@th123@@QAE@XZ" = 0x004816F0
@@ -5211,6 +5273,8 @@ symbol = "?initialize_story_slot_two@th123@@YAXXZ"
 target_address = 0x004386C0
 size = 45
 compare_size = 45
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.initialize-story-slot-two.symbols]
 "?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
 "?g_fighter_phase_context@th123@@3PAUStoryFighterPhaseContextView@1@A" = 0x008985DC
@@ -5227,6 +5291,8 @@ symbol = "?apply_story_match_setup@th123@@YAHPAUMatchSetup@1@@Z"
 target_address = 0x004386A0
 size = 19
 compare_size = 19
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.apply-story-match-setup.symbols]
 "?g_scene_renderer@th123@@3PAUStorySceneRendererView@1@A" = 0x008985E4
 
@@ -5388,6 +5454,8 @@ symbol = "?load_for_character@FighterCutinResource@th123@@QAEXHH@Z"
 target_address = 0x0046EB80
 size = 199
 compare_size = 199
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/String28.hpp", "src/battle/CharacterWaveHandle.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/FighterResources.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+
 [units.fightercutinresource-load-for-character.symbols]
 "??_C@_0BI@LDOABOLK@data?1stand?1cutin?1?$CFs?4bmp?$AA@" = 0x0085A53C
 "?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
@@ -5439,6 +5507,8 @@ symbol = "?shuffle_selection@SpellDataOwner@th123@@QAEXXZ"
 target_address = 0x00435C70
 size = 196
 compare_size = 196
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.spelldataowner-shuffle-selection.symbols]
 "?erase_one@ShortDequeMutationView@th123@@QAE?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@V34@@Z" = 0x00435C00
 "?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CA80
@@ -5703,6 +5773,8 @@ symbol = "?find_local_then_common_spell_record@SpellDataOwner@th123@@QAEPAUSpell
 target_address = 0x00436620
 size = 179
 compare_size = 179
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.spelldataowner-find-local-then-common-spell-record.symbols]
 "?find@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0042F490
 "?g_common_spell_tree@th123@@3USpellTree@1@A" = 0x008971B4
@@ -5829,6 +5901,8 @@ symbol = "?clear_spell_entries@SpellDataOwner@th123@@QAEXXZ"
 target_address = 0x004373B0
 size = 171
 compare_size = 171
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+
 [units.clear-spell-entries.symbols]
 "?clear_storage@DwordDeque4@th123@@QAEXXZ" = 0x00413C70
 "?destroy_subtree@SpellTree@th123@@QAEXPAUSpellTreeNode@2@@Z" = 0x004311D0
@@ -5978,7 +6052,7 @@ compare_size = 160
 artifact_kind = "coff"
 source = "src/ui/MenuConnectStateUtilities.cpp"
 object = "build/ui/MenuConnectStateUtilities.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?reset_state_4422f0@CMenuConnectStateRuntimeView@th123@@QAEIXZ"
 target_address = 0x00446840
@@ -6066,6 +6140,8 @@ symbol = "?run_countdown_pipeline_4715d0@CBattleManagerStory@th123@@UAEHXZ"
 target_address = 0x00480940
 size = 88
 compare_size = 88
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/BattleManagerStory.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.cbattlemanagerstory-run-countdown-pipeline-4715d0.symbols]
 "?reset_fighter_fields_6bc_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x00479710
 "?resolve_fighter_body_collision@CBattleManagerStory@th123@@QAEXXZ" = 0x0047B840
@@ -6082,6 +6158,8 @@ symbol = "?run_scenario_gate_471590@CBattleManagerStory@th123@@UAEHXZ"
 target_address = 0x00480900
 size = 59
 compare_size = 59
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/BattleManagerStory.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.cbattlemanagerstory-run-scenario-gate-471590.symbols]
 "?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
 "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004797A0
@@ -6313,6 +6391,8 @@ symbol = "?has_file_40f0b0@ConnectConfigIniView@th123@@QAE_NPBD@Z"
 target_address = 0x0040F2D0
 size = 77
 compare_size = 77
+inputs = ["src/config/ConnectConfigIni.hpp"]
+
 [units.connectconfigini-has-file.symbols]
 "??_C@_01KMDKNFGN@?1?$AA@" = 0x00871244
 "__imp__GetCurrentDirectoryA@8" = 0x00857130
@@ -6328,6 +6408,8 @@ symbol = "?read_string_40f120@ConnectConfigIniView@th123@@QAEKPBD0PADK@Z"
 target_address = 0x0040F340
 size = 35
 compare_size = 35
+inputs = ["src/config/ConnectConfigIni.hpp"]
+
 [units.connectconfigini-read-string.symbols]
 "??_C@_00CNPNBAHC@?$AA@" = 0x00871030
 "__imp__GetPrivateProfileStringA@24" = 0x0085712C
@@ -6341,6 +6423,8 @@ symbol = "?read_uint_40f100@ConnectConfigIniView@th123@@QAEIPBD0@Z"
 target_address = 0x0040F320
 size = 22
 compare_size = 22
+inputs = ["src/config/ConnectConfigIni.hpp"]
+
 [units.connectconfigini-read-uint.symbols]
 "__imp__GetPrivateProfileIntA@16" = 0x00857134
 
@@ -6417,6 +6501,8 @@ symbol = "?is_ready_4712b0@BattleInputReadyView@th123@@QAEEXZ"
 target_address = 0x00480860
 size = 129
 compare_size = 129
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.battleinputgate-is-synchronized-input-ready.symbols]
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
 "?is_input_available_427680@SynchronizedInputState@th123@@QAEEXZ" = 0x0042A940
@@ -6464,6 +6550,8 @@ symbol = "??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ"
 target_address = 0x00431DC0
 size = 126
 compare_size = 126
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/ProfileDeckResourceLifetime.hpp"]
+
 [units.profiledeckresourcegroup-dtor.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ" = 0x00413C70
@@ -6502,6 +6590,8 @@ symbol = "?queue_control_word@BattleInputGateQueueView@th123@@QAEXI@Z"
 target_address = 0x0042D770
 size = 125
 compare_size = 125
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.battleinputgate-queue-control-word.symbols]
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
 "?leave@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF40
@@ -6796,6 +6886,8 @@ symbol = "??1CharacterSpellResources@th123@@QAE@XZ"
 target_address = 0x0046C2C0
 size = 101
 compare_size = 101
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/String28.hpp", "src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/AttackObject.hpp", "src/battle/AttackObjectLifetime.cpp", "src/battle/CharacterWaveHandle.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterSpellResource.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/MenuCursor.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+
 [units.spelldataowner-dtor.symbols]
 "??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
 "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
@@ -6914,6 +7006,8 @@ symbol = "?peek_front_control_word@BattleInputGate@th123@@QAEGPAG@Z"
 target_address = 0x0045CC50
 size = 92
 compare_size = 92
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+
 [units.battleinputgate-peek-front-control-word.symbols]
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
 "?front_checked@ShortDeque8@th123@@QAEPAFXZ" = 0x0042AAC0
@@ -7042,6 +7136,8 @@ symbol = "?create_file_texture@th123@@YGJIIIIPAPAUDdsTexture9@1@@Z"
 target_address = 0x00408C90
 size = 88
 compare_size = 88
+inputs = ["src/assets/FileReader.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DTextureQuery.hpp"]
+
 [units.create-file-texture.symbols]
 "?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
 "_D3DXCreateTexture@32" = 0x0081F6AC
@@ -7198,7 +7294,7 @@ compare_size = 80
 artifact_kind = "coff"
 source = "src/network/NetworkClientPrimaryProtocol.cpp"
 object = "build/network/NetworkClientPrimaryProtocol.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/network/NetworkBaseMembers.hpp", "src/network/NetworkInputDelayQueue.hpp", "src/network/NetworkInputPacket.hpp", "src/network/NetworkPacketBase.hpp", "src/network/NetworkSendState.hpp", "src/network/NetworkSimplePackets.hpp", "src/network/NetworkUdpPacketPool.hpp", "src/network/NetworkWinsockSendClient.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?advance_delay_queue@NetworkInputDelayQueueView@th123@@QAEXXZ"
 target_address = 0x004549F0
@@ -7231,6 +7327,8 @@ symbol = "?select_spell_record_id@SpellDataOwner@th123@@QAEFXZ"
 target_address = 0x00435B60
 size = 78
 compare_size = 78
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.select-spell-record-id.symbols]
 "?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ" = 0x0042AAC0
 
@@ -7243,6 +7341,8 @@ symbol = "?lookup_command_gate_value@Fighter@th123@@QAEFF@Z"
 target_address = 0x00489610
 size = 78
 compare_size = 78
+inputs = ["src/assets/String28.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/characters/CommandGates.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.fighter-lookup-command-gate-value.symbols]
 "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
 "__invalid_parameter_noinfo" = 0x0081FF70
@@ -7256,6 +7356,8 @@ symbol = "?maintain_endpoints@CNetworkServerSmallRuntimeView@th123@@QAE_NXZ"
 target_address = 0x004558A0
 size = 78
 compare_size = 78
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/network/NetworkInputDelayQueue.hpp", "src/network/NetworkStateRecord.hpp"]
+
 [units.cnetworkserver-maintain-endpoints.symbols]
 "?advance_delay_queue@NetworkInputDelayQueueView@th123@@QAEXXZ" = 0x004549F0
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
@@ -7299,6 +7401,8 @@ symbol = "?load_spell_data@SpellDataOwner@th123@@QAEEHCE@Z"
 target_address = 0x00435BB0
 size = 71
 compare_size = 71
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.load-spell-data.symbols]
 "?finalize_loaded_spell_data@SpellDataOwner@th123@@QAEXXZ" = 0x00435A50
 "?load_spell_csv_via_325b0@SpellDataOwner@th123@@QAEEHCPAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x00437CB0
@@ -7708,6 +7812,8 @@ symbol = "?initialize_side_payload@CharacterSpellResources@th123@@QAEXPBUShortDe
 target_address = 0x00435D50
 size = 35
 compare_size = 35
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/characters/CharacterSpellResource.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/ProfileDeckResourceLifetime.hpp"]
+
 [units.spelldataowner-initialize-side-payload.symbols]
 "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z" = 0x0042DBB0
 
@@ -15576,6 +15682,8 @@ symbol = "?update_common_action_state@CharacterEx@th123@@QAEXXZ"
 target_address = 0x00483F40
 size = 11837
 compare_size = 12379
+inputs = ["src/assets/String28.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+
 [units.fighter-common-action-state.symbols]
 "??A?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAEAAUFighterSequenceSlot@th123@@I@Z" = 0x00456C80
 "?advance_frame_and_dispatch@CharacterEx@th123@@QAEEXZ" = 0x00438C60
@@ -18757,7 +18865,7 @@ compare_size = 10
 artifact_kind = "coff"
 source = "src/config/ScorePersist.cpp"
 object = "build/config/ScorePersist.obj"
-inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1CFileWriter@@UAE@XZ"
 target_address = 0x004077D0
@@ -18771,7 +18879,7 @@ compare_size = 21
 artifact_kind = "coff"
 source = "src/config/ScorePersist.cpp"
 object = "build/config/ScorePersist.obj"
-inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?write@CFileWriter@@UAE_NPBXK@Z"
 target_address = 0x004077F0
@@ -18784,7 +18892,7 @@ compare_size = 35
 artifact_kind = "coff"
 source = "src/config/ScorePersist.cpp"
 object = "build/config/ScorePersist.obj"
-inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?last_write_size@CFileWriter@@UBEKXZ"
 target_address = 0x0040D170
@@ -18795,7 +18903,7 @@ compare_size = 4
 artifact_kind = "coff"
 source = "src/config/ScorePersist.cpp"
 object = "build/config/ScorePersist.obj"
-inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??_GCFileWriter@@UAEPAXI@Z"
 target_address = 0x00407840
@@ -18810,7 +18918,7 @@ compare_size = 45
 artifact_kind = "coff"
 source = "src/config/ScorePersist.cpp"
 object = "build/config/ScorePersist.obj"
-inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1ScoreSaveBuffer@th123@@QAE@XZ"
 target_address = 0x0042EE30
@@ -18823,7 +18931,7 @@ compare_size = 17
 artifact_kind = "coff"
 source = "src/config/ScorePersist.cpp"
 object = "build/config/ScorePersist.obj"
-inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/ReplayCodec.hpp", "src/assets/ReplayHeader.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?persist_score_data@ScoreData@th123@@QAEXXZ"
 target_address = 0x0042FA10
@@ -19124,3 +19232,141 @@ inputs = ["src/assets/String28.hpp"]
 "?_Xlen@_String_base@std@@SAXXZ" = 0x007FB8FB
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
 "_memcpy_s" = 0x0081FC46
+
+[units.score-import-legacy]
+artifact_kind = "coff"
+object = "build/config/ScoreLegacyImport.obj"
+symbol = "?import_legacy_score_data@ScoreData@th123@@QAEXXZ"
+target_address = 4393136
+size = 937
+compare_size = 937
+source = "src/config/ScoreLegacyImport.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/ReplayCodec.hpp", "src/config/ConnectConfigIni.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
+[units.score-import-legacy.symbols]
+"__ehhandler$?import_legacy_score_data@ScoreData@th123@@QAEXXZ" = 0x0084DF61
+"___security_cookie" = 0x008943B8
+"??_C@_0BA@HGFGCCOD@configex123?4ini?$AA@" = 0x00858408
+"?g_connect_config_ini@th123@@3UConnectConfigIniView@1@A" = 0x008A0D08
+"?has_file_40f0b0@ConnectConfigIniView@th123@@QAE_NPBD@Z" = 0x0040F2D0
+"??_C@_04LNEJFJGI@path?$AA@" = 0x0085847C
+"??_C@_09DFELKAPC@th105path?$AA@" = 0x00858470
+"?read_string_40f120@ConnectConfigIniView@th123@@QAEKPBD0PADK@Z" = 0x0040F340
+"??_C@_0L@BLHKLHNA@?1score?4dat?$AA@" = 0x00858464
+"_strcat_s" = 0x00820BB5
+"??_7CFileReader@@6B@" = 0x0085823C
+"__imp__CreateFileA@28" = 0x0085709C
+"??_U@YAPAXI@Z" = 0x007FB991
+"__imp__GetFileSize@8" = 0x00857074
+"__imp__ReadFile@20" = 0x00857098
+"?decode_score_payload@th123@@YAIPBEIPAEI@Z" = 0x00409AB0
+"?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z" = 0x00430450
+"?find@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??_V@YAXPAX@Z" = 0x00820846
+"__imp__CloseHandle@4" = 0x008570A4
+"@__security_check_cookie@4" = 0x0081FB35
+
+[units.cfilereader-dtor]
+artifact_kind = "coff"
+object = "build/config/ScoreLegacyImport.obj"
+symbol = "??1CFileReader@@UAE@XZ"
+target_address = 4247840
+size = 21
+compare_size = 21
+source = "src/config/ScoreLegacyImport.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/ReplayCodec.hpp", "src/config/ConnectConfigIni.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
+[units.cfilereader-dtor.symbols]
+"??_7CFileReader@@6B@" = 0x0085823C
+"__imp__CloseHandle@4" = 0x008570A4
+
+[units.cfilereader-read]
+artifact_kind = "coff"
+object = "build/config/ScoreLegacyImport.obj"
+symbol = "?read@CFileReader@@UAE_NPAXK@Z"
+target_address = 4247872
+size = 35
+compare_size = 35
+source = "src/config/ScoreLegacyImport.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/ReplayCodec.hpp", "src/config/ConnectConfigIni.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
+[units.cfilereader-read.symbols]
+"__imp__ReadFile@20" = 0x00857098
+
+[units.cfilereader-size]
+artifact_kind = "coff"
+object = "build/config/ScoreLegacyImport.obj"
+symbol = "?size@CFileReader@@UBEKXZ"
+target_address = 4247936
+size = 13
+compare_size = 13
+source = "src/config/ScoreLegacyImport.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/ReplayCodec.hpp", "src/config/ConnectConfigIni.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
+[units.cfilereader-size.symbols]
+"__imp__GetFileSize@8" = 0x00857074
+
+[units.cfilereader-scalar-deleting-dtor]
+artifact_kind = "coff"
+object = "build/config/ScoreLegacyImport.obj"
+symbol = "??_GCFileReader@@UAEPAXI@Z"
+target_address = 4247952
+size = 45
+compare_size = 45
+source = "src/config/ScoreLegacyImport.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/ReplayCodec.hpp", "src/config/ConnectConfigIni.hpp", "src/config/ScoreBuffer.hpp", "src/config/ScoreData.hpp"]
+[units.cfilereader-scalar-deleting-dtor.symbols]
+"??_7CFileReader@@6B@" = 0x0085823C
+"__imp__CloseHandle@4" = 0x008570A4
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.spell-map-allocate-sentinel]
+artifact_kind = "coff"
+object = "build/ui/ProfileDeckResourceLifetime.obj"
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@XZ"
+target_address = 4387776
+size = 55
+compare_size = 55
+source = "src/ui/ProfileDeckResourceLifetime.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/ProfileDeckResourceLifetime.hpp"]
+[units.spell-map-allocate-sentinel.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.profiledeckresourcegroup-ctor]
+artifact_kind = "coff"
+object = "build/ui/ProfileDeckResourceLifetime.obj"
+symbol = "??0ProfileDeckResourceGroupNative20@th123@@QAE@XZ"
+target_address = 4398400
+size = 118
+compare_size = 118
+source = "src/ui/ProfileDeckResourceLifetime.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/ProfileDeckResourceLifetime.hpp"]
+[units.profiledeckresourcegroup-ctor.symbols]
+"__ehhandler$??0ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x0084DF98
+"___security_cookie" = 0x008943B8
+"?_Buynode@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@XZ" = 0x0042F3C0
+
+[units.cloadingsv-render]
+artifact_kind = "coff"
+object = "build/ui/RenderSceneConsumers.obj"
+symbol = "?render@CLoadingSV@th123@@UAE_NXZ"
+target_address = 4322784
+size = 196
+compare_size = 196
+source = "src/ui/RenderSceneConsumers.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Fade.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiSelectionState.hpp"]
+[units.cloadingsv-render.symbols]
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?begin_frame@RenderModeManager@th123@@QAE_NXZ" = 0x00401000
+"?prepare_frame@RenderModeManager@th123@@QAEXXZ" = 0x004010C0
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"__real@43df0000" = 0x00857690
+"__real@44118000" = 0x0085768C
+"__real@43d60000" = 0x00857688
+"__real@44174000" = 0x00857684
+"?finish_frame@RenderModeManager@th123@@QAEXXZ" = 0x00401040

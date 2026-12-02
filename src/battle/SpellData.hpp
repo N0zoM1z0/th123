@@ -2,6 +2,7 @@
 #include "engine/TextureHandleValue.hpp"
 
 #include <deque>
+#include <stddef.h>
 
 #include "assets/String28.hpp"
 
@@ -34,16 +35,28 @@ struct SpellRecordView {
     SpellRecordCopyShort value_1e;
     String28 description_20;
     SpellRecordCopyShort value_3c;
-    short value_3e;
-    th123::DesignTextureHandle batch_texture_handle_40;
-    th123::DesignTextureHandle card_texture_handle_44;
-    int value_48;
+    unsigned char value_3e;
+    short value_40;
+    short value_42;
+    short value_44;
+    unsigned char value_46;
+    unsigned char value_47;
+    unsigned char value_48;
+    int value_4c;
+    short value_50;
+    th123::DesignTextureHandle batch_texture_handle_54;
+    th123::DesignTextureHandle card_texture_handle_58;
+    int value_5c;
 
     SpellRecordView() {}
 };
 
-typedef char SpellRecordView_size_must_be_0x4c[
-    sizeof(SpellRecordView) == 0x4c ? 1 : -1];
+typedef char SpellRecordView_size_must_be_0x60[
+    sizeof(SpellRecordView) == 0x60 ? 1 : -1];
+typedef char SpellRecordView_texture_offset[
+    offsetof(SpellRecordView, batch_texture_handle_54) == 0x54 ? 1 : -1];
+typedef char SpellRecordView_row_offset[
+    offsetof(SpellRecordView, value_5c) == 0x5c ? 1 : -1];
 
 struct SpellTreeNode {
     SpellTreeNode *left_00;
@@ -51,9 +64,8 @@ struct SpellTreeNode {
     SpellTreeNode *right_08;
     int key_0c;
     SpellRecordView value_10;
-    unsigned char color_5c;
-    unsigned char is_nil_5d;
-    unsigned char padding_5e[2];
+    unsigned char color_70;
+    unsigned char is_nil_71;
 };
 
 struct SpellTreeIterator {
@@ -96,10 +108,12 @@ struct SpellTree {
     void destroy_subtree(SpellTreeNode *node);
 };
 
-typedef char SpellTreeNode_size_must_be_0x60[
-    sizeof(SpellTreeNode) == 0x60 ? 1 : -1];
-typedef char SpellTreeValue_size_must_be_0x50[
-    sizeof(SpellTreeValue) == 0x50 ? 1 : -1];
+typedef char SpellTreeNode_size_must_be_0x74[
+    sizeof(SpellTreeNode) == 0x74 ? 1 : -1];
+typedef char SpellTreeNode_nil_offset[
+    offsetof(SpellTreeNode, is_nil_71) == 0x71 ? 1 : -1];
+typedef char SpellTreeValue_size_must_be_0x64[
+    sizeof(SpellTreeValue) == 0x64 ? 1 : -1];
 typedef char SpellTreeInsertResult_size_must_be_0x0c[
     sizeof(SpellTreeInsertResult) == 0x0c ? 1 : -1];
 typedef char SpellTree_size_must_be_0x0c[

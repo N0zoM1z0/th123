@@ -1,5 +1,7 @@
 #pragma once
 
+#include "config/ConnectConfigIni.hpp"
+
 #include "GuideOverlay.hpp"
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
@@ -42,12 +44,7 @@ struct ConnectPacket40 {
 typedef char ConnectPacket40_size_must_be_0x28[
     sizeof(ConnectPacket40) == 0x28 ? 1 : -1];
 
-struct ConnectConfigIniView {
-    bool has_file_40f0b0(const char *path);
-    unsigned int read_uint_40f100(const char *section, const char *key);
-};
 
-extern ConnectConfigIniView g_connect_config_ini;
 
 struct ConnectStatusRuntimeView {
     int configure_412e10(const ConnectKey16 *key, int value);

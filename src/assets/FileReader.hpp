@@ -30,6 +30,8 @@ public:
     virtual long seek(long offset, int origin);
     virtual th123::FileSize size() const;
 
+    bool is_open() const { return file != 0; }
+
 protected:
     friend class th123::FileReaderOwner;
 

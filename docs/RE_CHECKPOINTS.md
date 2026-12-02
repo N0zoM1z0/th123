@@ -786,3 +786,43 @@ stack-equivalence audit are linked in
 grid or publish these functions as exact.
 
 ---
+
+## Legacy import and corrected spell/loading providers
+
+Eight new whole functions add 1,420 callable/owned bytes: legacy score import
+`4308B0/937`, resource-group ctor `431D40/118`, spell-map sentinel allocation
+`42F3C0/55`, real reader dtor/read/size/scalar-dtor
+`40D120/21`, `40D140/35`, `40D180/13`, `40D190/45`, and loading render
+`41F5E0/196`. All 57 new relocation sites and defined literals are exact.
+
+The old `4C` record caused one constructor byte mismatch at the sentinel NIL
+write. Independent CSV instruction stores recover the real scalar widths and
+fields through `50`; handles are `54/58`, row `5C`, total `60`. Native allocation
+is `74`, NIL is `71`, and key/record pair is `64`. The corrected owning type
+also replaces the display callback's separate pointer view. No padding or
+unproven container supplies the missing bytes.
+
+The importer preserves native reverse/XOR/decode, unsigned-set imports,
+existing-key maximum merges, and skipped common/record data. Genuine inline
+CFileReader implementations, a canonical 260-byte INI type, and the shared
+8-byte score buffer close the providers without substitute ABIs. The existing
+17-byte buffer destructor and four-byte/25-byte reader aliases add no duplicate
+coverage. Complete import/resource EH and reader RTTI/vtable: 416 B/36 relocs
+exact, separately uncredited; old save/defaults associations rechecked.
+
+A broader literal audit found a stale, unaccepted TH105-like loading renderer
+with `448.0f`, which has no native read-only witness. Native CLoadingSV vtable
+slot 2 points to `41F5E0`; the complete 196-byte function draws the base sprite
+at zero, then a second sprite with opposite signed phases at `(582,446)` and
+`(605,428)`, with mode 2/1. The corrected natural C++ is independently exact.
+
+Only eight new plus 77 existing header/TU dependents were cold-replayed.
+The six scene-TU owners were repeated after the loading correction. Whole
+boundaries, both loading RET paths, following alignment, every relocation,
+all 146 emitted literals in 43 objects and cold input hashes are independently
+audited in `.analysis/score-legacy-next/accepted.json`: 85 unique owners,
+27,120 callable /27,662 owned bytes, 1,052 relocations. Earlier cold receipts retain the
+exact frozen manifest and unchanged per-unit specifications. No full replay,
+shared compiler/profile/comparator change or original game-data edit occurred.
+
+---

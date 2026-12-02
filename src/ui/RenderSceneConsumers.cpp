@@ -2,13 +2,10 @@
 #include "engine/RenderModeManager.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/EffectSprite.hpp"
-#include "UiPrimitives.hpp"
 
 #include <stddef.h>
 
 namespace th123 {
-
-extern float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 struct SceneRendererView {
 #define TH123_SCENE_SLOT(N) virtual void scene_slot_##N() = 0;
@@ -206,38 +203,30 @@ struct CLoadingSV {
     virtual bool render();
 
     unsigned unknown_04;
-    UiSprite94 sprite_08;
-    unsigned char reserved_9c[0x1c];
-    unsigned short phase_b8;
+    CSprite sprite_08;
+    unsigned unknown_9c;
+    CSprite sprite_a0;
+    int phase_134;
 };
 
 typedef char CLoadingSV_sprite_offset[
     offsetof(CLoadingSV, sprite_08) == 0x08 ? 1 : -1];
+typedef char CLoadingSV_second_sprite_offset[
+    offsetof(CLoadingSV, sprite_a0) == 0xa0 ? 1 : -1];
 typedef char CLoadingSV_phase_offset[
-    offsetof(CLoadingSV, phase_b8) == 0xb8 ? 1 : -1];
+    offsetof(CLoadingSV, phase_134) == 0x134 ? 1 : -1];
 
 bool CLoadingSV::render()
 {
     if (g_render_mode_manager.begin_frame()) {
         g_render_mode_manager.prepare_frame();
-        g_render_mode_manager.draw_rect(
-            0.0f,
-            0.0f,
-            640.0f,
-            480.0f,
-            0xff000000u,
-            1);
-
-        unsigned short phase = phase_b8;
-        const unsigned int *methods = sprite_08.vtable;
-        float phase_angle = static_cast<float>(phase) * 5.0;
-        int alpha = static_cast<int>(
-            lookup_orientation_cosine_quantized_abs(phase_angle) * 127.0);
-        reinterpret_cast<UiSprite94::SetColor>(methods[1])(
-            &sprite_08,
-            (static_cast<unsigned>(static_cast<signed char>(alpha) + 127) << 24)
-                | 0x00ffffffu);
-        sprite_08.render(512.0f, 448.0f);
+        sprite_08.render(0.0f, 0.0f);
+        g_render_mode_manager.set_mode(2);
+        sprite_a0.angle_90 = static_cast<float>(phase_134);
+        sprite_a0.render(582.0f, 446.0f);
+        sprite_a0.angle_90 = -static_cast<float>(phase_134);
+        sprite_a0.render(605.0f, 428.0f);
+        g_render_mode_manager.set_mode(1);
 
         g_render_mode_manager.finish_frame();
         return true;

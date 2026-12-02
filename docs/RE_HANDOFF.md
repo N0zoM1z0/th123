@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting complete profile/ScoreData defaults and the
-actual owning-string assign/append providers. Exact callable bytes exceed one million.
+Updated 2026-12-02 after accepting complete legacy score import, corrected
+spell-resource lifetime providers, and native loading-scene rendering.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,039 |
-| Exact callable bytes | 1,000,523 |
-| Exact owned bytes, including switch tables | 1,040,628 |
+| Registered exact functions | 1,047 |
+| Exact callable bytes | 1,001,943 |
+| Exact owned bytes, including switch tables | 1,042,048 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,55 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 72 functions, 17,628 callable / 17,658 owned bytes.
-Latest: four complete default-data/string owners, 3,186 callable/owned bytes;
-new 196-byte unwind payload and existing related data verified separately.
+Resumed reconstruction adds 80 functions, 19,048 callable / 19,078 owned bytes.
+Latest: eight complete import/resource/reader/render owners, 1,420 callable/owned
+bytes; 416 associated EH/RTTI bytes and prior related data verified separately.
 All checkpoints passed only selected new/affected cold replay.
+
+## Legacy score import, spell layout and loading render accepted
+
+Eight complete owners add 1,420 bytes: legacy score import `4308B0` (937 B),
+resource-group construction `431D40` (118 B), spell-map sentinel allocation
+`42F3C0` (55 B), four real CFileReader methods `40D120/40D140/40D180/40D190`
+(21/35/13/45 B), and loading-scene render `41F5E0` (196 B). All 57 new relocation
+sites and every defined literal match. The already accepted `40D170` four-byte
+accessor and `407820` seek aliases are checked without duplicate credit.
+
+The importer uses the actual global INI object, config path and file-reader
+class. It reverses/XORs and decodes two 512 KiB buffers, imports two unsigned
+sets, skips old common counts, merges maxima only into existing character-map
+keys, and skips complete old 24-byte records. Original count, bounds and error
+behavior is preserved. Ascending C++ loops naturally produce the observed
+countdown code; output-parameter reads preserve actual temporary lifetimes.
+The real 12-byte CFileReader implementations are shared through an inline
+header. Consumers retaining declaration-only visibility preserve their native
+calls. The canonical 260-byte INI type replaces conflicting empty definitions;
+the shared eight-byte score buffer retains its original 17-byte destructor.
+
+The former SpellRecord `4C` layout was incomplete. Native CSV byte/word/dword
+stores prove scalar fields through `50`, handles at `54/58`, and the final row
+at `5C`: the record is `60`, tree node `74`, NIL byte `71`, and key/record pair
+`64` bytes. Correcting the actual fields makes the complete constructor and
+allocator exact. Display now consumes the canonical type directly. No payload
+padding or guessed container was added. Original nominal signedness of unused
+byte fields is not uniquely established by their low-byte parsing stores.
+
+The literal audit also rejected an unaccepted loading-render hypothesis using
+`448.0f`, absent from native read-only data. Fresh CLoadingSV RTTI/vtable reads
+identify `41F5E0`. Its actual sprites are at `08/A0`, phase at `134`, and angle
+at `130`; rendering uses mode 2/1 and positions `(582,446)` / `(605,428)`.
+The corrected complete 196-byte function is exact, including both RET paths.
+
+Complete import EH (79+60 B), resource constructor and destructor EH
+(35+44 B each), and reader vtable/RTTI (119 B) match: 416 B /36 relocations,
+without additional coverage credit. Existing save EH/RTTI and defaults EH
+are rechecked. Only eight new plus 77 recursive header/TU dependents were
+cold-replayed; the six scene-TU units were repeated after the render correction.
+The 85 unique owners cover 27,120 callable /27,662 owned bytes and 1,052
+relocations; all 146 defined literals in 43 objects are verified. No all-unit
+replay or shared compiler/profile/comparator change occurred.
+Evidence: `.analysis/score-legacy-next/accepted.json` and `CURRENT.md`.
+Refresh `431250` and loader `433330` remain nonexact private candidates.
 
 ## Complete default data and real string providers accepted
 
@@ -61,8 +106,8 @@ Deck words are consumed as signed keys, matching MOVSX. Story CSV parsing is
 conditional on load success; difficulty 0..3, key filtering and duplicate-key
 suppression preserve native behavior. The three counters start at zero. Legacy
 import `4308B0` precedes clearing flags/three 20-byte arrays, then actual refresh
-`431250` and initialized-byte publication. Import and refresh remain unaccepted
-external providers and add no coverage here.
+`431250` and initialized-byte publication. Import is now independently accepted above. Refresh remains an unaccepted
+external provider and adds no coverage here.
 
 The complete 112-byte unwind/dual-cookie handler and 84-byte funcinfo/table also
 match, including all 17 relocations. The actual five-byte local CSV cleanup is
@@ -245,8 +290,8 @@ Evidence: `.analysis/spell-display-next/accepted.json`; no all-unit replay ran.
 
 The callback keeps its two-int/RET8 contract, token-zero bypass, exact float
 cells 360/12/7/21, width clamp at 272 and both real sprite slot `10` calls.
-TH123 display resources are at record `54/5C`; a pointer-only view consumes
-those actual fields. Alternate pivot uses name length times seven minus ten.
+TH123 display resources are at record `54/5C`; the initial pointer-only view
+was superseded by the independently recovered complete `60`-byte record above. Alternate pivot uses name length times seven minus ten.
 The active flag and full DWORD source token are published in native order.
 
 `ScoreData.cpp` now defines the real global object. All 740 bytes of source BSS

@@ -1,3 +1,4 @@
+#include "config/ConnectConfigIni.hpp"
 #include "NetworkWinsockSendClient.hpp"
 #include "NetworkInputPacket.hpp"
 #include "NetworkReplayRequestPacket.hpp"
@@ -13,8 +14,6 @@ class PacketSerializeView {
 public:
     virtual unsigned int serialize(void *buffer);
 };
-
-
 
 struct ReplayPacketDequeOwner28 {
     unsigned char reserved_000[0x14];
@@ -36,12 +35,6 @@ public:
     void save_replay_428d90(const char *path);
 };
 
-struct ConnectConfigIniView {
-    bool has_file_40f0b0(const char *path);
-    unsigned int read_uint_40f100(const char *section, const char *key);
-};
-
-extern ConnectConfigIniView g_connect_config_ini;
 extern "C" const char connect_config_file[];
 extern "C" const char connect_config_section[];
 extern "C" const char network_save_replay_key[];

@@ -1,55 +1,5 @@
-#include "FileReader.hpp"
+#include "FileReaderInline.hpp"
 #include "PackageArchiveStore.hpp"
-
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
-extern "C" __declspec(dllimport) int __stdcall ReadFile(
-    void *file,
-    void *buffer,
-    unsigned long bytes_to_read,
-    unsigned long *bytes_read,
-    void *overlapped);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(
-    void *file,
-    long distance,
-    long *distance_high,
-    unsigned long origin);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(
-    void *file,
-    unsigned long *size_high);
-extern "C" __declspec(dllimport) void *__stdcall CreateFileA(
-    const char *path,
-    unsigned long access,
-    unsigned long share_mode,
-    void *security_attributes,
-    unsigned long creation_disposition,
-    unsigned long flags,
-    void *template_file);
-
-CFileReader::~CFileReader()
-{
-    if (file != 0)
-        CloseHandle(file);
-}
-
-bool CFileReader::read(void *destination, th123::FileSize size)
-{
-    return ReadFile(file, destination, size, &bytes_read, 0) != 0;
-}
-
-th123::FileSize CFileReader::last_read_size() const
-{
-    return bytes_read;
-}
-
-long CFileReader::seek(long offset, int origin)
-{
-    return SetFilePointer(file, offset, 0, origin);
-}
-
-th123::FileSize CFileReader::size() const
-{
-    return GetFileSize(file, 0);
-}
 
 bool CPackageFileReader::read(void *destination, th123::FileSize size)
 {
@@ -94,12 +44,6 @@ th123::FileSize CPackageFileReader::size() const
     return entry_size;
 }
 
-inline CFileReader::CFileReader(const char *path)
-{
-    file = CreateFileA(path, 1, 1, 0, 3, 0x80, 0);
-    if (file == reinterpret_cast<th123::FileHandle>(-1))
-        file = 0;
-}
 inline CPackageFileReader::CPackageFileReader(const char *path)
 {
     file = th123::open_package_file_entry(path, &entry_size, &entry_offset);

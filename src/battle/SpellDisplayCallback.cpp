@@ -4,17 +4,6 @@
 namespace th123 {
 namespace {
 
-// Pointer-only display prefix; TH123 reads these resources at 54/5C.
-struct SpellDisplayRecordView {
-    String28 name_00;
-    unsigned char unknown_1c[0x38];
-    DesignTextureHandle batch_texture_handle_54;
-    unsigned char unknown_58[4];
-    int value_5c;
-};
-
-typedef char CheckDisplayTexture[offsetof(SpellDisplayRecordView, batch_texture_handle_54) == 0x54 ? 1 : -1];
-typedef char CheckDisplayRow[offsetof(SpellDisplayRecordView, value_5c) == 0x5c ? 1 : -1];
 typedef char CheckCallbackSprite[offsetof(PlayerIndexedCallbackView, display_sprite_098) == 0x98 ? 1 : -1];
 typedef char CheckCallbackActive[offsetof(PlayerIndexedCallbackView, active_14c) == 0x14c ? 1 : -1];
 typedef char CheckCallbackSource[offsetof(PlayerIndexedCallbackView, source_token_150) == 0x150 ? 1 : -1];
@@ -38,8 +27,8 @@ void PlayerIndexedCallbackView::invoke_indexed_record(
     height_scale_144 = 7.0f;
     width_scale_140 = 21.0f;
 
-    SpellDisplayRecordView *record = reinterpret_cast<SpellDisplayRecordView *>(
-        spell_data_00->find_local_then_common_spell_record(record_id));
+    SpellRecordView *record =
+        spell_data_00->find_local_then_common_spell_record(record_id);
     int name_length = record->name_00.size();
     int unclamped_width = name_length * 8;
     int width = unclamped_width >= 272 ? 272 : unclamped_width;
