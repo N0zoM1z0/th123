@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 974 |
-| Exact callable bytes | 983,853 |
-| Exact owned bytes, including switch tables | 1,023,928 |
+| Registered exact functions | 975 |
+| Exact callable bytes | 985,413 |
+| Exact owned bytes, including switch tables | 1,025,488 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,9 +32,31 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds seven functions and 958 callable/payload bytes.
-Latest: complete auxiliary sprite replacement at `466670`, 344 bytes.
+Resumed reconstruction adds eight functions and 2,518 callable/payload bytes.
+Latest: complete attack/projectile collision phase at `47D0D0`, 1,560 bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Attack/projectile collision phase accepted
+
+`src/battle/CollisionPhase.cpp` reconstructs all 1,560 bytes at `47D0D0`, including
+50 external relocations and the two real manager virtual calls. New-only cold
+replay passed; no existing source or shared header changed. The complete owner,
+its following eight CC bytes and every defined literal were independently checked.
+All 21 roster manager tables' slot `24` resolve to `4D2600`, returning the real
+list prefix at manager `58`. No invented virtual slot is used.
+
+TH123's parented-object branch prepares geometry and enters only family 1 when
+B geometry exists. Unparented objects preserve the A/result/slot gates and the
+three collision families. Deferred life settlement applies when state `574` is
+zero and clamps to `[1,max]`. Negative deferred `7C` uses the original low-word
+negation. The complete 188-byte guard provider's argument consumers establish
+that low-word contract; nominal original int/short spelling is not unique.
+Existing imported int views in other TUs are unchanged.
+
+Evidence: `.analysis/collision-phase-next/accepted.json` and `audit.json`.
+The four calls at `47D1A7/47D2DA/47D37B/47D44D` confirm the preparation provider's
+ECX-only receiver contract. That provider remains private with 160 differences.
+Dispatch providers `47CB70`, `47CE20` and pair resolver `47C860` are further leads.
 
 ## Auxiliary sprite replacement accepted
 
@@ -166,8 +188,10 @@ AABB nominal type, typed helper output pointers and member-receiver controls
 are all whole relocated-owner neutral. Do not repeat those controls. Baseline
 source/header, full native bytes, complete difference list and input hashes are
 in `candidate.{cpp,hpp,toml}`, `candidate.strict.json` and `full-audit.json`.
-This investigation changes no accepted source, shared header, compiler profile
-or comparator, so no existing unit needed cold replay. Accepted counts stay 974.
+This investigation changes no shared header, compiler profile or comparator.
+An additional explicit-copy-assignment control is also whole-owner neutral.
+The complete caller phase is now accepted above; the 2138-byte provider remains
+unregistered and receives no exact credit.
 
 ## Active large private candidates
 

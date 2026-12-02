@@ -18028,3 +18028,24 @@ compare_size = 344
 "?find@?$_Tree@V?$_Tmap_traits@HPAUAuxiliarySpriteSequenceView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUAuxiliarySpriteSequenceView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
 "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.collision-phase-run-attack-projectile]
+artifact_kind = "coff"
+source = "src/battle/CollisionPhase.cpp"
+object = "build/battle/CollisionPhase.obj"
+inputs = []
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_attack_projectile_collision_phase@CollisionPhase@collision_phase@th123@@QAEXXZ"
+target_address = 0x0047D0D0
+size = 1560
+compare_size = 1560
+[units.collision-phase-run-attack-projectile.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Buynode@?$list@PAXV?$allocator@PAX@std@@@std@@IAEPAU_Node@?$_List_nod@PAXV?$allocator@PAX@std@@@2@PAU342@0ABQAX@Z" = 0x006FB680
+"?_Incsize@?$list@PAXV?$allocator@PAX@std@@@std@@IAEXI@Z" = 0x0047D030
+"?apply_guard_crush_damage@PhaseFighter@collision_phase@th123@@QAEXF@Z" = 0x004691F0
+"?dispatch_family1_object_clashes@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x0047CB70
+"?dispatch_family2_against_family1@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x0047CE20
+"?prepare_collision_geometry_from_frame@th123@@YIXPAX@Z" = 0x00465E10
+"?resolve_attack_candidate_against_fighter@CollisionPhase@collision_phase@th123@@QAEXPAXPAUPhaseFighter@23@@Z" = 0x0047C860
+"__invalid_parameter_noinfo" = 0x0081FF70

@@ -1,9 +1,32 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the auxiliary sprite replacement
+These notes describe the accepted work through the attack/projectile collision phase
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Attack/projectile collision phase
+
+The complete 1,560-byte phase at `47D0D0` is accepted from
+`src/battle/CollisionPhase.cpp`, with all 50 external relocations and both manager
+virtual calls verified. Only this new unit was cold-replayed. Native owner end
+`47D6E8`, eight following CC bytes, all defined literals and actual slot-24 list
+getters in all 21 primary roster manager tables were independently checked.
+
+TH123 introduces parent-link `174` handling before the unparented candidate
+paths, owner player `350`, manager `6F8`, cached state bytes `574/575` and deferred
+life clamping to `[1,max]`. Negative deferred guard settlement preserves the
+original low-word arithmetic. All argument-consuming instructions in the complete
+188-byte guard provider support the local short view, without changing stack
+slots or the existing imported int views elsewhere. Original nominal spelling
+is not asserted. Source uses genuine checked STL iteration and Windows min/max
+operations; no padding, handwritten machine code or relocation mask is present.
+
+The original 1,543-byte control was rejected. Correct branch order, clamp source
+expression and low-word negation produce all 1,560 original bytes. The 2,138-byte
+preparation callee remains independently nonexact at 160 unequal bytes; four
+ECX-only calls in this accepted phase add caller evidence, not callee credit.
+Local native/cold evidence: `.analysis/collision-phase-next/accepted.json`.
 
 ## Auxiliary sprite replacement and handle recipe repair
 
