@@ -50,13 +50,7 @@ void ScoreData::initialize_defaults()
         record.sequence_result_count_0c = 0;
         record.update_count_10 = 0;
         record.maximum_observed_14 = 0;
-        struct OwningCsvReader : CsvReader {
-            OwningCsvReader() {
-                row_map_04 = 0; row_map_capacity_08 = 0; row_start_0c = 0; row_count_10 = 0;
-                outer_iterator_aux_14 = 0; outer_iterator_owner_18 = 0; outer_row_position_1c = 0;
-                inner_iterator_aux_20 = 0; current_row_24 = 0; current_field_position_28 = 0;
-            }
-        } reader;
+        CsvReader reader;
         String28 path("data/csv/");
         path.append(character_key_to_name(character));
         path.append("/story.csv", 10);
@@ -66,7 +60,7 @@ void ScoreData::initialize_defaults()
             for (int group = 0; group < groups; ++group) {
                 reader.next_int();
                 String28 name;
-                reader.next_string(&name);
+                reader.next_string(name);
                 record.key_00 = resolve_scenario_event_name(name);
                 int rows = reader.next_int();
                 reader.advance_row();

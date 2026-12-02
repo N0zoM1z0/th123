@@ -3199,25 +3199,26 @@ source = "src/config/DefaultDeckLoader.cpp"
 object = "build/config/DefaultDeckLoader.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?load_default_deck@DefaultDeckLoaderView@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z"
-target_address = 0x004356F0
+target_address = 4413168
 size = 463
 compare_size = 463
+inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp"]
 [units.load-default-character-deck.symbols]
-"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
-"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
-"??3@YAXPAX@Z" = 0x0081F6FA
-"??_C@_09JJDIOHNM@data?1csv?1?$AA@" = 0x00858718
-"??_C@_09JLHKNJLD@?1deck?4csv?$AA@" = 0x008587C4
-"?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ" = 0x00433A50
-"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"__ehhandler$?load_default_deck@DefaultDeckLoaderView@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z" = 0x0084E2D3
+"___security_cookie" = 0x008943B8
 "?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
-"?clear_rows@CsvReader@th123@@QAEXXZ" = 0x0040FFD0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??_C@_09JJDIOHNM@data?1csv?1?$AA@" = 0x00858718
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
+"??_C@_09JLHKNJLD@?1deck?4csv?$AA@" = 0x008587C4
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
+"??3@YAXPAX@Z" = 0x0081F6FA
 "?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
+"?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ" = 0x00433A50
 "?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
 "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z" = 0x0042CF90
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
 "@__security_check_cookie@4" = 0x0081FB35
-"___security_cookie" = 0x008943B8
-"__ehhandler$?load_default_deck@DefaultDeckLoaderView@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z" = 0x0084E2D3
 
 [units.cfade-render]
 artifact_kind = "coff"
@@ -5050,13 +5051,14 @@ artifact_kind = "coff"
 source = "src/assets/CsvReaderRuntime.cpp"
 object = "build/assets/CsvReaderRuntime.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
-symbol = "?next_int_40f480@CsvReaderNativeView@th123@@QAEHXZ"
-target_address = 0x0040F6A0
+symbol = "?next_int@CsvReader@th123@@QAEHXZ"
+target_address = 4257440
 size = 249
 compare_size = 249
+inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp"]
 [units.csvreader-next-int.symbols]
-"??C?$_Deque_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$00@std@@QBEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@XZ" = 0x0040FBB0
 "__invalid_parameter_noinfo" = 0x0081FF70
+"??C?$_Deque_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$00@std@@QBEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@XZ" = 0x0040FBB0
 "_atoi" = 0x0082107A
 
 [units.cselectscenario-update]
@@ -19157,7 +19159,7 @@ inputs = ["src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/e
 artifact_kind = "coff"
 object = "build/config/ScoreDefaults.obj"
 symbol = "?initialize_defaults@ScoreData@th123@@QAEXXZ"
-target_address = 0x004329E0
+target_address = 4401632
 size = 2384
 compare_size = 2384
 source = "src/config/ScoreDefaults.cpp"
@@ -19189,11 +19191,11 @@ inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/assets/Str
 "?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
 "?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
 "?advance_row@CsvReader@th123@@QAE_NXZ" = 0x0040F8A0
-"?next_string@CsvReader@th123@@QAEPAXPAX@Z" = 0x0040F7A0
+"?next_string@CsvReader@th123@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0040F7A0
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
 "?resolve_scenario_event_name@th123@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0043F440
 "?push_back@?$vector@UObservedRecord24@th123@@V?$allocator@UObservedRecord24@th123@@@std@@@std@@QAEXABUObservedRecord24@th123@@@Z" = 0x00430E20
-"?clear_rows@CsvReader@th123@@QAEXXZ" = 0x0040FFD0
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
 "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ" = 0x00433A50
 "?import_legacy_score_data@ScoreData@th123@@QAEXXZ" = 0x004308B0
 "?refresh_story_progress@ScoreData@th123@@QAEXXZ" = 0x00431250
@@ -19386,7 +19388,7 @@ inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "s
 "___security_cookie" = 0x008943B8
 "?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
 "?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
-"?next_string@CsvReader@th123@@QAEPAXPAX@Z" = 0x0040F7A0
+"?next_string@CsvReader@th123@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0040F7A0
 "??_C@_0BK@JLMCKHPC@data?1card?1?$CFs?1card?$CF03d?4bmp?$AA@" = 0x00858834
 "__imp__wsprintfA" = 0x008571D8
 "?g_spell_texture_upload_state@th123@@3IA" = 0x00897000
@@ -19407,7 +19409,7 @@ inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "s
 "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x00436370
 "??_C@_00CNPNBAHC@?$AA@" = 0x00871030
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
-"?clear_rows@CsvReader@th123@@QAEXXZ" = 0x0040FFD0
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
 "@__security_check_cookie@4" = 0x0081FB35
 
 [units.spell-parse-filtered-resources]
@@ -19428,7 +19430,7 @@ inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "s
 "__invalid_parameter_noinfo" = 0x0081FF70
 "?insert@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@_N@2@ABF@Z" = 0x00436D80
 "?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
-"?next_string@CsvReader@th123@@QAEPAXPAX@Z" = 0x0040F7A0
+"?next_string@CsvReader@th123@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0040F7A0
 "?find@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z" = 0x004365B0
 "??_C@_0BK@JLMCKHPC@data?1card?1?$CFs?1card?$CF03d?4bmp?$AA@" = 0x00858834
 "__imp__wsprintfA" = 0x008571D8
@@ -19450,7 +19452,7 @@ inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "s
 "??_C@_00CNPNBAHC@?$AA@" = 0x00871030
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
 "?erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x00436EF0
-"?clear_rows@CsvReader@th123@@QAEXXZ" = 0x0040FFD0
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
 "@__security_check_cookie@4" = 0x0081FB35
 
 [units.spell-record-copy]
@@ -19662,3 +19664,73 @@ source = "src/battle/SpellRecordLookup.cpp"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
 [units.spell-map-find.symbols]
+
+[units.csv-row-tidy]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ"
+target_address = 4260272
+size = 152
+compare_size = 152
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.csv-row-tidy.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.csv-rows-tidy]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ"
+target_address = 4259792
+size = 125
+compare_size = 125
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.csv-rows-tidy.symbols]
+"?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ" = 0x004101B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.csvreader-destructor]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "??1CsvReader@th123@@QAE@XZ"
+target_address = 4398656
+size = 5
+compare_size = 5
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.csvreader-destructor.symbols]
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
+
+[units.csv-field-iterator-dereference]
+artifact_kind = "coff"
+object = "build/assets/CsvReaderRuntime.obj"
+symbol = "??D?$_Deque_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$00@std@@QBEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@XZ"
+target_address = 4258736
+size = 67
+compare_size = 67
+source = "src/assets/CsvReaderRuntime.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp"]
+[units.csv-field-iterator-dereference.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.csvreader-next-string]
+artifact_kind = "coff"
+object = "build/assets/CsvReaderRuntime.obj"
+symbol = "?next_string@CsvReader@th123@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 4257696
+size = 245
+compare_size = 245
+source = "src/assets/CsvReaderRuntime.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp"]
+[units.csvreader-next-string.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??D?$_Deque_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$00@std@@QBEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@XZ" = 0x0040FBB0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0

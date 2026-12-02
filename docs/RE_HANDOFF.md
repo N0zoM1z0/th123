@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting both complete spell CSV/resource parsers
-and the native record-copy, lifetime and container providers.
+Updated 2026-12-02 after unifying the actual owning CSV reader and accepting
+its complete string read, destructor and nested-deque cleanup providers.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,064 |
-| Exact callable bytes | 1,008,039 |
-| Exact owned bytes, including switch tables | 1,048,144 |
+| Registered exact functions | 1,069 |
+| Exact callable bytes | 1,008,633 |
+| Exact owned bytes, including switch tables | 1,048,738 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,54 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 97 functions, 25,144 callable / 25,174 owned bytes.
-Latest: seventeen complete spell parsers/record/container owners, 6,096 callable/
-owned bytes; 645 associated EH bytes verified separately.
+Resumed reconstruction adds 102 functions, 25,738 callable / 25,768 owned bytes.
+Latest: five complete CSV/string/cleanup owners, 594 callable/owned bytes;
+1,006 associated EH bytes rechecked separately.
 All checkpoints passed only selected new/affected cold replay.
+
+## Canonical owning CSV reader and real cleanup providers accepted
+
+Five complete functions add 594 bytes and 21 relocation sites: output-string
+read `40F7A0/245`, field iterator dereference `40FBB0/67`, nested rows cleanup
+`40FFD0/125`, string-row cleanup `4101B0/152`, and actual CsvReader destructor
+`431E40/5`. The existing integer read `40F6A0/249` keeps its address/coverage
+and now uses the canonical CsvReader member symbol. Field iterator arrow is
+also checked against its genuine 67-byte ICF alias without duplicate credit.
+
+`CsvReader.hpp` now owns the actual `deque<deque<String28>>`, two checked
+12-byte iterators at `14/20`, and flag bytes at `2C/2D`: total `30` bytes.
+The duplicate runtime class and four manually initialized reader subclasses
+are removed. Ordinary STL construction/destruction generates every native
+initialization and cleanup instruction. Callers directly own CsvReader;
+real `_Tidy` symbols replace the old clear-rows symbol bound to an STL body.
+No manual constructor stores, overlays, fake container/member API, padding,
+forced attributes or private-register declarations are used.
+
+String reading uses an ordinary void output-reference member and natural
+if/else-if/else branches. All eight native call sites were independently read:
+they ignore EAX and consume the output string object. Complete 245-byte/RET4
+comparison preserves the physical ABI, including incidental EAX values; the
+original nominal return declaration is not uniquely established. Integer read
+remains complete 249-byte exact, with all 11 relocation sites verified.
+
+Default deck loading (463 B), ScoreData defaults (2,384 B), and both resource
+parsers (1,777/2,127 B) remain byte-identical after the ownership/type correction.
+All four caller EH contexts and related copy/node-insert EH match: 1,006 B /
+88 relocations, with no extra metadata coverage. Actual cleanup bodies and
+const/nonconst pair folding are rechecked using the canonical reader destructor.
+Only five new plus 19 affected units were cold-replayed: 24 owners, 9,681 bytes,
+305 relocations and all 24 defined literals in five objects. Every cold input
+hash is current. Evidence: `.analysis/csv-closure-next/accepted.json` and
+`CURRENT.md`. No all-unit replay or compiler/profile/oracle change occurred.
+
+The remaining row advance emits 169 B against native 167: native row access
+uses an EDI receiver. Stream parse `40F420` likewise has a private EDI receiver /
+ECX input; its complete extent is 575 callable /635 owned bytes, including its
+switch jump/index tables. File load `40F370/170` calls private file dispatch and
+iterator reset. These providers remain unaccepted. Use genuine source CIL
+context for their lowering; the TH105 linked-context limitations are recorded
+in the private current note, rather than hidden with ABI shims or shortened
+owners.
 
 ## Complete spell parsers and record/container providers accepted
 

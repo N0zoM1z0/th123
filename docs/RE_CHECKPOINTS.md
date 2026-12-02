@@ -871,3 +871,39 @@ exact-body, boundary, literal and cold-hash evidence:
 `.analysis/spell-parser-next/accepted.json`.
 
 ---
+
+## Canonical CSV ownership and complete string/cleanup functions
+
+Five complete owners add 594 callable/owned bytes: `40F7A0/245` output-string
+read, `40FBB0/67` checked field iterator, `40FFD0/125` nested rows tidy,
+`4101B0/152` string row tidy and `431E40/5` CsvReader destruction. All 21 new
+relocations and defined literals match. Existing integer read `40F6A0/249`
+changes only its source-facing symbol to the canonical member and adds no
+coverage. The arrow/dereference iterator ICF alias is checked without counting
+its shared native bytes twice.
+
+The real 30-byte CsvReader owns a nested deque and two checked iterators.
+Its standard construction/destruction replaces a duplicate class, an opaque
+field view and four manually initialized derived readers. Both resource
+parsers, score defaults and default-deck loading remain whole-function exact.
+Call bindings now name the genuine STL cleanup provider, not an invented
+clear-method entry. String output is a normal void reference member with
+natural conditional branches; all eight native callers ignore EAX. Entire
+callee bytes and RET4 preserve the actual physical ABI. The unique original
+nominal return declaration is not claimed.
+
+Four changed caller EH contexts and related record-copy/map-insert contexts
+remain exact: score defaults 196 B/17 relocations, spell group 645 B/56, and
+default-deck 165 B/15, totaling 1,006 B/88. Full cleanup providers are rechecked
+with the actual canonical CsvReader destructor. Associated data adds no new
+coverage; the independently registered five-byte destructor is counted once.
+
+Only five new plus 19 affected units were cold-replayed: 24 complete owners,
+9,681 bytes, 305 relocation sites and all 24 defined literals in five objects.
+All cold hashes, new-owner branches/RET/tail-jump boundaries and following CC
+are verified in `.analysis/csv-closure-next/accepted.json`. No full corpus
+replay or shared compiler/profile/comparator change ran. Native private ABI
+row advance and stream parsing remain explicitly unaccepted; no code stubs or
+register declarations bypass their genuine CIL context requirements.
+
+---

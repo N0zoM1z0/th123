@@ -28,20 +28,7 @@ void SpellDataOwner::parse_spell_csv_and_build_card_resources(
     typedef char map_size[sizeof(RecordMap) == sizeof(SpellTree) ? 1 : -1];
     typedef char deque_size[
         sizeof(std::deque<unsigned>) == sizeof(DwordDeque4) ? 1 : -1];
-    struct OwningCsvReader : CsvReader {
-        OwningCsvReader() {
-            row_map_04 = 0;
-            row_map_capacity_08 = 0;
-            row_start_0c = 0;
-            row_count_10 = 0;
-            outer_iterator_aux_14 = 0;
-            outer_iterator_owner_18 = 0;
-            outer_row_position_1c = 0;
-            inner_iterator_aux_20 = 0;
-            current_row_24 = 0;
-            current_field_position_28 = 0;
-        }
-    } reader;
+    CsvReader reader;
     reader.load(path);
 
     String28 composite_paths;
@@ -51,10 +38,10 @@ void SpellDataOwner::parse_spell_csv_and_build_card_resources(
     do {
         SpellRecordView parsed;
         const int key = reader.next_int();
-        reader.next_string(&parsed.name_00);
+        reader.next_string(parsed.name_00);
         parsed.selector_1c = static_cast<signed char>(reader.next_int());
         parsed.value_1e = static_cast<short>(reader.next_int());
-        reader.next_string(&parsed.description_20);
+        reader.next_string(parsed.description_20);
         parsed.value_3c = static_cast<short>(reader.next_int());
         parsed.value_3e = static_cast<unsigned char>(reader.next_int());
         parsed.values_40[0] = static_cast<short>(reader.next_int());
