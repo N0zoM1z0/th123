@@ -17977,3 +17977,33 @@ size = 26
 compare_size = 26
 [units.attackobject-list-allocate-sentinel.symbols]
 "??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.animationobject-normal-dtor]
+artifact_kind = "coff"
+source = "src/characters/AnimationObjectDestruction.cpp"
+object = "build/characters/AnimationObjectDestruction.obj"
+inputs = ["src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1AnimationObject@construction@th123@@UAE@XZ"
+target_address = 0x00423230
+size = 53
+compare_size = 53
+[units.animationobject-normal-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7AnimationObject@construction@th123@@6B@" = 0x00857A94
+"??_7IColor@@6B@" = 0x00857658
+
+[units.animationobject-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/characters/AnimationObjectDestruction.cpp"
+object = "build/characters/AnimationObjectDestruction.obj"
+inputs = ["src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObjectConstruction.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??_GAnimationObject@construction@th123@@UAEPAXI@Z"
+target_address = 0x0047E4B0
+size = 73
+compare_size = 73
+[units.animationobject-scalar-deleting-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7AnimationObject@construction@th123@@6B@" = 0x00857A94
+"??_7IColor@@6B@" = 0x00857658

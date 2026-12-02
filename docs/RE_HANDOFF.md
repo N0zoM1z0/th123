@@ -1,7 +1,8 @@
 # TH123 reconstruction handoff
 
 Updated 2026-12-02 after resuming reconstruction and accepting the normal
-CharacterObject destructor and AttackObject construction. Public repository: https://github.com/N0zoM1z0/th123.
+CharacterObject/AnimationObject destruction and AttackObject construction.
+Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
 
@@ -21,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 971 |
-| Exact callable bytes | 983,383 |
-| Exact owned bytes, including switch tables | 1,023,458 |
+| Registered exact functions | 973 |
+| Exact callable bytes | 983,509 |
+| Exact owned bytes, including switch tables | 1,023,584 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -31,10 +32,28 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Two resumed checkpoints add four functions and 488 callable/payload bytes:
-normal CharacterObject destruction (145 B), AttackObject construction (287 B),
-its generated scalar deleting destructor (30 B), and its list sentinel allocator
-(26 B). Both checkpoints passed only the selected new/affected cold replays.
+Resumed reconstruction adds six functions and 614 callable/payload bytes across
+three checkpoints. Latest: AnimationObject normal/scalar deletion, 126 bytes.
+All checkpoints passed only selected new/affected cold replay.
+
+## AnimationObject destruction accepted
+
+`src/characters/AnimationObjectDestruction.cpp` defines the ordinary destructor
+at `423230` (53 B); VC8 naturally emits scalar deletion at `47E4B0` (73 B).
+Both complete owners and all nine external relocations compare exactly. The
+owned pointer at `154` now uses the existing nonpolymorphic
+`AuxiliarySpriteRuntimeView`; its real CSpriteEx member owns the vptr. Automatic
+member destruction and genuine `delete` generate both native vptr transitions.
+
+Cold replay passed the two new units and eight prior shared-header units:
+769 bytes and 33 external relocations. Both outside-owner CC intervals, the
+actual AnimationObject vtable slot zero, and all defined literals were checked.
+Evidence: `.analysis/animationobject-destructor-next/accepted.json`.
+
+Independent TH123 evidence establishes auxiliary replacement at `466670` (344 B),
+allocation of `108` bytes and store to owner `154`. The historical `45CD70`
+comments in the older auxiliary/legacy Attack headers are stale reference
+addresses; use the native audit above. The replacement provider is not credited.
 
 ## AttackObject construction accepted
 
@@ -98,7 +117,9 @@ comparator rejects the full COFF extent. No normal-dtor body or count is added.
 
 Completed `/Ob1`, `/GS`, exception-specification, companion-ctor and state-group
 controls do not close this difference; do not repeat that grid. The genuine
-constructor's `memset` correction does not fix destruction. Source/object hashes,
+constructor's `memset` correction does not fix destruction. Subsequent const-iterator,
+`/Os`, and out-of-line base-definition controls also reject the complete owner;
+AnimationObject base destruction itself is now accepted above. Source/object hashes,
 rejections and native/Ghidra evidence are retained in the private directory.
 
 ## Active large private candidates

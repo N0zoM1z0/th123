@@ -9,6 +9,7 @@
 namespace th123 {
 
 class SecondaryAnimationRenderRuntimeView;
+struct AuxiliarySpriteRuntimeView;
 
 namespace construction {
 
@@ -52,7 +53,7 @@ public:
     unsigned char flag_134;
     unsigned char flag_135;
     unsigned char unknown_136[0x154 - 0x136];
-    void *auxiliary_154;
+    AuxiliarySpriteRuntimeView *auxiliary_154;
 };
 
 class AttackObject : public AnimationObject {

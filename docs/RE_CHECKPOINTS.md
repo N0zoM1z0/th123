@@ -1,9 +1,31 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the AttackObject construction
+These notes describe the accepted work through the AnimationObject destruction
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Animation object normal and scalar destruction
+
+The genuine destructor at `423230` (53 B) and compiler-generated scalar deleting
+destructor at `47E4B0` (73 B) are accepted from
+`src/characters/AnimationObjectDestruction.cpp`. All nine relocations and every
+byte compare exactly. The source uses genuine `delete` on the existing auxiliary
+wrapper, followed by automatic member destruction; no vptr stores are authored.
+The construction header now types pointer `154` to that checked wrapper.
+
+Selected cold replay passed both new and eight prior shared-header units:
+769 bytes and 33 relocations. Native complete boundaries, subsequent 11/7 CC
+alignment intervals, real vtable slot zero and the sole 15-byte COFF literal
+were independently checked. Associated CharacterObject/AttackObject constructor
+EH bundles were rechecked and remain exact. Evidence is retained in
+`.analysis/animationobject-destructor-next/accepted.json`.
+
+Actual TH123 auxiliary allocation/replacement is `466670`, not the stale
+`45CD70` reference comments in older headers. The independently decoded 344-byte
+provider allocates `108` bytes and stores the CSpriteEx wrapper at owner `154`;
+it adds no exact-unit credit. AttackObject normal destruction remains private:
+its `_Tidy` inlining difference persists with the resolved base implementation.
 
 ## Attack object construction and list sentinel
 
