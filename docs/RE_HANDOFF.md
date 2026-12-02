@@ -430,6 +430,25 @@ DWORD spills to QWORD and is rejected. Do not repeat these source/type/helper
 controls. The exact baseline is 963 functions, including the four independently
 accepted dependencies above and the later inclusive-range query; the Tenshi update root still receives no credit.
 
+**PatchouliObjectUpdate has a complete private TH123 hypothesis** at
+`.analysis/patchouli-object-next/work/reviewed.cpp`, with checked MI/owner fields
+and hashes in `CURRENT.json`. All 37 actions, including seven added actions,
+were independently reviewed. The native complete owner is 64,496 B: 63,436
+callable B plus 27 jump/index tables and their alignment. It immediately abuts
+the independently accepted initializer at `5689E0`.
+
+The candidate is still nonexact: its full extent is 64,396 B, and comparison
+across the unchanged complete owner finds 58,808 raw unequal bytes. The 100-byte
+extent gap is not a mismatch count; shifted instructions and table destinations
+propagate differences. Diagnostic replay resolves all 1,924 relocations and
+verifies all 1,142 literal sites; all 31 direct-helper call counts agree. The
+920 guarded loops restore the actual F32 bounds, and direct typed params reads
+restore 970's three native pointer-copy sequences. Remaining work concerns
+shared-tail host choice, commutative x87 operands and 900's parent member-slot
+lifetime. Rejected/neutral source-shape controls are indexed in `CURRENT.md`;
+use selected compiler observations before further rewrites. This root has no
+registered match unit and receives no exact credit.
+
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
 Parse the actual dispatch tables: `928` difficulty 1/2/3 uses intervals **6/3/2**;
