@@ -1,0 +1,461 @@
+"""Bounded real-source VC8 file-loading CIL graph; no stubs or code synthesis."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import os
+import struct
+import subprocess
+import capstone
+import pefile
+import linked_pe as common
+
+ROOT = common.ROOT
+require = common.require
+PROFILE = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+SOURCE = "src/assets/FileLoadingContext.cpp"
+IMAGE = "build/assets/FileLoadingContext.dll"
+LOCK = "config/file-loading-inputs.json"
+PLAIN = "?load_plain@FileBuffer@th123@@QAE_NPBD@Z"
+ENCODED = "?load_encoded@FileBuffer@th123@@QAE_NPBD@Z"
+CSV = "?load_csv@FileBuffer@th123@@QAE_NPBD@Z"
+OPEN = "?open@FileReaderOwner@th123@@QAE_NPBD@Z"
+RESET = "?reset@CsvReader@th123@@QAEXXZ"
+LOAD = "?load@CsvReader@th123@@QAE_NPBD@Z"
+OWNER_DTOR = "??1FileReaderOwner@th123@@QAE@XZ"
+BUFFER_DTOR = "??1FileBuffer@th123@@QAE@XZ"
+PACKAGE = "?open_package_file_entry@th123@@YGPAXPBDPAK1@Z"
+SPEC = {
+    "filebuffer-load-plain": (PLAIN, 0x419970, 234, True),
+    "filebuffer-load-encoded": (ENCODED, 0x419A60, 267, False),
+    "filebuffer-load-csv": (CSV, 0x408AB0, 140, False),
+    "filereader-owner-open": (OPEN, 0x40D1E0, 213, True),
+    "csvreader-reset": (RESET, 0x40F950, 151, False),
+    "filebuffer-destructor": (BUFFER_DTOR, 0x4055F0, 14, False),
+}
+EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE]
+CODE = {
+    PLAIN: 0x419970, ENCODED: 0x419A60, CSV: 0x408AB0, OPEN: 0x40D1E0,
+    RESET: 0x40F950, LOAD: 0x40F370, BUFFER_DTOR: 0x4055F0,
+    OWNER_DTOR: 0x40D1C0, PACKAGE: 0x41C080,
+    "?parse@CsvReader@th123@@QAEXPBD@Z": 0x40F420,
+    "??_U@YAPAXI@Z": 0x7FB991, "??_V@YAXPAX@Z": 0x820846,
+    "??2@YAPAXI@Z": 0x81FBDC, "??3@YAXPAX@Z": 0x81F6FA,
+    "_strcpy_s": 0x820C26, "@__security_check_cookie@4": 0x81FB35,
+    "___CxxFrameHandler3": 0x81F7F7, "__invalid_parameter_noinfo": 0x81FF70,
+}
+DATA = {
+    "___security_cookie": (0x8943B8, 4),
+    "?g_bootstrap_mode@th123@@3_NA": (0x8A0048, 1),
+    "?g_package_archive_store@th123@@3UPackageArchiveStore@1@A": (0x8A004C, 60),
+    "??_7CFileReader@@6B@": (0x85823C, 20),
+    "??_7CPackageFileReader@@6B@": (0x87148C, 20),
+}
+SOURCES = [
+    "src/assets/CaseInsensitivePathHash.cpp", "src/assets/PackageFileEntry.cpp",
+    "src/assets/FileReader.cpp", "src/assets/FileBufferLoading.cpp", "src/assets/CsvFileLoading.cpp",
+    "src/assets/PackageArchiveStore.cpp", "src/platform/BootstrapMode.cpp",
+    "src/assets/PackageFileIndexNode.cpp", "src/engine/CriticalSectionWrapper.cpp",
+]
+HEADERS = [
+    "src/assets/FileBuffer.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp",
+    "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp",
+    "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.hpp",
+    "src/engine/CriticalSectionWrapper.hpp",
+]
+
+
+def lock():
+    data = json.loads(common.local(LOCK).read_text())
+    require(data["schema"] == "th123-file-loading-inputs-v1", "file input lock schema")
+    require(data["cpp_runtime"]["path"] == "lib/libcpmt.lib", "unreviewed C++ runtime")
+    path = ROOT / ".tools/msvc80-sp1" / data["cpp_runtime"]["path"]
+    require(path.stat().st_size == data["cpp_runtime"]["size"] and
+            common.sha(path) == data["cpp_runtime"]["sha256"], "C++ runtime hash differs")
+    upstream = json.loads(common.local("config/zlib-source-lock.json").read_text())
+    require(upstream["commit"] == "abf180a067223611620dd97dd5681df7c7fa7c9b", "CRC provider identity")
+    records = {r["path"]: r for r in upstream["files"]}
+    for name in ("crc32.c", "crc32.h", "zconf.h", "zlib.h"):
+        r = records[name]
+        path = common.local("third_party/zlib-1.2.3/" + name)
+        require(path.stat().st_size == r["size"] and common.sha(path) == r["sha256"], "CRC provider differs")
+    return data
+
+
+def inputs():
+    return sorted([*SOURCES, *HEADERS, LOCK, "config/zlib-source-lock.json",
+                   *["third_party/zlib-1.2.3/" + n for n in ("crc32.c", "crc32.h", "zconf.h", "zlib.h")]])
+
+
+def validate(unit, name=None):
+    matches = [n for n, (s, va, size, _) in SPEC.items()
+               if (unit["symbol"], unit["target_address"], unit["size"]) == (s, va, size)]
+    require(len(matches) == 1 and (name is None or name == matches[0]), "unreviewed file owner/extent")
+    require(unit.get("artifact_kind") == "linked-pe" and unit.get("linked_contract") == "file-loading-v1",
+            "unreviewed linked contract")
+    require(unit["source"] == SOURCE and unit["object"] == IMAGE and unit["profile"] == PROFILE,
+            "file graph recipe differs")
+    require(unit.get("compare_size", unit["size"]) == unit["size"], "file owner cannot be shortened")
+    require(unit.get("provider_source_lock") == LOCK and unit["inputs"] == inputs(), "incomplete file graph inputs")
+    lock()
+    return matches[0]
+
+
+def artifact_paths():
+    image = common.local(IMAGE)
+    folder = image.with_suffix(".sdk")
+    return {common.local(SOURCE), *map(common.local, inputs()), image, image.with_suffix(".map"),
+            image.with_suffix(".ltcg.obj"), image.with_suffix(".literals.obj"),
+            *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj")],
+            *[ROOT / p for p in ("config/match-units.toml", "config/target.toml", "config/tools.lock.toml",
+                                 "scripts/file_loading_pe.py", "scripts/linked_pe.py", "scripts/compile-unit.sh",
+                                 "scripts/run-headless-wine.sh", "scripts/build-linked-unit.py",
+                                 "scripts/compare-linked-function.py", "scripts/compare-coff-function.py",
+                                 "scripts/replay-exact-units.py")]}
+
+
+def pinned_tools():
+    values = common.tool_inputs()
+    path = ROOT / ".tools/msvc80-sp1/lib/libcpmt.lib"
+    values[str(path.relative_to(ROOT))] = common.sha(path)
+    return values
+
+
+def build(name):
+    units = common.units()
+    validate(units[name], name)
+    peers = {n: u for n, u in units.items() if u["object"] == IMAGE}
+    require(set(peers) == set(SPEC), "file graph roots differ")
+    for n, u in peers.items():
+        validate(u, n)
+    image = common.local(IMAGE)
+    image.parent.mkdir(parents=True, exist_ok=True)
+    folder = image.with_suffix(".sdk")
+    folder.mkdir(exist_ok=True)
+    vc = ROOT / ".tools/msvc80-sp1"
+    win = lambda p: "Z:" + str(p.resolve()).replace("/", "\\")
+    env = os.environ.copy()
+    for key in ("CL", "_CL_", "LINK", "_LINK_", "INCLUDE", "LIB", "LIBPATH", "TH123_EXTRA_INCLUDE_DIRS",
+                "TH123_MSVC8_ROOT", "TH123_WINEPREFIX", "WINE"):
+        env.pop(key, None)
+    env["WINEPATH"] = win(vc / "bin")
+    commands = []
+    objects = []
+    recipes = [(SOURCE, image.with_suffix(".ltcg.obj"), PROFILE),
+               (SOURCE, image.with_suffix(".literals.obj"), ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
+               (SOURCES[5], folder / "store.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
+               (SOURCES[6], folder / "mode.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
+               (SOURCES[7], folder / "node.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
+               (SOURCES[8], folder / "critical.obj", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]),
+               ("third_party/zlib-1.2.3/crc32.c", folder / "crc32.obj", ["/TC", "/O2", "/MT", "/GS-"])]
+    for source, output, profile in recipes:
+        output.unlink(missing_ok=True)
+        cmd = ["scripts/compile-unit.sh", source, str(output), *profile]
+        commands.append(cmd)
+        with output.with_suffix(".compile.log").open("w") as stream:
+            done = subprocess.run(cmd, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+        require(done.returncode == 0, "file graph compile failed: " + source)
+        if output != image.with_suffix(".literals.obj"):
+            objects.append(output)
+    for path in (image, image.with_suffix(".map"), image.with_suffix(".link.json")):
+        path.unlink(missing_ok=True)
+    libraries = [vc / n for n in ("lib/libcmt.lib", "lib/libcpmt.lib", "lib/oldnames.lib", "PlatformSDK/Lib/Kernel32.Lib")]
+    cmd = ["scripts/run-headless-wine.sh", "wine", str(vc / "bin/link.exe"), "/nologo", "/DLL", "/LTCG",
+           "/NODEFAULTLIB", "/OPT:REF", "/OPT:NOICF", "/BASE:0x10000000", "/FIXED:NO",
+           "/MAP:" + win(image.with_suffix(".map")), "/OUT:" + win(image)]
+    cmd += ["/EXPORT:" + n for n in EXPORTS] + [win(p) for p in [*objects, *libraries]]
+    commands.append(cmd)
+    with image.with_suffix(".link.log").open("w") as stream:
+        done = subprocess.run(cmd, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+    require(done.returncode == 0, "file graph link failed")
+    receipt = {"schema": "th123-file-loading-pe-v1", "units": sorted(peers), "commands": commands,
+               "sha256": {str(p.relative_to(ROOT)): common.sha(p) for p in sorted(artifact_paths())},
+               "tools": pinned_tools(), "parsers": {"capstone": capstone.__version__, "pefile": pefile.__version__}}
+    image.with_suffix(".link.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    return receipt
+
+
+class Graph:
+    def __init__(self, image, map_text, target):
+        self.image = image
+        self.pe = pefile.PE(data=image)
+        require(self.pe.FILE_HEADER.Machine == 0x14C and self.pe.OPTIONAL_HEADER.Magic == 0x10B, "not i386")
+        self.syms = common.map_symbols(map_text)
+        self.target = target
+        self.decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        self.decoder.detail = True
+        self.highlow = set()
+        for block in self.pe.DIRECTORY_ENTRY_BASERELOC:
+            for r in block.entries:
+                if r.type:
+                    require(r.type == 3 and self.pe.OPTIONAL_HEADER.ImageBase + r.rva not in self.highlow,
+                            "unsupported/duplicate PE relocation")
+                    self.highlow.add(self.pe.OPTIONAL_HEADER.ImageBase + r.rva)
+        self.code = dict(CODE)
+        self.roles = []
+        for n, (native, size) in DATA.items():
+            entry = self.syms[n]
+            require(not entry["function"], "data symbol is code")
+            self.roles.append((n, entry["address"], native, size))
+        for n, native in (("__ehhandler$" + PLAIN, 0x8546F8), ("__ehhandler$" + ENCODED, 0x8546F8),
+                          ("__ehhandler$" + LOAD, 0x854E18)):
+            require(self.syms[n]["function"], "handler is not code")
+            self.roles.append((n, self.syms[n]["address"], native, 1))
+        self.exports = {e.name.decode(): self.pe.OPTIONAL_HEADER.ImageBase + e.address
+                        for e in self.pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
+        require(set(self.exports) == set(EXPORTS), "unreviewed file exports")
+        native_imports = {}
+        native_pe = pefile.PE(data=target)
+        for imp in native_pe.DIRECTORY_ENTRY_IMPORT:
+            for item in imp.imports:
+                if item.name:
+                    native_imports[(imp.dll.lower(), item.name)] = item.address
+        self.iats = {}
+        for imp in self.pe.DIRECTORY_ENTRY_IMPORT:
+            for item in imp.imports:
+                require(item.name and (imp.dll.lower(), item.name) in native_imports, "unqualified imported API")
+                self.iats[item.address] = native_imports[(imp.dll.lower(), item.name)]
+        self.eh = {}
+
+    def read(self, va, size, readonly=False):
+        return common.pe_bytes(self.pe, va, size, readonly)
+
+    def native(self, va, size):
+        return common.coff().target_bytes(self.target, va, size)
+
+    def body(self, name, size, exported=False, cil=True, closed=True):
+        entry = self.syms[name]
+        require(entry["function"] and (not cil or entry["owner"] == Path(IMAGE).with_suffix(".ltcg.obj").name),
+                "owner is not actual authored CIL")
+        start = entry["address"]
+        if exported:
+            require(self.exports.get(name) == start, "export/entry disagreement")
+        following = sorted({s["address"] for s in self.syms.values() if s["function"] and s["address"] > start})
+        require(following, "missing next MAP function")
+        span = self.read(start, following[0] - start)
+        raw = span.rstrip(b"\xcc")
+        require(0 <= len(span) - len(raw) < 16 and len(raw) == size, "complete file function extent differs")
+        return start, raw, common.closed_body(raw, start) if closed else [], len(span) - len(raw)
+
+    def code_name(self, va):
+        names = [n for n, s in self.syms.items() if s["function"] and s["address"] == va and n in self.code]
+        require(names and len({self.code[n] for n in names}) == 1, "unqualified/ambiguous named code provider")
+        return names[0]
+
+    def normalize(self, raw, start, native_start):
+        code = bytearray(raw)
+        ins = common.closed_body(raw, start)
+        relocations = []
+        used = set()
+        for i in ins:
+            off = i.address - start
+            if i.group(capstone.CS_GRP_CALL) or i.mnemonic == "jmp":
+                if i.operands[0].type == capstone.x86.X86_OP_IMM:
+                    dest = i.operands[0].imm
+                    if not start <= dest < start + len(raw):
+                        require(i.bytes[0] in (0xE8, 0xE9) and i.size == 5, "unsupported direct edge")
+                        name = self.code_name(dest)
+                        native = self.code[name]
+                        struct.pack_into("<I", code, off + 1, (native - (native_start + off + 5)) & 0xFFFFFFFF)
+                        relocations.append({"offset": off + 1, "type": "REL32", "symbol": name, "target": native})
+                else:
+                    require(i.group(capstone.CS_GRP_CALL) and i.bytes[0] == 0xFF, "indirect branch unsupported")
+            for op in i.operands:
+                if op.type == capstone.x86.X86_OP_MEM and not op.mem.base and not op.mem.index:
+                    if op.mem.segment == capstone.x86.X86_REG_FS:
+                        require(op.mem.disp == 0 and op.size == 4, "unreviewed FS operand")
+                    else:
+                        require(i.disp_size == 4 and i.address + i.disp_offset in self.highlow,
+                                "absolute memory operand lacks PE relocation")
+                if op.type == capstone.x86.X86_OP_IMM and self.pe.OPTIONAL_HEADER.ImageBase <= op.imm < self.pe.OPTIONAL_HEADER.ImageBase + self.pe.OPTIONAL_HEADER.SizeOfImage:
+                    if not i.group(capstone.CS_GRP_CALL) and not i.group(capstone.CS_GRP_JUMP):
+                        require(i.imm_size == 4 and i.address + i.imm_offset in self.highlow, "unqualified image pointer")
+            for addr in self.highlow:
+                if not i.address <= addr < i.address + i.size:
+                    continue
+                require(addr + 4 <= i.address + i.size, "partial instruction PE relocation")
+                field = addr - start
+                value = struct.unpack_from("<I", raw, field)[0]
+                candidates = [(n, target + value - base) for n, base, target, size in self.roles if base <= value < base + size]
+                if value in self.iats:
+                    candidates.append(("PE-import", self.iats[value]))
+                require(candidates and len({v for _, v in candidates}) == 1, "unqualified PE pointer")
+                native = candidates[0][1]
+                struct.pack_into("<I", code, field, native)
+                relocations.append({"offset": field, "type": "DIR32", "symbol": candidates[0][0], "target": native})
+                used.add(addr)
+        relevant = {a for a in self.highlow if start - 3 <= a < start + len(raw)}
+        require(used == relevant, "extra/missing/partial PE relocation")
+        return bytes(code), relocations
+
+    def compare(self, name, va, size, exported=False):
+        start, raw, _, gap = self.body(name, size, exported)
+        normalized, relocs = self.normalize(raw, start, va)
+        native = self.native(va, size)
+        common.closed_body(native, va)
+        differences = [{"offset": i, "compiled": a, "target": b} for i, (a, b) in enumerate(zip(normalized, native)) if a != b]
+        return {"result": "different" if differences else "exact", "size": size, "compared_size": size,
+                "matched_compared_bytes": size - len(differences), "relocation_count": len(relocs),
+                "same_section_relocations": 0, "external_relocations": len(relocs),
+                "first_differences": differences[:16], "relocations": relocs, "linked_address": start,
+                "following_CC": gap}
+
+    def eh_record(self, suffix, native_handler, exact=True):
+        handler_name = "__ehhandler$" + suffix
+        require(self.syms[handler_name]["owner"] == "module", "not a real linker EH handler")
+        handler, raw, _, _ = self.body(handler_name, 27, cil=False, closed=False)
+        require(raw[:4] == b"\x8b\x54\x24\x08" and raw[12] == 0xE8 and raw[17] == 0xB8 and raw[22] == 0xE9,
+                "unreviewed GS handler shape")
+        info = struct.unpack_from("<I", raw, 18)[0]
+        fields = struct.unpack("<9I", self.read(info, 36, True))
+        require(fields[0:2] == (0x19930522, 1) and fields[3:] == (0, 0, 0, 0, 0, 1), "not one-state cleanup-only EH")
+        require(fields[2] == info - 8, "unreviewed unwind layout")
+        unwind = self.read(info - 8, 8, True)
+        state, action = struct.unpack("<2I", unwind)
+        require(state == 0xFFFFFFFF and self.read(action, 3)[0] == 0x8D and self.read(action + 3, 1) == b"\xe9", "unreviewed cleanup")
+        native_raw = self.native(native_handler, 27)
+        require(native_raw[17] == 0xB8, "native EH handler role differs")
+        native_info = struct.unpack_from("<I", native_raw, 18)[0]
+        native_fields = struct.unpack("<9I", self.native(native_info, 36))
+        native_action = struct.unpack_from("<I", self.native(native_fields[2], 8), 4)[0]
+        require({a for a in self.highlow if info - 11 <= a < info + 36} == {info - 4, info + 8}, "unaccounted EH data pointers")
+        require({a for a in self.highlow if handler - 3 <= a < handler + 27} == {handler + 18}, "handler pointer coverage differs")
+        data = bytearray(self.read(info - 8, 44, True))
+        struct.pack_into("<I", data, 4, native_action)
+        struct.pack_into("<I", data, 16, native_fields[2])
+        require(data == self.native(native_info - 8, 44), "complete FuncInfo/unwind differs")
+        cleanup_name = "__unwindfunclet$" + suffix + "$0"
+        require(self.syms[cleanup_name]["owner"] == "module" and self.syms[cleanup_name]["address"] == action,
+                "not the real linker cleanup funclet")
+        _, cleanup_raw, _, _ = self.body(cleanup_name, 8, cil=False, closed=False)
+        require(not {a for a in self.highlow if action - 3 <= a < action + 8}, "unaccounted cleanup pointer")
+        cleanup = bytearray(cleanup_raw)
+        dest = action + 8 + struct.unpack_from("<i", cleanup, 4)[0]
+        name = self.code_name(dest)
+        require(name == (BUFFER_DTOR if suffix == LOAD else OWNER_DTOR), "wrong native cleanup provider")
+        native_dest = self.code[name]
+        struct.pack_into("<I", cleanup, 4, (native_dest - native_action - 8) & 0xFFFFFFFF)
+        require(cleanup == self.native(native_action, 8), "whole cleanup funclet differs")
+        out = bytearray(raw)
+        require(self.code_name(handler + 17 + struct.unpack_from("<i", raw, 13)[0]) == "@__security_check_cookie@4", "wrong cookie check")
+        require(self.code_name(handler + 27 + struct.unpack_from("<i", raw, 23)[0]) == "___CxxFrameHandler3", "wrong EH dispatcher")
+        struct.pack_into("<I", out, 13, (0x81FB35 - native_handler - 17) & 0xFFFFFFFF)
+        struct.pack_into("<I", out, 18, native_info)
+        struct.pack_into("<I", out, 23, (0x81F7F7 - native_handler - 27) & 0xFFFFFFFF)
+        if exact:
+            require(out == native_raw, "complete GS handler differs")
+        self.eh[suffix] = {"handler": native_handler, "size": 79, "relocations": 6,
+                           "handler_exact": exact, "handler_source_sha256": hashlib.sha256(out).hexdigest(),
+                           "table_and_cleanup_exact": True}
+        return bytes(out)
+
+    def data_and_vtables(self):
+        for n, (native, size) in DATA.items():
+            src = self.syms[n]["address"]
+            if not n.startswith("??_7"):
+                section = self.pe.get_section_by_rva(src - self.pe.OPTIONAL_HEADER.ImageBase)
+                require(section is not None and section.Characteristics & 0x80000000 and
+                        not section.Characteristics & 0x20000000, "mutable role is not writable data")
+                require(common.coff().target_bytes(self.image, src, size, allow_virtual_zero=True) == common.coff().target_bytes(self.target, native, size, allow_virtual_zero=True),
+                        "mutable data's initial bytes differ")
+        getter = self.syms["_get_crc_table"]["address"]
+        crc_getter = self.read(getter, 6)
+        native_getter = self.native(0x7FD3D0, 6)
+        require(crc_getter[0] == native_getter[0] == 0xB8 and crc_getter[-1] == native_getter[-1] == 0xC3,
+                "CRC getter contract differs")
+        crc_table = struct.unpack_from("<I", crc_getter, 1)[0]
+        native_table = struct.unpack_from("<I", native_getter, 1)[0]
+        require({a for a in self.highlow if getter - 3 <= a < getter + 6} == {getter + 1},
+                "CRC getter relocation coverage differs")
+        require(self.read(crc_table, 8192, True) == self.native(native_table, 8192), "complete CRC tables differ")
+        families = [
+            ("CFileReader", ["??_GCFileReader@@UAEPAXI@Z", "?read@CFileReader@@UAE_NPAXK@Z", "?last_read_size@CFileReader@@UBEKXZ", "?seek@CFileReader@@UAEJJH@Z", "?size@CFileReader@@UBEKXZ"], [0x40D190, 0x40D140, 0x40D170, 0x407820, 0x40D180], [45, 35, 4, 25, 13]),
+            ("CPackageFileReader", ["??_GCPackageFileReader@@UAEPAXI@Z", "?read@CPackageFileReader@@UAE_NPAXK@Z", "?last_read_size@CFileReader@@UBEKXZ", "?seek@CPackageFileReader@@UAEJJH@Z", "?size@CPackageFileReader@@UBEKXZ"], [0x40D190, 0x41C1F0, 0x40D170, 0x41C260, 0x41B990], [45, 104, 4, 124, 4]),
+        ]
+        for cls, names, targets, sizes in families:
+            table = "??_7" + cls + "@@6B@"
+            values = struct.unpack("<5I", self.read(self.syms[table]["address"], 20, True))
+            start = self.syms[table]["address"]
+            require({a for a in self.highlow if start - 3 <= a < start + 20} ==
+                    set(range(start, start + 20, 4)), "vtable relocation coverage differs")
+            require(values == tuple(self.syms[n]["address"] for n in names), "wrong virtual provider identity")
+            require(struct.pack("<5I", *targets) == self.native(DATA[table][0], 20), "native vtable slots differ")
+            for name, va, size in zip(names, targets, sizes):
+                self.code[name] = va
+                require(self.compare(name, va, size)["result"] == "exact", "complete virtual provider differs")
+
+    def witness(self, contract):
+        self.eh_record(PLAIN, 0x8546F8)
+        self.eh_record(ENCODED, 0x8546F8)
+        normalized_handler = self.eh_record(LOAD, 0x854E18, False)
+        require(hashlib.sha256(normalized_handler).hexdigest() == contract["handler_sha256"], "caller handler witness changed")
+        start, raw, ins, _ = self.body(LOAD, 176, True)
+        normalized, _ = self.normalize(raw, start, 0x40F370)
+        require(hashlib.sha256(normalized).hexdigest() == contract["source_sha256"], "whole nonaccepted caller witness changed")
+        require(hashlib.sha256(self.native(0x40F370, 170)).hexdigest() == contract["target_sha256"], "native caller witness changed")
+        native_ins = common.closed_body(self.native(0x40F370, 170), 0x40F370)
+        for name, address in ((CSV, 0x408AB0), (RESET, 0x40F950)):
+            src_calls = [i for i in ins if i.bytes[0] == 0xE8 and i.operands[0].imm == self.syms[name]["address"]]
+            native_calls = [i for i in native_ins if i.bytes[0] == 0xE8 and i.operands[0].imm == address]
+            require(len(src_calls) == len(native_calls) == 1, "private entry lacks unique real caller edge")
+        require(self.compare(CSV, 0x408AB0, 140)["result"] == "exact", "private dispatch not exact")
+        _, _, dispatch, _ = self.body(CSV, 140)
+        require(sum(i.bytes[0] == 0xE8 and i.operands[0].imm == self.syms[ENCODED]["address"] for i in dispatch) == 1,
+                "encoded entry lacks exact caller edge")
+        require(self.compare(OWNER_DTOR, 0x40D1C0, 15, True)["result"] == "exact", "reader-owner destructor differs")
+        require(self.compare(BUFFER_DTOR, 0x4055F0, 14)["result"] == "exact", "actual private buffer destructor differs")
+
+
+def verify_literals(graph, contract):
+    image = common.local(IMAGE)
+    objects = [image.with_suffix(".literals.obj"),
+               *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj")]]
+    seen = set()
+    for obj in objects:
+        data, sections, syms = common.coff().coff_object(obj)
+        for symbol in syms.values():
+            name = symbol["name"]
+            if symbol["section"] <= 0 or not name.startswith(("??_C@", "__real@", "__xmm@")):
+                continue
+            require(name in contract, "source literal inventory differs")
+            seen.add(name)
+            raw = common.coff().coff_defined_data_bytes(data, sections, symbol)
+            require(len(raw) == contract[name]["size"], "source literal extent differs")
+            common.coff().verify_literal_symbol(graph.target, data, sections, symbol, contract[name]["address"], 0)
+            if name in graph.syms:
+                require(graph.read(graph.syms[name]["address"], len(raw), True) == raw, "actual CIL literal differs")
+    require(seen == set(contract), "unused literal contract")
+    authored = {n for n, s in graph.syms.items() if s["owner"] == Path(IMAGE).with_suffix(".ltcg.obj").name and n.startswith(("??_C@", "__real@", "__xmm@"))}
+    require(authored <= set(contract), "unqualified authored CIL literal")
+
+
+def compare_artifact(unit, image, map_text, target):
+    name = validate(unit)
+    graph = Graph(image, map_text, target)
+    contract = lock()
+    verify_literals(graph, contract["literals"])
+    graph.data_and_vtables()
+    graph.witness(contract["caller_witness"])
+    symbol, va, size, exported = SPEC[name]
+    result = graph.compare(symbol, va, size, exported)
+    result.update({"artifact_kind": "linked-pe", "unit": name, "associated_eh": graph.eh,
+                   "caller_or_caller_handler_exactness_claimed": False, "verified_literals": contract["literals"]})
+    return result
+
+
+def verify_receipt(name, receipt):
+    unit = common.units()[name]
+    validate(unit, name)
+    require(receipt["schema"] == "th123-file-loading-pe-v1" and set(receipt["units"]) == set(SPEC), "wrong file receipt")
+    require(receipt["tools"] == pinned_tools(), "file tool/header provenance differs")
+    require(receipt["parsers"] == {"capstone": capstone.__version__, "pefile": pefile.__version__}, "file parser versions differ")
+    require(set(receipt["sha256"]) == {str(p.relative_to(ROOT)) for p in artifact_paths()}, "incomplete file receipt")
+    for path, digest in receipt["sha256"].items():
+        require(common.sha(common.local(path)) == digest, "stale file input/artifact: " + path)
+
+
+def compare_unit(name):
+    unit = common.units()[name]
+    image = common.local(IMAGE)
+    verify_receipt(name, json.loads(image.with_suffix(".link.json").read_text()))
+    return compare_artifact(unit, image.read_bytes(), image.with_suffix(".map").read_text(), common.coff().verified_target())

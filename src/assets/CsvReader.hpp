@@ -18,6 +18,7 @@ struct CsvReader {
 
     bool load(const char *path);
     void parse(const char *text);
+    void reset();
     int next_int();
     void next_string(String28 &out);
     bool advance_row();

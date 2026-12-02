@@ -56,11 +56,12 @@ def main() -> int:
             raise ValueError(f"unsupported artifact kind: {kind}")
         if kind == "linked-pe" and linked is None:
             linked = load_module("linked", "linked_pe.py")
+        handler = linked.backend(name) if kind == "linked-pe" else None
         profile = tuple(unit.get("profile", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]))
         recipe = (str(unit["source"]), str(unit["object"]), profile)
         if recipe not in built:
             if kind == "linked-pe":
-                linked.build(name)
+                handler.build(name)
             else:
                 obj = ROOT / str(unit["object"])
                 obj.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +80,7 @@ def main() -> int:
                     raise SystemExit(f"compile failed for unit {name}; see {log_path}")
             built.add(recipe)
 
-        result = linked.compare_unit(name) if kind == "linked-pe" else coff.compare_unit(name)
+        result = handler.compare_unit(name) if kind == "linked-pe" else coff.compare_unit(name)
         provenance_files = [
             str(unit["source"]),
             *[str(p) for p in unit.get("inputs", [])],
@@ -95,6 +96,8 @@ def main() -> int:
         if kind == "linked-pe":
             provenance_files += ["scripts/linked_pe.py", str(Path(unit["object"]).with_suffix(".map")),
                                  str(Path(unit["object"]).with_suffix(".link.json"))]
+            if unit.get("linked_contract") == "file-loading-v1":
+                provenance_files += ["scripts/file_loading_pe.py"]
         result["sha256"] = {
             f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in provenance_files
         }

@@ -12,7 +12,7 @@ namespace th123 {
 typedef std::map<unsigned int, PackageFileIndexNode> PackageEntryMap;
 typedef std::vector<std::string> PackageArchiveNames;
 
-// Observed global object at 0x7028DC. The original class name is unknown.
+// Observed TH123 global object at 0x008A004C. Original class name unknown.
 // Construction/destruction establish the critical-section and container owners.
 struct PackageArchiveStore {
     PackageArchiveStore();

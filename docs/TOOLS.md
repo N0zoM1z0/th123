@@ -42,3 +42,12 @@ system header trees. `scripts/build-linked-unit.py --unit NAME` performs a cold
 linked build; normal selected replay builds and compares the group together.
 The existing COFF compiler recipe/comparator is unchanged. See
 [ORACLES.md](ORACLES.md) for the linked mode's explicit limits and regression tests.
+
+
+The separate file-loading CIL contract uses `/O2 /GL /GS /GR /EHsc /MT`
+and real linked context providers. `config/file-loading-inputs.json` pins the
+additional VC8 static C++ runtime and native literal/caller witnesses. Existing
+`tools.lock.toml`, the ordinary COFF profile and the codec contract are unchanged.
+Receipts include this contract, the COFF literal verifier, provider objects and
+all consumed tool/header hashes. Run `scripts/test-file-loading-pe.py` against
+a local cold build to check its refusal paths; it skips without private artifacts.

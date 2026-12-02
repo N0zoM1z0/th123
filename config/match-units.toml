@@ -7694,6 +7694,7 @@ symbol = "??1PackageFileIndexNode@th123@@QAE@XZ"
 target_address = 0x0041B960
 size = 43
 compare_size = 43
+inputs = ["src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/engine/CriticalSectionWrapper.hpp"]
 [units.packagefileindexnode-dtor.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??_V@YAXPAX@Z" = 0x00820846
@@ -19734,3 +19735,92 @@ inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp"]
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
 "??D?$_Deque_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$00@std@@QBEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@XZ" = 0x0040FBB0
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+
+[units.filebuffer-load-plain]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+symbol = "?load_plain@FileBuffer@th123@@QAE_NPBD@Z"
+target_address = 4299120
+size = 234
+compare_size = 234
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/file-loading-inputs.json"
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+
+[units.filebuffer-load-encoded]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+symbol = "?load_encoded@FileBuffer@th123@@QAE_NPBD@Z"
+target_address = 4299360
+size = 267
+compare_size = 267
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/file-loading-inputs.json"
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+
+[units.filebuffer-load-csv]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+symbol = "?load_csv@FileBuffer@th123@@QAE_NPBD@Z"
+target_address = 4229808
+size = 140
+compare_size = 140
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/file-loading-inputs.json"
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+
+[units.filereader-owner-open]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+symbol = "?open@FileReaderOwner@th123@@QAE_NPBD@Z"
+target_address = 4248032
+size = 213
+compare_size = 213
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/file-loading-inputs.json"
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+
+[units.csvreader-reset]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+symbol = "?reset@CsvReader@th123@@QAEXXZ"
+target_address = 4258128
+size = 151
+compare_size = 151
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/file-loading-inputs.json"
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+
+[units.filebuffer-destructor]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+symbol = "??1FileBuffer@th123@@QAE@XZ"
+target_address = 4216304
+size = 14
+compare_size = 14
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/file-loading-inputs.json"
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+
+[units.filereader-owner-destructor]
+artifact_kind = "coff"
+source = "src/assets/FileReader.cpp"
+object = "build/assets/FileReader.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1FileReaderOwner@th123@@QAE@XZ"
+target_address = 0x0040D1C0
+size = 15
+compare_size = 15
+inputs = ["src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.hpp", "src/engine/CriticalSectionWrapper.hpp"]

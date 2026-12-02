@@ -47,6 +47,17 @@ def units():
     return tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
 
 
+def backend(name):
+    """Select an explicitly reviewed linked contract; never relax codec rules."""
+    unit = units()[name]
+    if unit.get("linked_contract") == "file-loading-v1":
+        import file_loading_pe
+        return file_loading_pe
+    require("linked_contract" not in unit, "unsupported linked contract")
+    from types import SimpleNamespace
+    return SimpleNamespace(build=build, compare_unit=compare_unit)
+
+
 def validate(unit):
     require(unit["artifact_kind"] == "linked-pe", "not a linked-PE unit")
     require(unit["profile"] == PROFILE, "unsupported linked compiler profile")

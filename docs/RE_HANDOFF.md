@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after unifying the actual owning CSV reader and accepting
-its complete string read, destructor and nested-deque cleanup providers.
+Updated 2026-12-02 after accepting the real-source CIL file-loading/private
+CSV entry graph and the ordinary file-reader owner destructor.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,069 |
-| Exact callable bytes | 1,008,633 |
-| Exact owned bytes, including switch tables | 1,048,738 |
+| Registered exact functions | 1,076 |
+| Exact callable bytes | 1,009,667 |
+| Exact owned bytes, including switch tables | 1,049,772 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,42 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 102 functions, 25,738 callable / 25,768 owned bytes.
-Latest: five complete CSV/string/cleanup owners, 594 callable/owned bytes;
-1,006 associated EH bytes rechecked separately.
+Resumed reconstruction adds 109 functions, 26,772 callable / 26,802 owned bytes.
+Latest: seven complete file-loading/CSV-entry/destructor owners, 1,034 bytes;
+real CIL EH, vtable/data/CRC/literal support independently verified.
 All checkpoints passed only selected new/affected cold replay.
+
+## File loading and natural private CIL entries accepted
+
+Seven complete owners add 1,034 bytes and 31 relocation sites: plain loader
+`419970/234`, encoded loader `419A60/267`, CSV dispatch `408AB0/140`, reader-owner
+open `40D1E0/213`, CSV reset `40F950/151`, buffer destructor `4055F0/14`, and
+reader-owner destructor `40D1C0/15`. The buffer destructor ends at RET `4055FD`,
+followed by two CC alignment bytes. All bytes, calls and relocations match.
+
+The new bounded linked contract compiles the actual file/package/CSV source
+graph with `/GL /GS` and real mutable globals/providers. This naturally emits
+ESI/EDX/EAX private conventions without ABI shims, stubs, synthetic COFF or
+source padding. Source pointer roles are qualified by actual named providers,
+real imports, verified mutable initial bytes, both complete five-slot vtables,
+all virtual code providers, all 8,192 CRC table bytes, and every defined literal.
+The ordinary reader-owner destructor is separately accepted through COFF.
+
+Both loaders' complete GS handler/cleanup/FuncInfo pairs are exact, 79 bytes
+each; native ICF folds these to the same region. Caller table/cleanup also match.
+The full CSV caller (176 source/170 native) and its handler remain **unaccepted**
+frozen witnesses, with no coverage added. CSV parser (575 callable/635 owned),
+package opener (356 native) and global constructor/destructor also remain
+unaccepted. Only the seven declared owners are added to the ledger; a runnable
+reconstructed product has not been established.
+
+Cold replay selected seven new plus 30 affected units, including both old codec
+roots after shared dispatcher changes; no full corpus replay. The existing COFF
+oracle, compiler profile and `tools.lock.toml` are unchanged. The new file input
+lock pins the additional real C++ runtime. Both linked contracts' mutation suites
+pass (16 codec and 25 file tests). Private proof and remaining boundaries:
+`.analysis/file-buffer-next/accepted.json` and `CURRENT.md`. Do not re-run the old
+standalone loader or TH105 CIL grids; they are recorded nonexact controls.
 
 ## Canonical owning CSV reader and real cleanup providers accepted
 
@@ -76,10 +108,10 @@ The remaining row advance emits 169 B against native 167: native row access
 uses an EDI receiver. Stream parse `40F420` likewise has a private EDI receiver /
 ECX input; its complete extent is 575 callable /635 owned bytes, including its
 switch jump/index tables. File load `40F370/170` calls private file dispatch and
-iterator reset. These providers remain unaccepted. Use genuine source CIL
-context for their lowering; the TH105 linked-context limitations are recorded
-in the private current note, rather than hidden with ABI shims or shortened
-owners.
+iterator reset; these two private providers are now accepted through the real
+CIL graph described above. Row advance, stream parse and the load caller remain
+unaccepted. The private notes preserve prior TH105 linked-context controls;
+no ABI shims or shortened owners bypass their remaining differences.
 
 ## Complete spell parsers and record/container providers accepted
 
@@ -281,8 +313,8 @@ unchanged. The comparison DLL is never executed and is not a linked game.
 checks the entire CFG/RET and every in-owner PE relocation, verifies every
 authored literal, resolves each E8 through its real linked provider and compares
 the resulting bytes without masks. Missing/stale inputs invalidate its build
-receipt. The mode deliberately rejects unrelated sources, EH, switches,
-indirect calls/jumps and unqualified address operands. See [ORACLES.md](ORACLES.md)
+receipt. The codec contract rejects unrelated sources, EH, switches, indirect calls/
+jumps and unqualified address operands. See [ORACLES.md](ORACLES.md)
 before extending it to another contract.
 
 Only the two new roots and two COFF dispatch regressions (save and raw flag)

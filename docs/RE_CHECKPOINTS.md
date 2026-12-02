@@ -907,3 +907,43 @@ row advance and stream parsing remain explicitly unaccepted; no code stubs or
 register declarations bypass their genuine CIL context requirements.
 
 ---
+
+## File buffers, natural private CSV entries and linked-context validation
+
+Seven complete functions add 1,034 callable/owned bytes and 31 relocations:
+plain loading `419970/234`, encoded loading `419A60/267`, CSV dispatch
+`408AB0/140`, reader-owner open `40D1E0/213`, CSV reset `40F950/151`, buffer
+cleanup `4055F0/14`, and reader-owner cleanup `40D1C0/15`. The last is ordinary
+COFF; the other six arise naturally from a real `/GL /GS /LTCG` source graph.
+The 14-byte buffer destructor ends at `4055FD`; both following CC bytes are
+alignment, not callable code. Every owner includes all instructions and pointers.
+
+The actual file/package/CSV implementations and real container/global/CRC
+providers close the graph. No stubs, assembly, register ABI declarations,
+synthetic COFF, forced padding, masks or shortened candidate owners are used.
+Full GS handler/cleanup/FuncInfo pairs match for both loaders (79 bytes each,
+shared native ICF region). Mutable role initial bytes, real imports, all ten
+virtual slots and their complete providers, and all 8,192 CRC table bytes are
+independently verified. Associated/provider bytes receive no extra coverage.
+
+The separate `file-loading-v1` linked contract pins the source/include closure,
+actual CIL and provider COFF, DLL/MAP, scripts, compiler/SDK headers and static
+C/C++ runtimes. The additional `libcpmt.lib` is pinned in the file input lock;
+existing COFF/compiler/codec contracts are unchanged. It refuses altered code,
+providers, literals, pointer coverage, EH, globals, callers, MAPs and stale inputs.
+All 25 new focused mutation tests and 16 preexisting codec tests pass.
+
+The real CSV caller (176 source/170 native) and its differing GS handler are
+frozen witnesses for private edges, explicitly unaccepted. Its 44-byte EH table
+and eight-byte cleanup match separately. CSV parse (575 callable/635 owned),
+package opening (356 native), and global startup/cleanup remain unaccepted.
+Whole-game linking/execution and nominal startup RTTI are not established.
+
+Only seven new plus 30 affected units were cold-replayed, 37 complete owners,
+11,315 bytes, 352 relocation sites. All 64 defined literals in 22 COFF objects
+and every cold source/object/input hash match. Existing associated CSV/defaults/
+spell contexts remain exact (1,006 B / 88 relocations). No full corpus replay.
+Private native boundaries, complete output, provenance and limitations are in
+`.analysis/file-buffer-next/accepted.json` and `CURRENT.md`.
+
+---

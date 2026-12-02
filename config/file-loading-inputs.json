@@ -1,0 +1,31 @@
+{
+  "schema": "th123-file-loading-inputs-v1",
+  "cpp_runtime": {
+    "path": "lib/libcpmt.lib",
+    "size": 4983354,
+    "sha256": "e1b17cb213bfcf77e3c0988f8cb33ec8be143872d1c52de62c5da07ea1eb8031"
+  },
+  "literals": {
+    "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@": {
+      "address": 8851324,
+      "size": 15
+    },
+    "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@": {
+      "address": 8851420,
+      "size": 18
+    },
+    "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@": {
+      "address": 8851352,
+      "size": 19
+    },
+    "??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@": {
+      "address": 8851476,
+      "size": 28
+    }
+  },
+  "caller_witness": {
+    "source_sha256": "c9200fd3655ee269537f032e7e7440283c45c14f5fba45c978587b6153a7f199",
+    "handler_sha256": "2b7d745bfbae9d4813a0e1a44ed938eb3785366728e83dcb5b534e0d8dbbc7e2",
+    "target_sha256": "8bbc3563d5e1f50f100bf3f820a2f1ecd4b41de99e0323c54b3ebed715b808ad"
+  }
+}
