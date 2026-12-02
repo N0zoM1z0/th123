@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 988 |
-| Exact callable bytes | 988,428 |
-| Exact owned bytes, including switch tables | 1,028,503 |
+| Registered exact functions | 992 |
+| Exact callable bytes | 989,007 |
+| Exact owned bytes, including switch tables | 1,029,082 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,9 +32,39 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 21 functions and 5,533 callable/payload bytes.
-Latest: six complete collision response/predicate/root-result functions, 1,150 B.
+Resumed reconstruction adds 25 functions and 6,112 callable/payload bytes.
+Latest: four complete collision leaf/ownership/resource functions, 579 B.
 All checkpoints passed only selected new/affected cold replay.
+
+## Collision leaf, ownership and resource providers accepted
+
+Four complete owners add 579 bytes: frame-flag pair outcome `47B5D0` (143 B),
+group-B leaf response `47B6F0` (93 B), compound ownership change `465100` (245 B),
+and response-resource deduction `47A9E0` (98 B). They use natural C++ in new
+`CollisionLeafResponses.cpp` / `CollisionResponseResource.cpp` and the existing
+`CollisionResultPropagation.cpp`. All 11 new external relocations match.
+
+Selected cold replay passed all four and the 14 prior shared-header units:
+18 owners, 5,154 bytes and 170 relocations. All complete extents, following CC
+intervals and defined literals across the five TUs were independently verified.
+Evidence: `.analysis/collision-leaves-next/accepted.json`; no full replay ran.
+
+The group-B leaf returns true immediately when owners match. Otherwise a real
+`465100(source)` call on the other object walks its parents and updates the root
+and immediate children: negate facing `104`, copy source links `16C/170`, increment
+`1A0`. The source counter increments separately in the leaf. The provider retains
+real source reads, including aliasing cases. Resource deduction has two full
+DWORD arguments: actions 500..599 and positive repeat count `4C8` shift the amount;
+its low word subtracts from signed `49E`, clamps below zero, and the recovery
+comparison uses full DWORD input against signed `4A2` before a word store.
+
+Pending complete hypotheses are recorded in
+`.analysis/collision-leaves-next/CURRENT.md`: group-A leaf `47B660` differs at two
+opcode bytes (MOV CX versus native MOVZX); candidate flag `47B490` emits 316 vs
+308 B; geometry `47A040/47A5B0/47A740` emits 178/352/352 vs 197/398/398 B. None
+is registered. Previous source/type/helper controls are retained to avoid
+repeating them. General hit `47AA50` and switch dispatch `47C590` remain larger
+unreconstructed providers. Full preparation still has its original 160 unequal B.
 
 ## Collision response providers accepted
 
@@ -58,9 +88,10 @@ control flow without padding or masks. The clash's actual bool return and the
 predicate's full-EAX int return now have coherent declarations; the existing
 resolver explicitly consumes a signed-char cast to retain its native TEST AL.
 
-Remaining bounded-read dependencies are overlap helpers `47A040/47A5B0/47A740`,
-flag outcomes `47B490/47B5D0`, dispatch `47C590`, general hit `47AA50`, and leaf
-responses `47B660/47B6F0`. They receive no extra credit. The separate 2,138-byte
+Remaining dependencies are overlap helpers `47A040/47A5B0/47A740`, candidate
+flag outcome `47B490`, dispatch `47C590`, general hit `47AA50`, and group-A leaf
+`47B660`. They receive no extra credit; frame-flag and group-B leaf providers
+are now accepted above. The separate 2,138-byte
 frame preparation candidate still has 160 unequal bytes.
 
 ## Collision family dispatch and result propagation accepted

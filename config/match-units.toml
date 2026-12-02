@@ -18235,3 +18235,55 @@ size = 166
 compare_size = 166
 [units.collision-set-compound-clash-result.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.collision-frame-flag-pair-outcome]
+artifact_kind = "coff"
+source = "src/battle/CollisionLeafResponses.cpp"
+object = "build/battle/CollisionLeafResponses.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?try_frame_flag_pair_outcome@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@PAUPhaseFighter@23@@Z"
+target_address = 0x0047B5D0
+size = 143
+compare_size = 143
+[units.collision-frame-flag-pair-outcome.symbols]
+"?reset_collision_extents@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x00479D20
+
+[units.collision-group-b-leaf-response]
+artifact_kind = "coff"
+source = "src/battle/CollisionLeafResponses.cpp"
+object = "build/battle/CollisionLeafResponses.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?try_group_b_response@CollisionPhase@collision_phase@th123@@QAE_NPAUPhaseObject@23@0@Z"
+target_address = 0x0047B6F0
+size = 93
+compare_size = 93
+[units.collision-group-b-leaf-response.symbols]
+"?test_group_b_against_group_b@CollisionPhase@collision_phase@th123@@QAEHPAX0@Z" = 0x0047A740
+"?adopt_collision_owner@PhaseObject@collision_phase@th123@@QAEXPAU123@@Z" = 0x00465100
+"?reset_collision_extents@CollisionPhase@collision_phase@th123@@QAEXXZ" = 0x00479D20
+
+[units.collision-spend-response-resource]
+artifact_kind = "coff"
+source = "src/battle/CollisionResponseResource.cpp"
+object = "build/battle/CollisionResponseResource.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?spend_response_resource@PhaseFighter@collision_phase@th123@@QAEXHH@Z"
+target_address = 0x0047A9E0
+size = 98
+compare_size = 98
+
+[units.collision-adopt-compound-owner]
+artifact_kind = "coff"
+source = "src/battle/CollisionResultPropagation.cpp"
+object = "build/battle/CollisionResultPropagation.obj"
+inputs = ["src/battle/CollisionPhaseRuntime.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?adopt_collision_owner@PhaseObject@collision_phase@th123@@QAEXPAU123@@Z"
+target_address = 0x00465100
+size = 245
+compare_size = 245
+[units.collision-adopt-compound-owner.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70

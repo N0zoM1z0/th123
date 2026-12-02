@@ -34,5 +34,24 @@ void PhaseObject::set_compound_clash_result(int result)
     }
 }
 
+void PhaseObject::adopt_collision_owner(PhaseObject *source)
+{
+    if (parent_174) {
+        parent_174->adopt_collision_owner(source);
+        return;
+    }
+    facing_104 = -facing_104;
+    owner_16c = source->owner_16c;
+    reflected_owner_170 = source->reflected_owner_170;
+    ++response_count_1a0;
+    for (std::list<PhaseObject *>::iterator child = children_178.begin();
+         child != children_178.end(); ++child) {
+        (*child)->facing_104 = -(*child)->facing_104;
+        (*child)->owner_16c = source->owner_16c;
+        (*child)->reflected_owner_170 = source->reflected_owner_170;
+        ++(*child)->response_count_1a0;
+    }
+}
+
 } // namespace collision_phase
 } // namespace th123

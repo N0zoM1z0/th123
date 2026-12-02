@@ -29,12 +29,14 @@ struct PhaseSequence {
 
 struct PhaseFighter;
 struct PhaseObject {
-    unsigned char unknown_000[0x158];
+    unsigned char unknown_000[0x104];
+    unsigned char facing_104;
+    unsigned char unknown_105[0x53];
     PhaseFrame *frame_158;
     unsigned char unknown_15c[0x0c];
     PhaseFighter *source_168;
     PhaseFighter *owner_16c;
-    unsigned char unknown_170[4];
+    PhaseFighter *reflected_owner_170;
     PhaseObject *parent_174;
     std::list<PhaseObject *> children_178;
     unsigned char unknown_184[0x0c];
@@ -42,7 +44,8 @@ struct PhaseObject {
     signed char result_194;
     unsigned char unknown_195;
     short counter_196;
-    unsigned char unknown_198[9];
+    unsigned char unknown_198[8];
+    unsigned char response_count_1a0;
     unsigned char gate_1a1;
     unsigned char unknown_1a2[0x0a];
     unsigned char gate_1ac;
@@ -53,6 +56,7 @@ struct PhaseObject {
     unsigned char unknown_1bd[3];
     PhaseFrame *prepared_frame_1c0;
     PhaseSequence *sequence_1c4;
+    void adopt_collision_owner(PhaseObject *source);
     void set_compound_clash_result(int result);
     void propagate_hit_result(PhaseObject *source);
 };
@@ -82,13 +86,19 @@ struct PhaseFighter {
     unsigned char active_1cb;
     unsigned char unknown_1cc[0x184];
     signed char player_350;
-    unsigned char unknown_351[0x15b];
+    unsigned char unknown_351[0x14d];
+    short resource_49e;
+    unsigned char unknown_4a0[2];
+    short recovery_4a2;
+    unsigned char unknown_4a4[8];
     unsigned char outcome_4ac;
     unsigned char unknown_4ad[0x0d];
     short window_4ba;
     unsigned char unknown_4bc[2];
     short limit_4be;
-    unsigned char unknown_4c0[0x5c];
+    unsigned char unknown_4c0[8];
+    int repeat_count_4c8;
+    unsigned char unknown_4cc[0x50];
     short gate_51c;
     short gate_51e;
     short gate_520;
@@ -96,6 +106,7 @@ struct PhaseFighter {
     unsigned char state_574, state_575;
     unsigned char unknown_576[0x182];
     PhaseManager *manager_6f8;
+    void spend_response_resource(int amount, int recovery);
     // The native provider compares CX and stores only AX from its arithmetic.
     // This view preserves the caller's word negation and four-byte stack slot.
     void apply_guard_crush_damage(short amount);
@@ -127,6 +138,13 @@ struct CollisionPhase {
     void dispatch_family2_against_family1();
     void resolve_attack_candidate_against_fighter(void *candidate, PhaseFighter *fighter);
 };
+typedef char CheckObjectFacing[offsetof(PhaseObject, facing_104) == 0x104 ? 1 : -1];
+typedef char CheckReflectedOwner[offsetof(PhaseObject, reflected_owner_170) == 0x170 ? 1 : -1];
+typedef char CheckResponseCount[offsetof(PhaseObject, response_count_1a0) == 0x1a0 ? 1 : -1];
+typedef char CheckResponseResource[offsetof(PhaseFighter, resource_49e) == 0x49e ? 1 : -1];
+typedef char CheckResponseRecovery[offsetof(PhaseFighter, recovery_4a2) == 0x4a2 ? 1 : -1];
+typedef char CheckResponseRepeat[offsetof(PhaseFighter, repeat_count_4c8) == 0x4c8 ? 1 : -1];
+
 typedef char CheckSequenceSize[sizeof(PhaseSequence) == 0x20 ? 1 : -1];
 typedef char CheckSequenceValue[offsetof(PhaseSequence, value_12) == 0x12 ? 1 : -1];
 typedef char CheckSequenceSnapshot[offsetof(PhaseObject, sequence_1c4) == 0x1c4 ? 1 : -1];

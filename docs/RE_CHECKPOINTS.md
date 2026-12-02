@@ -1,9 +1,46 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the collision response providers
+These notes describe the accepted work through the collision leaf and ownership providers
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Collision leaf outcomes, ownership and resource deduction
+
+Four complete owners add 579 callable/payload bytes:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Frame-flag pair outcome | `47B5D0` | 143 |
+| Group-B leaf response | `47B6F0` | 93 |
+| Compound ownership change | `465100` | 245 |
+| Response-resource deduction | `47A9E0` | 98 |
+
+All 11 new external relocations match. Selected cold replay passed these four
+plus 14 existing units sharing the expanded collision runtime header: 18 owners,
+5,154 bytes, 170 relocations. Independent native-boundary and CC-gap checks,
+complete direct-call binding checks and all defined literals across the five TUs
+also pass. No tables, hidden EH payload or unrelated cold replay is involved.
+The unchanged oracle and cold receipts are retained in
+`.analysis/collision-leaves-next/accepted.json`.
+
+Group-B returns success immediately for equal owners, preserving both extents
+and counters. Otherwise it checks the source flag and overlap, invokes the
+other object's real ownership provider, increments the source counter and resets
+extents. The provider uses ordinary self-tail recursion through parent `174`,
+then updates the root and its immediate children, reversing facing `104`, copying
+source `16C/170`, and incrementing `1A0`. It preserves alias-sensitive source
+reads rather than snapshotting them or recursively visiting all descendants.
+
+Resource deduction retains the actual two-DWORD-argument contract. Inclusive
+signed action 500..599 and positive `4C8` shift the signed amount by repeat count
+minus one; its low word subtracts from signed `49E`, which clamps below zero.
+Signed recovery `4A2` is compared against the complete second argument before
+the low-word store. No invented short ABI or code-generation padding is used.
+
+Unaccepted group-A leaf, candidate-flag and geometry experiments remain private
+with complete-owner rejections in `.analysis/collision-leaves-next/`. A two-byte
+opcode mismatch in the otherwise equal 144-byte leaf still grants zero credit.
 
 ## Collision response providers and root assignment
 
