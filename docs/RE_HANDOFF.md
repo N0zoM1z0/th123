@@ -368,6 +368,23 @@ byte-neutral, including all1,124 relocation descriptors; see the ignored
 Use the independent action/field/constant reviews and rejected-candidate ledger
 in `CURRENT.md`; keep this source private until full strict acceptance.
 
+**TenshiObjectUpdate also has a complete private TH123 source hypothesis** at
+`.analysis/tenshi-object-next/work/reviewed.cpp`, with its typed MI/owner header
+and hashes in `CURRENT.json`. Its complete 58,412-byte owner has 27 unequal bytes;
+no Tenshi update unit is registered. Both older and added actions were reviewed
+against TH123, including 811's self scalar-publication receiver, 848's complete
+integer action/frame gates, 853's revised timer/events and final Y-before-X RNG
+order, 997's owner word 92E, and weather 19 in 960/961/962. The 822 late-fade CFG and
+complete spawn argument arms restore native block placement. A real double
+Y-square partial restores 812's x87 square order without adding a float store.
+817's four deadlines remain integers; its frame/owner bindings follow actual
+call-crossing lifetimes rather than a blanket owner cache. The remaining 817/820
+codegen questions are indexed in `CURRENT.md`. A compiler-ranking probe captured
+neither target expression, so it supports no further source inference. It was
+closed, its complete output was checked identical to its baseline, and its heavy
+lock was released. No unchanged unit or all-unit cold replay was run for these
+rejected private candidates; the verified exact baseline remains 958 functions.
+
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
 Parse the actual dispatch tables: `928` difficulty 1/2/3 uses intervals **6/3/2**;
@@ -441,13 +458,18 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    not establish that the remaining behavior is unchanged:
    - `PatchouliObjectUpdate` (`0x00558DF0`, 63,436B callable): +7 `[812, 817, 822, 832, 862, 863, 970]`, -0
    - `TenshiObjectUpdate` (`0x006C3950`, 57,285 callable /58,412 owner B):
-     +6 `[812, 817, 822, 827, 858, 859]`, -0. Start from
-     `.analysis/tenshi-object-next/CURRENT.md`. The pinned native pass closes
-     30 switch tables, 224 pointer entries, 225 remap bytes and six alignment
-     bytes through `6D1D7C`; the independent initializer starts at `6D1D80`.
-     The 34 nondefault outer actions and all six added-action CFGs are mapped,
-     including shared tails. Default calls `48DB20`, not frame advance.
-     No Tenshi update source or partial exact unit is accepted yet.
+     complete private C++ hypothesis with **27 actual unequal owner bytes**;
+     no exact credit. Resume `.analysis/tenshi-object-next/CURRENT.md` and
+     its hashed `CURRENT.json`, rather than regenerating the earlier source.
+     All 34 actions, including six added actions `[812, 817, 822, 827, 858, 859]`,
+     have independent native reviews. Full comparison covers 30 switch tables,
+     224 pointer entries, 225 remap bytes and six alignment bytes through
+     `6D1D7C`; the independent initializer starts at `6D1D80`. All 1,894
+     relocations resolve, all 1,086 literal reference sites verify, and all
+     25 direct-helper counts agree. The two remaining byte-difference regions
+     concern 817's phase0 Y-frame load/register choices and 820's angle-step
+     addition operand order. Tables and the remaining owner bytes compare equal.
+     Only a zero-difference complete strict comparison can admit the unit.
    - `SakuyaObjectUpdate` (`0x00501BE0`, 45,090B): complete private hypothesis;
      resume `.analysis/sakuya-object-next/CURRENT.md`. Seven added actions
      `[820, 821, 822, 823, 860, 861, 862]` and changes within older actions are
