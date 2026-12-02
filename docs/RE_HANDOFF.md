@@ -146,6 +146,29 @@ constructor's `memset` correction does not fix destruction. Subsequent const-ite
 AnimationObject base destruction itself is now accepted above. Source/object hashes,
 rejections and native/Ghidra evidence are retained in the private directory.
 
+## Pending complete collision-frame preparation
+
+`.analysis/attack-transition-next/CURRENT.md` retains the full natural C++
+2138-byte candidate for `465E10`, with verified TH123 field offsets and all
+40 actual native relocation bindings. Full strict comparison is **1978/2138**:
+160 unequal bytes remain. It is not registered and adds no coverage.
+
+The complete owner ends at `46666A`, followed by six CC bytes before accepted
+auxiliary replacement. Native has 39 direct calls and one external exceptional
+JMP to vector `_Xran` at `4662E3`; all their relocation offsets match. There are
+no switch tables. All defined literals are verified against the original PE.
+The native snapshot does not perform TH105's old prepared-word clear; fields
+before the cache shift by `10` and later groups by `1C`, independently checked.
+
+Remaining differences are index-address association/register choices and
+four-word descriptor-copy scheduling. Two-point descriptor composition, shared
+AABB nominal type, typed helper output pointers and member-receiver controls
+are all whole relocated-owner neutral. Do not repeat those controls. Baseline
+source/header, full native bytes, complete difference list and input hashes are
+in `candidate.{cpp,hpp,toml}`, `candidate.strict.json` and `full-audit.json`.
+This investigation changes no accepted source, shared header, compiler profile
+or comparator, so no existing unit needed cold replay. Accepted counts stay 974.
+
 ## Active large private candidates
 
 These paths are local ignored state and do not exist in a fresh GitHub clone.
