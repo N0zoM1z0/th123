@@ -1,9 +1,39 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through the attack/projectile collision phase
+These notes describe the accepted work through the collision families and result propagation
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Collision families and compound-hit result propagation
+
+Seven further complete functions are accepted, totaling 1,865 callable/payload B:
+
+| Function | Entry | Whole B |
+| --- | --- | ---: |
+| Family-1 object-clash dispatch | `47CB70` | 686 |
+| Family-2 against family-1 dispatch | `47CE20` | 525 |
+| Candidate against fighter resolution | `47C860` | 302 |
+| Result/counter propagation to compound object and children | `465020` | 218 |
+| Standard child-list iterator inequality | `44DAE0` | 41 |
+| Standard child-list iterator dereference | `464DD0` | 36 |
+| Standard child-list iterator postfix increment | `464E00` | 57 |
+
+The extracted `CollisionPhaseRuntime.hpp` shares the verified receiver prefixes.
+Two ordinary C++ TUs implement the four runtime functions; VC8 emits the three
+actual STL helpers from genuine checked-list iteration. Selected cold replay
+passed all seven new units and the affected existing phase: 3,425 bytes and 121
+external relocations. Every complete owner and outside-owner CC interval, plus
+all defined literals in both COFF objects, was independently checked. No tables,
+associated EH payload, handwritten thunks, masks or trimmed code are involved.
+
+TH123's snapshot/live slot gates are signed >0. Result propagation has a real
+source-pointer argument and preserves the original compound receiver, copying
+result `190` and counter `196` and applying the captured snapshot/live difference
+to every member's own snapshot. The initial 296-byte resolver hypothesis used
+an incorrect no-argument/child receiver; the native 218-byte provider establishes
+the corrected contract, restoring all 302 caller bytes. Dependencies and cold
+provenance are in `.analysis/collision-family-next/accepted.json`.
 
 ## Attack/projectile collision phase
 

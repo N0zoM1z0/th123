@@ -1,100 +1,6 @@
-// Complete TH123 collision phase. Receiver/frame views cover only consumed fields.
-#include <list>
-#include <vector>
-#include <stddef.h>
+#include "CollisionPhaseRuntime.hpp"
 #include <windows.h>
-
-namespace th123 {
-void __fastcall prepare_collision_geometry_from_frame(void *object);
-namespace collision_phase {
-// Pointer-only frame prefix. These views never allocate frames or owners.
-struct PhaseBox { int coordinates[4]; };
-struct PhaseFrame {
-    unsigned char unknown_00[0x4c];
-    unsigned flags_4c;
-    unsigned flags_50;
-    void *primary_54;
-    std::vector<PhaseBox> group_b_collision_boxes_58;
-    std::vector<PhaseBox> group_a_collision_boxes_68;
-    std::vector<void *> group_a_descriptors_78;
-    unsigned char unknown_88[0x20];
-};
-
-struct PhaseFighter;
-struct PhaseObject {
-    unsigned char unknown_000[0x158];
-    PhaseFrame *frame_158;
-    unsigned char unknown_15c[0x10];
-    PhaseFighter *owner_16c;
-    unsigned char unknown_170[4];
-    void *parent_174;
-    unsigned char unknown_178[0x18];
-    int result_190;
-    signed char result_194;
-    unsigned char unknown_195[0x1b];
-    void *extension_1b0;
-    unsigned char unknown_1b4[0x0c];
-    PhaseFrame *prepared_frame_1c0;
-};
-struct PhaseManager {
-    virtual void slot_00(); virtual void slot_04();
-    virtual void slot_08(); virtual void slot_0c();
-    virtual void slot_10(); virtual void slot_14();
-    virtual void slot_18(); virtual void slot_1c();
-    virtual void slot_20();
-    virtual std::list<PhaseObject *> *collision_objects_24();
-};
-struct PhaseFighter {
-    unsigned char unknown_000[0x170];
-    PhaseFighter *other_170;
-    unsigned char unknown_174[0x10];
-    short health_184, max_health_186;
-    unsigned char unknown_188[8];
-    int result_190;
-    signed char result_194;
-    unsigned char unknown_195[0x36];
-    unsigned char active_1cb;
-    unsigned char unknown_1cc[0x184];
-    signed char player_350;
-    unsigned char unknown_351[0x223];
-    unsigned char state_574, state_575;
-    unsigned char unknown_576[0x182];
-    PhaseManager *manager_6f8;
-    // The native provider compares CX and stores only AX from its arithmetic.
-    // This view preserves the caller's word negation and four-byte stack slot.
-    void apply_guard_crush_damage(short amount);
-    void add_health(short amount);
-};
-struct CollisionPhase {
-    unsigned char unknown_00[0x0c];
-    PhaseFighter *fighters[2];
-    unsigned char unknown_14[0x18];
-    std::list<void *> family_0[2], family_1[2], family_2[2];
-    int deferred_74[2], deferred_7c[2];
-    void run_attack_projectile_collision_phase();
-    void dispatch_family1_object_clashes();
-    void dispatch_family2_against_family1();
-    void resolve_attack_candidate_against_fighter(void *candidate, PhaseFighter *fighter);
-};
-typedef char CheckPhaseBoxSize[sizeof(PhaseBox) == 0x10 ? 1 : -1];
-typedef char CheckPhaseFrameSize[sizeof(PhaseFrame) == 0xa8 ? 1 : -1];
-typedef char CheckPhaseFrameGroupA[offsetof(PhaseFrame, group_a_collision_boxes_68) == 0x68 ? 1 : -1];
-typedef char CheckParentLink[offsetof(PhaseObject, parent_174) == 0x174 ? 1 : -1];
-typedef char CheckFighterHealth[offsetof(PhaseFighter, health_184) == 0x184 ? 1 : -1];
-typedef char CheckFighterPreparedCount[offsetof(PhaseFighter, active_1cb) == 0x1cb ? 1 : -1];
-
-typedef char CheckCollisionPhaseSize[sizeof(CollisionPhase) == 0x84 ? 1 : -1];
-typedef char CheckCollisionFamily0Offset[offsetof(CollisionPhase, family_0) == 0x2c ? 1 : -1];
-typedef char CheckCollisionFamily1Offset[offsetof(CollisionPhase, family_1) == 0x44 ? 1 : -1];
-typedef char CheckCollisionFamily2Offset[offsetof(CollisionPhase, family_2) == 0x5c ? 1 : -1];
-typedef char CheckDeferredOffset[offsetof(CollisionPhase, deferred_74) == 0x74 ? 1 : -1];
-typedef char CheckManagerOffset[offsetof(PhaseFighter, manager_6f8) == 0x6f8 ? 1 : -1];
-typedef char CheckFighterPlayerOffset[offsetof(PhaseFighter, player_350) == 0x350 ? 1 : -1];
-typedef char CheckFighterStateOffset[offsetof(PhaseFighter, state_574) == 0x574 ? 1 : -1];
-typedef char CheckActorOwnerOffset[offsetof(PhaseObject, owner_16c) == 0x16c ? 1 : -1];
-typedef char CheckActorExtensionOffset[offsetof(PhaseObject, extension_1b0) == 0x1b0 ? 1 : -1];
-typedef char CheckPreparedFrameOffset[offsetof(PhaseObject, prepared_frame_1c0) == 0x1c0 ? 1 : -1];
-
+namespace th123 { namespace collision_phase {
 void CollisionPhase::run_attack_projectile_collision_phase()
 {
     int slot;
@@ -168,5 +74,109 @@ void PhaseFighter::add_health(short amount)
     health_184 = static_cast<short>(
         max(min(health_184 + amount, max_health_186), 1));
 }
+void CollisionPhase::dispatch_family1_object_clashes()
+{
+    // Same-side pass: only an object with flags_50 bit 0x100000 can
+    // initiate a clash. Ordered pairs are visited, except self-pairs.
+    for (int slot=0;slot<2;++slot) {
+        std::list<void *>::iterator outer=family_1[slot].begin();
+        std::list<void *>::iterator end=family_1[slot].end();
+        for (;outer!=end;++outer) {
+            if ((static_cast<PhaseObject *>(*outer)->prepared_frame_1c0->flags_50&0x100000)!=0 &&
+                (static_cast<PhaseObject *>(*outer)->prepared_frame_1c0->flags_4c&0x40)==0 &&
+                static_cast<PhaseObject *>(*outer)->snapshot_result_slot_1bc>0 &&
+                (static_cast<PhaseObject *>(*outer)->prepared_frame_1c0->flags_4c&0x80000)==0) {
+                std::list<void *>::iterator inner=family_1[slot].begin();
+                std::list<void *>::iterator inner_end=family_1[slot].end();
+                for (;inner!=inner_end;++inner) {
+                    if ((static_cast<PhaseObject *>(*inner)->prepared_frame_1c0->flags_4c&0x40)==0 &&
+                        static_cast<PhaseObject *>(*inner)->snapshot_result_slot_1bc>0 &&
+                        (static_cast<PhaseObject *>(*inner)->prepared_frame_1c0->flags_4c&0x80000)==0 &&
+                        *inner!=*outer) {
+                        resolve_group_b_object_clash(*outer,*inner);
+                    }
+                }
+            }
+        }
+    }
+    // Cross-side pass: visit family 1 slot 0 against slot 1 once.
+    // Both sides use the same frame-flag and snapshot-slot gates as above;
+    // this pass does not require the initiator bit used in the first pass.
+    std::list<void *>::iterator outer=family_1[0].begin();
+    std::list<void *>::iterator left_end=family_1[0].end();
+    for (;outer!=left_end;++outer) {
+        if ((static_cast<PhaseObject *>(*outer)->prepared_frame_1c0->flags_4c&0x40)==0 &&
+            static_cast<PhaseObject *>(*outer)->snapshot_result_slot_1bc>0 &&
+            (static_cast<PhaseObject *>(*outer)->prepared_frame_1c0->flags_4c&0x80000)==0) {
+            std::list<void *>::iterator inner=family_1[1].begin();
+            std::list<void *>::iterator right_end=family_1[1].end();
+            for (;inner!=right_end;++inner) {
+                if ((static_cast<PhaseObject *>(*inner)->prepared_frame_1c0->flags_4c&0x40)==0 &&
+                    static_cast<PhaseObject *>(*inner)->snapshot_result_slot_1bc>0 &&
+                    (static_cast<PhaseObject *>(*inner)->prepared_frame_1c0->flags_4c&0x80000)==0) {
+                    resolve_group_b_object_clash(*outer,*inner);
+                }
+            }
+        }
+    }
+}
+void CollisionPhase::dispatch_family2_against_family1()
+{
+    for (int slot = 0; slot < 2; ++slot) {
+        const int source_slot = fighters[slot]->player_350;
+        std::list<void *>::iterator source = family_2[source_slot].begin();
+        std::list<void *>::iterator source_end = family_2[source_slot].end();
+        for (; source != source_end; ++source) {
+            if (static_cast<PhaseObject *>(*source)->result_190 == 0 &&
+                static_cast<PhaseObject *>(*source)->result_194 > 0) {
+                const int other_slot = fighters[slot]->other_170->player_350;
+                std::list<void *>::iterator other = family_1[other_slot].begin();
+                std::list<void *>::iterator other_end = family_1[other_slot].end();
+                for (; other != other_end; ++other) {
+                    if (!try_group_b_pair_response(*source, *other))
+                        try_group_a_vs_group_b_interaction(*source, *other);
+                }
+                if ((static_cast<PhaseObject *>(*source)->prepared_frame_1c0->flags_50 & 0x100000) != 0) {
+                    std::list<void *>::iterator same = family_1[source_slot].begin();
+                    std::list<void *>::iterator same_end = family_1[source_slot].end();
+                    for (; same != same_end; ++same) {
+                        if (*source != *same) {
+                            if (!try_group_b_pair_response(*source, *same))
+                                try_group_a_vs_group_b_interaction(*source, *same);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void CollisionPhase::resolve_attack_candidate_against_fighter(void *raw_candidate, PhaseFighter *fighter)
+{
+    PhaseObject *candidate = static_cast<PhaseObject *>(raw_candidate);
+    if (candidate->source_168->state_575 != 0 || fighter->state_575 == 2 ||
+        fighter->is_positive_y_and_state_window() != 0 || fighter->limit_4be >= 100)
+        return;
+    if (candidate->source_168 == fighter &&
+        (candidate->prepared_frame_1c0->flags_50 & 0x100000) != 0 &&
+        candidate->source_168->other_170->state_575 != 0)
+        return;
+    if (candidate->children_178.empty()) {
+        try_resolve_attack(candidate, fighter);
+        return;
+    }
+    if (try_resolve_attack(candidate, fighter)) {
+        candidate->propagate_hit_result(candidate);
+        return;
+    }
+    for (std::list<PhaseObject *>::iterator child = candidate->children_178.begin();
+         child != candidate->children_178.end(); child++) {
+        if (try_resolve_attack(*child, fighter)) {
+            candidate->propagate_hit_result(*child);
+            return;
+        }
+    }
+}
+
 } // namespace collision_phase
 } // namespace th123

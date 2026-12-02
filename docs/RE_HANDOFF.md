@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 975 |
-| Exact callable bytes | 985,413 |
-| Exact owned bytes, including switch tables | 1,025,488 |
+| Registered exact functions | 982 |
+| Exact callable bytes | 987,278 |
+| Exact owned bytes, including switch tables | 1,027,353 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,15 +32,45 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds eight functions and 2,518 callable/payload bytes.
-Latest: complete attack/projectile collision phase at `47D0D0`, 1,560 bytes.
+Resumed reconstruction adds 15 functions and 4,383 callable/payload bytes.
+Latest: collision family dispatch, compound-hit resolution/propagation and their
+three genuine STL iterator helpers, seven functions and 1,865 bytes.
 All checkpoints passed only selected new/affected cold replay.
+
+## Collision family dispatch and result propagation accepted
+
+Four complete business functions now complement the previously accepted phase:
+family-1 traversal `47CB70` (686 B), family-2 traversal `47CE20` (525 B), candidate
+resolution `47C860` (302 B), and hit-result propagation `465020` (218 B).
+The same emitted object also reproduces the actual child-list iterator helpers
+at `44DAE0/464DD0/464E00` (41/36/57 B); these standard-library functions add
+134 bytes of the 1,865-byte total. No additional handwritten ABI wrappers exist.
+
+`CollisionPhaseRuntime.hpp` now holds the checked pointer-only views shared by
+`CollisionPhase.cpp` and new `CollisionResultPropagation.cpp`. Cold replay passed
+all seven new units and the existing phase affected by the TU/header change:
+3,425 bytes and 121 external relocations. Every owner, following CC gap and
+COFF-defined literal in both TUs was checked using the unchanged comparator.
+Evidence: `.analysis/collision-family-next/accepted.json`.
+
+TH123 uses **signed positive** snapshot `1BC` and live `194` gates, differing
+from TH105's nonzero hypothesis. Candidate resolution preserves the original
+compound receiver and supplies the successful parent/child as a real pointer
+argument to propagation. That provider captures consumed count from snapshot
+minus live slot, copies result `190` and counter `196`, and derives each parent's
+or child's live slot from its own snapshot. The rejected no-argument/child-receiver
+hypothesis was corrected before acceptance; genuine C++ now emits the full native
+RET4 provider and caller stack/receiver sequence.
+
+Direct providers `47B750`, `47CA70`, `47C990`, `47C770` and `46A200` were decoded
+as dependencies but remain uncredited reconstruction leads. The 2,138-byte frame
+preparation candidate still has its original 160 unequal bytes.
 
 ## Attack/projectile collision phase accepted
 
 `src/battle/CollisionPhase.cpp` reconstructs all 1,560 bytes at `47D0D0`, including
-50 external relocations and the two real manager virtual calls. New-only cold
-replay passed; no existing source or shared header changed. The complete owner,
+50 external relocations and the two real manager virtual calls. Its original checkpoint passed new-only cold
+replay; the shared-header replay above also verifies this owner. The complete owner,
 its following eight CC bytes and every defined literal were independently checked.
 All 21 roster manager tables' slot `24` resolve to `4D2600`, returning the real
 list prefix at manager `58`. No invented virtual slot is used.
@@ -56,7 +86,7 @@ Existing imported int views in other TUs are unchanged.
 Evidence: `.analysis/collision-phase-next/accepted.json` and `audit.json`.
 The four calls at `47D1A7/47D2DA/47D37B/47D44D` confirm the preparation provider's
 ECX-only receiver contract. That provider remains private with 160 differences.
-Dispatch providers `47CB70`, `47CE20` and pair resolver `47C860` are further leads.
+Dispatch providers `47CB70`, `47CE20` and pair resolver `47C860` are now accepted above.
 
 ## Auxiliary sprite replacement accepted
 
