@@ -175,7 +175,7 @@ Confirmed across exact-matched `FighterCommonActionState.cpp`, `SuikaObjectUpdat
 
 ---
 
-## Parked Near-Exact WIPs (Stored in `.analysis/wip/characters/`)
+## Parked WIPs (Stored in `.analysis/wip/characters/`)
 
 To keep `src/` and `git status` 100% clean (only verified exact units live in `src/`),
 unfinished WIPs are stored in gitignored `.analysis/wip/characters/`. Copy any file/pair
@@ -183,9 +183,9 @@ back into `src/characters/` (or a scratch dir) when resuming:
 
 | File in `.analysis/wip/characters/` | Target VA | Callable / Payload B | Status & Remaining Diff |
 | --- | --- | --- | --- |
-| `MarisaObjectUpdate.{hpp,cpp}` | `0x004D5200` | 59,624 / 60,756 B | **99.76% matched (`60,612 / 60,756 B`, `-144 B`) — fastest next win, crosses 1,011,000 payload B!** 24/41 cases already `+0 B` (`800, 804, 810, 812, 821, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 861, 900, 970, 980, 989, 990, 998, 999`). Remaining: stack frame `sub esp, 0x3b8` vs PE `0x340` (reuse `float packet[3]` arrays in `case 865`/`910` instead of separate `p9`/`p10`/`p2`/`p3` locals), check `turn_heading` in `case 801 seq 1` (`+18 B`), and close small per-case deltas in `802, 803, 811, 817, 820, 822, 825, 826, 827, 859, 862, 864, 865, 869, 910, 920`. |
-| `AyaObjectActionState.{hpp,cpp}` | `0x006800F0` | 22,930 / 23,456 B | **99.45% exact** (`23,327 / 23,456 B`). Zero diffs outside `0x630..0x6cc` (`case 810`); only remaining diff is `mov edi, 5` hoist at `0x630`. |
-| `UtsuhoActionInitialization.cpp` | `0x007B5F10` | 3,549 / 4,220 B | **58/59 blocks exact** (`4,200 / 4,220 B`). |
+| `MarisaObjectUpdate.{hpp,cpp}` | `0x004D5200` | 59,624 / 60,756 B | **Not exact.** The old 99.76% figure compared COFF length (60,612 B) with PE payload length, not matching bytes. Re-audited WIP restores the target `0x340` stack frame using shared parameter packets and fixes target-specific state guards, event receivers, layers, difficulty intervals, and float conversions. Remaining instruction/layout differences include `801, 826, 827, 862, 865, 869, 910, 920`; see ignored `.analysis/wip/marisa-audit-20261202/README.md` for evidence and diagnostic commands. |
+| `AyaObjectActionState.{hpp,cpp}` | `0x006800F0` | 22,930 / 23,456 B | Equal full extent; 129 non-relocation probe byte differences in `0x630..0x6cc` (`case 810` constant-5 hoist). Strict acceptance remains pending. Audited source-shape experiments in `.analysis/aya-work/SUMMARY.md`; original WIP unchanged. |
+| `UtsuhoActionInitialization.cpp` | `0x007B5F10` | 3,549 / 4,220 B | COFF 4,200 B versus target payload 4,220 B: `415/416` prefix over-shared with `404/406` (17 instruction B plus 3 alignment B). No strict exact claim. Experiments recorded in `.analysis/utsuho-work/SUMMARY.md`; original WIP unchanged. |
 | `SuwakoActionInitialization.cpp` | `0x007829F0` | 2,893 / 3,601 B | `3,617 / 3,601 B` (close). |
 
 ---
@@ -218,14 +218,25 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    `add al, al; mov ecx, 1; sub cl, al; push ecx` byte arithmetic automatically.
 7. **`int limit` vs `short limit`**:
    `int limit` emits `movsx edx, dx; cmp edx, ecx`; `short limit` emits `cmp dx, cx`.
+8. **Call-bearing guard nesting can change constant hoisting**:
+   In `SuwakoInputPolicy`, preserving four non-call conditions in the outer `if`
+   and putting `window <= command_window(418)` in its own inner `if` restores
+   the target `mov ebp, 2` and subsequent word comparisons. Verified by strict
+   13,500 B cold replay, including all 366 relocations and COFF literals.
+9. **Length equality is only a diagnostic**:
+   Matching per-case lengths, a matching COMDAT extent, or an instruction comparison
+   that normalizes stack operands/branch destinations is not byte-exact acceptance.
+   Use the complete strict comparator before adding an `exact` ledger row.
 
 ---
 
 ## Prioritized Next Waves
 
-1. **Finish `MarisaObjectUpdate` WIP (`0x004D5200`, 60,756B payload)** — already 99.76% matched
-   in `.analysis/wip/characters/MarisaObjectUpdate.{hpp,cpp}`; finishing it pushes verified
-   exact payload past **1,011,000 B**.
+1. **Continue `MarisaObjectUpdate` (`0x004D5200`, 60,756B payload)** from
+   `.analysis/wip/characters/MarisaObjectUpdate.{hpp,cpp}` and its December 2 audit.
+   The former 99.76% claim was a size ratio; no byte-match percentage is established.
+   Resolve the remaining code-generation differences, then verify every relocation and literal
+   across all 60,756 B before registering it.
 2. **Wave 5E — Remaining 7 returning `O+28` (`ObjectUpdate`) roots (~368 KB)**:
    Every one has a 100%-exact TH105 source with small case deltas:
    - `PatchouliObjectUpdate` (`0x00558DF0`, 63,436B callable): +7 `[812, 817, 822, 832, 862, 863, 970]`, -0
