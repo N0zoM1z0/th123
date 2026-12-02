@@ -16845,3 +16845,34 @@ target_address = 0x406d30
 size = 261
 compare_size = 261
 [units.cspriteex-texture-rectangle.symbols]
+
+[units.namazu-action-initialization]
+artifact_kind = "coff"
+source = "src/characters/NamazuActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
+object = "build/characters/NamazuActionInitialization.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_action_entry@NamazuActionEntryView@th123@@QAEXXZ"
+target_address = 0x007EAEC0
+size = 2258
+compare_size = 3163
+[units.namazu-action-initialization.symbols]
+"?dispatch_character_wave_handle@CommonActionEntryView@th123@@QAEXI@Z" = 0x00464980
+"?initialize_common_action_entry@CommonActionEntryView@th123@@QAEXXZ" = 0x0048B210
+"?reset@FighterActionScratchView@th123@@QAEXXZ" = 0x00438BB0
+"?zero_motion@CommonActionEntryView@th123@@QAEXXZ" = 0x004636B0
+"__real@3e4ccccd" = 0x0085BAE8
+"__real@3eb33333" = 0x0085BC68
+"__real@3f000000" = 0x008677A8
+"__real@3f19999a" = 0x0085BC6C
+"__real@3fc99999a0000000" = 0x00857F78
+"__real@3fe0000000000000" = 0x008677A0
+"__real@40800000" = 0x00867860
+"__real@40c00000" = 0x0085BCA4
+"__real@41100000" = 0x0085BC44
+"__real@41400000" = 0x00858830
+"__real@41680000" = 0x0085C230
+"__real@41700000" = 0x0085B3B0
+"__real@42be0000" = 0x0085BDC0
+"__real@c0800000" = 0x0085BC70
+"__real@c0c00000" = 0x0085B9CC

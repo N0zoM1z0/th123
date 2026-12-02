@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `913` |
-| Verified exact callable bytes | `931,018` |
-| Verified exact payload bytes (including switch tables) | `965,870` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `914` |
+| Verified exact callable bytes | `933,276` |
+| Verified exact payload bytes (including switch tables) | `969,033` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 356 | 757,689 | 787,824 |
+| `characters` | 357 | 759,947 | 790,987 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -104,7 +104,7 @@ and `config/matches.csv`.
 | `Sanae` | `0x0073C1B0` (59,101B) | EXACT (2,862B) | EXACT (9,900B) | EXACT (16,907B) | `0x0074F190` (71,594B) | `0x00760E10` (16,172B) |
 | `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
 | `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B, WIP 58/59) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
-| `Namazu` | `0x007D4400` (89,358B) | `0x007EAEC0` (2,258B) | `0x007EC540` (7,845B) | EXACT (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
+| `Namazu` | `0x007D4400` (89,358B) | EXACT (3,163B) | `0x007EC540` (7,845B) | EXACT (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
 
 ### Shared Battle, Effect & Weather Roots — All 11 Exact
 
@@ -235,7 +235,15 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
    and putting `window <= command_window(418)` in its own inner `if` restores
    the target `mov ebp, 2` and subsequent word comparisons. Verified by strict
    13,500 B cold replay, including all 366 relocations and COFF literals.
-9. **Length equality is only a diagnostic**:
+9. **Preserve source order before late instruction scheduling**:
+   Namazu initialization's `510/511` writes `field_7e0 = 0` after the three
+   control-state stores. The final x87 store moves earlier, but that source order
+   prevents VC8's pre-register-allocation DAG tail merge from absorbing the three
+   stores into `500/501`. Keeping the extra float reset last restores the complete
+   native block. In `414/416`, horizontal decay must precede the counter clears.
+   The complete Namazu owner passed 3,163 B, including all four switch tables and
+   122 relocations; no shared header or comparator changed.
+10. **Length equality is only a diagnostic**:
    Matching per-case lengths, a matching COMDAT extent, or an instruction comparison
    that normalizes stack operands/branch destinations is not byte-exact acceptance.
    Use the complete strict comparator before adding an `exact` ledger row.
