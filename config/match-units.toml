@@ -17351,3 +17351,37 @@ compare_size = 1436
 "__real@3fb99999a0000000" = 0x00867840
 "__real@4020000000000000" = 0x00858EB8
 "__real@3f000000" = 0x008677A8
+
+[units.suwako-control-mode]
+artifact_kind = "coff"
+source = "src/characters/SuwakoControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/SuwakoControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@SuwakoControlModeView@th123@@UAEXXZ"
+target_address = 0x782090
+size = 1940
+compare_size = 2232
+[units.suwako-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?is_in_hitstun@SuwakoControlModeView@th123@@QAEEXZ" = 0x00469EF0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?face_opponent_and_flip_horizontal_velocity@SuwakoControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@44200000" = 0x008575A4
+"__real@4f800000" = 0x00871554
+"__real@4000000000000000" = 0x00859910
+"__real@4024000000000000" = 0x00871520
+"__real@3f847ae140000000" = 0x00858C08
+"__real@3fd6666660000000" = 0x0085B938
+"__real@40a00000" = 0x0085B870
+"__real@c0a00000" = 0x0085B858
+"__real@3fe8000000000000" = 0x00858820
+"__real@40400000" = 0x00871538
+"__real@c3480000" = 0x00867814
+"?spawn_owned_object@SuwakoControlModeView@th123@@QAEHHMMEHPBXH@Z" = 0x0046EB30
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"__real@3fd0000000000000" = 0x00858EA0
+"__real@3fd51eb860000000" = 0x0085BA48
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3fe51eb860000000" = 0x0085CC18
+"__ftol2_sse" = 0x00820230
