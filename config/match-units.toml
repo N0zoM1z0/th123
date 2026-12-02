@@ -17159,3 +17159,67 @@ compare_size = 1688
 "__real@3ff0000000000000" = 0x008677C8
 "__real@41400000" = 0x00858830
 "?dispatch_character_wave_handle@YuyukoControlModeView@th123@@QAEXI@Z" = 0x00464980
+
+[units.udonge-control-mode]
+artifact_kind = "coff"
+source = "src/characters/UdongeControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/UdongeControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@UdongeControlModeView@th123@@UAEXXZ"
+target_address = 0x6316a0
+size = 1797
+compare_size = 1816
+[units.udonge-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@UdongeControlModeView@th123@@QAEXXZ" = 0x00487C20
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4f800000" = 0x00871554
+"__real@4020000000000000" = 0x00858EB8
+"__real@3e99999a" = 0x0085AAE8
+"__real@4059000000000000" = 0x00857B20
+"__real@4014000000000000" = 0x00858210
+"__real@40800000" = 0x00867860
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?spawn_owned_object@UdongeControlModeView@th123@@QAEHHMMEHPBXH@Z" = 0x0046EB30
+"?dispatch_character_wave_handle@UdongeControlModeView@th123@@QAEXI@Z" = 0x00464980
+"__real@4028000000000000" = 0x00858010
+"__real@43340000" = 0x0087153C
+"__real@40c00000" = 0x0085BCA4
+"__real@40a00000" = 0x0085B870
+"__real@c0a00000" = 0x0085B858
+"__real@44898000" = 0x0085C5EC
+"__real@c0c00000" = 0x0085B9CC
+"__real@4024000000000000" = 0x00871520
+"__real@3f000000" = 0x008677A8
+
+[units.tenshi-control-mode]
+artifact_kind = "coff"
+source = "src/characters/TenshiControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/TenshiControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@TenshiControlModeView@th123@@UAEXXZ"
+target_address = 0x6bed60
+size = 2973
+compare_size = 3268
+[units.tenshi-control-mode.symbols]
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?face_opponent_and_flip_horizontal_velocity@TenshiControlModeView@th123@@QAEXXZ" = 0x00487C20
+"__real@44200000" = 0x008575A4
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4f800000" = 0x00871554
+"__real@4028000000000000" = 0x00858010
+"__real@3eb33333" = 0x0085BC68
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"__real@4051800000000000" = 0x0085BC28
+"__real@40c00000" = 0x0085BCA4
+"__real@41100000" = 0x0085BC44
+"__real@44610000" = 0x0087154C
+"__real@405e000000000000" = 0x0085B900
+"?spawn_owned_object@TenshiControlModeView@th123@@QAEHHMMEHPBXH@Z" = 0x0046EB30
+"__real@4014000000000000" = 0x00858210
+"__real@3f000000" = 0x008677A8
+"__real@40000000" = 0x008589F0
+"__real@41900000" = 0x0085BA68

@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `926` |
-| Verified exact callable bytes | `954,940` |
-| Verified exact payload bytes (including switch tables) | `992,834` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `928` |
+| Verified exact callable bytes | `959,710` |
+| Verified exact payload bytes (including switch tables) | `997,918` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 369 | 781,611 | 814,788 |
+| `characters` | 371 | 786,381 | 819,872 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -156,13 +156,17 @@ Additional notes:
   (1,700 B, two switch jump/index table pairs, 33 relocations) and `0x004FD720`
   (2,116 B, five complete switch tables, 61 relocations). Their policy motion
   fields are TH123 `+0x854/+0x858`; Sakuya's match identifier is `0x008971D4`.
-  Nine of the 21 distinct fighter control modes are now exact: Namazu, Remilia,
-  Youmu, Reimu, Marisa, Komachi, Sakuya, Aya and Yuyuko.
+  Eleven of the 21 distinct fighter control modes are now exact: Namazu, Remilia,
+  Youmu, Reimu, Marisa, Komachi, Sakuya, Aya, Yuyuko, Udonge and Tenshi.
 - **Aya and Yuyuko control modes (`+0x5C`) are exact** at `0x0067BB90`
   (2,004 B, 58 relocations) and `0x005B7AD0` (1,688 B, 62 relocations).
   Each includes its complete switch payload; Yuyuko's object emission loop,
   parameter array, derived counters `+0x890/+0x894/+0x898`, spawn call and wave
   dispatch are reconstructed as ordinary VC8 C++.
+- **Udonge and Tenshi control modes (`+0x5C`) are exact** at `0x006316A0`
+  (1,816 B, 59 relocations) and `0x006BED60` (3,268 B, 61 relocations).
+  The comparison includes Udonge's angle-query/object emission path and Tenshi's
+  full health-dependent phase machine, all owned switch tables, and literals.
 
 ---
 
@@ -226,7 +230,7 @@ back into `src/characters/` (or a scratch dir) when resuming:
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.
-Parse the actual dispatch tables: `926` difficulty 1/2/3 uses intervals **6/3/2**;
+Parse the actual dispatch tables: `928` difficulty 1/2/3 uses intervals **6/3/2**;
 an earlier physical-block-order inference incorrectly reversed 1 and 3.
 In `865`, keeping `double dy` but directly expanding the float horizontal
 distance square restores the target x87 evaluation and comparison flags. Binding
@@ -304,7 +308,7 @@ Battle-tested across `Komachi`, `Yukari`, `Iku`, `Yuyuko`, `Marisa`, and the bat
 4. **Wave 7 — New TH123 Characters, Parked WIPs, Engine/UI/Network, & Origins**:
    - 5 new playable characters (`Chirno`, `Meirin`, `Sanae`, `Suwako`, `Utsuho`) + `Namazu` boss.
    - Revisit parked micro-hoist WIPs (`AyaObjectActionState`, `UtsuhoActionInitialization`, `SuwakoActionInitialization`).
-   - Remaining 12 fighter `+0x5C` control modes; see local
+   - Remaining 10 fighter `+0x5C` control modes; see local
      `.analysis/control-mode-roster-audit.json` for independently verified targets.
      Returning targets can differ substantially from TH105 (Reimu/Marisa do).
    - Remaining TH105 structural leads in `.analysis/th105-leads.json` & Ghidra-identified engine/UI/network functions.
