@@ -1,9 +1,34 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through story-event publication and unsigned-set providers
+These notes describe the accepted work through GL/LTCG memory codecs
 checkpoint (2026-12-02).
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## Memory codecs and bounded linked-PE oracle
+
+Two complete authored wrappers add 304 callable/owned bytes: encoding `409A10`
+(153 B) and decoding `409AB0` (151 B). Actual GL/LTCG produces the original
+EBP/eight-byte-aligned stack from ordinary z_stream source; the plain COFF
+157/155-byte hypotheses remain rejected. All six actual provider REL32 calls,
+two PE HIGHLOW pointer sites, and the complete read-only `1.2.3` literal match.
+Native early failures still skip End; four-argument cdecl contracts are intact.
+
+The real upstream zlib 1.2.3 provider graph is pinned by size, Git blob and
+SHA-256, with original notices/license retained. The compiler, linker, three
+additional libraries, headers, CIL/COFF objects, DLL, MAP and source inputs are
+captured in the cold build receipt. The provider/library bytes add no coverage.
+The DLL is never executed. No stubs, forced unresolved linking, source padding,
+fake ABI, fabricated COFF or masked address operands are used.
+
+The new bounded oracle derives complete owners from actual MAP/export/CFG,
+checks every relocation/literal and rejects unsupported source/control-flow
+contracts. Sixteen tests on modified copies of the linked output pass. Only
+the two new roots and save/raw-flag COFF dispatch regressions were cold-built:
+four owners, 1,465 bytes and 46 relocations. All current hashes, native owner
+boundaries, COFF literals and save EH/RTTI pass independent audit. The original
+COFF comparator and old profiles are unchanged; no all-unit replay ran.
+Evidence: `.analysis/ltcg-codec-next/accepted.json` and [ORACLES.md](ORACLES.md).
 
 ## Story-event publication, key clearing and set providers
 

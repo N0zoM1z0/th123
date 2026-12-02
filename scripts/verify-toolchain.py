@@ -21,6 +21,8 @@ def main() -> int:
     lock = tomllib.loads((ROOT / "config/tools.lock.toml").read_text(encoding="utf-8"))
     for component in lock["msvc8_sp1"]["components"].values():
         check(ROOT / ".tools/msvc80-sp1" / component["path"], component["sha256"])
+    for component in lock["msvc8_sp1"].get("linked_inputs", {}).values():
+        check(ROOT / ".tools/msvc80-sp1" / component["path"], component["sha256"])
     for rel, expected in [
         ("ghidra/Ghidra/application.properties", lock["ghidra"]["application_properties_sha256"]),
         ("ghidra/support/analyzeHeadless", lock["ghidra"]["analyze_headless_sha256"]),

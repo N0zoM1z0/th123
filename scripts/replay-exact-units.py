@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cold-build ONLY the selected COFF units and verify zero byte differences."""
+"""Cold-build ONLY selected COFF or linked-PE units and require zero differences."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -47,30 +47,39 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     built: set[tuple[str, str, tuple[str, ...]]] = set()
     results = []
+    linked = None
 
     for name in selected:
         unit = units[name]
+        kind = unit.get("artifact_kind", "coff")
+        if kind not in ("coff", "linked-pe"):
+            raise ValueError(f"unsupported artifact kind: {kind}")
+        if kind == "linked-pe" and linked is None:
+            linked = load_module("linked", "linked_pe.py")
         profile = tuple(unit.get("profile", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]))
         recipe = (str(unit["source"]), str(unit["object"]), profile)
         if recipe not in built:
-            obj = ROOT / str(unit["object"])
-            obj.parent.mkdir(parents=True, exist_ok=True)
-            obj.unlink(missing_ok=True)
-            log_path = out / f"{obj.stem}.compile.log"
-            with log_path.open("w", encoding="utf-8") as log:
-                done = subprocess.run(
-                    [str(ROOT / "scripts/compile-unit.sh"), unit["source"], unit["object"], *profile],
-                    cwd=ROOT,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    timeout=180,
-                )
-            if done.returncode != 0:
-                print(log_path.read_text(encoding="utf-8", errors="replace"), file=sys.stderr)
-                raise SystemExit(f"compile failed for unit {name}; see {log_path}")
+            if kind == "linked-pe":
+                linked.build(name)
+            else:
+                obj = ROOT / str(unit["object"])
+                obj.parent.mkdir(parents=True, exist_ok=True)
+                obj.unlink(missing_ok=True)
+                log_path = out / f"{obj.stem}.compile.log"
+                with log_path.open("w", encoding="utf-8") as log:
+                    done = subprocess.run(
+                        [str(ROOT / "scripts/compile-unit.sh"), unit["source"], unit["object"], *profile],
+                        cwd=ROOT,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        timeout=180,
+                    )
+                if done.returncode != 0:
+                    print(log_path.read_text(encoding="utf-8", errors="replace"), file=sys.stderr)
+                    raise SystemExit(f"compile failed for unit {name}; see {log_path}")
             built.add(recipe)
 
-        result = coff.compare_unit(name)
+        result = linked.compare_unit(name) if kind == "linked-pe" else coff.compare_unit(name)
         provenance_files = [
             str(unit["source"]),
             *[str(p) for p in unit.get("inputs", [])],
@@ -81,7 +90,11 @@ def main() -> int:
             "config/target.toml",
             "config/tools.lock.toml",
             "config/match-units.toml",
+            "scripts/replay-exact-units.py",
         ]
+        if kind == "linked-pe":
+            provenance_files += ["scripts/linked_pe.py", str(Path(unit["object"]).with_suffix(".map")),
+                                 str(Path(unit["object"]).with_suffix(".link.json"))]
         result["sha256"] = {
             f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in provenance_files
         }

@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting story-event publication, record-key clearing,
-three unsigned-set providers and the raw replay-version flag getter.
+Updated 2026-12-02 after accepting both memory-codec wrappers through real
+VC8 GL/LTCG and a bounded, independently tested linked-PE oracle.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,030 |
-| Exact callable bytes | 996,569 |
-| Exact owned bytes, including switch tables | 1,036,674 |
+| Registered exact functions | 1,032 |
+| Exact callable bytes | 996,873 |
+| Exact owned bytes, including switch tables | 1,036,978 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,48 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 63 functions, 13,674 callable / 13,704 owned bytes.
-Latest: six complete story-event/key-set/header owners, 465 callable/owned
-bytes; shared-header affected lifetime, persistence and storage rechecked.
+Resumed reconstruction adds 65 functions, 13,978 callable / 14,008 owned bytes.
+Latest: two complete memory-codec owners, 304 callable/owned bytes; real
+linked providers are compilation context and receive no extra coverage.
 All checkpoints passed only selected new/affected cold replay.
+
+## Both memory-codec wrappers accepted through real LTCG
+
+Encoding `409A10` (153 B) and decoding `409AB0` (151 B) now reproduce all 304
+bytes, including all six named provider calls and two literal pointer sites.
+The source's ordinary 56-byte/alignment-four z_stream acquires the actual
+EBP/eight-byte-aligned stack through `/GL /LTCG`. No source alignment, padding,
+assembler or ABI workaround is used. The complete read-only `1.2.3` literal,
+including its terminator at `87106C`, matches independently.
+
+The new linked mode builds the actual, unmodified official zlib 1.2.3 source
+graph, pinned by file size, Git blob identity and SHA-256. Its nine C TUs,
+headers and original license notices are under `third_party/zlib-1.2.3/`.
+The three additional CRT/import libraries are pinned in `tools.lock.toml`.
+The original six compiler components and all old COFF profiles/comparator are
+unchanged. The comparison DLL is never executed and is not a linked game.
+
+`scripts/linked_pe.py` derives complete owner spans from the actual MAP/export,
+checks the entire CFG/RET and every in-owner PE relocation, verifies every
+authored literal, resolves each E8 through its real linked provider and compares
+the resulting bytes without masks. Missing/stale inputs invalidate its build
+receipt. The mode deliberately rejects unrelated sources, EH, switches,
+indirect calls/jumps and unqualified address operands. See [ORACLES.md](ORACLES.md)
+before extending it to another contract.
+
+Only the two new roots and two COFF dispatch regressions (save and raw flag)
+were cold-replayed: four owners, 1,465 bytes and 46 relocations. Sixteen tests
+on copies of the linked image pass, including wrong calls/literals, missing
+relocations, owner shrinking, branch escape and incomplete/stale provenance.
+Native boundaries/following CC, all cold hashes, old COFF literals and save
+EH/RTTI also pass independent audit. Evidence:
+`.analysis/ltcg-codec-next/accepted.json`; no all-unit replay ran.
+
+Direct absolute function bindings were rejected by the real linker and were
+abandoned without stubs or forced linking. The accepted build links actual C
+providers and the real DLL CRT entry. zlib/CRT bytes receive no coverage credit.
+Progress refresh remains unaccepted: GL/LTCG has not yet been tested with its
+genuine provider graph, and the bounded codec oracle does not accept it.
 
 ## Story-event publication and unsigned-set providers accepted
 
@@ -104,11 +142,10 @@ remains unregistered.
 The loader still has six unequal SIB bytes after applying the independently
 verified buffer cleanup; its full root remains unaccepted. The TH105 reference
 already traced the same LEA/cursor fold ordering, so do not repeat that grid or
-fold watch without new earlier-expression evidence. Private codec candidates
-at `.analysis/replay-codec-next/` emit 157/155 bytes versus native 153/151;
-their FPO/stack alignment differs. The reference codec uses genuine linked
-LTCG, which the current COFF-only oracle does not support. Neither codecs nor
-loader receive coverage from this checkpoint.
+fold watch without new earlier-expression evidence. The original private COFF
+codec candidates emitted 157/155 bytes versus native 153/151. That stack-frame
+difference is now resolved by the real linked build recorded above. The loader
+remains unaccepted and receives no coverage here.
 
 ## Spell display callback and ScoreData global lifetime accepted
 

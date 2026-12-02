@@ -1,0 +1,127 @@
+{
+  "repository": "https://github.com/madler/zlib",
+  "commit": "abf180a067223611620dd97dd5681df7c7fa7c9b",
+  "tag": "v1.2.3",
+  "files": [
+    {
+      "path": "README",
+      "git_blob_sha1": "758cc50020dfefc53d518fd56072849cd5cbc9c7",
+      "size": 5696,
+      "sha256": "365db9b693fda6c66ddd97d81ae3eb17be32c890909553973a77439d85900494"
+    },
+    {
+      "path": "adler32.c",
+      "git_blob_sha1": "007ba26277c8470d897faa87b7b9fb4b5d15e606",
+      "size": 4559,
+      "sha256": "00c99977ac0c230d4a4e7a8e6ceea805a177d2c152f96d65b9120606ba568e59"
+    },
+    {
+      "path": "compress.c",
+      "git_blob_sha1": "df04f0148e6d6a22ce0f5bc4e3eeeb7bb54ca605",
+      "size": 2489,
+      "sha256": "d1b6b94695a515f7dbc242ec3899110f443e6d61ad331a7731022acb2922269b"
+    },
+    {
+      "path": "crc32.c",
+      "git_blob_sha1": "f658a9ef55ee89e930df72907790d11f5504e3ce",
+      "size": 13193,
+      "sha256": "72fed7e11dbcbc2523a643f40dfb076360128f819455378d65492cc2f31855c9"
+    },
+    {
+      "path": "crc32.h",
+      "git_blob_sha1": "8053b6117c023f64554ea783b23fa06985acff7b",
+      "size": 30568,
+      "sha256": "b8252ca25db989e06910c09b031a328a18ab9c32fb3ab6e6f5c98c0e2b0089cb"
+    },
+    {
+      "path": "deflate.c",
+      "git_blob_sha1": "29ce1f64a57a18f3c939f879d301ece10ac6da1b",
+      "size": 64163,
+      "sha256": "9a7b00ada17c00871dddfd5607e17de22ca22bf57fe16b4e3baae042669a44d6"
+    },
+    {
+      "path": "deflate.h",
+      "git_blob_sha1": "05a5ab3a2c1251aa0b90aee68dfbd3ddc5d17838",
+      "size": 12114,
+      "sha256": "21b874a8ed5c2e0157e65d2290f5dd99398583c556466d693f38b2a18dd85194"
+    },
+    {
+      "path": "inffast.c",
+      "git_blob_sha1": "bbee92ed1e6bd3683d4d497bdf639dd1b05e98bc",
+      "size": 12568,
+      "sha256": "42466c76b7c4c330167c7e7e5758b1444140c7adcb4f41d6c6b9f082a8f0f617"
+    },
+    {
+      "path": "inffast.h",
+      "git_blob_sha1": "1e88d2d97b568d37c44800c5aa7e54cfa33d46d3",
+      "size": 407,
+      "sha256": "b338cc7381a11473014404298bc89c5c3d6d4f3f5bd4e5c7ca3a8c1c1216ad6a"
+    },
+    {
+      "path": "inffixed.h",
+      "git_blob_sha1": "75ed4b5978de4be3c44ad48a060b75500f17a0a2",
+      "size": 6343,
+      "sha256": "88a340c8e628d56682a99c3a9a38e44fafeb8b4c609e0df85ea17c66011e0f42"
+    },
+    {
+      "path": "inflate.c",
+      "git_blob_sha1": "792fdee8e9c72bf3a62ead549577ba5cdd473e61",
+      "size": 48977,
+      "sha256": "ea0f06889e0e479379b4e7b14df5771825f3d95355c31487076d1d9955c37b33"
+    },
+    {
+      "path": "inflate.h",
+      "git_blob_sha1": "07bd3e78a7c7e763f2dbb939320b01a9897df019",
+      "size": 5916,
+      "sha256": "664cd98c729e0201f801aa4534f7797bde53190867a33b5336e23025e4271c5d"
+    },
+    {
+      "path": "inftrees.c",
+      "git_blob_sha1": "8a9c13ff03d874f03d0ad132c5ab19cfe3a53add",
+      "size": 13756,
+      "sha256": "f256499c66a70ca0f63fa575112efaf313d44f69447bea544e4d85a54f289dde"
+    },
+    {
+      "path": "inftrees.h",
+      "git_blob_sha1": "b1104c87e76907a2105183fa8a904f01de8356c6",
+      "size": 2373,
+      "sha256": "f29ebb99a776d4500446d6926155df48dcac9fa7d396ac7fabe31e5bd60cebbe"
+    },
+    {
+      "path": "trees.c",
+      "git_blob_sha1": "395e4e16814e5e1d863fdbd38790e1508a8e5dcf",
+      "size": 44027,
+      "sha256": "1d42f8cb2cf319854d3acbb8e45c821107682fe065ab22c61432a849ecde8133"
+    },
+    {
+      "path": "trees.h",
+      "git_blob_sha1": "72facf900f7787e26fe05781e08ecf26b42fbd3a",
+      "size": 8444,
+      "sha256": "81579041310716219bbbf7c98849d91f5aeabdd7eadb1f8e9d7e2aa57724b58b"
+    },
+    {
+      "path": "zconf.h",
+      "git_blob_sha1": "03a9431c8be2b44f2b1159308454a0f9c628597c",
+      "size": 9544,
+      "sha256": "dd6fc06ec36207bd5af7aa31557553665cc5d294e881a80052a108cff5dd303e"
+    },
+    {
+      "path": "zlib.h",
+      "git_blob_sha1": "022817927ce3d6b1abe5ac57bff70e7de5291ae0",
+      "size": 66188,
+      "sha256": "ebceab9efa0d906fcc28dabb864ae63d99da8e5efe56e030cb9cb96578622245"
+    },
+    {
+      "path": "zutil.c",
+      "git_blob_sha1": "d55f5948a37f181c003dd4572b660727132eaba1",
+      "size": 7136,
+      "sha256": "e779dcf163308a4565e53d6d462ae19e4896b6f1c759312105bce758404ae075"
+    },
+    {
+      "path": "zutil.h",
+      "git_blob_sha1": "b7d5eff81b69a3c23daec86c42dff4ba4746b1dd",
+      "size": 6859,
+      "sha256": "5b3ffa91e57686861114a1da30a5ef8327acf2926535241f18de050249af9ac3"
+    }
+  ]
+}

@@ -34,3 +34,11 @@ TH123_EXTRA_INCLUDE_DIRS="$PWD/.analysis/wip" \
 Python 3.11+ and Git suffice for `scripts/ci.py`, `scripts/validate-tracking.py`,
 and progress generation. Native exact checks additionally need the private target,
 pinned tools, and Wine. See [RE_ARTIFACTS.md](RE_ARTIFACTS.md) for retained state.
+
+Linked-PE checks also use Python `capstone` and `pefile`. The bounded codec
+builder records their versions in its receipt, pins the additional static CRT,
+legacy-name and Kernel32 libraries in `tools.lock.toml`, and hashes all consumed
+system header trees. `scripts/build-linked-unit.py --unit NAME` performs a cold
+linked build; normal selected replay builds and compares the group together.
+The existing COFF compiler recipe/comparator is unchanged. See
+[ORACLES.md](ORACLES.md) for the linked mode's explicit limits and regression tests.

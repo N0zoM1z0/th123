@@ -18882,3 +18882,39 @@ size = 6
 compare_size = 6
 [units.get-replay-header-variant.symbols]
 "?g_replay_header_variant@th123@@3EA" = 0x0088291C
+
+[units.encode-score-payload]
+artifact_kind = "linked-pe"
+source = "src/assets/ReplayCodec.cpp"
+object = "build/assets/ReplayCodec.dll"
+inputs = ["src/assets/ReplayCodec.hpp", "config/zlib-source-lock.json", "third_party/zlib-1.2.3/README", "third_party/zlib-1.2.3/adler32.c", "third_party/zlib-1.2.3/compress.c", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/deflate.c", "third_party/zlib-1.2.3/deflate.h", "third_party/zlib-1.2.3/inffast.c", "third_party/zlib-1.2.3/inffast.h", "third_party/zlib-1.2.3/inffixed.h", "third_party/zlib-1.2.3/inflate.c", "third_party/zlib-1.2.3/inflate.h", "third_party/zlib-1.2.3/inftrees.c", "third_party/zlib-1.2.3/inftrees.h", "third_party/zlib-1.2.3/trees.c", "third_party/zlib-1.2.3/trees.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h", "third_party/zlib-1.2.3/zutil.c", "third_party/zlib-1.2.3/zutil.h"]
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/zlib-source-lock.json"
+symbol = "?encode_score_payload@th123@@YAIPBEIPAEI@Z"
+target_address = 0x00409A10
+size = 153
+compare_size = 153
+[units.encode-score-payload.symbols]
+"_deflateInit_" = 0x007FD3A0
+"_deflate" = 0x007FBA20
+"_deflateEnd" = 0x007FC200
+[units.encode-score-payload.literals]
+"??_C@_05GDHACFMB@1?42?43?$AA@" = { address = 0x0087106C, size = 6 }
+
+[units.decode-score-payload]
+artifact_kind = "linked-pe"
+source = "src/assets/ReplayCodec.cpp"
+object = "build/assets/ReplayCodec.dll"
+inputs = ["src/assets/ReplayCodec.hpp", "config/zlib-source-lock.json", "third_party/zlib-1.2.3/README", "third_party/zlib-1.2.3/adler32.c", "third_party/zlib-1.2.3/compress.c", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/deflate.c", "third_party/zlib-1.2.3/deflate.h", "third_party/zlib-1.2.3/inffast.c", "third_party/zlib-1.2.3/inffast.h", "third_party/zlib-1.2.3/inffixed.h", "third_party/zlib-1.2.3/inflate.c", "third_party/zlib-1.2.3/inflate.h", "third_party/zlib-1.2.3/inftrees.c", "third_party/zlib-1.2.3/inftrees.h", "third_party/zlib-1.2.3/trees.c", "third_party/zlib-1.2.3/trees.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h", "third_party/zlib-1.2.3/zutil.c", "third_party/zlib-1.2.3/zutil.h"]
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+provider_source_lock = "config/zlib-source-lock.json"
+symbol = "?decode_score_payload@th123@@YAIPBEIPAEI@Z"
+target_address = 0x00409AB0
+size = 151
+compare_size = 151
+[units.decode-score-payload.symbols]
+"_inflateInit_" = 0x007FD7D0
+"_inflate" = 0x007FD8E0
+"_inflateEnd" = 0x007FEEE0
+[units.decode-score-payload.literals]
+"??_C@_05GDHACFMB@1?42?43?$AA@" = { address = 0x0087106C, size = 6 }

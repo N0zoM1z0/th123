@@ -38,3 +38,17 @@ modules_sha256 = "70c5465dabf8e1bec2860631ea3ffd342f0ec23a5e2efd3a389d2abe32448f
 
 [ntlm_auth]
 binary_sha256 = "49c9215b0e64832945fc56585b1fa19b5358419adbffb7c4cae3892ff60f2600"
+
+# Additional inputs used only by linked-PE units; COFF profiles are unchanged.
+
+[msvc8_sp1.linked_inputs.static_c_runtime]
+path = "lib/libcmt.lib"
+sha256 = "3bc6c5b90f8507964839fd0264d8565c3b766d01f9efcad336532a11e8f06ac3"
+
+[msvc8_sp1.linked_inputs.legacy_names]
+path = "lib/oldnames.lib"
+sha256 = "321bcc7062455d96193333fe291e77e10d5c96616c40dec1784161c6a2bdbe82"
+
+[msvc8_sp1.linked_inputs.kernel32_imports]
+path = "PlatformSDK/Lib/Kernel32.Lib"
+sha256 = "42a96eb7aac53303254d4a5e061e94429d436dab353ff37774314c31dee4e6f2"
