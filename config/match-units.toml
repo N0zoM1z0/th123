@@ -19370,3 +19370,295 @@ inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/bat
 "__real@43d60000" = 0x00857688
 "__real@44174000" = 0x00857684
 "?finish_frame@RenderModeManager@th123@@QAEXXZ" = 0x00401040
+
+[units.spell-parse-card-resources]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?parse_spell_csv_and_build_card_resources@SpellDataOwner@th123@@QAEXPBD0PAUDwordDeque4@2@PAUSpellTree@2@@Z"
+target_address = 4422992
+size = 1777
+compare_size = 1777
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-parse-card-resources.symbols]
+"__ehhandler$?parse_spell_csv_and_build_card_resources@SpellDataOwner@th123@@QAEXPBD0PAUDwordDeque4@2@PAUSpellTree@2@@Z" = 0x0084E468
+"___security_cookie" = 0x008943B8
+"?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
+"?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
+"?next_string@CsvReader@th123@@QAEPAXPAX@Z" = 0x0040F7A0
+"??_C@_0BK@JLMCKHPC@data?1card?1?$CFs?1card?$CF03d?4bmp?$AA@" = 0x00858834
+"__imp__wsprintfA" = 0x008571D8
+"?g_spell_texture_upload_state@th123@@3IA" = 0x00897000
+"?g_spell_texture_load_state@th123@@3IA" = 0x00897004
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x00417510
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??_C@_04NKJDMFKO@?$DMbr?$DO?$AA@" = 0x00858704
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004087B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??0SpellRecordView@th123@@QAE@ABU01@@Z" = 0x004367D0
+"?insert@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHUSpellRecordView@th123@@@2@@Z" = 0x004371C0
+"?advance_row@CsvReader@th123@@QAE_NXZ" = 0x0040F8A0
+"?g_spell_composite_upload_state@th123@@3UCompositeTextureUploadState@1@A" = 0x00897020
+"?create_text_texture@TitleResourceManager@th123@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z" = 0x004050A0
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x00436370
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?clear_rows@CsvReader@th123@@QAEXXZ" = 0x0040FFD0
+"@__security_check_cookie@4" = 0x0081FB35
+
+[units.spell-parse-filtered-resources]
+artifact_kind = "coff"
+object = "build/battle/SpellCsvFilteredParser.obj"
+symbol = "?parse_spell_csv_via_325b0@SpellDataOwner@th123@@QAEXPBD0PAUDwordDeque4@2@PAUSpellTree@2@PAV?$deque@FV?$allocator@F@std@@@std@@@Z"
+target_address = 4420704
+size = 2127
+compare_size = 2127
+source = "src/battle/SpellCsvFilteredParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-parse-filtered-resources.symbols]
+"__ehhandler$?parse_spell_csv_via_325b0@SpellDataOwner@th123@@QAEXPBD0PAUDwordDeque4@2@PAUSpellTree@2@PAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x0084E3D3
+"___security_cookie" = 0x008943B8
+"?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
+"?_Buynode@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@2@XZ" = 0x004364D0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?insert@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@_N@2@ABF@Z" = 0x00436D80
+"?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
+"?next_string@CsvReader@th123@@QAEPAXPAX@Z" = 0x0040F7A0
+"?find@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z" = 0x004365B0
+"??_C@_0BK@JLMCKHPC@data?1card?1?$CFs?1card?$CF03d?4bmp?$AA@" = 0x00858834
+"__imp__wsprintfA" = 0x008571D8
+"?g_spell_texture_upload_state@th123@@3IA" = 0x00897000
+"?g_spell_texture_load_state@th123@@3IA" = 0x00897004
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x00417510
+"??_C@_04NKJDMFKO@?$DMbr?$DO?$AA@" = 0x00858704
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004087B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??0SpellRecordView@th123@@QAE@ABU01@@Z" = 0x004367D0
+"?insert@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHUSpellRecordView@th123@@@2@@Z" = 0x004371C0
+"?advance_row@CsvReader@th123@@QAE_NXZ" = 0x0040F8A0
+"?g_spell_composite_upload_state@th123@@3UCompositeTextureUploadState@1@A" = 0x00897020
+"?create_text_texture@TitleResourceManager@th123@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z" = 0x004050A0
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x00436370
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x00436EF0
+"?clear_rows@CsvReader@th123@@QAEXXZ" = 0x0040FFD0
+"@__security_check_cookie@4" = 0x0081FB35
+
+[units.spell-record-copy]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "??0SpellRecordView@th123@@QAE@ABU01@@Z"
+target_address = 4417488
+size = 231
+compare_size = 231
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-record-copy.symbols]
+"__ehhandler$??0SpellRecordView@th123@@QAE@ABU01@@Z" = 0x0084E318
+"___security_cookie" = 0x008943B8
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+
+[units.spell-map-iterator-decrement]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ"
+target_address = 4416368
+size = 137
+compare_size = 137
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-map-iterator-decrement.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.spell-map-insert]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?insert@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHUSpellRecordView@th123@@@2@@Z"
+target_address = 4420032
+size = 185
+compare_size = 185
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-map-insert.symbols]
+"?_Insert@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@ABU?$pair@$$CBHUSpellRecordView@th123@@@2@@Z" = 0x00436FC0
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x00436370
+
+[units.spell-map-insert-node]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?_Insert@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@ABU?$pair@$$CBHUSpellRecordView@th123@@@2@@Z"
+target_address = 4419520
+size = 509
+compare_size = 509
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-map-insert-node.symbols]
+"__ehhandler$?_Insert@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@ABU?$pair@$$CBHUSpellRecordView@th123@@@2@@Z" = 0x008532B8
+"___security_cookie" = 0x008943B8
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"__TI3?AVlength_error@std@@" = 0x0087FC00
+"??_7length_error@std@@6B@" = 0x00857A00
+"__CxxThrowException@8" = 0x0081FF80
+"?_Buynode@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHUSpellRecordView@th123@@@2@D@Z" = 0x00436E40
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x0042EFC0
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x0042F050
+
+[units.spell-map-rotate-left]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?_Lrotate@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@@Z"
+target_address = 4386752
+size = 78
+compare_size = 78
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-map-rotate-left.symbols]
+
+[units.spell-map-rotate-right]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?_Rrotate@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@@Z"
+target_address = 4386896
+size = 82
+compare_size = 82
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-map-rotate-right.symbols]
+
+[units.spell-handle-deque-push]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z"
+target_address = 4289808
+size = 117
+compare_size = 117
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-handle-deque-push.symbols]
+"?_Growmap@?$deque@IV?$allocator@I@std@@@std@@IAEXI@Z" = 0x004177D0
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.spell-record-destructor]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "??1SpellRecordView@th123@@QAE@XZ"
+target_address = 4388240
+size = 71
+compare_size = 71
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-record-destructor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.spell-key-record-destructor]
+artifact_kind = "coff"
+object = "build/battle/SpellCardParser.obj"
+symbol = "??1?$pair@HUSpellRecordView@th123@@@std@@QAE@XZ"
+target_address = 4388912
+size = 71
+compare_size = 71
+source = "src/battle/SpellCardParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/battle/SpellDequeAccess.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-key-record-destructor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.spell-selected-id-set-sentinel]
+artifact_kind = "coff"
+object = "build/battle/SpellCsvFilteredParser.obj"
+symbol = "?_Buynode@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@2@XZ"
+target_address = 4416720
+size = 55
+compare_size = 55
+source = "src/battle/SpellCsvFilteredParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-selected-id-set-sentinel.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.spell-selected-id-set-find]
+artifact_kind = "coff"
+object = "build/battle/SpellCsvFilteredParser.obj"
+symbol = "?find@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z"
+target_address = 4416944
+size = 109
+compare_size = 109
+source = "src/battle/SpellCsvFilteredParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-selected-id-set-find.symbols]
+
+[units.spell-selected-id-set-insert]
+artifact_kind = "coff"
+object = "build/battle/SpellCsvFilteredParser.obj"
+symbol = "?insert@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@_N@2@ABF@Z"
+target_address = 4418944
+size = 189
+compare_size = 189
+source = "src/battle/SpellCsvFilteredParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-selected-id-set-insert.symbols]
+"?_Insert@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@2@ABF@Z" = 0x004368C0
+"?_Dec@const_iterator@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAEXXZ" = 0x00436400
+
+[units.spell-selected-id-set-erase]
+artifact_kind = "coff"
+object = "build/battle/SpellCsvFilteredParser.obj"
+symbol = "?erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z"
+target_address = 4419312
+size = 201
+compare_size = 201
+source = "src/battle/SpellCsvFilteredParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-selected-id-set-erase.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@2@@Z" = 0x00436510
+"?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAEXXZ" = 0x00436110
+"?erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x00436AC0
+
+[units.spell-selected-id-set-destructor]
+artifact_kind = "coff"
+object = "build/battle/SpellCsvFilteredParser.obj"
+symbol = "??1?$set@FU?$less@F@std@@V?$allocator@F@2@@std@@QAE@XZ"
+target_address = 4420224
+size = 52
+compare_size = 52
+source = "src/battle/SpellCsvFilteredParser.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CsvReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+[units.spell-selected-id-set-destructor.symbols]
+"?erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x00436EF0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.spell-map-find]
+artifact_kind = "coff"
+object = "build/battle/SpellRecordLookup.obj"
+symbol = "?find@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z"
+target_address = 4387984
+size = 105
+compare_size = 105
+source = "src/battle/SpellRecordLookup.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.spell-map-find.symbols]

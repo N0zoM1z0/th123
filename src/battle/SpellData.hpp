@@ -36,12 +36,8 @@ struct SpellRecordView {
     String28 description_20;
     SpellRecordCopyShort value_3c;
     unsigned char value_3e;
-    short value_40;
-    short value_42;
-    short value_44;
-    unsigned char value_46;
-    unsigned char value_47;
-    unsigned char value_48;
+    short values_40[3];
+    unsigned char values_46[3];
     int value_4c;
     short value_50;
     th123::DesignTextureHandle batch_texture_handle_54;
@@ -53,6 +49,10 @@ struct SpellRecordView {
 
 typedef char SpellRecordView_size_must_be_0x60[
     sizeof(SpellRecordView) == 0x60 ? 1 : -1];
+typedef char SpellRecordView_word_array_offset[
+    offsetof(SpellRecordView, values_40) == 0x40 ? 1 : -1];
+typedef char SpellRecordView_byte_array_offset[
+    offsetof(SpellRecordView, values_46) == 0x46 ? 1 : -1];
 typedef char SpellRecordView_texture_offset[
     offsetof(SpellRecordView, batch_texture_handle_54) == 0x54 ? 1 : -1];
 typedef char SpellRecordView_row_offset[

@@ -826,3 +826,48 @@ exact frozen manifest and unchanged per-unit specifications. No full replay,
 shared compiler/profile/comparator change or original game-data edit occurred.
 
 ---
+
+## Complete spell CSV parsing and native record providers
+
+Seventeen whole owners add 6,096 callable/owned bytes and 175 relocations.
+The main all-record and selected-ID resource parsers are `437D50/1777` and
+`437460/2127`. Their exact C++ preserves every parsed field, real texture calls,
+16-record composite batches, reverse handle assignment, and no-resource path.
+Both complete owners include the branch emitted after the normal RET; its
+final instruction jumps back inside the owner. Following alignment is outside
+coverage: 15 CC before `438450` and one CC before `437CB0`, respectively.
+
+The corrected `60`-byte record now models three WORDs at `40` and three bytes at
+`46` as arrays. Native copy grouping independently supports this model: the
+implicit constructor becomes exact `4367D0/231`, while six standalone scalar
+fields generated 247 bytes. The CSV stores and all parser instructions remain
+exact. This does not uniquely establish original nominal declarations. The
+actual record and key-record destructors `42F590/71`, `42F830/71` are accepted;
+const/nonconst pair destructor ICF does not add duplicate credit.
+
+Other accepted providers: map find/decrement/insert/node insertion at
+`42F490/105`, `436370/137`, `4371C0/185`, `436FC0/509`; map rotations
+`42EFC0/78`, `42F050/82`; signed-short set sentinel/find/insert/range erase/dtor
+`4364D0/55`, `4365B0/109`, `436D80/189`, `436EF0/201`, `437280/52`; and
+texture-handle deque append `417510/117`. The actual 52-byte set destructor
+extends beyond the inventory's false 36-byte non-return cut, through normal
+free/zero/RET. No owner is shortened to fit a candidate.
+
+An ordinary inline checked-back implementation closes the all-record parser's
+two remaining commutative operand bytes. The selected parser uses standard
+`deque<unsigned>::back`. Real owning-string extern-template declarations
+supply native call boundaries. No forced attributes, explicit record-copy
+recipe, fake ABI, assembly, padding, masks or compiler/oracle change was used.
+
+The complete four EH code/data pairs are independently exact: 234/253/79/79 B,
+645 B total with all 56 relocations. Real cleanup providers are checked against
+native unwind call destinations with one consistent binding per symbol;
+associated bytes add no extra function coverage. Old defaults EH and the prior
+import/resource/reader associations are rechecked. Only 17 new plus 46 existing
+shared-header/TU dependents were cold-replayed: 63 whole owners, 26,237 callable
+/26,779 owned bytes, 974 relocations and 130 defined literals in 31 objects.
+All source/input/object/manifest hashes match their cold receipts. Private
+exact-body, boundary, literal and cold-hash evidence:
+`.analysis/spell-parser-next/accepted.json`.
+
+---

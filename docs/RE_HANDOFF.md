@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-02 after accepting complete legacy score import, corrected
-spell-resource lifetime providers, and native loading-scene rendering.
+Updated 2026-12-02 after accepting both complete spell CSV/resource parsers
+and the native record-copy, lifetime and container providers.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,047 |
-| Exact callable bytes | 1,001,943 |
-| Exact owned bytes, including switch tables | 1,042,048 |
+| Registered exact functions | 1,064 |
+| Exact callable bytes | 1,008,039 |
+| Exact owned bytes, including switch tables | 1,048,144 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,61 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 80 functions, 19,048 callable / 19,078 owned bytes.
-Latest: eight complete import/resource/reader/render owners, 1,420 callable/owned
-bytes; 416 associated EH/RTTI bytes and prior related data verified separately.
+Resumed reconstruction adds 97 functions, 25,144 callable / 25,174 owned bytes.
+Latest: seventeen complete spell parsers/record/container owners, 6,096 callable/
+owned bytes; 645 associated EH bytes verified separately.
 All checkpoints passed only selected new/affected cold replay.
+
+## Complete spell parsers and record/container providers accepted
+
+Seventeen complete owners add 6,096 bytes and 175 relocation sites:
+
+| Group | Native entries | Whole B |
+| --- | --- | ---: |
+| All-record / selected-ID CSV resource parsers | `437D50` / `437460` | 1,777 /2,127 |
+| Implicit record copy / record destructor / key-record destructor | `4367D0` / `42F590` / `42F830` | 231 /71 /71 |
+| Map find / decrement / insert / node insertion | `42F490` / `436370` / `4371C0` / `436FC0` | 105 /137 /185 /509 |
+| Map left/right rotation | `42EFC0` / `42F050` | 78 /82 |
+| Selected signed-short set sentinel / find / insert / erase / destructor | `4364D0` / `4365B0` / `436D80` / `436EF0` / `437280` | 55 /109 /189 /201 /52 |
+| Texture-handle deque append | `417510` | 117 |
+
+Both parsers preserve the actual CSV schema, texture-manager calls, 16-record
+batching into 512-by-256 composite textures, reverse assignment of the latest
+record handles, and the no-resource path. The selected parser builds an actual
+signed-short set from the supplied deque. Native load-result, empty-batch and
+error behavior is preserved. Complete code includes normal cleanup/cookie/RET
+and the later emitted no-resource branch ending in an internal jump. Neither
+owner is cut at its earlier RET or a decompiler non-return annotation.
+
+The native copy constructor transfers the `40..45` region as DWORD+WORD and
+`46..48` as WORD+BYTE. Modeling these as `short[3]` and byte `[3]` produces the
+whole 231-byte implicit C++ copy, including both original repeated short-member
+loads; six independent scalar fields produced 247 bytes. Both array layouts
+preserve every independently read CSV field offset and leave the complete
+parser code exact. This establishes a natural structural model, not unique
+recovery of the original nominal member declarations.
+
+The all-record parser uses the existing DwordDeque4 checked-back API, now
+supplied by an ordinary inline implementation. It naturally emits every native
+range check and operand order. Standard deque back differed by two commutative
+operand bytes there; the selected parser's standard deque back is exact.
+No forced inlining, synthetic string class, ABI substitution, explicit record
+copy recipe, padding, or comparator change is used. Real extern-template
+owning-string member declarations preserve the native provider calls.
+
+Complete associated EH matches: all-record 134+100 B /21 relocations,
+selected 145+108 B /23, record copy 35+44 B /6, and map node insertion
+35+44 B /6: 645 B /56 relocations, separately uncredited. Compiler-emitted
+cleanup bodies and the const/nonconst key-record destructor ICF alias are
+also checked. The selected-set destructor is the complete 52-byte owner,
+including normal delete and RET after the inventory's false 36-byte cut.
+Existing defaults EH and the earlier import/resource/reader associations are
+rechecked. Only 17 new and 46 recursive shared-header dependents were cold-
+replayed: 63 owners, 26,237 callable /26,779 owned bytes, 974 relocations, and
+130 defined literals in 31 objects. All current cold hashes and new-owner
+boundaries/control flow are audited. Evidence:
+`.analysis/spell-parser-next/accepted.json` and `CURRENT.md`.
+No all-unit replay or shared compiler/profile/toolchain change occurred.
 
 ## Legacy score import, spell layout and loading render accepted
 
