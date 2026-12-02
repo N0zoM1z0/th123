@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `914` |
-| Verified exact callable bytes | `933,276` |
-| Verified exact payload bytes (including switch tables) | `969,033` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `915` |
+| Verified exact callable bytes | `941,121` |
+| Verified exact payload bytes (including switch tables) | `976,989` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 357 | 759,947 | 790,987 |
+| `characters` | 358 | 767,792 | 798,943 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -104,7 +104,7 @@ and `config/matches.csv`.
 | `Sanae` | `0x0073C1B0` (59,101B) | EXACT (2,862B) | EXACT (9,900B) | EXACT (16,907B) | `0x0074F190` (71,594B) | `0x00760E10` (16,172B) |
 | `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
 | `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B, WIP 58/59) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
-| `Namazu` | `0x007D4400` (89,358B) | EXACT (3,163B) | `0x007EC540` (7,845B) | EXACT (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
+| `Namazu` | `0x007D4400` (89,358B) | EXACT (3,163B) | EXACT (7,956B) | EXACT (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
 
 ### Shared Battle, Effect & Weather Roots — All 11 Exact
 
@@ -123,6 +123,9 @@ and `config/matches.csv`.
 | `WeatherEffectActionEntry` | `0x006E2870` | 1,832 | 2,139 | `src/battle/WeatherEffectActionEntry.cpp` |
 
 Additional notes:
+- **All 21 fighter input policies (`+0x50`) are exact.** Each primary RTTI vtable
+  slot resolves to its complete accepted owner, including Namazu at `0x007EC540`.
+  Namazu passed 7,956 B with all three jump tables, 231 relocations and literals.
 - All `CHandleManagerEx` / `TObjectManagerBase` / `CharacterObjectManager` template
   instantiations (161 exact units) and roster constructors/pools/spawns across all 21
   characters are exact.
