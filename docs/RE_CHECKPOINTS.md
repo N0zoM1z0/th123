@@ -947,3 +947,38 @@ Private native boundaries, complete output, provenance and limitations are in
 `.analysis/file-buffer-next/accepted.json` and `CURRENT.md`.
 
 ---
+
+## Complete CSV load caller and full EH closure
+
+One complete owner adds 170 callable/owned bytes and seven relocations:
+`CsvReader::load` at `40F370`. Its complete 27-byte GS handler, eight-byte
+FileBuffer cleanup and 44-byte FuncInfo/unwind data also match, 79 bytes and
+six relocation fields, without extra coverage. Both normal returns and all
+calls/addresses match. The function ends at `40F41A`, followed by six CC bytes.
+
+The stream source now calls the real `std::string::clear()` member. Ordinary
+extern-template declarations and a normal SDK provider TU preserve observed
+public end/insert/string-row-push/tidy boundaries. This produces the native
+private parser entry convention naturally and closes the caller's previously
+unequal stack/register layout. No custom ABI, code stub, forced attribute,
+source padding, masks or machine bytes are used. Both tidy providers remain
+complete 152/125-byte exact in the new object, seven relocations; no duplicate
+credit. The other three normal SDK bodies differ and remain unaccepted.
+
+Earlier frozen nonexact caller/handler hashes are removed from the input lock
+and verifier. All private file/CSV entries are now qualified through exact real
+caller/cleanup code. EH comparison is unconditional; there is no partial-handler
+option. Public and private function extents, mutable data, vtables and complete
+virtual providers, CRC tables, all normal-object literals and provenance remain
+fully checked. The stream parser is still unaccepted, source583/native635 owned
+bytes. Package opening and global startup/cleanup also remain unaccepted.
+
+Only one new plus six affected linked owners were cold-replayed, seven roots,
+1,189 bytes and 38 relocation sites. All eight defined literals in seven normal
+COFF objects match through the unchanged literal verifier. All 25 updated
+mutation tests pass with complete-caller refusal checks. No unrelated cold
+replay, shared-header change, compiler/COFF profile change or COFF oracle change.
+Private complete boundaries, provider checks, provenance and recorded source
+controls: `.analysis/csv-stream-next/accepted.json` and `CURRENT.md`.
+
+---

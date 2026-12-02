@@ -3,4 +3,5 @@
 #include "PackageFileEntry.cpp"
 #include "FileReader.cpp"
 #include "FileBufferLoading.cpp"
+#include "CsvStringOperations.hpp"
 #include "CsvFileLoading.cpp"

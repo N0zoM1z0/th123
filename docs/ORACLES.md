@@ -76,44 +76,44 @@ the test script reports a skip; public metadata CI still needs only Python/Git.
 ## Real file-loading CIL graph
 
 The separate `file-loading-v1` contract in `scripts/file_loading_pe.py` accepts
-six fixed complete owners from `src/assets/FileLoadingContext.cpp`. The shared
+seven fixed complete owners from `src/assets/FileLoadingContext.cpp`. The shared
 linked dispatcher selects this contract explicitly; codec restrictions remain
 unchanged. Actual file, package and CSV implementations are linked with real
-container/global owners, critical-section code, upstream CRC tables and the
-pinned static C/C++ runtimes. No DLL is executed and no context provider gains
-coverage merely by being linked.
+container/global owners, critical-section code, upstream CRC tables, ordinary
+SDK template providers and the pinned static C/C++ runtimes. No DLL is executed
+and no context provider gains coverage merely by being linked.
 
-Public entries have real exports. The private encoded loader, CSV dispatch,
-CSV reset and buffer destructor retain their natural CIL conventions, qualified
-by actual caller/cleanup edges. They have ordinary C++ declarations. Source
-and native private-owner bytes must match completely, with actual named callees,
-all HIGHLOW fields, writable global initial bytes, both five-slot virtual tables
-and their complete code providers checked independently. The 8,192-byte CRC
-tables and every COFF-defined literal in all authored/provider objects are
-verified against the pinned target using the existing COFF literal verifier.
+Public entries have real exports. Private encoded loading, CSV dispatch/reset
+and buffer destruction retain their natural CIL conventions, qualified by actual
+whole exact callers/cleanup. They have ordinary C++ declarations. Every source
+and native owner byte must match, with actual named callees, all HIGHLOW fields,
+writable global initial bytes, both five-slot virtual tables and their complete
+code providers checked independently. All 8,192 CRC table bytes and every defined
+literal in the normal COFF objects are verified using the existing COFF verifier.
 
-The two file-loader EH contexts each compare their full 27-byte GS handler,
-8-byte cleanup and 44-byte FuncInfo/unwind data, including all pointers and
-provider bindings. Native ICF shares one 79-byte region; no associated EH
-coverage is added. Missing/partial/extra relocations fail closed. Branches must
-close inside complete owners; indirect jumps and switch payloads remain
-unsupported. Real virtual calls are allowed, without replacing their instructions.
+Plain loading, encoded loading and `CsvReader::load` each compare the full
+27-byte GS handler, eight-byte cleanup and 44-byte FuncInfo/unwind data, including
+all pointers/provider bindings. Native ICF shares the two loaders' EH region;
+associated bytes add no coverage. There is no optional nonexact handler mode.
+All branches close inside complete owners. Indirect jumps and switch payloads
+remain unsupported; real virtual calls retain their actual instructions.
 
-`CsvReader::load` is deliberately **unaccepted**: source/native lengths are
-176/170 bytes and its GS handler differs. Complete source, handler and target
-witnesses are frozen in `config/file-loading-inputs.json` solely to qualify real
-private-entry calls. Its table/cleanup match independently. Neither caller nor
-handler receives byte credit. CSV parsing and package opening also remain
-unaccepted. There are no acceptance masks or fake register ABI shims.
+The 170-byte CSV load caller is now wholly exact, including all seven relocations
+and all 79 associated EH bytes. Earlier nonexact caller/handler hash witnesses
+have been removed. `CsvStringOperations.hpp/.cpp` instantiate genuine SDK
+members at observed public call boundaries; natural CIL lowering produces the
+private entries. The stream parser, package opener and three normal string/row
+providers still differ and receive no byte credit. The two existing tidy owners
+are verified in the new provider object without duplicate credit.
 
 The receipt hashes the complete source/include/provider closure, all compiler
 and SDK headers, actual CIL/COFF objects, DLL/MAP, contract/comparator scripts,
 manifest and libraries. The additional pinned `libcpmt.lib` is recorded in the
 file input lock. Only selected groups are rebuilt. Mutation tests cover complete
 owners, private exports, calls, literals, globals, vtables, CRC data, relocations,
-EH tables/handlers/funclets, frozen callers, MAP ownership and stale inputs:
+full EH, exact callers, MAP ownership and stale inputs:
 
 ```bash
-python3 scripts/replay-exact-units.py --unit filebuffer-load-plain --unit filebuffer-load-encoded --unit filebuffer-load-csv --unit filereader-owner-open --unit csvreader-reset --unit filebuffer-destructor
+python3 scripts/replay-exact-units.py --unit filebuffer-load-plain --unit filebuffer-load-encoded --unit filebuffer-load-csv --unit filereader-owner-open --unit csvreader-reset --unit filebuffer-destructor --unit csvreader-load
 python3 scripts/test-file-loading-pe.py
 ```

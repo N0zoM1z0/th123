@@ -32,7 +32,7 @@ void CsvReader::parse(const char *text)
         case ',':
             if (!parser_comment_2c) {
                 pending.push_back(value);
-                value.erase(value.begin(), value.end());
+                value.clear();
             }
             break;
         case '"': parser_quote_2d = !parser_quote_2d; break;
@@ -47,7 +47,7 @@ void CsvReader::parse(const char *text)
             } else {
                 if (!parser_comment_2c) {
                     pending.push_back(value);
-                    value.erase(value.begin(), value.end());
+                    value.clear();
                     rows_00.push_back(pending);
                     pending.clear();
                 }

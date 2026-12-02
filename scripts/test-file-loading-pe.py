@@ -60,18 +60,18 @@ class FileLoadingOracleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message or '.'):
             self.compare(image=image)
 
-    def test_complete_six_roots_and_eh(self):
+    def test_complete_seven_roots_and_eh(self):
         total = relocs = 0
         for name in f.SPEC:
             r = self.compare(self.units[name])
             self.assertEqual(r['result'], 'exact')
             self.assertEqual(r['matched_compared_bytes'], r['compared_size'])
             self.assertEqual(len(r['verified_literals']), 4)
-            self.assertFalse(r['caller_or_caller_handler_exactness_claimed'])
+            self.assertTrue(r['caller_and_handler_exact'])
             self.assertTrue(r['associated_eh'][f.PLAIN]['handler_exact'])
-            self.assertFalse(r['associated_eh'][f.LOAD]['handler_exact'])
+            self.assertTrue(r['associated_eh'][f.LOAD]['handler_exact'])
             total += r['size']; relocs += r['relocation_count']
-        self.assertEqual((total, relocs), (1019, 31))
+        self.assertEqual((total, relocs), (1189, 38))
 
     def test_private_entries_remain_private(self):
         for name, (_, _, _, exported) in f.SPEC.items():
@@ -96,7 +96,8 @@ class FileLoadingOracleTests(unittest.TestCase):
     def test_recipe_owner_and_extent_cannot_change(self):
         for field, value in [('source', 'src/assets/FileBufferLoading.cpp'), ('object', 'build/x.dll'),
                              ('size', 233), ('compare_size', 233), ('target_address', 0x419971),
-                             ('profile', ['/O2']), ('linked_contract', 'unknown')]:
+                             ('profile', ['/O2']), ('linked_contract', 'unknown'),
+                             ('symbols', {'_strcpy_s': 0x820C27})]:
             unit = deepcopy(self.unit); unit[field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.compare(unit)
@@ -192,11 +193,11 @@ class FileLoadingOracleTests(unittest.TestCase):
         destination = self.syms[f.BUFFER_DTOR]['address']
         self.rejected(self.word(self.action + 4, (destination - self.action - 8) & 0xffffffff), 'cleanup provider')
 
-    def test_nonaccepted_caller_is_frozen_but_not_counted(self):
+    def test_complete_exact_caller_and_handler_checked(self):
         a = self.syms[f.LOAD]['address']
-        self.rejected(self.mutate(a, b'\x56'), 'caller witness')
+        self.rejected(self.mutate(a, b'\x56'), 'load caller')
         h = self.syms['__ehhandler$' + f.LOAD]['address']
-        self.rejected(self.mutate(h + 7, b'\x10'), 'handler witness')
+        self.rejected(self.mutate(h + 7, b'\x10'), 'GS handler')
 
     def test_all_defined_literal_bytes_and_extents_checked(self):
         contract = f.lock()['literals']

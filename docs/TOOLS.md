@@ -46,7 +46,7 @@ The existing COFF compiler recipe/comparator is unchanged. See
 
 The separate file-loading CIL contract uses `/O2 /GL /GS /GR /EHsc /MT`
 and real linked context providers. `config/file-loading-inputs.json` pins the
-additional VC8 static C++ runtime and native literal/caller witnesses. Existing
+additional VC8 static C++ runtime and native literal witnesses. Existing
 `tools.lock.toml`, the ordinary COFF profile and the codec contract are unchanged.
 Receipts include this contract, the COFF literal verifier, provider objects and
 all consumed tool/header hashes. Run `scripts/test-file-loading-pe.py` against

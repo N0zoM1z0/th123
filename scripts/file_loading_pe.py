@@ -32,6 +32,7 @@ SPEC = {
     "filereader-owner-open": (OPEN, 0x40D1E0, 213, True),
     "csvreader-reset": (RESET, 0x40F950, 151, False),
     "filebuffer-destructor": (BUFFER_DTOR, 0x4055F0, 14, False),
+    "csvreader-load": (LOAD, 0x40F370, 170, True),
 }
 EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE]
 CODE = {
@@ -56,12 +57,13 @@ SOURCES = [
     "src/assets/FileReader.cpp", "src/assets/FileBufferLoading.cpp", "src/assets/CsvFileLoading.cpp",
     "src/assets/PackageArchiveStore.cpp", "src/platform/BootstrapMode.cpp",
     "src/assets/PackageFileIndexNode.cpp", "src/engine/CriticalSectionWrapper.cpp",
+    "src/assets/CsvStringOperations.cpp",
 ]
 HEADERS = [
     "src/assets/FileBuffer.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp",
     "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp",
     "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.hpp",
-    "src/engine/CriticalSectionWrapper.hpp",
+    "src/engine/CriticalSectionWrapper.hpp", "src/assets/CsvStringOperations.hpp",
 ]
 
 
@@ -96,6 +98,8 @@ def validate(unit, name=None):
     require(unit["source"] == SOURCE and unit["object"] == IMAGE and unit["profile"] == PROFILE,
             "file graph recipe differs")
     require(unit.get("compare_size", unit["size"]) == unit["size"], "file owner cannot be shortened")
+    require(not any(unit.get(k) for k in ("symbols", "relocations", "literals")),
+            "file bindings are fixed by the reviewed contract")
     require(unit.get("provider_source_lock") == LOCK and unit["inputs"] == inputs(), "incomplete file graph inputs")
     lock()
     return matches[0]
@@ -106,7 +110,7 @@ def artifact_paths():
     folder = image.with_suffix(".sdk")
     return {common.local(SOURCE), *map(common.local, inputs()), image, image.with_suffix(".map"),
             image.with_suffix(".ltcg.obj"), image.with_suffix(".literals.obj"),
-            *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj")],
+            *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")],
             *[ROOT / p for p in ("config/match-units.toml", "config/target.toml", "config/tools.lock.toml",
                                  "scripts/file_loading_pe.py", "scripts/linked_pe.py", "scripts/compile-unit.sh",
                                  "scripts/run-headless-wine.sh", "scripts/build-linked-unit.py",
@@ -147,7 +151,8 @@ def build(name):
                (SOURCES[6], folder / "mode.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
                (SOURCES[7], folder / "node.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
                (SOURCES[8], folder / "critical.obj", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]),
-               ("third_party/zlib-1.2.3/crc32.c", folder / "crc32.obj", ["/TC", "/O2", "/MT", "/GS-"])]
+               ("third_party/zlib-1.2.3/crc32.c", folder / "crc32.obj", ["/TC", "/O2", "/MT", "/GS-"]),
+               (SOURCES[9], folder / "csv-operations.obj", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"])]
     for source, output, profile in recipes:
         output.unlink(missing_ok=True)
         cmd = ["scripts/compile-unit.sh", source, str(output), *profile]
@@ -300,7 +305,7 @@ class Graph:
                 "first_differences": differences[:16], "relocations": relocs, "linked_address": start,
                 "following_CC": gap}
 
-    def eh_record(self, suffix, native_handler, exact=True):
+    def eh_record(self, suffix, native_handler):
         handler_name = "__ehhandler$" + suffix
         require(self.syms[handler_name]["owner"] == "module", "not a real linker EH handler")
         handler, raw, _, _ = self.body(handler_name, 27, cil=False, closed=False)
@@ -342,10 +347,9 @@ class Graph:
         struct.pack_into("<I", out, 13, (0x81FB35 - native_handler - 17) & 0xFFFFFFFF)
         struct.pack_into("<I", out, 18, native_info)
         struct.pack_into("<I", out, 23, (0x81F7F7 - native_handler - 27) & 0xFFFFFFFF)
-        if exact:
-            require(out == native_raw, "complete GS handler differs")
+        require(out == native_raw, "complete GS handler differs")
         self.eh[suffix] = {"handler": native_handler, "size": 79, "relocations": 6,
-                           "handler_exact": exact, "handler_source_sha256": hashlib.sha256(out).hexdigest(),
+                           "handler_exact": True, "handler_source_sha256": hashlib.sha256(out).hexdigest(),
                            "table_and_cleanup_exact": True}
         return bytes(out)
 
@@ -384,15 +388,12 @@ class Graph:
                 self.code[name] = va
                 require(self.compare(name, va, size)["result"] == "exact", "complete virtual provider differs")
 
-    def witness(self, contract):
+    def verify_callers(self):
         self.eh_record(PLAIN, 0x8546F8)
         self.eh_record(ENCODED, 0x8546F8)
-        normalized_handler = self.eh_record(LOAD, 0x854E18, False)
-        require(hashlib.sha256(normalized_handler).hexdigest() == contract["handler_sha256"], "caller handler witness changed")
-        start, raw, ins, _ = self.body(LOAD, 176, True)
-        normalized, _ = self.normalize(raw, start, 0x40F370)
-        require(hashlib.sha256(normalized).hexdigest() == contract["source_sha256"], "whole nonaccepted caller witness changed")
-        require(hashlib.sha256(self.native(0x40F370, 170)).hexdigest() == contract["target_sha256"], "native caller witness changed")
+        self.eh_record(LOAD, 0x854E18)
+        require(self.compare(LOAD, 0x40F370, 170, True)["result"] == "exact", "complete load caller differs")
+        _, _, ins, _ = self.body(LOAD, 170, True)
         native_ins = common.closed_body(self.native(0x40F370, 170), 0x40F370)
         for name, address in ((CSV, 0x408AB0), (RESET, 0x40F950)):
             src_calls = [i for i in ins if i.bytes[0] == 0xE8 and i.operands[0].imm == self.syms[name]["address"]]
@@ -409,7 +410,7 @@ class Graph:
 def verify_literals(graph, contract):
     image = common.local(IMAGE)
     objects = [image.with_suffix(".literals.obj"),
-               *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj")]]
+               *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")]]
     seen = set()
     for obj in objects:
         data, sections, syms = common.coff().coff_object(obj)
@@ -435,11 +436,11 @@ def compare_artifact(unit, image, map_text, target):
     contract = lock()
     verify_literals(graph, contract["literals"])
     graph.data_and_vtables()
-    graph.witness(contract["caller_witness"])
+    graph.verify_callers()
     symbol, va, size, exported = SPEC[name]
     result = graph.compare(symbol, va, size, exported)
     result.update({"artifact_kind": "linked-pe", "unit": name, "associated_eh": graph.eh,
-                   "caller_or_caller_handler_exactness_claimed": False, "verified_literals": contract["literals"]})
+                   "caller_and_handler_exact": True, "verified_literals": contract["literals"]})
     return result
 
 

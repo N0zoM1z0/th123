@@ -22,10 +22,5 @@
       "address": 8851476,
       "size": 28
     }
-  },
-  "caller_witness": {
-    "source_sha256": "c9200fd3655ee269537f032e7e7440283c45c14f5fba45c978587b6153a7f199",
-    "handler_sha256": "2b7d745bfbae9d4813a0e1a44ed938eb3785366728e83dcb5b534e0d8dbbc7e2",
-    "target_sha256": "8bbc3563d5e1f50f100bf3f820a2f1ecd4b41de99e0323c54b3ebed715b808ad"
   }
 }
