@@ -16911,3 +16911,28 @@ compare_size = 7956
 "?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ" = 0x0046CAC0
 "?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ" = 0x00483CE0
 "__real@43340000" = 0x0087153C
+
+[units.namazu-control-mode]
+artifact_kind = "coff"
+source = "src/characters/NamazuControlMode.cpp"
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/characters/CpuActionPolicies.hpp"]
+object = "build/characters/NamazuControlMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_control_mode@NamazuControlModeView@th123@@UAEXXZ"
+target_address = 0x007EA7D0
+size = 1452
+compare_size = 1728
+[units.namazu-control-mode.symbols]
+"__ftol2_sse" = 0x00820230
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?is_in_hitstun@NamazuControlModeView@th123@@QAEEXZ" = 0x00469EF0
+"?face_opponent_and_flip_horizontal_velocity@NamazuControlModeView@th123@@QAEXXZ" = 0x00487C20
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__real@4079000000000000" = 0x00858F00
+"__real@44200000" = 0x008575A4
+"__real@4000000000000000" = 0x00859910
+"__real@c000000000000000" = 0x00867850
+"__real@3fb99999a0000000" = 0x00867840
+"__real@4010000000000000" = 0x00857F50
+"__real@3e4ccccd" = 0x0085BAE8
+"__real@4f800000" = 0x00871554

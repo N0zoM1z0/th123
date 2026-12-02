@@ -39,16 +39,16 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `915` |
-| Verified exact callable bytes | `941,121` |
-| Verified exact payload bytes (including switch tables) | `976,989` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `916` |
+| Verified exact callable bytes | `942,573` |
+| Verified exact payload bytes (including switch tables) | `978,717` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
 
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
-| `characters` | 358 | 767,792 | 798,943 |
+| `characters` | 359 | 769,244 | 800,671 |
 | `battle` | 300 | 134,654 | 139,062 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 29 | 3,006 | 3,115 |
@@ -74,6 +74,7 @@ and `config/matches.csv`.
   - `+0x3C` (slot 15): `ActionInitialization`
   - `+0x50` (slot 20): `InputPolicy`
   - `+0x58` (slot 22): `CpuActionPolicy` (`update_cpu_action_policy`)
+  - `+0x5C` (slot 23): `ControlMode` (`update_control_mode`)
 - **CharacterObject (`.?AV<Char>Object@@`)**:
   - `+0x28` (slot 10): `ObjectUpdate` (`update_action_state`)
   - `+0x3C` (slot 15): `ObjectActionEntry`
@@ -133,6 +134,11 @@ Additional notes:
   `Alice`, `Default` (shared by 11 returning characters), and `Aya` are 100% exact;
   `Namazu`'s separate 212B override (`0x007EA6F0`) is now exact too.
   Every distinct roster CPU policy implementation has a complete strict replay.
+- **Namazu control mode (`+0x5C`) is exact** at `0x007EA7D0`: 1,452 callable B,
+  1,728 B with both switch jump/index tables, and 42 verified relocations.
+  Its four directional arms independently calculate both horizontal and vertical
+  policy values before the shared scale/state/action footer. Moving the vertical
+  calculation to a common footer changes both call placement and tail merging.
 
 ---
 
