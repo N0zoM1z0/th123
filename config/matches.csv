@@ -901,3 +901,4 @@ info-effect-update,0x006D8030,18455,19176,src/battle/InfoEffectUpdate.cpp,?updat
 effect-object-update,0x006D4EA0,9006,9560,src/battle/EffectObjectUpdate.cpp,?update_action_state@EffectObjectUpdateView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 common-fighter-action-initialization,0x0048B210,4519,5176,src/battle/CommonFighterActionInitialization.cpp,?initialize_common_action_entry@CommonActionEntryView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 common-object-action-entry,0x0048D000,2536,2834,src/battle/CommonObjectActionEntry.cpp,?initialize_common_object_action_entry@CommonObjectActionEntryView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+common-object-update,0x0048DB20,10224,10608,src/battle/CommonObjectUpdate.cpp,?update_common_object@CommonObjectUpdateView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
