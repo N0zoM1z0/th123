@@ -39,9 +39,9 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `958` |
-| Verified exact callable bytes | `982,630` |
-| Verified exact payload bytes (including switch tables) | `1,022,705` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `962` |
+| Verified exact callable bytes | `982,712` |
+| Verified exact payload bytes (including switch tables) | `1,022,787` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
@@ -49,7 +49,7 @@ files under `src/`):
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
 | `characters` | 394 | 808,753 | 844,094 |
-| `battle` | 303 | 135,122 | 139,547 |
+| `battle` | 307 | 135,204 | 139,629 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 33 | 3,086 | 3,195 |
 | `input` | 18 | 2,568 | 2,568 |
@@ -60,6 +60,33 @@ files under `src/`):
 | `config` | 4 | 941 | 941 |
 
 ---
+
+## Fighter queries and layout scalar publication
+
+Four complete shared functions passed strict comparison and selected cold replay,
+adding 82 callable/payload bytes:
+
+| Purpose | Entry | Whole B |
+| --- | --- | ---: |
+| Signed action range `[50, 150)` | `469EF0` | 28 |
+| Surface result combined with byte `4C4` | `463530` | 23 |
+| Background layout scalar setter | `4294C0` | 10 |
+| Global scalar publication forwarder | `439470` | 21 |
+
+The new source is `src/battle/FighterObjectQueries.cpp`. The two scalar helpers
+were already implemented in unchanged translation units; their complete owners
+are now registered and verified. Grounded input always calls the independently
+accepted surface test before reading byte `4C4`, then combines the normalized
+full-EAX result with the byte's zero test using bitwise AND. The action predicate
+uses signed word comparisons and returns full-EAX zero or one. Existing caller
+declarations that consume only AL were not changed.
+
+The publisher ignores its incoming receiver and forwards to the global layout
+at `898600`, whose setter writes the float at `+40`. All three relocation sites
+were independently resolved and replayed. These four functions own no tables.
+Only these four new units were cold-replayed; no shared header, profile or
+comparator changed. Local native evidence is indexed by
+`.analysis/tenshi-shared-query-next/accepted.json`.
 
 ## Object motion and shared spawn helpers
 
@@ -379,11 +406,16 @@ complete spawn argument arms restore native block placement. A real double
 Y-square partial restores 812's x87 square order without adding a float store.
 817's four deadlines remain integers; its frame/owner bindings follow actual
 call-crossing lifetimes rather than a blanket owner cache. The remaining 817/820
-codegen questions are indexed in `CURRENT.md`. A compiler-ranking probe captured
-neither target expression, so it supports no further source inference. It was
-closed, its complete output was checked identical to its baseline, and its heavy
-lock was released. No unchanged unit or all-unit cold replay was run for these
-rejected private candidates; the verified exact baseline remains 958 functions.
+codegen questions are indexed in `CURRENT.md`. A small diagnostic established
+that generic field addresses use a pointer-add expression; a targeted full-TU
+observation then captured 820's actual iterative C2 operand ranks. The field
+expression ranks above the local float step, matching the current field-first
+load. The observation preserves all owner bytes and relocation descriptors.
+Inlining the real arithmetic, binding field addresses, and extracting the paired
+orbit operation were whole-owner neutral. A double step instead changes native
+DWORD spills to QWORD and is rejected. Do not repeat these source/type/helper
+controls. The exact baseline is 962 functions, including the four independently
+accepted dependencies above; the Tenshi update root still receives no credit.
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.

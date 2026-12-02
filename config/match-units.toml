@@ -17797,3 +17797,52 @@ symbol = "?spawn_parented_related_object@CharacterObjectSpawnForwardView@th123@@
 target_address = 0x005B8ED0
 size = 77
 compare_size = 77
+
+[units.fighter-is-in-hitstun]
+artifact_kind = "coff"
+source = "src/battle/FighterObjectQueries.cpp"
+object = "build/battle/FighterObjectQueries.obj"
+inputs = []
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_in_hitstun@FighterObjectQueryView@th123@@QAEHXZ"
+target_address = 0x00469EF0
+size = 28
+compare_size = 28
+
+[units.fighter-is-grounded-input]
+artifact_kind = "coff"
+source = "src/battle/FighterObjectQueries.cpp"
+object = "build/battle/FighterObjectQueries.obj"
+inputs = []
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_grounded_input@FighterObjectQueryView@th123@@QAEHXZ"
+target_address = 0x00463530
+size = 23
+compare_size = 23
+[units.fighter-is-grounded-input.symbols]
+"?is_y_at_or_below_stage_surface@th123@@YIHPAUFighter@1@@Z" = 0x00439850
+
+[units.battlebackgroundlayout-set-runtime-scalar]
+artifact_kind = "coff"
+source = "src/battle/BattleBackgroundLayout.cpp"
+object = "build/battle/BattleBackgroundLayout.obj"
+inputs = ["src/battle/BattleBackgroundLayout.hpp", "src/battle/EffectSprite.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_runtime_scalar@BattleBackgroundLayoutView@th123@@QAEXM@Z"
+target_address = 0x004294C0
+size = 10
+compare_size = 10
+
+[units.fighter-publish-battle-layout-scalar]
+artifact_kind = "coff"
+source = "src/battle/FighterLandingTransition.cpp"
+object = "build/battle/FighterLandingTransition.obj"
+inputs = ["src/battle/BattleBackgroundLayout.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?publish_battle_layout_scalar@FighterLandingTransitionView@th123@@QAEXM@Z"
+target_address = 0x00439470
+size = 21
+compare_size = 21
+[units.fighter-publish-battle-layout-scalar.symbols]
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?set_runtime_scalar@BattleBackgroundLayoutView@th123@@QAEXM@Z" = 0x004294C0
