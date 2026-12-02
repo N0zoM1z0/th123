@@ -16125,3 +16125,32 @@ compare_size = 5176
 "__real@c1700000" = 0x0085B9E8
 "__real@c1a00000" = 0x0085B9E0
 "__real@c1c80000" = 0x0085B9E4
+
+[units.common-object-action-entry]
+artifact_kind = "coff"
+source = "src/battle/CommonObjectActionEntry.cpp"
+object = "build/battle/CommonObjectActionEntry.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_common_object_action_entry@CommonObjectActionEntryView@th123@@QAEXXZ"
+target_address = 0x0048D000
+size = 2536
+compare_size = 2834
+[units.common-object-action-entry.symbols]
+"?selector_random_roll@th123@@YAIH@Z" = 0x004099F0
+"?set_components@CommonObjectMotionView@th123@@QAEXMM@Z" = 0x00438C00
+"__ftol2_sse" = 0x00820230
+"__real@3e800000" = 0x0085AD04
+"__real@3f000000" = 0x008677A8
+"__real@3f847ae140000000" = 0x00858C08
+"__real@3fb99999a0000000" = 0x00867840
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3fe8000000000000" = 0x00858820
+"__real@3fecccccc0000000" = 0x0085B818
+"__real@3ff8000000000000" = 0x008581B8
+"__real@4010000000000000" = 0x00857F50
+"__real@4024000000000000" = 0x00871520
+"__real@402a000000000000" = 0x0085BA28
+"__real@4031000000000000" = 0x0085BA20
+"__real@40400000" = 0x00871538
+"__real@40800000" = 0x00867860
+"__real@4f800000" = 0x00871554
