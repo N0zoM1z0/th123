@@ -8,6 +8,7 @@ int __fastcall is_y_at_or_below_stage_surface(Fighter *fighter);
 class FighterObjectQueryView {
 public:
     int is_in_hitstun();
+    int is_in_action_range_95_99();
     int is_grounded_input();
 
     unsigned char unknown_000[0x13c];
@@ -24,6 +25,11 @@ typedef char FighterObjectQuery_surface_gate_offset[
 int FighterObjectQueryView::is_in_hitstun()
 {
     return action_id_13c >= 50 && action_id_13c < 150;
+}
+
+int FighterObjectQueryView::is_in_action_range_95_99()
+{
+    return action_id_13c >= 95 && action_id_13c <= 99;
 }
 
 int FighterObjectQueryView::is_grounded_input()

@@ -961,3 +961,4 @@ fighter-is-in-hitstun,0x00469EF0,28,28,src/battle/FighterObjectQueries.cpp,?is_i
 fighter-is-grounded-input,0x00463530,23,23,src/battle/FighterObjectQueries.cpp,?is_grounded_input@FighterObjectQueryView@th123@@QAEHXZ,exact,replay-exact-units.py cold VC8 SP1 exact 23/23 B
 battlebackgroundlayout-set-runtime-scalar,0x004294C0,10,10,src/battle/BattleBackgroundLayout.cpp,?set_runtime_scalar@BattleBackgroundLayoutView@th123@@QAEXM@Z,exact,replay-exact-units.py cold VC8 SP1 exact 10/10 B
 fighter-publish-battle-layout-scalar,0x00439470,21,21,src/battle/FighterLandingTransition.cpp,?publish_battle_layout_scalar@FighterLandingTransitionView@th123@@QAEXM@Z,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
+fighter-is-in-action-range-95-99,0x00469F50,28,28,src/battle/FighterObjectQueries.cpp,?is_in_action_range_95_99@FighterObjectQueryView@th123@@QAEHXZ,exact,"replay-exact-units.py cold VC8 SP1 exact 28/28 B; signed word range [95,99], full-EAX 0/1"

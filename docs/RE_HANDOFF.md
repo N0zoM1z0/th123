@@ -39,9 +39,9 @@ files under `src/`):
 | Measure | Count |
 | --- | ---: |
 | Ghidra function inventory rows (`config/functions.csv`) | `5,558` |
-| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `962` |
-| Verified exact callable bytes | `982,712` |
-| Verified exact payload bytes (including switch tables) | `1,022,787` |
+| Verified exact functions (`config/matches.csv` & `config/match-units.toml`) | `963` |
+| Verified exact callable bytes | `982,740` |
+| Verified exact payload bytes (including switch tables) | `1,022,815` |
 | Classified rows in `config/origins.csv` | `0 / 5,558` (all `unknown`) |
 
 ### Exact Breakdown by Subsystem
@@ -49,7 +49,7 @@ files under `src/`):
 | Subsystem (`src/<dir>`) | Units | Callable B | Payload B |
 | --- | ---: | ---: | ---: |
 | `characters` | 394 | 808,753 | 844,094 |
-| `battle` | 307 | 135,204 | 139,629 |
+| `battle` | 308 | 135,232 | 139,657 |
 | `ui` | 137 | 24,571 | 24,668 |
 | `engine` | 33 | 3,086 | 3,195 |
 | `input` | 18 | 2,568 | 2,568 |
@@ -60,6 +60,19 @@ files under `src/`):
 | `config` | 4 | 941 | 941 |
 
 ---
+
+## Inclusive action-range query
+
+The complete signed action predicate at `469F50` is now accepted: 28 callable/
+payload B, no calls, relocations, literals or tables. It reads signed word `13C`
+and returns full-EAX one for `[95,99]`, zero otherwise. Its two Patchouli816
+callers consume AL; the provider defines all of EAX.
+
+Natural VC8 C++ was added to `src/battle/FighterObjectQueries.cpp`. Selected
+cold replay passed the new unit and both existing queries sharing that source.
+No other cold replay was run. Following four CC bytes lie outside the complete
+callable. Local native and cold evidence:
+`.analysis/patchouli-shared-query-next/accepted.json`.
 
 ## Fighter queries and layout scalar publication
 
@@ -414,8 +427,8 @@ load. The observation preserves all owner bytes and relocation descriptors.
 Inlining the real arithmetic, binding field addresses, and extracting the paired
 orbit operation were whole-owner neutral. A double step instead changes native
 DWORD spills to QWORD and is rejected. Do not repeat these source/type/helper
-controls. The exact baseline is 962 functions, including the four independently
-accepted dependencies above; the Tenshi update root still receives no credit.
+controls. The exact baseline is 963 functions, including the four independently
+accepted dependencies above and the later inclusive-range query; the Tenshi update root still receives no credit.
 
 The latest Marisa audit restores `801`'s shared fade with a natural inline helper,
 `862`'s shared alpha/RGB tail, and `910`'s four-entry landing difficulty table.

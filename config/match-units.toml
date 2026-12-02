@@ -17846,3 +17846,14 @@ compare_size = 21
 [units.fighter-publish-battle-layout-scalar.symbols]
 "?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
 "?set_runtime_scalar@BattleBackgroundLayoutView@th123@@QAEXM@Z" = 0x004294C0
+
+[units.fighter-is-in-action-range-95-99]
+artifact_kind = "coff"
+source = "src/battle/FighterObjectQueries.cpp"
+object = "build/battle/FighterObjectQueries.obj"
+inputs = []
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_in_action_range_95_99@FighterObjectQueryView@th123@@QAEHXZ"
+target_address = 0x00469F50
+size = 28
+compare_size = 28
