@@ -896,3 +896,4 @@ fighter-common-action-state,0x00483F40,11837,12379,src/battle/FighterCommonActio
 suika-object-update,0x0060C200,57142,57980,src/characters/SuikaObjectUpdate.cpp,?update_action_state@SuikaObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 komachi-object-update,0x0065A290,34961,35720,src/characters/KomachiObjectUpdate.cpp,?update_action_state@KomachiObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 weather-emission,0x006DCF60,16500,16648,src/battle/WeatherEmission.cpp,?update_weather_emission@th123@@YAXH@Z,exact,cold-replayed COFF exact with switch tables and relocations
+weather-effect-update,0x006E1070,5674,6139,src/battle/WeatherEffectUpdate.cpp,?update@WeatherEffectUpdateView@th123@@QAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
