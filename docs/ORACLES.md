@@ -67,6 +67,15 @@ the real texture manager. `scripts/test-design-loader-pe.py` rejects mutations
 to the constructor, callee binding, catch trap, handler, unwind state, map
 ownership and enclosing caller. Folded SDK providers are not counted again.
 
+## Script cursor and deque dereference (`script-command-v1`)
+
+`src/battle/ScriptNextCommand.cpp` and the separate VC8 SDK instantiation in
+`src/library/ScriptCommandDeque.cpp` replay `405AC0/104` and `405C20/73`.
+Compiling the SDK provider as CIL with `/Ob0` keeps the real checked call and
+allows the compiler to select its private EAX receiver. Both bodies must match
+in the same graph, through their full CFG and all seven named direct calls.
+`scripts/test-script-command-pe.py` exercises call, body and ownership mutations.
+
 ## Checked scalar-vector growth and access (`select-vector-v1`)
 
 The real VC8 SDK instantiations in `src/ui/SelectScalarVector.cpp` produce

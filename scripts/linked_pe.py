@@ -68,6 +68,9 @@ def backend(name):
     if unit.get("linked_contract") == "design-loader-v1":
         import design_loader_pe
         return design_loader_pe
+    if unit.get("linked_contract") == "script-command-v1":
+        import script_command_pe
+        return script_command_pe
     if unit.get("linked_contract") == "texture-manager-lifetime-v1":
         import texture_manager_lifetime_pe
         return texture_manager_lifetime_pe
