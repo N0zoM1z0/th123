@@ -71,3 +71,6 @@ void TitleResourceManager::get_texture_size(unsigned handle, unsigned *width, un
 }
 
 } // namespace th123
+
+// Keep the real handle-release caller visible to VC8 whole-program codegen.
+#include "TextureHandleRecycle.cpp"

@@ -60,10 +60,12 @@ and both checked scalar deque teardowns (`433A50/104`, `413C70/104`) are exact.
 The integer list size check `4029D0/165` is exact in the real linked SDK
 context; normal COFF lacks its aligned EH frame. The distinct character
 pointer specialization at `47D030/160` is exact in ordinary `/GS` COFF, with
-79 associated EH bytes and both emitted literals also verified. Handle recycle `402810/167` remains
-unaccepted: the typed-token CIL probe keeps the stack argument but uses ECX
-for the manager, unlike native EAX. Current diagnostics:
-`.analysis/resource-handle-providers-next/CURRENT.md`.
+79 associated EH bytes and both emitted literals also verified. Handle
+recycle `402810/167` now matches in the real texture-release CIL context.
+The actual release caller supplies the native EAX receiver and stack token;
+ordinary SDK list instantiations preserve both checked calls. All six
+relocations and the complete folded node allocator verify. Release
+`405110/115` and file-texture wrapper `405030/99` remain uncredited.
 
 Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
 `410670/97`, plus full 88-byte construction EH context verified without credit.
@@ -215,7 +217,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 | --- | --- |
 | `file-loading-v1` | Thirteen real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors, string-row `_Xlen`, list size check, and palette dispatch/raw reading. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
-| `texture-query-v1` | Two roots: `405200/148` dimension query and `415100/281` device reset. Real D3D backend storage and named Kernel32/CRT/lookup bindings; 32 code relocations and all authored literals verified. |
+| `texture-query-v1` | `405200/148` dimension query, `415100/281` device reset and `402810/167` token recycle. Real D3D backend storage, private EAX recycle edge, named Kernel32 and SDK callees, all 38 code relocations and literals. |
 | `texture-file-v1` | DDS `409150/696`, PNG `41AA20/703` and CV2 `41ADB0/448`. Real bitmap/file-reader and PNG/zlib CIL graph, named D3DX import thunk, bitmap vtable and callback checks, complete CFG/cleanup EH. The bitmap caller and upload are context only. |
 | `design-render-v1` | Seven native design virtuals, `40CEC0/121` lookup, and its `40D010/105` checked tree. Exact real CIL graph with ordinary VC8 SDK boundary, verified RTTI, full bodies and named call targets. |
 | `select-vector-v1` | Scalar vector wrappers `40DFC0/110` and `40E1B0/143`; real VC8 SDK CIL exports, named call replay and full literal checks. The multi-insert is context only. |

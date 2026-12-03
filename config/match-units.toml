@@ -8635,7 +8635,7 @@ provider_source_lock = "config/texture-query-inputs.json"
 source = "src/assets/TextureSizeQuery.cpp"
 object = "build/assets/TextureSizeQuery.dll"
 profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendReset.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/RenderModeManager.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleRecycle.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendReset.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/RenderModeManager.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/TextureHandleList.cpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
 symbol = "?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z"
 target_address = 0x00405200
 size = 148
@@ -8648,11 +8648,24 @@ provider_source_lock = "config/texture-query-inputs.json"
 source = "src/engine/D3DBackendReset.cpp"
 object = "build/assets/TextureSizeQuery.dll"
 profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureSizeQuery.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/RenderModeManager.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleRecycle.cpp", "src/assets/TextureSizeQuery.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/RenderModeManager.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/TextureHandleList.cpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
 symbol = "?reset_application_d3d_device@th123@@YA_NXZ"
 target_address = 0x00415100
 size = 281
 compare_size = 281
+
+[units.texture-handle-recycle]
+artifact_kind = "linked-pe"
+linked_contract = "texture-query-v1"
+provider_source_lock = "config/texture-query-inputs.json"
+source = "src/assets/TextureSizeQuery.cpp"
+object = "build/assets/TextureSizeQuery.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleRecycle.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendReset.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/RenderModeManager.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/TextureHandleList.cpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+symbol = "?recycle@TextureTokenManager@th123@@QAEXUResourceHandleToken@2@@Z"
+target_address = 0x00402810
+size = 167
+compare_size = 167
 
 [units.toggle-application-window-mode]
 artifact_kind = "coff"

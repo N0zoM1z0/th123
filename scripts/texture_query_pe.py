@@ -12,8 +12,11 @@ import linked_pe as common
 require = common.require
 UNIT = "titleresourcemanager-get-texture-size"
 RESET_UNIT = "reset-application-d3d-device"
+RECYCLE_UNIT = "texture-handle-recycle"
 SOURCE = "src/assets/TextureSizeQuery.cpp"
 RESET_SOURCE = "src/engine/D3DBackendReset.cpp"
+RECYCLE_SOURCE = "src/assets/TextureHandleRecycle.cpp"
+LIST_SOURCE = "src/library/TextureHandleList.cpp"
 IMAGE = "build/assets/TextureSizeQuery.dll"
 LOCK = "config/texture-query-inputs.json"
 PROFILE = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
@@ -23,8 +26,13 @@ BIND = "?bind_texture@TitleResourceManager@th123@@QAEXUDesignTextureHandle@2@H@Z
 GLOBAL = "?g_d3d_backend@th123@@3UD3DBackend@1@A"
 VA, SIZE = 0x405200, 148
 RESET = "?reset_application_d3d_device@th123@@YA_NXZ"
+RECYCLE = "?recycle@TextureTokenManager@th123@@QAEXUResourceHandleToken@2@@Z"
+RELEASE = "?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z"
+LIST_BUY = "?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@PAU342@0ABI@Z"
+LIST_GROW = "?_Incsize@?$list@IV?$allocator@I@std@@@std@@IAEXI@Z"
 SPECS = {UNIT: (SOURCE, SYMBOL, VA, SIZE, ".ltcg.obj"),
-         RESET_UNIT: (RESET_SOURCE, RESET, 0x415100, 281, ".reset.ltcg.obj")}
+         RESET_UNIT: (RESET_SOURCE, RESET, 0x415100, 281, ".reset.ltcg.obj"),
+         RECYCLE_UNIT: (SOURCE, RECYCLE, 0x402810, 167, ".ltcg.obj")}
 PROVIDERS = ["src/engine/D3DBackendLifetime.cpp", "src/engine/CriticalSectionWrapper.cpp",
              RESET_SOURCE, "src/engine/D3DBackendShutdown.cpp"]
 HEADERS = ["src/assets/ResourceHandleManager.hpp", "src/engine/ColorInterface.hpp",
@@ -32,9 +40,9 @@ HEADERS = ["src/assets/ResourceHandleManager.hpp", "src/engine/ColorInterface.hp
            "src/engine/D3DTextureQuery.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp",
            "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp",
            "src/engine/RenderModeManager.hpp"]
-INPUTS = sorted([LOCK, SOURCE, *PROVIDERS, *HEADERS])
+INPUTS = sorted([LOCK, SOURCE, RECYCLE_SOURCE, LIST_SOURCE, *PROVIDERS, *HEADERS])
 CIL_SUFFIXES = [".ltcg.obj", ".lifetime.ltcg.obj", ".lock.ltcg.obj", ".reset.ltcg.obj"]
-COFF_SUFFIXES = [".literals.obj", ".lifetime.literals.obj", ".lock.literals.obj", ".reset.literals.obj", ".shutdown.obj"]
+COFF_SUFFIXES = [".literals.obj", ".lifetime.literals.obj", ".lock.literals.obj", ".reset.literals.obj", ".shutdown.obj", ".list.obj"]
 
 
 def validate(name, unit):
@@ -96,22 +104,22 @@ def build(name):
             result = subprocess.run(cmd, cwd=common.ROOT, env=env, stdout=output, stderr=subprocess.STDOUT, timeout=120)
         require(result.returncode == 0, "texture query build failed: " + str(log))
 
-    sources = [SOURCE, *PROVIDERS]
+    sources = [SOURCE, *PROVIDERS, LIST_SOURCE]
     for suffixes, profile in ((CIL_SUFFIXES, PROFILE), (COFF_SUFFIXES, [f for f in PROFILE if f != "/GL"])):
         for source, suffix in zip(sources, suffixes):
             obj = image.with_suffix(suffix)
             obj.unlink(missing_ok=True)
             run(["scripts/compile-unit.sh", source, str(obj), *profile], obj.with_suffix(".compile.log"))
-    objects = [image.with_suffix(s) for s in [*CIL_SUFFIXES, ".shutdown.obj"]]
+    objects = [image.with_suffix(s) for s in [*CIL_SUFFIXES, ".shutdown.obj", ".list.obj"]]
     libraries = [vc / n for n in ("lib/libcmt.lib", "lib/libcpmt.lib", "lib/oldnames.lib", "PlatformSDK/Lib/Kernel32.Lib")]
     for path in (image, image.with_suffix(".map")):
         path.unlink(missing_ok=True)
     run(["scripts/run-headless-wine.sh", "wine", str(vc / "bin/link.exe"), "/nologo", "/DLL", "/LTCG",
          "/NODEFAULTLIB", "/OPT:REF", "/OPT:NOICF", "/BASE:0x10000000", "/FIXED:NO",
          "/MAP:" + win(image.with_suffix(".map")), "/OUT:" + win(image),
-         "/EXPORT:" + SYMBOL, "/EXPORT:" + BIND, "/EXPORT:" + RESET,
+         "/EXPORT:" + SYMBOL, "/EXPORT:" + BIND, "/EXPORT:" + RESET, "/EXPORT:" + RELEASE,
          *map(win, [*objects, *libraries])], image.with_suffix(".link.log"))
-    receipt.write_text(json.dumps({"schema": "th123-texture-query-pe-v1", "tools": tools, "commands": commands,
+    receipt.write_text(json.dumps({"schema": "th123-texture-query-pe-v2", "tools": tools, "commands": commands,
                                    "parsers": [capstone.__version__, pefile.__version__],
                                    "sha256": {p: common.sha(common.local(p)) for p in sorted(artifacts())}}, indent=2) + "\n")
 
@@ -133,7 +141,7 @@ def verify_literals(pe, symbols, target):
                 c.verify_literal_symbol(target, raw, sections, symbol, entry["address"], 0)
                 seen.add(name)
     require(seen == set(known), "incomplete texture query literal inventory")
-    owners = {image.with_suffix(suffix).name for suffix in CIL_SUFFIXES + [".shutdown.obj"]}
+    owners = {image.with_suffix(suffix).name for suffix in CIL_SUFFIXES + [".shutdown.obj", ".list.obj"]}
     for n, symbol in symbols.items():
         if symbol["owner"] in owners and n.startswith(("??_C@", "__real@", "__xmm@")):
             require(n in known, "unqualified linked texture query literal")
@@ -154,6 +162,33 @@ def iat(pe):
     return result
 
 
+def verify_recycle_caller(pe, symbols, target):
+    start = symbols[RELEASE]["address"]
+    end = min((s["address"] for s in symbols.values() if s["function"] and s["address"] > start), default=start)
+    body = common.pe_bytes(pe, start, end - start).rstrip(b"\xcc")
+    c = common.coff()
+    native = c.target_bytes(target, 0x405110, 115)
+    for stream, va, dest in ((body, start, symbols[RECYCLE]["address"]), (native, 0x405110, 0x402810)):
+        ins = common.closed_body(stream, va)
+        edges = [i for i, x in enumerate(ins) if x.bytes[0] == 0xE8 and x.operands[0].imm == dest]
+        require(len(edges) == 1 and edges[0] >= 2, "wrong actual recycle caller edge")
+        at = edges[0]
+        require([x.bytes for x in ins[at - 2:at]] == [b"\x55", b"\x8b\xc3"],
+                "recycle is not called with EAX receiver and packed stack token")
+
+    # The same SDK buy-node body is independently credited at 415530; do not
+    # accept a different list-node ABI merely because the map name matches.
+    start = symbols[LIST_BUY]["address"]
+    end = min((s["address"] for s in symbols.values() if s["function"] and s["address"] > start), default=start)
+    compiled = bytearray(common.pe_bytes(pe, start, end - start).rstrip(b"\xcc"))
+    require(len(compiled) == 51, "resource list allocation extent differs")
+    calls = [i for i in common.closed_body(bytes(compiled), start) if i.bytes[0] == 0xE8]
+    require(len(calls) == 1 and calls[0].address == start + 2
+            and calls[0].operands[0].imm == symbols["??2@YAPAXI@Z"]["address"], "resource list allocator differs")
+    struct.pack_into("<i", compiled, 3, 0x81FBDC - (0x415530 + 7))
+    require(compiled == c.target_bytes(target, 0x415530, 51), "resource list allocation differs")
+
+
 def compared_image(image, map_text, target, name=UNIT):
     require(name in SPECS, "unknown texture root")
     _, root, va, size, _ = SPECS[name]
@@ -163,7 +198,8 @@ def compared_image(image, map_text, target, name=UNIT):
     owner = Path(IMAGE).with_suffix(".ltcg.obj").name
     base = pe.OPTIONAL_HEADER.ImageBase
     reset_owner = Path(IMAGE).with_suffix(SPECS[RESET_UNIT][-1]).name
-    for symbol, obj in ((SYMBOL, owner), (BIND, owner), (LOOKUP, owner), (RESET, reset_owner)):
+    for symbol, obj in ((SYMBOL, owner), (BIND, owner), (LOOKUP, owner), (RESET, reset_owner),
+                        (RELEASE, owner), (RECYCLE, owner), (LIST_BUY, owner), (LIST_GROW, owner)):
         entry = symbols[symbol]
         section = pe.get_section_by_rva(entry["address"] - base)
         require(entry["function"] and entry["owner"] == obj and section and
@@ -171,7 +207,8 @@ def compared_image(image, map_text, target, name=UNIT):
                 "texture query CIL owner differs")
     start = symbols[root]["address"]
     exports = {e.name.decode(): base + e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
-    require(exports == {n: symbols[n]["address"] for n in (SYMBOL, BIND, RESET)}, "texture query export graph differs")
+    require(exports == {n: symbols[n]["address"] for n in (SYMBOL, BIND, RESET, RELEASE)},
+            "texture query export graph differs")
     following = min((s["address"] for s in symbols.values() if s["function"] and s["address"] > start), default=0)
     require(0 < following - start < size + 16, "no nearby next texture query owner")
     span = common.pe_bytes(pe, start, following - start)
@@ -200,6 +237,16 @@ def compared_image(image, map_text, target, name=UNIT):
         globals_ = {0x2F: 4, 0x82: 4}
         imports = {0x35: enter, 0x88: leave}
         callees = {0x3D: (LOOKUP, 0x405400)}
+    elif root == RECYCLE:
+        require(all(i.bytes == b"\xc2\x04\0" for i in instructions if i.mnemonic == "ret")
+                and symbols["__invalid_parameter_noinfo"]["owner"] == "libcmt:invarg.obj",
+                "resource recycle stack ABI or CRT provider differs")
+        verify_recycle_caller(pe, symbols, target)
+        globals_ = {}
+        imports = {0x18: enter, 0x9A: leave}
+        callees = {0x34: ("__invalid_parameter_noinfo", 0x81FF70),
+                   0x57: ("__invalid_parameter_noinfo", 0x81FF70),
+                   0x7C: (LIST_BUY, 0x415530), 0x87: (LIST_GROW, 0x4029D0)}
     else:
         globals_ = {9: 0x1C, 23: 0x20, 36: 0x1A4, 52: 0x178, 60: 0x19C, 65: 0x160,
                     73: 0x160, 82: 4, 94: 0x1B0, 102: 0x1B0, 119: 0x1B0, 135: 0x24,
@@ -234,8 +281,10 @@ def compared_image(image, map_text, target, name=UNIT):
     require(direct.keys() == callees.keys(), "texture query direct call sites differ")
     for off, (symbol, target_va) in callees.items():
         call = direct[off]
+        edge_error = {SYMBOL: "wrong actual texture lookup provider", RESET: "wrong reset validation provider",
+                      RECYCLE: "wrong resource recycle provider"}[root]
         require(call.size == 5 and symbols[symbol]["function"] and call.operands[0].imm == symbols[symbol]["address"],
-                "wrong actual texture lookup provider" if symbol == LOOKUP else "wrong reset validation provider")
+                edge_error)
         struct.pack_into("<i", code, off, target_va - (va + off + 4))
         sites.append({"offset": off, "type": "REL32", "symbol": symbol, "target": target_va})
     differences = [{"offset": i, "compiled": a, "target": b} for i, (a, b) in enumerate(zip(code, original)) if a != b]
@@ -250,7 +299,7 @@ def compare_unit(name):
     validate(name, common.units()[name])
     image = common.local(IMAGE)
     receipt = json.loads(image.with_suffix(".link.json").read_text())
-    require(receipt["schema"] == "th123-texture-query-pe-v1" and receipt["tools"] == tooling() and
+    require(receipt["schema"] == "th123-texture-query-pe-v2" and receipt["tools"] == tooling() and
             receipt["parsers"] == [capstone.__version__, pefile.__version__] and
             set(receipt["sha256"]) == artifacts(), "incomplete texture query receipt")
     for path, digest in receipt["sha256"].items():

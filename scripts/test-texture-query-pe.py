@@ -88,6 +88,22 @@ class TextureQueryTests(unittest.TestCase):
         result = t.compared_image(actual, self.text, self.target, t.RESET_UNIT)
         self.assertEqual(result['result'], 'different')
 
+    def test_recycle_owner_and_six_relocations(self):
+        result = t.compare_unit(t.RECYCLE_UNIT)
+        self.assertEqual((result['result'], result['size'], result['relocation_count']), ('exact', 167, 6))
+        self.assertEqual([s['offset'] for s in result['relocations']], [0x18, 0x34, 0x57, 0x7C, 0x87, 0x9A])
+        a = self.symbols[t.RECYCLE]['address']
+        bad_call = self.word(a + 0x7C, self.symbols[t.LIST_GROW]['address'] - a - 0x80)
+        with self.assertRaisesRegex(ValueError, 'wrong resource recycle provider'):
+            t.compared_image(bad_call, self.text, self.target, t.RECYCLE_UNIT)
+
+    def test_recycle_caller_uses_eax(self):
+        a = self.symbols[t.RELEASE]['address']
+        code = t.common.pe_bytes(self.pe, a, 119)
+        i = code.index(b'\x55\x8b\xc3\xe8')
+        with self.assertRaisesRegex(ValueError, 'EAX receiver'):
+            t.compared_image(self.altered(a + i + 2, b'\xcb'), self.text, self.target, t.RECYCLE_UNIT)
+
     def test_literal_mutation_rejected(self):
         address = self.symbols['??_C@_0P@GHFPNOJB@bad?5allocation?$AA@']['address']
         with self.assertRaisesRegex(ValueError, 'linked texture query literal differs'):

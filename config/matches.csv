@@ -1326,3 +1326,4 @@ select-scalar-vector-scalar-fill,0x00402AB0,30,30,src/ui/SelectScalarVector.cpp,
 select-scalar-vector-move-backward,0x00402AD0,47,47,src/ui/SelectScalarVector.cpp,??$_Unchecked_move_backward@PAIPAI@stdext@@YAPAIPAI00@Z,exact,whole exact VC8 SDK scalar vector provider
 select-scalar-vector-move-head,0x00402A80,48,48,src/ui/SelectScalarVector.cpp,??$_Umove@PAI@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAI00@Z,exact,whole exact VC8 SDK scalar vector provider
 select-scalar-vector-fill-head,0x0040E2A0,46,46,src/ui/SelectScalarVector.cpp,?_Ufill@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAIIABI@Z,exact,whole exact VC8 SDK scalar vector provider
+texture-handle-recycle,0x00402810,167,167,src/assets/TextureSizeQuery.cpp,?recycle@TextureTokenManager@th123@@QAEXUResourceHandleToken@2@@Z,exact,full VC8 linked recycler with private EAX receiver and all six relocations verified
