@@ -391,6 +391,7 @@ cdesigngage-render-offset,0x0040B230,68,68,src/ui/GageDesignRender.cpp,?render_o
 cdesigngage-render,0x0040B1F0,60,60,src/ui/GageDesignRender.cpp,?render@CDesignGage@@UAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 60/60 B
 cdesignsprite-set-uniform-scale,0x0040B1B0,19,19,src/ui/GageDesignRender.cpp,?set_render_parameters@CDesignSprite@@UAEXIIM@Z,exact,replay-exact-units.py cold VC8 SP1 exact 19/19 B
 titleresourcemanager-get-texture-size,0x00405200,148,148,src/assets/TextureSizeQuery.cpp,?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z,exact,replay-exact-units.py cold VC8 SP1 actual linked query 148/148 B; named lookup lock imports and COM calls verified
+reset-application-d3d-device,0x00415100,281,281,src/engine/D3DBackendReset.cpp,?reset_application_d3d_device@th123@@YA_NXZ,exact,replay-exact-units.py cold VC8 SP1 linked reset owner 281/281 B; all 27 relocations verified
 shutdown-d3d-backend,0x00415340,82,82,src/engine/D3DBackendShutdown.cpp,?shutdown_d3d_backend@th123@@YAXXZ,exact,replay-exact-units.py cold VC8 SP1 complete 82/82 B; all six backend field relocations verified
 get-game-config,0x0043DF40,6,6,src/input/InputSelectionAccess.cpp,?get_game_config@th123@@YAPAUGameConfig@1@XZ,exact,replay-exact-units.py cold VC8 SP1 complete 6/6 B; native storage or callee bindings verified
 get-player-slot-record,0x0043E010,16,16,src/input/InputSelectionAccess.cpp,?get_player_slot_record@th123@@YAPAUPlayerSlotRecord@1@I@Z,exact,replay-exact-units.py cold VC8 SP1 complete 16/16 B; native storage or callee bindings verified

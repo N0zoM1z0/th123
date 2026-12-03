@@ -73,6 +73,21 @@ class TextureQueryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'extent differs'):
             self.compare(self.altered(self.start + 147, b'\xcc'))
 
+    def test_reset_owner_and_backend_member_proof(self):
+        result = t.compare_unit(t.RESET_UNIT)
+        self.assertEqual((result['result'], result['size'], result['relocation_count']), ('exact', 281, 27))
+        start = self.symbols[t.RESET]['address']
+        backend = self.symbols[t.GLOBAL]['address']
+        actual = self.word(start + 9, backend + 0x20)  # device, not Direct3D interface
+        with self.assertRaisesRegex(ValueError, 'wrong texture query operand'):
+            t.compared_image(actual, self.text, self.target, t.RESET_UNIT)
+        actual = self.word(start + 126, self.symbols[t.LOOKUP]['address'] - start - 130)
+        with self.assertRaisesRegex(ValueError, 'wrong reset validation provider'):
+            t.compared_image(actual, self.text, self.target, t.RESET_UNIT)
+        actual = self.altered(start + 0x28, b'\x69')  # non-relocated D3DERR_DEVICELOST code
+        result = t.compared_image(actual, self.text, self.target, t.RESET_UNIT)
+        self.assertEqual(result['result'], 'different')
+
     def test_literal_mutation_rejected(self):
         address = self.symbols['??_C@_0P@GHFPNOJB@bad?5allocation?$AA@']['address']
         with self.assertRaisesRegex(ValueError, 'linked texture query literal differs'):

@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Direct3D device reset
+
+`415100/281` is exact through both listener passes and all normal/failure
+returns. The observed call sequence enters the lock, notifies loss, releases
+the existing swap chain, resets/reacquires the device chain, notifies reset,
+and leaves the lock. The audited 27 relocations include 22 concrete backend
+member references, three Kernel32 calls and two checked-iterator calls.
+The existing texture query also cold-replayed in the updated graph. All eight
+texture contract tests passed; unrelated groups were not replayed.
+
 ## Direct3D texture-size query
 
 `405200/148` is exact in the genuine VC8 `/GL /GS` graph. The real backend

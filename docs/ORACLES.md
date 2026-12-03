@@ -141,21 +141,22 @@ These additional provider checks add no byte coverage beyond their two declared
 COFF owners. The former unaccepted 89-byte row-size note omitted the two operands
 of `RET 4`; the complete native row owner is 91 bytes.
 
-## Direct3D texture-size query
+## Direct3D texture query and device reset
 
-`texture-query-v1` admits only `TitleResourceManager::get_texture_size` at
-`405200/148`. The real `/GL /GS` query links with the checked token lookup,
-texture binding (a second real caller), the owning `D3DBackend` object,
-critical section and exact shutdown provider. Both query and binder are
-exported for reachability; only the query earns coverage. The DLL is not run.
-The verifier checks the writable backend storage and actual `+4` lock
-subobject, Kernel32 IAT identity, named lookup call, all four HIGHLOW slots,
-and every instruction, including the three COM calls. Every defined authored
-COFF/CIL literal is checked. Provider bodies and runtime initialization receive
-no exact coverage here.
+`texture-query-v1` admits two fixed roots: the texture-size query `405200/148`
+and device reset `415100/281`. The real `/GL /GS` graph links the checked
+lookup, texture binder (a real second caller), owning `D3DBackend` object,
+critical section and exact shutdown provider. The binder is retained through an
+export but earns no coverage. The DLL is not run.
+
+The verifier checks writable backend storage, exact backend member addends,
+Kernel32 IAT identity, the named lookup and CRT checked-iterator calls, and
+all HIGHLOW slots. Whole-owner comparison includes the virtual COM and listener
+calls. Every defined authored COFF/CIL literal is checked. Provider bodies and
+runtime initialization receive no exact coverage here.
 
 ```bash
-python3 scripts/replay-exact-units.py --unit titleresourcemanager-get-texture-size
+python3 scripts/replay-exact-units.py --unit titleresourcemanager-get-texture-size --unit reset-application-d3d-device
 python3 scripts/test-texture-query-pe.py
 ```
 

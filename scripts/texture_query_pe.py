@@ -11,7 +11,9 @@ import linked_pe as common
 
 require = common.require
 UNIT = "titleresourcemanager-get-texture-size"
+RESET_UNIT = "reset-application-d3d-device"
 SOURCE = "src/assets/TextureSizeQuery.cpp"
+RESET_SOURCE = "src/engine/D3DBackendReset.cpp"
 IMAGE = "build/assets/TextureSizeQuery.dll"
 LOCK = "config/texture-query-inputs.json"
 PROFILE = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
@@ -20,22 +22,29 @@ LOOKUP = "?lookup_token@CHandleManager4@th123@@QAEPAPAXI@Z"
 BIND = "?bind_texture@TitleResourceManager@th123@@QAEXUDesignTextureHandle@2@H@Z"
 GLOBAL = "?g_d3d_backend@th123@@3UD3DBackend@1@A"
 VA, SIZE = 0x405200, 148
+RESET = "?reset_application_d3d_device@th123@@YA_NXZ"
+SPECS = {UNIT: (SOURCE, SYMBOL, VA, SIZE, ".ltcg.obj"),
+         RESET_UNIT: (RESET_SOURCE, RESET, 0x415100, 281, ".reset.ltcg.obj")}
 PROVIDERS = ["src/engine/D3DBackendLifetime.cpp", "src/engine/CriticalSectionWrapper.cpp",
-             "src/engine/D3DBackendShutdown.cpp"]
+             RESET_SOURCE, "src/engine/D3DBackendShutdown.cpp"]
 HEADERS = ["src/assets/ResourceHandleManager.hpp", "src/engine/ColorInterface.hpp",
            "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp",
            "src/engine/D3DTextureQuery.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp",
-           "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
-INPUTS = sorted([LOCK, *PROVIDERS, *HEADERS])
-CIL_SUFFIXES = [".ltcg.obj", ".lifetime.ltcg.obj", ".lock.ltcg.obj"]
-COFF_SUFFIXES = [".literals.obj", ".lifetime.literals.obj", ".lock.literals.obj", ".shutdown.obj"]
+           "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp",
+           "src/engine/RenderModeManager.hpp"]
+INPUTS = sorted([LOCK, SOURCE, *PROVIDERS, *HEADERS])
+CIL_SUFFIXES = [".ltcg.obj", ".lifetime.ltcg.obj", ".lock.ltcg.obj", ".reset.ltcg.obj"]
+COFF_SUFFIXES = [".literals.obj", ".lifetime.literals.obj", ".lock.literals.obj", ".reset.literals.obj", ".shutdown.obj"]
 
 
 def validate(name, unit):
-    require(name == UNIT and unit == {
-        "artifact_kind": "linked-pe", "linked_contract": "texture-query-v1", "source": SOURCE,
-        "object": IMAGE, "profile": PROFILE, "symbol": SYMBOL, "target_address": VA,
-        "size": SIZE, "compare_size": SIZE, "provider_source_lock": LOCK, "inputs": INPUTS,
+    require(name in SPECS, "unreviewed texture query unit")
+    source, symbol, va, size, _ = SPECS[name]
+    require(unit == {
+        "artifact_kind": "linked-pe", "linked_contract": "texture-query-v1", "source": source,
+        "object": IMAGE, "profile": PROFILE, "symbol": symbol, "target_address": va,
+        "size": size, "compare_size": size, "provider_source_lock": LOCK,
+        "inputs": [p for p in INPUTS if p != source],
     }, "unreviewed texture query recipe/owner")
 
 
@@ -100,7 +109,8 @@ def build(name):
     run(["scripts/run-headless-wine.sh", "wine", str(vc / "bin/link.exe"), "/nologo", "/DLL", "/LTCG",
          "/NODEFAULTLIB", "/OPT:REF", "/OPT:NOICF", "/BASE:0x10000000", "/FIXED:NO",
          "/MAP:" + win(image.with_suffix(".map")), "/OUT:" + win(image),
-         "/EXPORT:" + SYMBOL, "/EXPORT:" + BIND, *map(win, [*objects, *libraries])], image.with_suffix(".link.log"))
+         "/EXPORT:" + SYMBOL, "/EXPORT:" + BIND, "/EXPORT:" + RESET,
+         *map(win, [*objects, *libraries])], image.with_suffix(".link.log"))
     receipt.write_text(json.dumps({"schema": "th123-texture-query-pe-v1", "tools": tools, "commands": commands,
                                    "parsers": [capstone.__version__, pefile.__version__],
                                    "sha256": {p: common.sha(common.local(p)) for p in sorted(artifacts())}}, indent=2) + "\n")
@@ -144,30 +154,33 @@ def iat(pe):
     return result
 
 
-def compared_image(image, map_text, target):
+def compared_image(image, map_text, target, name=UNIT):
+    require(name in SPECS, "unknown texture root")
+    _, root, va, size, _ = SPECS[name]
     pe = pefile.PE(data=image)
     require(pe.FILE_HEADER.Machine == 0x14C and pe.OPTIONAL_HEADER.Magic == 0x10B, "not an x86 linked image")
     symbols = common.map_symbols(map_text)
     owner = Path(IMAGE).with_suffix(".ltcg.obj").name
     base = pe.OPTIONAL_HEADER.ImageBase
-    for name in (SYMBOL, BIND, LOOKUP):
-        entry = symbols[name]
+    reset_owner = Path(IMAGE).with_suffix(SPECS[RESET_UNIT][-1]).name
+    for symbol, obj in ((SYMBOL, owner), (BIND, owner), (LOOKUP, owner), (RESET, reset_owner)):
+        entry = symbols[symbol]
         section = pe.get_section_by_rva(entry["address"] - base)
-        require(entry["function"] and entry["owner"] == owner and section and
+        require(entry["function"] and entry["owner"] == obj and section and
                 section.Characteristics & 0x20000000 and not section.Characteristics & 0x80000000,
                 "texture query CIL owner differs")
-    start = symbols[SYMBOL]["address"]
+    start = symbols[root]["address"]
     exports = {e.name.decode(): base + e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
-    require(exports == {n: symbols[n]["address"] for n in (SYMBOL, BIND)}, "texture query export graph differs")
+    require(exports == {n: symbols[n]["address"] for n in (SYMBOL, BIND, RESET)}, "texture query export graph differs")
     following = min((s["address"] for s in symbols.values() if s["function"] and s["address"] > start), default=0)
-    require(0 < following - start < SIZE + 16, "no nearby next texture query owner")
+    require(0 < following - start < size + 16, "no nearby next texture query owner")
     span = common.pe_bytes(pe, start, following - start)
     raw = span.rstrip(b"\xcc")
-    require(len(raw) == SIZE and 0 < len(span) - SIZE < 16, "texture query extent differs")
+    require(len(raw) == size and 0 < len(span) - size < 16, "texture query extent differs")
     instructions = common.closed_body(raw, start)
     c = common.coff()
-    original = c.target_bytes(target, VA, SIZE)
-    common.closed_body(original, VA)
+    original = c.target_bytes(target, va, size)
+    original_instructions = common.closed_body(original, va)
 
     backend = symbols[GLOBAL]
     address = backend["address"]
@@ -182,41 +195,55 @@ def compared_image(image, map_text, target):
     source_iat, native_iat = iat(pe), iat(pefile.PE(data=target))
     enter, leave = b"EnterCriticalSection", b"LeaveCriticalSection"
     require((native_iat[enter], native_iat[leave]) == (0x85711C, 0x857118), "native lock IAT differs")
-    # These are the only five fields allowed to move. Check their actual
-    # addresses and opcode roles before applying the independently bound VAs.
-    expected = {0x2F: (address + 4, 0x8A0E14, "lock subobject"),
-                0x35: (source_iat[enter], native_iat[enter], enter.decode()),
-                0x82: (address + 4, 0x8A0E14, "lock subobject"),
-                0x88: (source_iat[leave], native_iat[leave], leave.decode())}
-    highlow = [base + r.rva for block in pe.DIRECTORY_ENTRY_BASERELOC for r in block.entries
-               if r.type == 3 and start - 3 <= base + r.rva < start + SIZE]
-    all_relocs = [r for block in pe.DIRECTORY_ENTRY_BASERELOC for r in block.entries
-                  if r.type != 0 and start - 3 <= base + r.rva < start + SIZE]
-    require(len(all_relocs) == len(highlow) == len(expected) and set(highlow) == {start + off for off in expected},
-            "texture query HIGHLOW coverage differs")
-    by_offset = {i.address - start: i for i in instructions}
+    # Fixed field offsets and roles were reviewed against each complete native body.
+    if root == SYMBOL:
+        globals_ = {0x2F: 4, 0x82: 4}
+        imports = {0x35: enter, 0x88: leave}
+        callees = {0x3D: (LOOKUP, 0x405400)}
+    else:
+        globals_ = {9: 0x1C, 23: 0x20, 36: 0x1A4, 52: 0x178, 60: 0x19C, 65: 0x160,
+                    73: 0x160, 82: 4, 94: 0x1B0, 102: 0x1B0, 119: 0x1B0, 135: 0x24,
+                    153: 0x24, 162: 0x20, 172: 0x158, 184: 4, 202: 0x20, 212: 0x24,
+                    222: 0x1B0, 230: 0x1B0, 248: 0x1B0, 264: 4}
+        imports = {88: enter, 190: leave, 270: leave}
+        invalid = ("__invalid_parameter_noinfo", 0x81FF70)
+        callees = {126: invalid, 255: invalid}
+    expected = {off: (address + addend, 0x8A0E10 + addend, f"{GLOBAL}+{addend:#x}") for off, addend in globals_.items()}
+    expected.update({off: (source_iat[api], native_iat[api], api.decode()) for off, api in imports.items()})
+    relocations = [(base + r.rva - start, r.type) for block in pe.DIRECTORY_ENTRY_BASERELOC for r in block.entries
+                   if r.type and start - 3 <= base + r.rva < start + size]
+    require(sorted(relocations) == sorted((off, 3) for off in expected), "texture query HIGHLOW coverage differs")
+
+    def address_fields(insns, origin):
+        return {i.address - origin + offset: i for i in insns
+                for offset, width in ((i.imm_offset, i.imm_size), (i.disp_offset, i.disp_size)) if width == 4}
+
+    source_fields = address_fields(instructions, start)
+    target_fields = address_fields(original_instructions, va)
     code = bytearray(raw)
     sites = []
-    for off, (linked, native, name) in expected.items():
-        site = by_offset[off - (1 if name == "lock subobject" else 2)]
-        require((site.size == 5 and site.bytes[0] == 0x68) if name == "lock subobject" else
-                (site.size == 6 and site.bytes[:2] == b"\xff\x15"), "texture query relocation opcode differs")
-        require(struct.unpack_from("<I", raw, off)[0] == linked, "wrong texture query operand: " + name)
+    for off, (linked, native, symbol) in expected.items():
+        require(off in source_fields and off in target_fields, "texture query relocation field differs")
+        if off in imports:
+            require(source_fields[off].bytes[:2] == b"\xff\x15", "texture query import opcode differs")
+        require(struct.unpack_from("<I", raw, off)[0] == linked and
+                struct.unpack_from("<I", original, off)[0] == native, "wrong texture query operand: " + symbol)
         struct.pack_into("<I", code, off, native)
-        sites.append({"offset": off, "type": "DIR32", "symbol": name, "target": native})
-    calls = [i.address - start for i in instructions if i.group(capstone.CS_GRP_CALL)]
-    require(calls == [0x33, 0x3C, 0x50, 0x61, 0x7F, 0x86], "texture query call graph shape differs")
-    call = by_offset[0x3C]
-    require(call.size == 5 and call.bytes[0] == 0xE8 and call.operands[0].imm == symbols[LOOKUP]["address"],
-            "wrong actual texture lookup provider")
-    struct.pack_into("<i", code, 0x3D, 0x405400 - (VA + 0x41))
-    sites.append({"offset": 0x3D, "type": "REL32", "symbol": LOOKUP, "target": 0x405400})
+        sites.append({"offset": off, "type": "DIR32", "symbol": symbol, "target": native})
+    direct = {i.address - start + 1: i for i in instructions if i.bytes[0] == 0xE8}
+    require(direct.keys() == callees.keys(), "texture query direct call sites differ")
+    for off, (symbol, target_va) in callees.items():
+        call = direct[off]
+        require(call.size == 5 and symbols[symbol]["function"] and call.operands[0].imm == symbols[symbol]["address"],
+                "wrong actual texture lookup provider" if symbol == LOOKUP else "wrong reset validation provider")
+        struct.pack_into("<i", code, off, target_va - (va + off + 4))
+        sites.append({"offset": off, "type": "REL32", "symbol": symbol, "target": target_va})
     differences = [{"offset": i, "compiled": a, "target": b} for i, (a, b) in enumerate(zip(code, original)) if a != b]
-    return {"artifact_kind": "linked-pe", "unit": UNIT, "result": "different" if differences else "exact",
-            "size": SIZE, "compared_size": SIZE, "matched_compared_bytes": SIZE - len(differences),
+    return {"artifact_kind": "linked-pe", "unit": name, "result": "different" if differences else "exact",
+            "size": size, "compared_size": size, "matched_compared_bytes": size - len(differences),
             "relocation_count": len(sites), "same_section_relocations": 0, "external_relocations": len(sites),
             "first_differences": differences[:16], "relocations": sorted(sites, key=lambda s: s["offset"]),
-            "verified_literals": known, "linked_address": start, "following_CC": len(span) - SIZE}
+            "verified_literals": known, "linked_address": start, "following_CC": len(span) - size}
 
 
 def compare_unit(name):
@@ -228,4 +255,4 @@ def compare_unit(name):
             set(receipt["sha256"]) == artifacts(), "incomplete texture query receipt")
     for path, digest in receipt["sha256"].items():
         require(common.sha(common.local(path)) == digest, "stale texture query artifact/input: " + path)
-    return compared_image(image.read_bytes(), image.with_suffix(".map").read_text(), common.coff().verified_target())
+    return compared_image(image.read_bytes(), image.with_suffix(".map").read_text(), common.coff().verified_target(), name)
