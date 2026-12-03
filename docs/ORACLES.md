@@ -104,15 +104,17 @@ The real CDesignNumber virtuals `40B280/55` and `40B2C0/63` retain the
 private `4148E0/95` value-dispatch entry. It calls the ordinary exact
 integer provider or the linked fractional renderer `414A80/581`. All five
 fractional tile calls resolve to the genuine `CTile::render`, which is
-context only; its whole body is not yet exact. The binder and float-angle
-lookup bodies are also uncredited context.
+context only; its whole body is not yet exact. Texture binding `405190/107`
+matches using the actual Direct3D C vtable slot for the populated-handle
+path, including all three device loads and the checked lookup edge. The
+lookup and float-angle helpers remain uncredited context.
 
 The same build checks the orientation/PRNG constructor `4097D0/177` and
 its compiler-generated CRT init tail `8551F0/5`. It verifies the complete
 CRT registration, the actual cosine table and PRNG storage, and all table
 and seed writes. The original pi literal is `3.1415926535`, not the nearest
 double approximation to pi. Twelve authored literals are checked directly
-against the pinned PE, alongside 29 body relocations across these six roots.
+against the pinned PE, alongside 33 body relocations across these seven roots.
 
 ## VC8 exception handling COMDATs
 

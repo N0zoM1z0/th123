@@ -188,7 +188,8 @@ sprite/gauge/number design vtables; aliases are not counted twice.
 The two number render virtuals, bound-value dispatch, and 581-byte fractional
 renderer now match in a true graphics graph with typed texture storage. The
 orientation-table initializer also matches, including its CRT registration
-and exact pi literal. Tile rendering and float-angle lookup remain uncredited
+and exact pi literal. The texture binder `405190/107` matches with the real
+Direct3D vtable slot. Tile rendering and float-angle lookup remain uncredited
 providers in this graph.
 The character-name key vector at select `+98` is a distinct element-wise VC8 specialization:
 `422990/130` push, `422230/137` insert and `421FE0/592` fill insertion are

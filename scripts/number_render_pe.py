@@ -48,9 +48,11 @@ SPEC = {
     'number-render-fractional': (FLOAT, 0x414A80, 581, 9),
     'orientation-math-startup-ctor': (MATH_CTOR, 0x4097D0, 177, 15),
     'orientation-math-static-init': (MATH_INIT, 0x8551F0, 5, 1),
+    'texture-manager-bind': (BIND, 0x405190, 107, 4),
 }
 CODE = {s: a for s, a, _, _ in SPEC.values()} | {
-    INTEGER: 0x414940, TILE: 0x409DF0, '_cos': 0x821BA0, '_fmod': 0x8214D0, '__ftol2_sse': 0x820230,
+    INTEGER: 0x414940, TILE: 0x409DF0, texture.LOOKUP: 0x405400,
+    '_cos': 0x821BA0, '_fmod': 0x8214D0, '__ftol2_sse': 0x820230,
 }
 EXPORTS = (RENDER, OFFSET, TILE, BIND, texture.RELEASE, texture.CLEANUP)
 LITERALS = texture.LITERALS | {s: {'address': a, 'size': size} for s, a, size in (
@@ -144,12 +146,14 @@ class Graph(file.Graph):
         require(exports == {n: self.va(n) for n in EXPORTS}, 'wrong number render export set')
         for s in (RENDER, OFFSET, BOUND, FLOAT):
             self.owner(s, SOURCE)
-        for s, src in ((INTEGER, INTEGER_SOURCE), (TILE, TILE_SOURCE), (BIND, texture.RELEASE_SOURCE), (MATH_CTOR, ANGLE)):
+        for s, src in ((INTEGER, INTEGER_SOURCE), (TILE, TILE_SOURCE), (BIND, texture.RELEASE_SOURCE),
+                       (texture.LOOKUP, texture.RELEASE_SOURCE), (MATH_CTOR, ANGLE)):
             self.owner(s, src)
+        self.owner(texture.BACKEND, texture.PROVIDERS[0][0], function=False)
         for n, lib in (('_cos', 'cos.obj'), ('_fmod', '87fmod.obj'), ('__ftol2_sse', 'ftol2.obj')):
             require(self.syms[n]['function'] and self.syms[n]['owner'] == 'libcmt:' + lib, 'wrong number render CRT provider')
         require(self.syms[MATH_INIT]['function'] and self.syms[MATH_INIT]['owner'] == 'module', 'not a compiler initializer')
-        self.code, self.roles = CODE, []
+        self.code, self.roles = CODE, [(texture.BACKEND, self.va(texture.BACKEND), 0x8A0E10, 0x1AC)]
         self.verify_storage()
         objects = {object_for(s).name for s, _ in PROVIDERS}
         authored = {n for n, v in self.syms.items() if v['owner'] in objects | {'module'} and

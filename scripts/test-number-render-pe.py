@@ -45,6 +45,16 @@ class NumberRenderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'number renderer dependency differs'):
             self.compare('number-render-bound-value', mutant)
 
+    def test_binder_verifies_current_device_reload(self):
+        name = 'texture-manager-bind'
+        result = self.compare(name, self.image)
+        backend = number.texture.BACKEND
+        slots = [r for r in result['relocations'] if r['symbol'] == backend]
+        self.assertEqual(len(slots), 3)
+        addr = result['linked_address'] + slots[-1]['offset']
+        mutant = self.patch(addr, struct.pack('<I', self.va(backend) + 0x24))
+        self.assertEqual(self.compare(name, mutant)['result'], 'different')
+
     def test_math_pi_literal(self):
         approximate = struct.pack('<d', 3.141592653589793)
         with self.assertRaisesRegex(ValueError, 'number render linked literal differs'):
