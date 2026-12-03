@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,223 |
-| Exact callable bytes | 1,032,765 |
-| Exact owned bytes, including tables | 1,072,870 |
-| Exact callable / whole `.text` | 22.74% |
+| Exact functions | 1,231 |
+| Exact callable bytes | 1,038,027 |
+| Exact owned bytes, including tables | 1,078,132 |
+| Exact callable / whole `.text` | 22.85% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -124,7 +124,10 @@ assignment `40C5F0/105` remains open. Fighter resource
 initialization `46C0B0/381` matches with the actual TH123 offsets and
 five-argument PAT call. Fighter frame construction `466E20/300` verifies
 all unwind and establishes the true `0xA8` frame layout. Fighter PAT loading
-`4679E0/4078` is a full-size private candidate, not an accepted owner.
+`4679E0/4078` is exact with its typed texture vector, 103 body relocations,
+and complete unwind. Common PAT dispatch `4689E0/31` and six texture and
+collision-storage providers are also exact. Wave loading `46B490/163`
+and lower fighter frame-vector assignment `467880/215` remain open.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with

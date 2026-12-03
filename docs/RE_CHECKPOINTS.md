@@ -5,6 +5,18 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Fighter PAT resource loader and container dependencies
+
+`4679E0/4078` is exact with 103 body relocations. Its 123-byte unwind code
+and 92-byte metadata match with 19 relocations; all 15 object literals were
+checked against the target. The loader appends texture handles, applies the
+alternate palette rule, resolves and links PAT groups, and reads the TH123
+frame extensions. The observed scalar-looking texture stride is a four-byte
+handle **class** value; passing its value-initialized temporary to `resize`
+reproduces the native initialization and the non-scalar SDK copy family.
+The common dispatch `4689E0/31` and six associated texture/collision vector
+owners also match. The loader and its two group lifetime owners share a TU.
+
 ## TH123 fighter PAT frame layout and constructor
 
 The TH123 fighter frame has stride `0xA8`, not the inherited `0x88`.
@@ -12,8 +24,8 @@ The PAT decoder reads 24 bytes at `+0x88` and six at `+0xA0` for format
 version 4 and later. The historical `PatRecord88` type name is retained.
 Its constructor `466E20/300` matches with all 13 body relocations, including
 its `memset` of `0xA8` bytes. The associated 57 bytes of unwind code and
-60 bytes of metadata match with all 10 relocations. The fighter loader
-itself remains uncredited.
+60 bytes of metadata match with all 10 relocations. This layout change
+cold-replayed 286 affected units before the loader was accepted.
 
 ## Effect PAT allocation and tree balancing providers
 

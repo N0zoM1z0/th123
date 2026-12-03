@@ -6353,6 +6353,7 @@ artifact_kind = "coff"
 source = "src/battle/PatGroup.cpp"
 object = "build/battle/PatGroup.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/battle/FighterPatLoading.hpp", "src/battle/PatResourceContracts.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp"]
 symbol = "??1PatGroup@th123@@QAE@XZ"
 target_address = 0x00467420
 size = 128
@@ -6369,6 +6370,7 @@ artifact_kind = "coff"
 source = "src/battle/PatGroup.cpp"
 object = "build/battle/PatGroup.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/battle/FighterPatLoading.hpp", "src/battle/PatResourceContracts.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp"]
 symbol = "??0PatGroup@th123@@QAE@XZ"
 target_address = 0x004673B0
 size = 106
@@ -6649,12 +6651,211 @@ compare_size = 101
 "___security_cookie" = 0x008943B8
 "__ehhandler$??0CInfoManagerStoryLifecycle@th123@@QAE@XZ" = 0x00851F96
 
+[units.fighter-pat-load]
+artifact_kind = "coff"
+source = "src/battle/PatGroup.cpp"
+object = "build/battle/PatGroup.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp", "src/battle/FighterPatLoading.hpp", "src/battle/PatResourceContracts.hpp", "src/config/ConnectConfigIni.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp", "scripts/coff_eh.py"]
+symbol = "?load_fighter_pat@th123@@YAXPBDCAAV?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@AAV?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@3@AAV?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@3@@Z"
+target_address = 0x004679E0
+size = 4078
+compare_size = 4078
+[units.fighter-pat-load.symbols]
+"__ehhandler$?load_fighter_pat@th123@@YAXPBDCAAV?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@AAV?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@3@AAV?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@3@@Z" = 0x0085136D
+"___security_cookie" = 0x008943B8
+"??0FileReaderOwner@th123@@QAE@XZ" = 0x00414CD0
+"__imp__wsprintfA" = 0x008571D8
+"??_C@_0BJ@NDMCFILL@data?1character?1?$CFs?1?$CFs?4pat?$AA@" = 0x0085A2F0
+"?open@FileReaderOwner@th123@@QAE_NPBD@Z" = 0x0040D1E0
+"?resize@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXIUDesignTextureHandle@th123@@@Z" = 0x004667D0
+"??_C@_0CC@LABPPHIL@data?1character?1?$CFs?1palette?$CF03d?4bm@" = 0x008578C8
+"?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
+"??_C@_0BA@HGFGCCOD@configex123?4ini?$AA@" = 0x00858408
+"?g_connect_config_ini@th123@@3UConnectConfigIniView@1@A" = 0x008A0D08
+"?has_file_40f0b0@ConnectConfigIniView@th123@@QAE_NPBD@Z" = 0x0040F2D0
+"??_C@_05GADAOHMC@limit?$AA@" = 0x0085A2E8
+"??_C@_03MPGLNPDK@etc?$AA@" = 0x0085A2E4
+"?read_uint_40f100@ConnectConfigIniView@th123@@QAEIPBD0@Z" = 0x0040F320
+"??_C@_0CD@PMOBGDID@data?1character?1?$CFs?1palette?$CF03db?4b@" = 0x0085A2C0
+"?fighter_palette_config@th123@@3QBEB" = 0x00896B88
+"?g_pat_palette_service@th123@@3UPatPaletteService@1@A" = 0x008A0048
+"?load_palette@PatPaletteService@th123@@QAEXPBDPBEH@Z" = 0x00408BE0
+"??_C@_0BF@MNNDKIHF@data?1character?1?$CFs?1?$CFs?$AA@" = 0x0085A2A8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ" = 0x00609410
+"?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?erase@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x00439E00
+"??0PatGroup@th123@@QAE@XZ" = 0x004673B0
+"?_Growmap@?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@std@@IAEXI@Z" = 0x004659F0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??$_Construct@UPatGroup@th123@@U12@@std@@YAXPAUPatGroup@th123@@ABU12@@Z" = 0x00467800
+"??1PatGroup@th123@@QAE@XZ" = 0x00467420
+"?insert@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHPAUPatGroup@th123@@@2@@Z" = 0x00457BE0
+"?_Xran@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@KAXXZ" = 0x0040C660
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z" = 0x006FB680
+"?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z" = 0x0047D030
+"?erase@?$vector@VPatRecord88@th123@@V?$allocator@VPatRecord88@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@VPatRecord88@th123@@V?$allocator@VPatRecord88@th123@@@std@@@2@V32@0@Z" = 0x004671B0
+"??0PatRecord88@th123@@QAE@XZ" = 0x00466E20
+"?_Assign_n@?$vector@VPatRecord88@th123@@V?$allocator@VPatRecord88@th123@@@std@@@std@@IAEXIABVPatRecord88@th123@@@Z" = 0x00467880
+"??1PatRecord88@th123@@UAE@XZ" = 0x00465770
+"__real@4059000000000000" = 0x00857B20
+"?_Assign_n@?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@IAEXIABUPatRaw16@th123@@@Z" = 0x004669D0
+"_memmove_s" = 0x0081FCC1
+"?_Insert_n@?$vector@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@std@@IAEXV?$_Vector_iterator@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@2@IABQAUPatRaw16@th123@@@Z" = 0x0044A740
+"??4?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@QAEAAV01@ABV01@@Z" = 0x00466890
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??1FileReaderOwner@th123@@QAE@XZ" = 0x0040D1C0
+"@__security_check_cookie@4" = 0x0081FB35
+[units.fighter-pat-load.coff_eh]
+layout = "unwind"
+handler_address = 0x0085136D
+handler_size = 123
+xdata_address = 0x0087C57C
+xdata_size = 92
+[units.fighter-pat-load.coff_eh.symbols]
+"??1FileReaderOwner@th123@@QAE@XZ" = 0x0040D1C0
+"??1?$list@HV?$allocator@H@std@@@std@@QAE@XZ" = 0x004233D0
+"??1PatGroup@th123@@QAE@XZ" = 0x00467420
+"??1?$vector@VPatRecord88@th123@@V?$allocator@VPatRecord88@th123@@@std@@@std@@QAE@XZ" = 0x00465500
+"??1PatRecord88@th123@@UAE@XZ" = 0x00465770
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.fighter-pat-load.coff_eh.literals]
+"??_C@_0BJ@NDMCFILL@data?1character?1?$CFs?1?$CFs?4pat?$AA@" = 0x0085A2F0
+"??_C@_0CC@LABPPHIL@data?1character?1?$CFs?1palette?$CF03d?4bm@" = 0x008578C8
+"??_C@_0BA@HGFGCCOD@configex123?4ini?$AA@" = 0x00858408
+"??_C@_05GADAOHMC@limit?$AA@" = 0x0085A2E8
+"??_C@_03MPGLNPDK@etc?$AA@" = 0x0085A2E4
+"??_C@_0CD@PMOBGDID@data?1character?1?$CFs?1palette?$CF03db?4b@" = 0x0085A2C0
+"??_C@_0BF@MNNDKIHF@data?1character?1?$CFs?1?$CFs?$AA@" = 0x0085A2A8
+"__real@4059000000000000" = 0x00857B20
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@" = 0x00870FAC
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+
+[units.fighter-pat-texture-vector-resize]
+artifact_kind = "coff"
+source = "src/battle/FighterPatContainers.cpp"
+object = "build/battle/FighterPatContainers.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp","src/battle/FighterPatLoading.hpp","src/engine/TextureHandleValue.hpp"]
+symbol = "?resize@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXIUDesignTextureHandle@th123@@@Z"
+target_address = 0x004667D0
+size = 179
+compare_size = 179
+[units.fighter-pat-texture-vector-resize.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Insert_n@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@IAEXV?$_Vector_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@2@IABUDesignTextureHandle@th123@@@Z" = 0x0040CB60
+"?erase@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@2@V32@0@Z" = 0x0040C580
+
+[units.fighter-pat-collision-vector-copy]
+artifact_kind = "coff"
+source = "src/battle/FighterPatContainers.cpp"
+object = "build/battle/FighterPatContainers.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp"]
+symbol = "??4?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@QAEAAV01@ABV01@@Z"
+target_address = 0x00466890
+size = 317
+compare_size = 317
+[units.fighter-pat-collision-vector-copy.symbols]
+"?clear@?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@QAEXXZ" = 0x004654C0
+"??$_Copy_opt@PAUPatRaw16@th123@@PAU12@@std@@YAPAUPatRaw16@th123@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00464CF0
+"??$unchecked_copy@PAUPatRaw16@th123@@PAU12@@stdext@@YAPAUPatRaw16@th123@@PAU12@00@Z" = 0x00464E40
+"??$_Ucopy@PAUPatRaw16@th123@@@?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@IAEPAUPatRaw16@th123@@PAU23@00@Z" = 0x00465270
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Buy@?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@IAE_NI@Z" = 0x0040CAD0
+
+[units.fighter-pat-descriptor-vector-insert]
+artifact_kind = "coff"
+source = "src/battle/FighterPatContainers.cpp"
+object = "build/battle/FighterPatContainers.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp"]
+symbol = "?_Insert_n@?$vector@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@std@@IAEXV?$_Vector_iterator@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@2@IABQAUPatRaw16@th123@@@Z"
+target_address = 0x0044A740
+size = 437
+compare_size = 437
+[units.fighter-pat-descriptor-vector-insert.symbols]
+"?_Xlen@?$vector@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@std@@KAXXZ" = 0x0042BE20
+"??$_Allocate@PAUPatRaw16@th123@@@std@@YAPAPAUPatRaw16@th123@@IPAPAU12@@Z" = 0x0044DC00
+"??$_Umove@PAPAUPatRaw16@th123@@@?$vector@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@std@@IAEPAPAUPatRaw16@th123@@PAPAU23@00@Z" = 0x00657880
+"?_Ufill@?$vector@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@std@@IAEPAPAUPatRaw16@th123@@PAPAU34@IABQAU34@@Z" = 0x00783A40
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??$fill@PAPAUPatRaw16@th123@@PAU12@@std@@YAXPAPAUPatRaw16@th123@@0ABQAU12@@Z" = 0x00839AB0
+"??$_Unchecked_move_backward@PAPAUPatRaw16@th123@@PAPAU12@@stdext@@YAPAPAUPatRaw16@th123@@PAPAU12@00@Z" = 0x0044A710
+
+[units.fighter-pat-descriptor-vector-erase]
+artifact_kind = "coff"
+source = "src/battle/PatRecordLifetime.cpp"
+object = "build/battle/PatRecordLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp","src/battle/FrameDataLifetime.inl"]
+symbol = "?erase@?$vector@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUPatRaw16@th123@@V?$allocator@PAUPatRaw16@th123@@@std@@@2@V32@0@Z"
+target_address = 0x00464EE0
+size = 90
+compare_size = 90
+[units.fighter-pat-descriptor-vector-erase.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"_memmove_s" = 0x0081FCC1
+
+[units.fighter-pat-collision-vector-erase]
+artifact_kind = "coff"
+source = "src/battle/PatRecordLifetime.cpp"
+object = "build/battle/PatRecordLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp","src/battle/FrameDataLifetime.inl"]
+symbol = "?erase@?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@2@V32@0@Z"
+target_address = 0x00465410
+size = 88
+compare_size = 88
+[units.fighter-pat-collision-vector-erase.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$_Copy_opt@PAUPatRaw16@th123@@PAU12@@std@@YAPAUPatRaw16@th123@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00464CF0
+
+[units.fighter-pat-collision-vector-destroy]
+artifact_kind = "coff"
+source = "src/battle/PatRecordLifetime.cpp"
+object = "build/battle/PatRecordLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp","src/battle/FrameDataLifetime.inl"]
+symbol = "??1?$vector@UPatRaw16@th123@@V?$allocator@UPatRaw16@th123@@@std@@@std@@QAE@XZ"
+target_address = 0x0040C550
+size = 42
+compare_size = 42
+[units.fighter-pat-collision-vector-destroy.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.fighter-pat-load-common]
+artifact_kind = "coff"
+source = "src/battle/CommonFighterPatLoading.cpp"
+object = "build/battle/CommonFighterPatLoading.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp","src/battle/FighterPatLoading.hpp","src/engine/TextureHandleValue.hpp"]
+symbol = "?load_common_fighter_pat@th123@@YAXXZ"
+target_address = 0x004689E0
+size = 31
+compare_size = 31
+[units.fighter-pat-load-common.symbols]
+"?g_common_fighter_pat_textures@th123@@3V?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@A" = 0x0089AAC4
+"?g_common_fighter_pat_groups@th123@@3V?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@std@@A" = 0x0089AAD4
+"?g_common_fighter_pat_lookup@th123@@3V?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@A" = 0x0089AAE8
+"??_C@_06DBHEJNGA@common?$AA@" = 0x00858888
+"?load_fighter_pat@th123@@YAXPBDCAAV?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@AAV?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@3@AAV?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@3@@Z" = 0x004679E0
+
 [units.fighter-initialize-spell-resources]
 artifact_kind = "coff"
 source = "src/battle/FighterResourceInitialization.cpp"
 object = "build/battle/FighterResourceInitialization.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["src/battle/Collision.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/battle/FighterResources.hpp", "src/ui/Title.hpp"]
+inputs = ["src/battle/Collision.hpp", "src/battle/FighterPatLoading.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/battle/FighterResources.hpp", "src/ui/Title.hpp"]
 symbol = "?initialize_fighter_spell_resources@Fighter@th123@@QAEXXZ"
 target_address = 0x0046C0B0
 size = 381
@@ -6662,7 +6863,7 @@ compare_size = 381
 [units.fighter-initialize-spell-resources.symbols]
 "___security_cookie" = 0x008943B8
 "?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
-"?load_fighter_pat@th123@@YAXPBDCAAV?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@AAV?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@3@AAV?$vector@IV?$allocator@I@std@@@3@@Z" = 0x004679E0
+"?load_fighter_pat@th123@@YAXPBDCAAV?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@AAV?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@3@AAV?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@3@@Z" = 0x004679E0
 "?load_indexed_character_wave_resources@Fighter@th123@@QAEXXZ" = 0x0046B490
 "?load_spell_data@SpellDataOwner@th123@@QAEEHCE@Z" = 0x00435BB0
 "??_C@_0CE@NPKABDGF@data?1character?1?$CFs?1face?1face?$CF03d?4@" = 0x0085A430
@@ -6684,7 +6885,7 @@ symbol = "?load_for_character@FighterCutinResource@th123@@QAEXHH@Z"
 target_address = 0x0046EB80
 size = 199
 compare_size = 199
-inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/String28.hpp", "src/battle/CharacterWaveHandle.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/FighterResources.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/String28.hpp", "src/battle/CharacterWaveHandle.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/FighterPatLoading.hpp", "src/battle/FighterResources.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp"]
 
 [units.fightercutinresource-load-for-character.symbols]
 "??_C@_0BI@LDOABOLK@data?1stand?1cutin?1?$CFs?4bmp?$AA@" = 0x0085A53C

@@ -1,12 +1,11 @@
 #include "Collision.hpp"
 #include "CharacterWaveHandle.hpp"
+#include "FighterPatLoading.hpp"
 #include "FighterResources.hpp"
 #include "PatResourceContracts.hpp"
 #include "SpellData.hpp"
 
 #include "ui/Title.hpp"
-#include <deque>
-#include <map>
 
 namespace th123 {
 
@@ -15,8 +14,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     const char *format,
     ...);
 const char *__cdecl character_key_to_name(int character_key);
-void __cdecl load_fighter_pat(const char *, signed char, std::map<int, PatGroup *> &,
-                             std::deque<PatGroup> &, std::vector<unsigned> &);
 
 template<class T> T &runtime_member(Fighter *fighter, unsigned offset)
 {
@@ -96,7 +93,7 @@ void Fighter::initialize_fighter_spell_resources()
         runtime_member<signed char>(this, 0x351),
         *runtime_member<std::map<int, PatGroup *> *>(this, 0x160),
         runtime_member<std::deque<PatGroup> >(this, 0x6fc),
-        *runtime_member<std::vector<unsigned> *>(this, 0x130));
+        *runtime_member<std::vector<PatTextureHandle> *>(this, 0x130));
     load_indexed_character_wave_resources();
 
     reinterpret_cast<SpellDataOwner *>(
