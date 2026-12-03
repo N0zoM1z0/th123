@@ -316,6 +316,7 @@ None of these diagnostics establishes partial exact coverage.
 
 | Candidate | Resume evidence and limit |
 | --- | --- |
+| Design loader `40B310` | `.analysis/select-constructor-next/CURRENT.md`; native 2,666-byte body plus two alignment bytes and seven jump entries ending at `40BD98`. The linked rectangle-vector constructor probe is byte-equal with its catch and EH, but is not yet a ledger match. |
 | Score loader `433330` | `.analysis/score-load-next/CURRENT.md`; `load-native-reader.cpp` + local headers.1,672-byte owner, six unequal SIB bytes; no repeated source/type/fold-watch grid. |
 | Score progress refresh `431250` | `.analysis/score-progress-next/CURRENT.md`; enum COFF2,473 /native2,507, real CIL2,717. Extra erase calls remain unbound; no public enum change or provider credit. |
 | AttackObject normal dtor `46B600` | `.analysis/attackobject-destructor-next/CURRENT.md`; source358 /native296 because `_Tidy` inlines. Native72-byte provider `72DB10`; profile/spec/context controls rejected. |
