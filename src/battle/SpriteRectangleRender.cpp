@@ -1,7 +1,6 @@
 #include "battle/EffectSprite.hpp"
 #include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
-using th123::g_title_resource_manager;
+#include "assets/TextureManagerLifetime.hpp"
 using th123::g_render_mode_manager;
 void CSprite::render_rectangle(float left,float top,float right,float bottom)
 {
@@ -14,7 +13,7 @@ void CSprite::render_rectangle(float left,float top,float right,float bottom)
     vertices_08[3].x=right-0.5f;
     vertices_08[3].y=bottom-0.5f;
     th123::DesignTextureHandle texture = value_04;
-    g_title_resource_manager.bind_texture(texture, 0);
+    g_texture_manager.bind(texture, 0);
     g_render_mode_manager.device_04->SetFVF(0x144);
     g_render_mode_manager.device_04->DrawPrimitiveUP(5,2,vertices_08,sizeof(SpriteVertex28));
 }

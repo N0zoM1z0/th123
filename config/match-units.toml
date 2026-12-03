@@ -582,6 +582,7 @@ compare_size = 665
 artifact_kind = "coff"
 source = "src/ui/SpriteRender.cpp"
 object = "build/ui/SpriteRender.obj"
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/battle/EffectSprite.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
 profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
 symbol = "?render@CSprite@@UAEXMM@Z"
 target_address = 0x004066E0
@@ -589,11 +590,11 @@ size = 610
 compare_size = 610
 [units.csprite-render.symbols]
 "?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
-"?g_sprite_texture_device@th123@@3PAUD3DDevice9@1@A" = 0x008A0E30
-"?g_sprite_texture_manager@th123@@3UCHandleManager4@1@A" = 0x0089FF08
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
 "?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
 "?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
-"?lookup_token@CHandleManager4@th123@@QAEPAPAXI@Z" = 0x00405400
+"?lookup@?$CHandleManager@PAUIDirect3DTexture9@@@@QAEPAPAUIDirect3DTexture9@@I@Z" = 0x00405400
 "__real@3f000000" = 0x008677A8
 
 [units.bg04-slot-08]
@@ -8498,15 +8499,16 @@ compare_size = 153
 artifact_kind = "coff"
 source = "src/battle/SpriteRectangleRender.cpp"
 object = "build/battle/SpriteRectangleRender.obj"
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/battle/EffectSprite.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
 profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
 symbol = "?render_rectangle@CSprite@@UAEXMMMM@Z"
 target_address = 0x00406BC0
 size = 153
 compare_size = 153
 [units.csprite-render-rectangle.symbols]
-"?bind_texture@TitleResourceManager@th123@@QAEXUDesignTextureHandle@2@H@Z" = 0x00405190
+"?bind@TextureManager@@QAEXUDesignTextureHandle@th123@@H@Z" = 0x00405190
 "?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
-"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
 "__real@3f000000" = 0x008677A8
 
 [units.battleinforecordf8-dtor]
@@ -19703,7 +19705,7 @@ compare_size = 212
 [units.csprite-render-fvf4142]
 artifact_kind = "coff"
 source = "src/ui/SpriteRender.cpp"
-inputs = ["src/engine/Sprite.hpp", "src/engine/RenderModeManager.hpp", "src/engine/D3DBackend.hpp", "src/assets/ResourceHandleManager.hpp", "src/battle/EffectSprite.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/battle/EffectSprite.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
 object = "build/ui/SpriteRender.obj"
 profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
 symbol = "?render_fvf4142@CSprite@@UAEXMM@Z"
@@ -19712,11 +19714,11 @@ size = 610
 compare_size = 610
 [units.csprite-render-fvf4142.symbols]
 "?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x896b4c
-"?g_sprite_texture_device@th123@@3PAUD3DDevice9@1@A" = 0x8a0e30
-"?g_sprite_texture_manager@th123@@3UCHandleManager4@1@A" = 0x89ff08
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
 "?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x4095f0
 "?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x409580
-"?lookup_token@CHandleManager4@th123@@QAEPAPAXI@Z" = 0x405400
+"?lookup@?$CHandleManager@PAUIDirect3DTexture9@@@@QAEPAPAUIDirect3DTexture9@@I@Z" = 0x00405400
 "__real@3f000000" = 0x8677a8
 
 [units.ctile-set-texture-options]

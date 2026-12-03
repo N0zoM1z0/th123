@@ -1,27 +1,23 @@
 #include "engine/RenderModeManager.hpp"
-#include "assets/ResourceHandleManager.hpp"
+#include "assets/TextureManagerLifetime.hpp"
 #include "battle/EffectSprite.hpp"
 
 #include <stddef.h>
 
 namespace th123 {
 
-extern CHandleManager4 g_sprite_texture_manager;
-extern D3DDevice9 *g_sprite_texture_device;
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 
 } // namespace th123
 
-using th123::g_sprite_texture_manager;
-using th123::g_sprite_texture_device;
+using th123::g_d3d_backend;
 using th123::g_render_mode_manager;
 using th123::lookup_orientation_cosine_quantized_abs;
 using th123::lookup_orientation_sine_quantized_abs;
 
 // The two target vslots differ only in the submitted FVF. Their geometry
 // shares rounded float edges; preserve the observed sum association.
-// Both roots are pending exactness; use the documented strict-FP profile.
 #pragma float_control(except, off, push)
 void CSprite::render(float x, float y)
 {
@@ -66,12 +62,12 @@ void CSprite::render(float x, float y)
 
     unsigned handle = value_04;
     if (handle == 0) {
-        g_sprite_texture_device->SetTexture(0, 0);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
-    } else if (handle != g_sprite_texture_manager.cached_handles_64[0]) {
-        void **texture = g_sprite_texture_manager.lookup_token(handle);
-        g_sprite_texture_device->SetTexture(0, *texture);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
+        g_d3d_backend.device_020->SetTexture(0, 0);
+        g_texture_manager.cached_handles[0] = handle;
+    } else if (handle != g_texture_manager.cached_handles[0]) {
+        IDirect3DTexture9 **texture = g_texture_manager.handles.lookup(handle);
+        g_d3d_backend.device_020->SetTexture(0, *texture);
+        g_texture_manager.cached_handles[0] = handle;
     }
     g_render_mode_manager.device_04->SetFVF(0x144);
     g_render_mode_manager.device_04->DrawPrimitiveUP(
@@ -121,12 +117,12 @@ void CSprite::render_fvf4142(float x, float y)
 
     unsigned handle = value_04;
     if (handle == 0) {
-        g_sprite_texture_device->SetTexture(0, 0);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
-    } else if (handle != g_sprite_texture_manager.cached_handles_64[0]) {
-        void **texture = g_sprite_texture_manager.lookup_token(handle);
-        g_sprite_texture_device->SetTexture(0, *texture);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
+        g_d3d_backend.device_020->SetTexture(0, 0);
+        g_texture_manager.cached_handles[0] = handle;
+    } else if (handle != g_texture_manager.cached_handles[0]) {
+        IDirect3DTexture9 **texture = g_texture_manager.handles.lookup(handle);
+        g_d3d_backend.device_020->SetTexture(0, *texture);
+        g_texture_manager.cached_handles[0] = handle;
     }
     g_render_mode_manager.device_04->SetFVF(0x4142);
     g_render_mode_manager.device_04->DrawPrimitiveUP(
