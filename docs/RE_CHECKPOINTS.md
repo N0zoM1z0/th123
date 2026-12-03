@@ -5,6 +5,15 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Fighter resource initialization
+
+`46C0B0/381` is exact with all 17 relocations. It passes the real character
+name/palette and three container references to the PAT reader at `4679E0`,
+then initializes waves, spells, the portrait, back textures, and cutin. The
+native TH123 receiver offsets replace the earlier inherited offsets. Only
+this root and the existing same-TU cutin loader were cold-replayed. None of
+the called PAT or wave bodies gains credit from this caller.
+
 ## Effect PAT frame vector and group tree providers
 
 Six direct SDK dependencies are exact from the existing effect loader object:

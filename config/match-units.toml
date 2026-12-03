@@ -6300,6 +6300,32 @@ compare_size = 101
 "___security_cookie" = 0x008943B8
 "__ehhandler$??0CInfoManagerStoryLifecycle@th123@@QAE@XZ" = 0x00851F96
 
+[units.fighter-initialize-spell-resources]
+artifact_kind = "coff"
+source = "src/battle/FighterResourceInitialization.cpp"
+object = "build/battle/FighterResourceInitialization.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/Collision.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/battle/FighterResources.hpp", "src/ui/Title.hpp"]
+symbol = "?initialize_fighter_spell_resources@Fighter@th123@@QAEXXZ"
+target_address = 0x0046C0B0
+size = 381
+compare_size = 381
+[units.fighter-initialize-spell-resources.symbols]
+"___security_cookie" = 0x008943B8
+"?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
+"?load_fighter_pat@th123@@YAXPBDCAAV?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@AAV?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@3@AAV?$vector@IV?$allocator@I@std@@@3@@Z" = 0x004679E0
+"?load_indexed_character_wave_resources@Fighter@th123@@QAEXXZ" = 0x0046B490
+"?load_spell_data@SpellDataOwner@th123@@QAEEHCE@Z" = 0x00435BB0
+"??_C@_0CE@NPKABDGF@data?1character?1?$CFs?1face?1face?$CF03d?4@" = 0x0085A430
+"__imp__wsprintfA" = 0x008571D8
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"__real@bf800000" = 0x0087150C
+"??_C@_0CF@FHHKEGPJ@data?1character?1?$CFs?1back?1spell?$CF03d@" = 0x0085A408
+"?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z" = 0x00417510
+"?load_for_character@FighterCutinResource@th123@@QAEXHH@Z" = 0x0046EB80
+"@__security_check_cookie@4" = 0x0081FB35
+
 [units.fightercutinresource-load-for-character]
 artifact_kind = "coff"
 source = "src/battle/FighterResourceInitialization.cpp"

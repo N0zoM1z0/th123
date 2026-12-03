@@ -373,6 +373,7 @@ update-scene-runtime,0x0043E500,209,209,src/engine/SceneFrameUpdate.cpp,?update_
 transition-bgm,0x00440040,208,208,src/audio/BgmPlayback.cpp,?transition_bgm@th123@@YAXPBDH_N@Z,exact,replay-exact-units.py cold VC8 SP1 exact 208/208 B
 cinfomanagerstory-dtor,0x00481780,107,107,src/battle/InfoManagerStoryLifetime.cpp,??1CInfoManagerStoryLifecycle@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 107/107 B
 cinfomanagerstory-ctor,0x004816F0,101,101,src/battle/InfoManagerStoryLifetime.cpp,??0CInfoManagerStoryLifecycle@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 101/101 B
+fighter-initialize-spell-resources,0x0046C0B0,381,381,src/battle/FighterResourceInitialization.cpp,?initialize_fighter_spell_resources@Fighter@th123@@QAEXXZ,exact,replay-exact-units.py cold VC8 SP1 whole 381/381 B; all 17 relocations verified
 fightercutinresource-load-for-character,0x0046EB80,199,199,src/battle/FighterResourceInitialization.cpp,?load_for_character@FighterCutinResource@th123@@QAEXHH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 199/199 B
 cnetworkclient-consume-sequence,0x00454D30,199,199,src/network/NetworkClientReplayRuntime.cpp,?consume_sequence@CNetworkClientReplayView@th123@@QAEXPBUNetworkReplayRecord24@2@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 199/199 B
 scenerendercluster-ctor,0x0041F270,196,196,src/ui/SceneRenderClusterConstructor.cpp,??0SceneRenderClusterConstructorLayout@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 196/196 B
