@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,104 |
-| Exact callable bytes | 1,012,283 |
-| Exact owned bytes, including tables | 1,052,388 |
+| Exact functions | 1,105 |
+| Exact callable bytes | 1,012,328 |
+| Exact owned bytes, including tables | 1,052,433 |
 | Exact callable / whole `.text` | 22.28% |
 | Classified origins | 0 / 5,558 |
 
@@ -38,7 +38,10 @@ Private matches, associated metadata and matching size alone add no coverage.
 Two small engine/asset helpers also replayed exactly: the integer square
 `4097C0/8` and the NUL-terminated path hash `409C80/39` (one relocation to the
 existing CRC32 provider). The existing six `AngleMath.cpp` units were replayed
-with the new square helper; the path wrapper was replayed alone.
+with the new square helper; the path wrapper was replayed alone. The startup
+error dialog `409550/45` is also exact: it calls `MessageBoxA` and throws an
+`int` zero. The terminal trap and the whole primitive exception record chain
+were verified.
 
 Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
 `410670/97`, plus full 88-byte construction EH context verified without credit.
@@ -88,7 +91,8 @@ length-error control emits357. The deque range-insert wrapper `410840/95`
 passes `this` on the stack and returns with `RET 28h`; the normal VC8 SDK
 instantiation is 88 B with register `this` and `RET 24h`. In the current real
 LTCG file graph the wrapper instead inlines into the row copy constructor.
-See `.analysis/string-row-range-next/CURRENT.md` for both rejected shapes.
+An extern-template consumer with the real instantiation in a separate CIL TU
+still inlines the wrapper. See `.analysis/string-row-range-next/CURRENT.md`.
 None of these roots is accepted. Three range-body callees **are** exact:
 `push_front` `4110C0/92`, `pop_front` `411120/80`, `pop_back` `4103D0/85`.
 The same SDK TU also emits three now-accepted `logic_error` providers:

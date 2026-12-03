@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Startup error dialog and integer throw
+
+The file-check helper `409550` calls the User32 `MessageBoxA` import with a
+null window and `MB_OK`, then throws an `int` zero. Both startup call sites
+pass a message and caption. The complete 45-byte COFF body includes the
+terminal `INT3`; the remaining three CC bytes align the next function. Only
+this unit was cold-replayed. All three code relocations and the associated
+63 B primitive ThrowInfo/catch/type records (four relocations) matched;
+the data is not counted as an owner.
+
 ## Linked SDK logic_error constructors and deque length throw
 
 The existing file-loading CIL graph already produces the full SDK string
