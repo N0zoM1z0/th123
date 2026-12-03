@@ -149,8 +149,14 @@ uncredited; the latter requires both native switch destination/index tables.
 The real bitmap scalar-deleting destructor `41A0B0/47` now matches the
 first vtable slot and all three body relocations. PNG `41AA20/703` and
 CV2 `41ADB0/448` also match in the same real DDS/bitmap CIL graph, including
-both independent cleanup handlers. Ordinary BMP loading `41A100/2230`
-remains uncredited.
+both independent cleanup handlers. BMP loading `41A100/2230` remains
+uncredited. Direct row indexing and RGB555 packing bring the real texture
+CIL graph to 672 instructions and the full 2,277-byte extent through
+`41A9E5` (exclusive). Both switch tables and their alignment match, but the
+body still differs in 36 bytes after address replay. An isolated reader
+link reproduces the `0x430` frame and leaves 27 differing bytes: palette32
+address induction/spill order around `41A42E..41A4CC` and the indexed 16-bit
+source SIB at `41A5F7`. Neither probe establishes an exact BMP match.
 
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123
