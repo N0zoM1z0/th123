@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,280 |
-| Exact callable bytes | 1,044,178 |
-| Exact owned bytes, including tables | 1,084,283 |
-| Exact callable / whole `.text` | 22.99% |
+| Exact functions | 1,281 |
+| Exact callable bytes | 1,047,227 |
+| Exact owned bytes, including tables | 1,087,332 |
+| Exact callable / whole `.text` | 23.05% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -139,6 +139,11 @@ fill assignment `4669D0/122` and insertion `465510/600` also match after
 verifying the four-DWORD element type. Group deque teardown
 `467960/125` and its `4689D0/5` destructor also match. Wave loading
 `46B490/163` and typed texture-vector insertion `40CB60/628` remain open.
+
+Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
+one filled rectangle call, and 106 verified relocations. It uses the TH123
+prepared box/descriptor offsets and the actual x87 coordinate globals.
+This does not credit its separate geometry-preparation producer `465E10`.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with

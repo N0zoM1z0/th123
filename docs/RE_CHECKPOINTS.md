@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Collision debug geometry renderer
+
+`46A780/3049` matches all 106 code relocations. The verified TH123 receiver
+uses the prepared primary pointer, group A/B box and shape arrays, and
+signed activity fields. The native oriented edges use endpoints relative
+to the upper-left origin; the owner-only bar uses the `+4BA` short and the
+native x87 4.0 double literal. All direct branches remain inside the owner;
+20 calls resolve to line rendering and one to rectangle rendering. The
+single affected unit was cold-replayed.
+
 ## Fighter PAT group deque teardown
 
 The real VC8 deque `_Tidy` specialization at `467960/125` matches all

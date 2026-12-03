@@ -498,6 +498,7 @@ rebind-selected-input,0x0043E6A0,153,153,src/input/InputSelectionInitialization.
 csprite-render-rectangle,0x00406BC0,153,153,src/battle/SpriteRectangleRender.cpp,?render_rectangle@CSprite@@UAEXMMMM@Z,exact,replay-exact-units.py cold VC8 SP1 exact 153/153 B
 battleinforecordf8-dtor,0x0047ECC0,118,118,src/battle/BattleInfoRecordF8Lifetime.cpp,??1BattleInfoRecordF8Lifetime@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 118/118 B
 battleinforecordf8-ctor,0x0047EC90,35,35,src/battle/BattleInfoRecordF8Lifetime.cpp,??0BattleInfoRecordF8Lifetime@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 35/35 B
+collision-debug-geometry-render,0x0046A780,3049,3049,src/battle/CollisionDebugGeometry.cpp,?render_collision_debug_geometry@CollisionDebugObjectView@th123@@QAEXXZ,exact,whole 3049/3049 B and all 106 relocations verified by VC8 SP1 cold replay
 rendermodemanager-draw-line,0x00401180,148,148,src/engine/LinePrimitive.cpp,?draw_line@RenderModeManager@th123@@QAEHMMMMI@Z,exact,replay-exact-units.py cold VC8 SP1 exact 148/148 B
 cbattlemanagerstory-run-countdown-pipeline-4715d0,0x00480940,88,88,src/battle/BattleManagerStory.cpp,?run_countdown_pipeline_4715d0@CBattleManagerStory@th123@@UAEHXZ,exact,replay-exact-units.py cold VC8 SP1 exact 88/88 B
 cbattlemanagerstory-run-scenario-gate-471590,0x00480900,59,59,src/battle/BattleManagerStory.cpp,?run_scenario_gate_471590@CBattleManagerStory@th123@@UAEHXZ,exact,replay-exact-units.py cold VC8 SP1 exact 59/59 B

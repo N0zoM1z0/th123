@@ -8495,6 +8495,25 @@ target_address = 0x0047EC90
 size = 35
 compare_size = 35
 
+[units.collision-debug-geometry-render]
+artifact_kind = "coff"
+source = "src/battle/CollisionDebugGeometry.cpp"
+object = "build/battle/CollisionDebugGeometry.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/Collision.hpp", "src/battle/PatResourceContracts.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/TextureHandleValue.hpp"]
+symbol = "?render_collision_debug_geometry@CollisionDebugObjectView@th123@@QAEXXZ"
+target_address = 0x0046A780
+size = 3049
+compare_size = 3049
+[units.collision-debug-geometry-render.symbols]
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_secondary_animation_x_offset@th123@@3MA" = 0x0089860C
+"?g_secondary_animation_y_origin@th123@@3MA" = 0x00898610
+"?g_secondary_animation_scale@th123@@3MA" = 0x00898614
+"?draw_line@RenderModeManager@th123@@QAEHMMMMI@Z" = 0x00401180
+"?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
+"__real@4010000000000000" = 0x00857F50
+
 [units.rendermodemanager-draw-line]
 artifact_kind = "coff"
 source = "src/engine/LinePrimitive.cpp"
