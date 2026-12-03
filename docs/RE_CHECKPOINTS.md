@@ -5,6 +5,18 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Effect PAT frame vector and group tree providers
+
+Six direct SDK dependencies are exact from the existing effect loader object:
+frame insertion `4235D0/880`, range erase `4234C0/126`, copy construction
+`423A50/203`, group deque map growth `4659F0/341`, group tree erase
+`439E00/695` and pair insertion `457BE0/185`. The vector copy includes its
+rollback and terminal INT3; tree erase reaches its shared normal epilogue.
+The 2,430 body bytes contain 60 relocations. Three associated EH regions
+match in full (377 bytes, 24 relocations) and earn no separate credit.
+The sources and toolchain were unchanged; only the six new units were
+cold-replayed.
+
 ## Complete effect PAT resource load
 
 `43B460/2608` is exact through normal and early-return cleanup, with all
