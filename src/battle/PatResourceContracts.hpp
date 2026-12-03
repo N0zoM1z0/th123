@@ -29,7 +29,7 @@ struct PatOptionalModePayload1c {
 };
 
 struct PatRaw16 {
-    unsigned char bytes_00[0x10];
+    int coordinates[4];
 };
 
 class FrameData {

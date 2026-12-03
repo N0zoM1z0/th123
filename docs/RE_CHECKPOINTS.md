@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Fighter PAT collision-box insertion and fill assignment
+
+The native collision-box stack copy uses four DWORDs. Representing the
+16-byte element as four coordinates recovers fill assignment `4669D0/122`
+and insertion `465510/600` from the VC8 SDK. Insertion has 16 code
+relocations and both inline catches, with separately verified 27-byte
+unwind code and 140-byte EH metadata. Five copy/fill helpers bring the
+checkpoint to seven new owners (996 bytes). The shared element layout
+change replays its actual include closure, not the whole inventory.
+
 ## Fighter PAT frame-vector insertion and fill assignment
 
 Keeping the actual frame constructor/destructor in `src/battle/PatGroup.cpp`

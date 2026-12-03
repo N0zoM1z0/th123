@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,271 |
-| Exact callable bytes | 1,043,052 |
-| Exact owned bytes, including tables | 1,083,157 |
-| Exact callable / whole `.text` | 22.96% |
+| Exact functions | 1,278 |
+| Exact callable bytes | 1,044,048 |
+| Exact owned bytes, including tables | 1,084,153 |
+| Exact callable / whole `.text` | 22.98% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -134,8 +134,10 @@ recovering the exact implicit 419-byte assignment plus the 412-byte copy
 constructor and its unwind. The fighter frame-vector copy constructor
 `4672B0/250` includes its complete inline catch. With the real record
 lifetime definitions in the same TU, frame insertion `4674D0/804` and
-fill assignment `467880/215` are exact with complete EH. Wave loading
-`46B490/163` and collision-box fill assignment `4669D0/122` remain open.
+fill assignment `467880/215` are exact with complete EH. Collision-box
+fill assignment `4669D0/122` and insertion `465510/600` also match after
+verifying the four-DWORD element type. Wave loading `46B490/163` and the
+lower typed texture-vector insertion `40CB60/628` remain open.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with
