@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,140 |
-| Exact callable bytes | 1,014,932 |
-| Exact owned bytes, including tables | 1,055,037 |
-| Exact callable / whole `.text` | 22.34% |
+| Exact functions | 1,141 |
+| Exact callable bytes | 1,015,092 |
+| Exact owned bytes, including tables | 1,055,197 |
+| Exact callable / whole `.text` | 22.35% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -57,8 +57,10 @@ Real substring assign `4020D0/218` and append `4087B0/251` are exact; the
 normal SDK C-string constructor differs at the native `RET 4` vs. COFF
 `RET 8` (unused allocator parameter removed). The genuine `c_str` (`401E30/14`)
 and both checked scalar deque teardowns (`433A50/104`, `413C70/104`) are exact.
-The list size check `4029D0/165` is exact in the real linked SDK context;
-normal COFF lacks its aligned EH frame. Handle recycle `402810/167` remains
+The integer list size check `4029D0/165` is exact in the real linked SDK
+context; normal COFF lacks its aligned EH frame. The distinct character
+pointer specialization at `47D030/160` is exact in ordinary `/GS` COFF, with
+79 associated EH bytes and both emitted literals also verified. Handle recycle `402810/167` remains
 unaccepted: the typed-token CIL probe keeps the stack argument but uses ECX
 for the manager, unlike native EAX. Current diagnostics:
 `.analysis/resource-handle-providers-next/CURRENT.md`.

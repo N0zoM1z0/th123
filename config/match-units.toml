@@ -20180,6 +20180,25 @@ target_address = 0x00410430
 size = 124
 compare_size = 124
 
+[units.character-pointer-list-incsize]
+artifact_kind = "coff"
+source = "src/library/CharacterPointerListGrowth.cpp"
+object = "build/library/CharacterPointerListGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z"
+target_address = 0x0047D030
+size = 160
+compare_size = 160
+[units.character-pointer-list-incsize.symbols]
+"__ehhandler$?_Incsize@?$list@PAVCharacterObject@@V?$allocator@PAVCharacterObject@@@std@@@std@@IAEXI@Z" = 0x00853328
+"___security_cookie" = 0x008943B8
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"__TI3?AVlength_error@std@@" = 0x0087FC00
+"??_7length_error@std@@6B@" = 0x00857A00
+"__CxxThrowException@8" = 0x0081FF80
+
 [units.resource-handle-list-incsize]
 artifact_kind = "linked-pe"
 linked_contract = "file-loading-v1"

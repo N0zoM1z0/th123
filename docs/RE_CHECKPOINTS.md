@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Character-object list size check
+
+The `std::list<CharacterObject *>::_Incsize` specialization at `47D030` is
+complete 160-byte ordinary `/GS` COFF, distinct from `4029D0/165`. It retains
+the native eight relocation sites. Separately verified all 79 bytes and six
+relocations of its cleanup/handler/FuncInfo in the fresh object; those bytes
+are not credited as new owners. Both defined literals match. Only this new
+unit was cold-replayed. Private associated proof:
+`.analysis/resource-handle-providers-next/character-list-growth-proof.json`.
+
 ## Direct3D device reset
 
 `415100/281` is exact through both listener passes and all normal/failure
