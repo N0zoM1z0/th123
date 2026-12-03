@@ -24628,3 +24628,14 @@ size = 28
 [units.design-base-virtual-cleanup.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
 address = 0x00870FC8
 size = 17
+
+[units.textfont-config-ctor]
+artifact_kind = "coff"
+source = "src/assets/TextFontRender.cpp"
+object = "build/assets/TextFontRender.obj"
+inputs = ["src/assets/TextFontOwner.hpp", "src/assets/TextFontRuntime.hpp"]
+profile = ["/O2", "/Ob1", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0TextFontConfig128@th123@@QAE@XZ"
+target_address = 0x00411680
+size = 67
+compare_size = 67
