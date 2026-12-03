@@ -317,6 +317,7 @@ None of these diagnostics establishes partial exact coverage.
 | Candidate | Resume evidence and limit |
 | --- | --- |
 | Design loader `40B310` | `src/ui/DesignBaseLoad.cpp`; native 2,666-byte body plus two alignment bytes and seven jump entries ending at `40BD98`. The rectangle-vector constructor `40C920` is exact in `design-loader-v1`; its caller is context only. Resume from `.analysis/select-constructor-next/CURRENT.md`. |
+| Script line parser `405930` | `src/battle/ScriptFileLoading.cpp`; 401 linked bytes vs 399 native. Its real caller `405810` is exact. This is the second native caller of deque push `405BB0`, also called by texture acquisition `4026A0`. |
 | Score loader `433330` | `.analysis/score-load-next/CURRENT.md`; `load-native-reader.cpp` + local headers.1,672-byte owner, six unequal SIB bytes; no repeated source/type/fold-watch grid. |
 | Score progress refresh `431250` | `.analysis/score-progress-next/CURRENT.md`; enum COFF2,473 /native2,507, real CIL2,717. Extra erase calls remain unbound; no public enum change or provider credit. |
 | AttackObject normal dtor `46B600` | `.analysis/attackobject-destructor-next/CURRENT.md`; source358 /native296 because `_Tidy` inlines. Native72-byte provider `72DB10`; profile/spec/context controls rejected. |

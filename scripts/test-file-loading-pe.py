@@ -66,12 +66,32 @@ class FileLoadingOracleTests(unittest.TestCase):
             r = self.compare(self.units[name])
             self.assertEqual(r['result'], 'exact')
             self.assertEqual(r['matched_compared_bytes'], r['compared_size'])
-            self.assertEqual(len(r['verified_literals']), 5)
+            self.assertEqual(len(r['verified_literals']), 6)
             self.assertTrue(r['caller_and_handler_exact'])
             self.assertTrue(r['associated_eh'][f.PLAIN]['handler_exact'])
             self.assertTrue(r['associated_eh'][f.LOAD]['handler_exact'])
             total += r['size']; relocs += r['relocation_count']
-        self.assertEqual((total, relocs), (2104, 76))
+        self.assertEqual((total, relocs), (2673, 98))
+
+    def test_script_load_binds_private_providers_and_unwind(self):
+        unit = self.units['filebuffer-load-script-text']
+        r = self.compare(unit)
+        self.assertEqual(r['associated_eh'][f.SCRIPT_LOAD]['size'], 79)
+        self.assertNotIn(f.SCRIPT_TEXT, self.graph.exports)
+        script = self.syms[f.SCRIPT_LOAD]['address']
+        site = script + 0x44
+        replacement = self.syms[f.CSV]['address'] - site - 4
+        with self.assertRaisesRegex(ValueError, 'script caller or private provider differs'):
+            self.compare(unit, image=self.word(site, replacement & 0xffffffff))
+        handler = self.syms['__ehhandler$' + f.SCRIPT_LOAD]['address']
+        with self.assertRaisesRegex(ValueError, 'handler pointer coverage'):
+            self.compare(unit, image=self.remove_reloc(handler + 18))
+
+    def test_script_delimiter_bytes(self):
+        unit = self.units['script-load-file']
+        literal = self.syms[f.SCRIPT_DELIMITER]['address']
+        with self.assertRaisesRegex(ValueError, 'literal differs'):
+            self.compare(unit, image=self.mutate(literal, b'!'))
 
     def test_palette_raw_private_caller_and_unwind(self):
         unit = self.units['palette-load-raw']

@@ -202,9 +202,10 @@ the test script reports a skip; public metadata CI still needs only Python/Git.
 ## Real file-loading CIL graph
 
 The separate `file-loading-v1` contract in `scripts/file_loading_pe.py` accepts
-thirteen fixed complete owners: twelve emitted from `src/assets/FileLoadingContext.cpp`
-and the real SDK list `_Incsize` instantiation in
-`src/library/ResourceHandleListGrowth.cpp`. The shared linked dispatcher selects
+sixteen fixed complete owners: twelve emitted from `src/assets/FileLoadingContext.cpp`,
+the SDK list `_Incsize` instantiation in `src/library/ResourceHandleListGrowth.cpp`,
+and three script entries in `src/battle/ScriptFileLoading.cpp` and
+`src/battle/ScriptLifecycle.cpp`. The shared linked dispatcher selects
 this contract explicitly; codec restrictions remain
 unchanged. Actual file, package and CSV implementations are linked with real
 container/global owners, critical-section code, upstream CRC tables, ordinary
@@ -247,6 +248,14 @@ private entries. The stream parser, package opener and normal end/insert
 providers remain nonexact. The normal row push and placement constructor are now
 independently exact, as recorded below. The two existing tidy owners
 are verified in the new provider object without duplicate credit.
+
+The script caller `405810/282`, pending-command cleanup `405770/147` and CV0
+text loader `408A20/140` are verified together in the same linked graph. The
+script caller checks the `CR LF NUL` delimiter at `871010`, native text and
+cleanup calls, and all 79 bytes of its associated EH. The line parser at
+`405930` is a real named callee but is not exact. The new mutation checks reject
+redirecting the private text-loader call, changing the delimiter, or removing a
+script handler relocation.
 
 The receipt hashes the complete source/include/provider closure, all compiler
 and SDK headers, actual CIL/COFF objects, DLL/MAP, contract/comparator scripts,

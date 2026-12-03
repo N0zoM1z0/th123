@@ -15,6 +15,14 @@ require = common.require
 PROFILE = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
 SOURCE = "src/assets/FileLoadingContext.cpp"
 LIST_GROWTH_SOURCE = "src/library/ResourceHandleListGrowth.cpp"
+SCRIPT_SOURCE = "src/battle/ScriptFileLoading.cpp"
+SCRIPT_LIFE_SOURCE = "src/battle/ScriptLifecycle.cpp"
+SCRIPT_LOAD = "?load@CScript@@QAE_NPBDH@Z"
+SCRIPT_CLEAR = "?clear_pending_commands@CScript@@QAEXXZ"
+SCRIPT_TEXT = "?load_text@th123@@YA_NAAVFileBuffer@1@PBD@Z"
+SCRIPT_PARSE = "?parse_script_line@th123@@YGXPAVCScript@@PAD@Z"
+SCRIPT_DELIMITER = "??_C@_02PCIJFNDE@?$AN?6?$AA@"
+SCRIPT_LITERALS = {SCRIPT_DELIMITER: {"address": 0x871010, "size": 3}}
 IMAGE = "build/assets/FileLoadingContext.dll"
 LOCK = "config/file-loading-inputs.json"
 PLAIN = "?load_plain@FileBuffer@th123@@QAE_NPBD@Z"
@@ -48,6 +56,11 @@ EXCEPTION_UNITS = {
     "logic-error-copy-ctor": (LOGIC_COPY, 0x4017A0, 113, False),
     "string-row-length-error": (ROW_XLEN, 0x410430, 124, False),
 }
+SCRIPT_UNITS = {
+    "script-load-file": (SCRIPT_LOAD, 0x405810, 282, True),
+    "script-clear-pending-commands": (SCRIPT_CLEAR, 0x405770, 147, False),
+    "filebuffer-load-script-text": (SCRIPT_TEXT, 0x408A20, 140, False),
+}
 SPEC = {
     "filebuffer-load-plain": (PLAIN, 0x419970, 234, True),
     "filebuffer-load-encoded": (ENCODED, 0x419A60, 267, False),
@@ -58,10 +71,11 @@ SPEC = {
     "csvreader-load": (LOAD, 0x40F370, 170, True),
     **EXCEPTION_UNITS,
     **PALETTE_UNITS,
+    **SCRIPT_UNITS,
 }
 # Export the independently callable BMP path to retain its normal ECX/stack
 # ABI. The raw reader must stay private so LTCG places its receiver in EDI.
-EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE, LIST_GROWTH, PALETTE_DISPATCH, PALETTE_BMP]
+EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE, LIST_GROWTH, PALETTE_DISPATCH, PALETTE_BMP, SCRIPT_LOAD]
 CODE = {
     PLAIN: 0x419970, ENCODED: 0x419A60, CSV: 0x408AB0, OPEN: 0x40D1E0,
     RESET: 0x40F950, LOAD: 0x40F370, BUFFER_DTOR: 0x4055F0,
@@ -72,9 +86,10 @@ CODE = {
     "??2@YAPAXI@Z": 0x81FBDC, "??3@YAXPAX@Z": 0x81F6FA,
     "_strcpy_s": 0x820C26, "@__security_check_cookie@4": 0x81FB35,
     "___CxxFrameHandler3": 0x81F7F7, "__invalid_parameter_noinfo": 0x81FF70,
+    **{s: va for s, va, _, _ in SCRIPT_UNITS.values()}, SCRIPT_PARSE: 0x405930, "_strtok_s": 0x82107F,
 }
 DATA = {
-    "___security_cookie": (0x8943B8, 4),
+    "___security_cookie": (0x8943B8, 4), SCRIPT_DELIMITER: (0x871010, 3),
     PALETTE_MODE: (0x8A0048, 1),
     "?g_package_archive_store@th123@@3UPackageArchiveStore@1@A": (0x8A004C, 60),
     "??_7CFileReader@@6B@": (0x85823C, 20),
@@ -118,19 +133,35 @@ def inputs():
                    *["third_party/zlib-1.2.3/" + n for n in ("crc32.c", "crc32.h", "zconf.h", "zlib.h")]])
 
 
+def graph_inputs():
+    # The standalone bitmap graph shares the base files, not the script owners.
+    return sorted([*inputs(), SCRIPT_SOURCE, SCRIPT_LIFE_SOURCE, "src/battle/ScriptCommandRegistry.hpp",
+                   "src/battle/ScriptCommandRuntime.hpp"])
+
+
+def unit_source(symbol):
+    return {LIST_GROWTH: LIST_GROWTH_SOURCE, SCRIPT_LOAD: SCRIPT_SOURCE, SCRIPT_TEXT: SCRIPT_SOURCE,
+            SCRIPT_CLEAR: SCRIPT_LIFE_SOURCE}.get(symbol, SOURCE)
+
+
+def owner_suffix(symbol):
+    return {LIST_GROWTH: ".list-growth.ltcg.obj", SCRIPT_LOAD: ".script.ltcg.obj",
+            SCRIPT_TEXT: ".script.ltcg.obj", SCRIPT_PARSE: ".script.ltcg.obj",
+            SCRIPT_CLEAR: ".script-life.ltcg.obj"}.get(symbol, ".ltcg.obj")
+
+
 def validate(unit, name=None):
     matches = [n for n, (s, va, size, _) in SPEC.items()
                if (unit["symbol"], unit["target_address"], unit["size"]) == (s, va, size)]
     require(len(matches) == 1 and (name is None or name == matches[0]), "unreviewed file owner/extent")
     require(unit.get("artifact_kind") == "linked-pe" and unit.get("linked_contract") == "file-loading-v1",
             "unreviewed linked contract")
-    expected_source = LIST_GROWTH_SOURCE if unit["symbol"] == LIST_GROWTH else SOURCE
-    require(unit["source"] == expected_source and unit["object"] == IMAGE and unit["profile"] == PROFILE,
+    require(unit["source"] == unit_source(unit["symbol"]) and unit["object"] == IMAGE and unit["profile"] == PROFILE,
             "file graph recipe differs")
     require(unit.get("compare_size", unit["size"]) == unit["size"], "file owner cannot be shortened")
     require(not any(unit.get(k) for k in ("symbols", "relocations", "literals")),
             "file bindings are fixed by the reviewed contract")
-    require(unit.get("provider_source_lock") == LOCK and unit["inputs"] == inputs(), "incomplete file graph inputs")
+    require(unit.get("provider_source_lock") == LOCK and unit["inputs"] == graph_inputs(), "incomplete file graph inputs")
     lock()
     return matches[0]
 
@@ -138,9 +169,9 @@ def validate(unit, name=None):
 def artifact_paths():
     image = common.local(IMAGE)
     folder = image.with_suffix(".sdk")
-    return {common.local(SOURCE), *map(common.local, inputs()), image, image.with_suffix(".map"),
-            image.with_suffix(".ltcg.obj"), image.with_suffix(".literals.obj"),
-            image.with_suffix(".list-growth.ltcg.obj"), image.with_suffix(".list-growth.literals.obj"),
+    return {common.local(SOURCE), *map(common.local, graph_inputs()), image, image.with_suffix(".map"),
+            *(image.with_suffix(prefix + suffix) for prefix in ("", ".list-growth", ".script", ".script-life")
+              for suffix in (".ltcg.obj", ".literals.obj")),
             *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")],
             *[ROOT / p for p in ("config/match-units.toml", "config/target.toml", "config/tools.lock.toml",
                                  "scripts/file_loading_pe.py", "scripts/linked_pe.py", "scripts/compile-unit.sh",
@@ -176,17 +207,21 @@ def build(name):
     env["WINEPATH"] = win(vc / "bin")
     commands = []
     objects = []
+    ordinary = [p for p in PROFILE if p != "/GL"]
     recipes = [(SOURCE, image.with_suffix(".ltcg.obj"), PROFILE),
-               (SOURCE, image.with_suffix(".literals.obj"), ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
-               (SOURCES[5], folder / "store.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
+               (SOURCE, image.with_suffix(".literals.obj"), ordinary),
+               (SOURCES[5], folder / "store.obj", ordinary),
                (SOURCES[6], folder / "mode.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
                (SOURCES[7], folder / "node.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
                (SOURCES[8], folder / "critical.obj", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]),
                ("third_party/zlib-1.2.3/crc32.c", folder / "crc32.obj", ["/TC", "/O2", "/MT", "/GS-"]),
                (SOURCES[9], folder / "csv-operations.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
                (LIST_GROWTH_SOURCE, image.with_suffix(".list-growth.ltcg.obj"), PROFILE),
-               (LIST_GROWTH_SOURCE, image.with_suffix(".list-growth.literals.obj"),
-                ["/O2", "/GS", "/GR", "/EHsc", "/MT"])]
+               (LIST_GROWTH_SOURCE, image.with_suffix(".list-growth.literals.obj"), ordinary),
+               (SCRIPT_SOURCE, image.with_suffix(".script.ltcg.obj"), PROFILE),
+               (SCRIPT_SOURCE, image.with_suffix(".script.literals.obj"), ordinary),
+               (SCRIPT_LIFE_SOURCE, image.with_suffix(".script-life.ltcg.obj"), PROFILE),
+               (SCRIPT_LIFE_SOURCE, image.with_suffix(".script-life.literals.obj"), ordinary)]
     for source, output, profile in recipes:
         output.unlink(missing_ok=True)
         cmd = ["scripts/compile-unit.sh", source, str(output), *profile]
@@ -238,7 +273,8 @@ class Graph:
             self.roles.append((n, entry["address"], native, size))
         for n, native in (("__ehhandler$" + PLAIN, 0x8546F8), ("__ehhandler$" + ENCODED, 0x8546F8),
                           ("__ehhandler$" + LOAD, 0x854E18),
-                          ("__ehhandler$" + PALETTE_RAW, 0x854698)):
+                          ("__ehhandler$" + PALETTE_RAW, 0x854698),
+                          ("__ehhandler$" + SCRIPT_LOAD, 0x854978)):
             require(self.syms[n]["function"], "handler is not code")
             self.roles.append((n, self.syms[n]["address"], native, 1))
         self.exports = {e.name.decode(): self.pe.OPTIONAL_HEADER.ImageBase + e.address
@@ -265,7 +301,7 @@ class Graph:
 
     def body(self, name, size, exported=False, cil=True, closed=True, terminal_trap=False):
         entry = self.syms[name]
-        suffix = ".list-growth.ltcg.obj" if name == LIST_GROWTH else ".ltcg.obj"
+        suffix = owner_suffix(name)
         require(entry["function"] and (not cil or entry["owner"] == Path(IMAGE).with_suffix(suffix).name),
                 "owner is not actual authored CIL")
         start = entry["address"]
@@ -512,7 +548,9 @@ class Graph:
     def data_and_vtables(self):
         for n, (native, size) in DATA.items():
             src = self.syms[n]["address"]
-            if not n.startswith("??_7"):
+            if n in SCRIPT_LITERALS:
+                require(self.read(src, size, True) == self.native(native, size), "script delimiter differs")
+            elif not n.startswith("??_7"):
                 section = self.pe.get_section_by_rva(src - self.pe.OPTIONAL_HEADER.ImageBase)
                 require(section is not None and section.Characteristics & 0x80000000 and
                         not section.Characteristics & 0x20000000, "mutable role is not writable data")
@@ -575,8 +613,9 @@ class Graph:
 
 
 def verify_literals(graph, contract):
+    contract = {**contract, **SCRIPT_LITERALS}
     image = common.local(IMAGE)
-    objects = [image.with_suffix(".literals.obj"), image.with_suffix(".list-growth.literals.obj"),
+    objects = [*(image.with_suffix(p + ".literals.obj") for p in ("", ".list-growth", ".script", ".script-life")),
                *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")]]
     seen = set()
     for obj in objects:
@@ -593,7 +632,7 @@ def verify_literals(graph, contract):
             if name in graph.syms:
                 require(graph.read(graph.syms[name]["address"], len(raw), True) == raw, "actual CIL literal differs")
     require(seen == set(contract), "unused literal contract")
-    cil_owners = {image.with_suffix(suffix).name for suffix in (".ltcg.obj", ".list-growth.ltcg.obj")}
+    cil_owners = {image.with_suffix(owner_suffix(s)).name for s in (PLAIN, LIST_GROWTH, SCRIPT_LOAD, SCRIPT_CLEAR)}
     authored = {n for n, s in graph.syms.items() if s["owner"] in cil_owners and
                 n.startswith(("??_C@", "__real@", "__xmm@"))}
     require(authored <= set(contract), "unqualified authored CIL literal")
@@ -609,12 +648,22 @@ def compare_artifact(unit, image, map_text, target):
     if name in PALETTE_UNITS:
         graph.verify_palette()
     metadata = graph.exception_graph() if name in EXCEPTION_UNITS else None
-    symbol, va, size, exported = SPEC[name]
-    result = graph.compare(symbol, va, size, exported)
+    if name in SCRIPT_UNITS:
+        parser = graph.syms[SCRIPT_PARSE]
+        require(parser["function"] and parser["owner"] == Path(IMAGE).with_suffix(owner_suffix(SCRIPT_PARSE)).name,
+                "missing real command parser")
+        graph.eh_record(SCRIPT_LOAD, 0x854978, BUFFER_DTOR)
+        # The text-loader and deque-clear entries use private receiver ABIs.
+        script_graph = {n: graph.compare(*sig) for n, sig in SCRIPT_UNITS.items()}
+        require(all(r["result"] == "exact" for n, r in script_graph.items() if n != name),
+                "script caller or private provider differs")
+        result = script_graph[name]
+    else:
+        result = graph.compare(*SPEC[name])
     if metadata:
         result["verified_exception_metadata"] = metadata
     result.update({"artifact_kind": "linked-pe", "unit": name, "associated_eh": graph.eh,
-                   "caller_and_handler_exact": True, "verified_literals": contract["literals"]})
+                   "caller_and_handler_exact": True, "verified_literals": contract["literals"] | SCRIPT_LITERALS})
     return result
 
 
