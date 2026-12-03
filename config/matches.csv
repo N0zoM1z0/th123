@@ -331,6 +331,7 @@ eventeffectstate-prepare-shutdown,0x004784E0,123,123,src/battle/EventEffectState
 cbitmapdata-copy-from,0x0041ACE0,196,196,src/assets/CBitmapDataRuntime.cpp,?copy_from@CBitmapData@th123@@UAEXPBUCBitmapSourceView@2@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 196/196 B
 cbitmapdata-png-read,0x0041A9F0,33,33,src/assets/CBitmapDataRuntime.cpp,?CBitmapData_png_read@th123@@YAXPAUPngStruct@1@PAEK@Z,exact,replay-exact-units.py cold VC8 SP1 exact 33/33 B
 cbitmapdata-ctor,0x0041A090,23,23,src/assets/CBitmapDataRuntime.cpp,??0CBitmapData@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 23/23 B
+cbitmapdata-scalar-deleting-dtor,0x0041A0B0,47,47,src/assets/CBitmapDataRuntime.cpp,??_GCBitmapData@th123@@UAEPAXI@Z,exact,whole compiler-generated deleting destructor with 3 relocations verified by VC8 SP1 cold replay
 cbitmapdata-dtor,0x0041A0E0,21,21,src/assets/CBitmapDataRuntime.cpp,??1CBitmapData@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
 cmenuconnect-parse-endpoint,0x00447400,269,269,src/ui/MenuConnectEndpointRuntime.cpp,?parse_endpoint_442e30@CMenuConnectEndpointParseView@th123@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 269/269 B
 effect-resource-load,0x0043B460,2608,2608,src/battle/EffectResourceLoading.cpp,?load_effect_resource@IEffectManager@@QAEXPBD@Z,exact,replay-exact-units.py cold VC8 SP1 whole 2608/2608 B; complete associated EH verified

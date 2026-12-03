@@ -5,6 +5,14 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Bitmap scalar-deleting destructor
+
+`41A0B0/47`, the first slot of the native `CBitmapData` vtable at `871474`,
+matches the complete VC8 deleting destructor, including conditional
+deallocation of the object after releasing its pixel array. All three
+relocations and the translation unit's two literals verify. Only the new
+owner from the unchanged bitmap runtime TU was cold-replayed.
+
 ## DDS texture-file reader
 
 `409150/696` now matches all 219 native instructions and six code

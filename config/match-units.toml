@@ -5467,6 +5467,21 @@ inputs = ["src/assets/CBitmapData.hpp", "src/assets/CBitmapFileLoad.cpp", "src/a
 [units.cbitmapdata-ctor.symbols]
 "??_7CBitmapData@th123@@6B@" = 0x00871474
 
+[units.cbitmapdata-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/assets/CBitmapDataRuntime.cpp"
+object = "build/assets/CBitmapDataRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/CBitmapData.hpp", "src/assets/CBitmapFileLoad.cpp", "src/assets/FileReader.hpp", "src/assets/Png125Runtime.hpp"]
+symbol = "??_GCBitmapData@th123@@UAEPAXI@Z"
+target_address = 0x0041A0B0
+size = 47
+compare_size = 47
+[units.cbitmapdata-scalar-deleting-dtor.symbols]
+"??_7CBitmapData@th123@@6B@" = 0x00871474
+"??_V@YAXPAX@Z" = 0x00820846
+"??3@YAXPAX@Z" = 0x0081F6FA
+
 [units.cbitmapdata-dtor]
 artifact_kind = "coff"
 source = "src/assets/CBitmapDataRuntime.cpp"

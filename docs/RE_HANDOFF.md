@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,284 |
-| Exact callable bytes | 1,048,329 |
-| Exact owned bytes, including tables | 1,088,434 |
+| Exact functions | 1,285 |
+| Exact callable bytes | 1,048,376 |
+| Exact owned bytes, including tables | 1,088,481 |
 | Exact callable / whole `.text` | 23.08% |
 | Classified origins | 0 / 5,558 |
 
@@ -146,6 +146,8 @@ remains uncredited. DDS loading `409150/696` is exact in the real bitmap
 caller CIL graph, including the final cold cleanup jump and 88 supporting
 EH bytes. The fallback `408CF0/1106` and upload `41AF70/954` remain
 uncredited; the latter requires both native switch destination/index tables.
+The real bitmap scalar-deleting destructor `41A0B0/47` now matches the
+first vtable slot and all three body relocations.
 
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123
