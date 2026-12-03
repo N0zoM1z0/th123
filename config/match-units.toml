@@ -6236,6 +6236,175 @@ target_address = 0x0040B1B0
 size = 19
 compare_size = 19
 
+[units.get-game-config]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_game_config@th123@@YAPAUGameConfig@1@XZ"
+target_address = 0x0043DF40
+size = 6
+compare_size = 6
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-game-config.symbols]
+"?g_game_config@th123@@3UGameConfig@1@A" = 0x00899840
+
+[units.get-player-slot-record]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_player_slot_record@th123@@YAPAUPlayerSlotRecord@1@I@Z"
+target_address = 0x0043E010
+size = 16
+compare_size = 16
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-player-slot-record.symbols]
+"?g_player_slot_profiles@th123@@3PAUProfileMenuBaseDataLifetime@1@A" = 0x00898868
+
+[units.invalidate-selected-input]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?invalidate_selected_input@th123@@YAXI@Z"
+target_address = 0x0043E020
+size = 23
+compare_size = 23
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.invalidate-selected-input.symbols]
+"?g_selected_inputs@th123@@3PAPAUPlayerInput@1@A" = 0x00898680
+"?g_selected_input_sources@th123@@3PACA" = 0x00898678
+
+[units.get-selected-input]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_selected_input@th123@@YAPAUPlayerInput@1@I@Z"
+target_address = 0x0043E040
+size = 12
+compare_size = 12
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-selected-input.symbols]
+"?g_selected_inputs@th123@@3PAPAUPlayerInput@1@A" = 0x00898680
+
+[units.get-combined-menu-input]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ"
+target_address = 0x0043E050
+size = 6
+compare_size = 6
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-combined-menu-input.symbols]
+"?g_combined_menu_input@th123@@3VCInputManagerCluster@@A" = 0x0089A248
+
+[units.get-combined-menu-input-counters]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_combined_menu_input_counters@th123@@YAPACXZ"
+target_address = 0x0043E060
+size = 6
+compare_size = 6
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-combined-menu-input-counters.symbols]
+"?g_combined_menu_input@th123@@3VCInputManagerCluster@@A" = 0x0089A248
+
+[units.get-selected-input-source]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_selected_input_source@th123@@YACI@Z"
+target_address = 0x0043E070
+size = 11
+compare_size = 11
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-selected-input-source.symbols]
+"?g_selected_input_sources@th123@@3PACA" = 0x00898678
+
+[units.get-active-menu-input-source]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_active_input_source_43b050@th123@@YACXZ"
+target_address = 0x0043E080
+size = 10
+compare_size = 10
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-active-menu-input-source.symbols]
+"?g_combined_menu_input@th123@@3VCInputManagerCluster@@A" = 0x0089A248
+"?get_active_source@CInputManagerCluster@@QBECXZ" = 0x0040A8E0
+
+[units.get-player2-input]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_player2_input@th123@@YAPAUPlayerInput@1@XZ"
+target_address = 0x0043E090
+size = 6
+compare_size = 6
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-player2-input.symbols]
+"?g_player2_input@th123@@3UPlayerInput@1@A" = 0x00898718
+
+[units.get-session-setup-option]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_session_setup_option@th123@@YAIXZ"
+target_address = 0x0043E0A0
+size = 6
+compare_size = 6
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-session-setup-option.symbols]
+"?g_session_setup_option@th123@@3IA" = 0x00898688
+
+[units.set-session-setup-option]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_session_setup_option@th123@@YAXI@Z"
+target_address = 0x0043E0B0
+size = 10
+compare_size = 10
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.set-session-setup-option.symbols]
+"?g_session_setup_option@th123@@3IA" = 0x00898688
+
+[units.get-network-session]
+artifact_kind = "coff"
+source = "src/input/InputSelectionAccess.cpp"
+object = "build/input/InputSelectionAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_network_session@th123@@YAPAUCNetworkBase@1@XZ"
+target_address = 0x0043E0C0
+size = 6
+compare_size = 6
+inputs = ["src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputCluster.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp"]
+[units.get-network-session.symbols]
+"?g_network_session@th123@@3PAUCNetworkBase@1@A" = 0x008986A0
+
+[units.inputcluster-get-active-source]
+artifact_kind = "coff"
+source = "src/input/InputCluster.cpp"
+object = "build/input/InputCluster.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_active_source@CInputManagerCluster@@QBECXZ"
+target_address = 0x0040A8E0
+size = 4
+compare_size = 4
+inputs = ["src/input/InputCluster.hpp", "src/input/InputManager.hpp"]
+
 [units.is-initial-press]
 artifact_kind = "coff"
 source = "src/input/InputCluster.cpp"

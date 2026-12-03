@@ -5,6 +5,17 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Input-selection and session accessors
+
+Thirteen new normal COFF units add 122 complete callable bytes and 14
+relocations. `43E010` confirms the `7EC` stride of the two profile slots at
+`898868`; `43E020` clears the selected input pointer and puts `-2` into the
+source byte. `43E060` returns the counter subobject at cluster offset `38`,
+while `43E080` tail-calls the exact `40A8E0` source accessor. The input/config
+and session globals are bindings, not newly reconstructed initializers. Only
+the new owners were cold-replayed; all four defined literal occurrences in
+the two affected objects were verified separately.
+
 ## Linked resource-list size check
 
 `4029D0/165` is the real VC8 `std::list<unsigned>::_Incsize`. The ordinary

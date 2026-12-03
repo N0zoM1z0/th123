@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,118 |
-| Exact callable bytes | 1,013,762 |
-| Exact owned bytes, including tables | 1,053,867 |
+| Exact functions | 1,131 |
+| Exact callable bytes | 1,013,884 |
+| Exact owned bytes, including tables | 1,053,989 |
 | Exact callable / whole `.text` | 22.32% |
 | Classified origins | 0 / 5,558 |
 
@@ -57,8 +57,9 @@ Real substring assign `4020D0/218` and append `4087B0/251` are exact; the
 normal SDK C-string constructor differs at the native `RET 4` vs. COFF
 `RET 8` (unused allocator parameter removed).
 The list size check `4029D0/165` is exact in the real linked SDK context;
-normal COFF lacks its aligned EH frame. The handle recycle `402810/167` is
-unaccepted and receives its manager in EAX. Current diagnostics:
+normal COFF lacks its aligned EH frame. Handle recycle `402810/167` remains
+unaccepted: the typed-token CIL probe keeps the stack argument but uses ECX
+for the manager, unlike native EAX. Current diagnostics:
 `.analysis/resource-handle-providers-next/CURRENT.md`.
 
 Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
@@ -68,6 +69,11 @@ Its full end is `40FB6B`, then five CC bytes. No accepted owner was shortened.
 Only two new plus seven affected file units were cold-replayed: 1,377 bytes /
 44 relocation sites; 25 file mutation tests passed. Current proof:
 `.analysis/csv-deque-next/accepted.json` and `CURRENT.md`.
+
+The input/session accessors (`43DF40`, `43E010`–`43E0C0`, and `40A8E0`)
+are now accepted. The profile-array address is formed with the verified `7EC`
+profile type; the combined counters use the `+38` input subobject. These leaves
+bind real native globals without claiming reconstruction of their initialization.
 
 ## Accepted SDK allocation and bad_alloc
 
