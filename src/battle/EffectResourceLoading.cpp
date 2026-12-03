@@ -3,6 +3,7 @@
 #include "battle/EffectManager.hpp"
 #include "battle/EffectResourceGroup.hpp"
 #include "battle/FrameDataLifetime.inl"
+#include "engine/TextureHandleValue.hpp"
 #include "platform/SystemUtilities.hpp"
 #include "ui/Title.hpp"
 
@@ -22,7 +23,7 @@ inline bool read_file_buffer(CFileReader *file, void *buffer, FileSize size)
 
 struct EffectResourcesView {
     unsigned char reserved_00[0x64];
-    std::vector<unsigned> textures_64;
+    std::vector<DesignTextureHandle> textures_64;
     std::deque<EffectResourceGroup> groups_74;
     std::map<int, EffectResourceGroup *> lookup_88;
 };
@@ -47,14 +48,14 @@ void IEffectManager::load_effect_resource(const char *path)
     short texture_count;
     read_file_buffer(file.reader, &version, 1);
     read_file_buffer(file.reader, &texture_count, 2);
-    resources.textures_64.assign(texture_count, 0u);
+    resources.textures_64.assign(texture_count, DesignTextureHandle());
     for (int index = 0; index < texture_count; ++index) {
         char filename[128];
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
         wsprintfA(resource_path, "%s%s", directory, filename);
         unsigned handle;
-        resources.textures_64.at(index) =
+        resources.textures_64.at(index).value =
             *g_title_resource_manager.load_texture(&handle, resource_path, 0, 0);
     }
     std::list<int> alias_keys;

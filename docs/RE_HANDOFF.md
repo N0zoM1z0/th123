@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,231 |
-| Exact callable bytes | 1,038,027 |
-| Exact owned bytes, including tables | 1,078,132 |
-| Exact callable / whole `.text` | 22.85% |
+| Exact functions | 1,234 |
+| Exact callable bytes | 1,038,378 |
+| Exact owned bytes, including tables | 1,078,483 |
+| Exact callable / whole `.text` | 22.86% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -119,15 +119,18 @@ and the distinct pre-v5 and v5+ scale reads. Four direct helpers also match.
 Six additional callees from the same translation unit are now exact,
 including frame insertion `4235D0/880` and group-tree erase `439E00/695`.
 The group-tree node insertion `4573F0/509` and 22 deeper allocation, copy,
-iterator and rotation helpers are also exact. Unsigned texture-vector
-assignment `40C5F0/105` remains open. Fighter resource
+iterator and rotation helpers are also exact. The effect loader now shares
+fighter PAT's four-byte texture handle value type. Its vector assignment
+`40C5F0/105` remains open. Fighter resource
 initialization `46C0B0/381` matches with the actual TH123 offsets and
 five-argument PAT call. Fighter frame construction `466E20/300` verifies
 all unwind and establishes the true `0xA8` frame layout. Fighter PAT loading
 `4679E0/4078` is exact with its typed texture vector, 103 body relocations,
 and complete unwind. Common PAT dispatch `4689E0/31` and six texture and
-collision-storage providers are also exact. Wave loading `46B490/163`
-and lower fighter frame-vector assignment `467880/215` remain open.
+collision-storage providers are also exact. Placement copy `467800/123`
+is verified with unwind; texture erase `40C580/99` and frame erase
+`4671B0/129` now match. Wave loading `46B490/163` and lower fighter
+frame-vector assignment `467880/215` remain open.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with

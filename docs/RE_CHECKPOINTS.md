@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Shared PAT texture-handle type and fighter group providers
+
+Texture range erase `40C580/99` verifies the class-value copy loop rather
+than VC8's scalar `memmove_s` specialization. The effect loader uses the
+same handle type as the fighter loader without changing its verified code
+or EH. All 33 existing owners from that changed TU cold-replayed. The
+fighter frame range erase `4671B0/129` and placement copy `467800/123` also
+verify from the existing fighter PAT object; placement copy has 88 bytes
+of associated EH with six relocations.
+
 ## Fighter PAT resource loader and container dependencies
 
 `4679E0/4078` is exact with 103 body relocations. Its 123-byte unwind code
