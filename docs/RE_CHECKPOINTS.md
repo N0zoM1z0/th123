@@ -5,6 +5,15 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## SDK logic_error virtual providers
+
+The checked string deque instantiations already emit the genuine SDK
+`std::logic_error::what` (`4016E0`, 14 B), scalar deleting destructor
+(`4016F0`, 71 B), and ordinary destructor (`401740`, 50 B). Only the three
+newly registered units were cold-replayed: 135 B and seven relocations.
+The two vtable slots at `857604` were also checked (8 data bytes, no extra
+coverage). Constructors remain nonexact and were not registered.
+
 ## Checked string deque insertion and removal leaves
 
 The native range body at `4108A0` identifies SDK `push_front` (`4110C0`, 92 B)

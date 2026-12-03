@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,096 |
-| Exact callable bytes | 1,011,741 |
-| Exact owned bytes, including tables | 1,051,846 |
+| Exact functions | 1,099 |
+| Exact callable bytes | 1,011,876 |
+| Exact owned bytes, including tables | 1,051,981 |
 | Exact callable / whole `.text` | 22.27% |
 | Classified origins | 0 / 5,558 |
 
@@ -91,6 +91,12 @@ contract; see `.analysis/string-row-range-next/CURRENT.md` for the rejected
 probe and a lead for investigation in an actual LTCG caller graph. None of
 these remaining roots is accepted. Three range-body callees **are** exact:
 `push_front` `4110C0/92`, `pop_front` `411120/80`, `pop_back` `4103D0/85`.
+The same SDK TU also emits three now-accepted `logic_error` providers:
+`what` `4016E0/14`, scalar delete `4016F0/71`, destructor `401740/50`.
+The two constructors at `401670` and `4017A0` have the right extents in the
+current COFF but a different vtable-store schedule. `_Xlen` at `410430` still
+needs its full terminal-trap boundary and source EH frame reconciled (118 B
+candidate vs. 124 B including the trap). None of these three roots is accepted.
 
 ## Large candidates
 

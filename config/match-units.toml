@@ -20047,6 +20047,47 @@ inputs = ["src/assets/String28.hpp"]
 [units.string-row-pop-back.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 
+[units.logic-error-what]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?what@logic_error@std@@UBEPBDXZ"
+target_address = 0x004016E0
+size = 14
+compare_size = 14
+inputs = ["src/assets/String28.hpp"]
+
+[units.logic-error-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_Glogic_error@std@@UAEPAXI@Z"
+target_address = 0x004016F0
+size = 71
+compare_size = 71
+inputs = ["src/assets/String28.hpp"]
+[units.logic-error-scalar-deleting-dtor.symbols]
+"??_7logic_error@std@@6B@" = 0x00857604
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??1exception@std@@UAE@XZ" = 0x0081FDEB
+
+[units.logic-error-dtor]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1logic_error@std@@UAE@XZ"
+target_address = 0x00401740
+size = 50
+compare_size = 50
+inputs = ["src/assets/String28.hpp"]
+[units.logic-error-dtor.symbols]
+"??_7logic_error@std@@6B@" = 0x00857604
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??1exception@std@@UAE@XZ" = 0x0081FDEB
+
 [units.string-row-allocate-elements]
 artifact_kind = "coff"
 source = "src/assets/StringRowAllocation.cpp"
