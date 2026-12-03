@@ -24174,6 +24174,9 @@ size = 15
 [units.select-scalar-vector-push-back.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
 address = 0x00870F98
 size = 19
+[units.select-scalar-vector-push-back.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
 
 [units.select-scalar-vector-insert-one]
 artifact_kind = "linked-pe"
@@ -24195,6 +24198,9 @@ size = 15
 [units.select-scalar-vector-insert-one.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
 address = 0x00870F98
 size = 19
+[units.select-scalar-vector-insert-one.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
 
 [units.select-scalar-vector-insert-fill]
 artifact_kind = "linked-pe"
@@ -24222,6 +24228,33 @@ size = 15
 [units.select-scalar-vector-insert-fill.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
 address = 0x00870F98
 size = 19
+[units.select-scalar-vector-insert-fill.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+
+[units.select-scalar-vector-checked-at]
+artifact_kind = "linked-pe"
+linked_contract = "select-vector-v1"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/library/ScalarVectorAllocation.cpp", "src/library/ScalarVectorAllocation.hpp", "src/library/SelectScalarVectorGrowth.cpp"]
+symbol = "?at@?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z"
+target_address = 0x0040C410
+size = 95
+compare_size = 95
+[units.select-scalar-vector-checked-at.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Xran@?$vector@IV?$allocator@I@std@@@std@@KAXXZ" = 0x0040C660
+[units.select-scalar-vector-checked-at.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.select-scalar-vector-checked-at.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870F98
+size = 19
+[units.select-scalar-vector-checked-at.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
 
 [units.select-scalar-vector-length-error]
 artifact_kind = "linked-pe"
@@ -24240,6 +24273,30 @@ size = 15
 [units.select-scalar-vector-length-error.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
 address = 0x00870F98
 size = 19
+[units.select-scalar-vector-length-error.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+
+[units.select-scalar-vector-range-error]
+artifact_kind = "linked-pe"
+linked_contract = "select-vector-v1"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/library/ScalarVectorAllocation.cpp", "src/library/ScalarVectorAllocation.hpp", "src/library/SelectScalarVectorGrowth.cpp"]
+symbol = "?_Xran@?$vector@IV?$allocator@I@std@@@std@@KAXXZ"
+target_address = 0x0040C660
+size = 124
+compare_size = 124
+[units.select-scalar-vector-range-error.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.select-scalar-vector-range-error.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870F98
+size = 19
+[units.select-scalar-vector-range-error.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
 
 [units.select-scalar-vector-scalar-fill]
 artifact_kind = "coff"
@@ -24321,3 +24378,43 @@ xdata_size = 44
 [units.texture-slots-range-error.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@" = 0x00870FAC
+
+[units.cspriteex-ctor]
+artifact_kind = "coff"
+source = "src/battle/AnimationAuxiliaryReplacement.cpp"
+object = "build/battle/AnimationAuxiliaryReplacement.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/AnimationAuxiliarySprite.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+symbol = "??0CSpriteEx@@QAE@XZ"
+target_address = 0x0041F8C0
+size = 16
+compare_size = 16
+[units.cspriteex-ctor.symbols]
+"??_7CSpriteEx@@6B@" = 0x0085772C
+
+[units.cspriteex-dtor]
+artifact_kind = "coff"
+source = "src/battle/AnimationAuxiliaryReplacement.cpp"
+object = "build/battle/AnimationAuxiliaryReplacement.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/AnimationAuxiliarySprite.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+symbol = "??1CSpriteEx@@UAE@XZ"
+target_address = 0x0041F8B0
+size = 7
+compare_size = 7
+[units.cspriteex-dtor.symbols]
+"??_7IColor@@6B@" = 0x00857658
+
+[units.cspriteex-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/battle/AnimationAuxiliaryReplacement.cpp"
+object = "build/battle/AnimationAuxiliaryReplacement.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/AnimationAuxiliarySprite.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+symbol = "??_GCSpriteEx@@UAEPAXI@Z"
+target_address = 0x0041F8D0
+size = 31
+compare_size = 31
+[units.cspriteex-scalar-deleting-dtor.symbols]
+"??_7IColor@@6B@" = 0x00857658
+"??3@YAXPAX@Z" = 0x0081F6FA

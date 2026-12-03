@@ -8,3 +8,4 @@ template SelectScalarValues::iterator SelectScalarValues::insert(
     SelectScalarValues::iterator, const unsigned int &);
 template void SelectScalarValues::_Insert_n(SelectScalarValues::iterator,
     SelectScalarValues::size_type, const unsigned int &);
+template unsigned &SelectScalarValues::at(SelectScalarValues::size_type);
