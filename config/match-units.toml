@@ -7659,6 +7659,33 @@ xdata_size = 92
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 "??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
 
+[units.fighter-pat-group-deque-tidy]
+artifact_kind = "coff"
+source = "src/battle/FighterPatContainers.cpp"
+object = "build/battle/FighterPatContainers.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp", "src/battle/FighterPatLoading.hpp", "src/engine/TextureHandleValue.hpp"]
+symbol = "?_Tidy@?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@std@@IAEXXZ"
+target_address = 0x00467960
+size = 125
+compare_size = 125
+[units.fighter-pat-group-deque-tidy.symbols]
+"??1PatGroup@th123@@QAE@XZ" = 0x00467420
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.fighter-pat-group-deque-destroy]
+artifact_kind = "coff"
+source = "src/battle/FighterPatContainers.cpp"
+object = "build/battle/FighterPatContainers.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp", "src/battle/FighterPatLoading.hpp", "src/engine/TextureHandleValue.hpp"]
+symbol = "??1?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@std@@QAE@XZ"
+target_address = 0x004689D0
+size = 5
+compare_size = 5
+[units.fighter-pat-group-deque-destroy.symbols]
+"?_Tidy@?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@std@@IAEXXZ" = 0x00467960
+
 [units.fighter-pat-texture-vector-resize]
 artifact_kind = "coff"
 source = "src/battle/FighterPatContainers.cpp"

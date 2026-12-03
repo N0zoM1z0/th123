@@ -10,4 +10,7 @@ template vector<th123::PatRaw16> &vector<th123::PatRaw16>::operator=(
 template void vector<th123::PatRaw16 *>::_Insert_n(
     iterator, size_type, th123::PatRaw16 *const &);
 
+template void deque<th123::PatGroup>::_Tidy();
+template deque<th123::PatGroup>::~deque();
+
 } // namespace std

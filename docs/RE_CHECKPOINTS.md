@@ -5,6 +5,14 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Fighter PAT group deque teardown
+
+The real VC8 deque `_Tidy` specialization at `467960/125` matches all
+three relocations, including destruction of each remaining PAT group.
+Destructor `4689D0/5` is the full native tail jump to `_Tidy`; its sole
+relocation is verified. Only the five owners from the changed container
+instantiation TU were cold-replayed.
+
 ## Fighter PAT collision-box insertion and fill assignment
 
 The native collision-box stack copy uses four DWORDs. Representing the

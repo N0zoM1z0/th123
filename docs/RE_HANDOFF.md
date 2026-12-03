@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,278 |
-| Exact callable bytes | 1,044,048 |
-| Exact owned bytes, including tables | 1,084,153 |
-| Exact callable / whole `.text` | 22.98% |
+| Exact functions | 1,280 |
+| Exact callable bytes | 1,044,178 |
+| Exact owned bytes, including tables | 1,084,283 |
+| Exact callable / whole `.text` | 22.99% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -136,8 +136,9 @@ constructor and its unwind. The fighter frame-vector copy constructor
 lifetime definitions in the same TU, frame insertion `4674D0/804` and
 fill assignment `467880/215` are exact with complete EH. Collision-box
 fill assignment `4669D0/122` and insertion `465510/600` also match after
-verifying the four-DWORD element type. Wave loading `46B490/163` and the
-lower typed texture-vector insertion `40CB60/628` remain open.
+verifying the four-DWORD element type. Group deque teardown
+`467960/125` and its `4689D0/5` destructor also match. Wave loading
+`46B490/163` and typed texture-vector insertion `40CB60/628` remain open.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with
