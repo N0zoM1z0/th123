@@ -1,6 +1,6 @@
 // TH123 JP1.10a CTile texture options helper included by CNumberRuntime.cpp.
 #include "CNumberRuntime.hpp"
-#include "Title.hpp"
+#include "assets/TextureManagerLifetime.hpp"
 using namespace th123;
 // Preserve each observed unsigned conversion and division under the FP environment.
 #pragma fenv_access(on)
@@ -19,7 +19,7 @@ void CTile::set_texture_options(
     pivot_y_84 = static_cast<float>(anchor_y);
     value_04 = handle;
 
-    g_title_resource_manager.get_texture_size(
+    g_texture_manager.get_texture_size(
         handle,
         &handle,
         reinterpret_cast<unsigned int *>(&width));

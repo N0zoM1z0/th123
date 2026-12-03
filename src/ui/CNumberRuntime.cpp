@@ -32,7 +32,4 @@ void CNumber::initialize(
         0);
 }
 
-
 } // namespace th123
-
-#include "CNumberIntegerRender.cpp"

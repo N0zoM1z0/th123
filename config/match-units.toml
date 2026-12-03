@@ -4760,8 +4760,9 @@ compare_size = 313
 
 [units.cnumber-render]
 artifact_kind = "coff"
-source = "src/ui/CNumberRuntime.cpp"
-object = "build/ui/CNumberRuntime.obj"
+source = "src/ui/CNumberIntegerRender.cpp"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+object = "build/ui/CNumberIntegerRender.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?render@CNumber@th123@@QAEXHMMHD@Z"
 target_address = 0x00414940
@@ -4938,10 +4939,10 @@ compare_size = 77
 
 [units.profilespriteview-set-texture]
 artifact_kind = "coff"
-source = "src/ui/ProfileUiInfrastructure.cpp"
-object = "build/ui/ProfileUiInfrastructure.obj"
-inputs = ["src/input/InputManager.hpp"]
-profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+source = "src/ui/SpriteTextureOptions.cpp"
+object = "build/ui/SpriteTextureOptions.obj"
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
 symbol = "?set_texture@CSprite@@UAEXUDesignTextureHandle@th123@@HHHH@Z"
 target_address = 0x00406560
 size = 39
@@ -9822,7 +9823,7 @@ target_address = 0x0041AA20
 size = 703
 compare_size = 703
 provider_source_lock = "config/texture-file-inputs.json"
-inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/String28.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
+inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/String28.hpp","src/assets/TextureFileLoading.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
 
 [units.cbitmapdata-load-cv2]
 artifact_kind = "linked-pe"
@@ -9835,7 +9836,7 @@ target_address = 0x0041ADB0
 size = 448
 compare_size = 448
 provider_source_lock = "config/texture-file-inputs.json"
-inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/String28.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
+inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/String28.hpp","src/assets/TextureFileLoading.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
 
 [units.dds-load-texture]
 artifact_kind = "linked-pe"
@@ -9848,7 +9849,7 @@ target_address = 0x00409150
 size = 696
 compare_size = 696
 provider_source_lock = "config/texture-file-inputs.json"
-inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/String28.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
+inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/String28.hpp","src/assets/TextureFileLoading.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
 
 [units.create-file-texture]
 artifact_kind = "coff"
@@ -19724,7 +19725,7 @@ compare_size = 610
 [units.ctile-set-texture-options]
 artifact_kind = "coff"
 source = "src/ui/CNumberRuntime.cpp"
-inputs = ["src/ui/CNumberTileTextureOptions.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/CNumberTileTextureOptions.cpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 object = "build/ui/CNumberRuntime.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?set_texture_options@CTile@@QAEXIHHHHHH@Z"
@@ -19732,15 +19733,15 @@ target_address = 0x409ce0
 size = 266
 compare_size = 266
 [units.ctile-set-texture-options.symbols]
-"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x89ff08
-"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x405200
+"?g_texture_manager@@3UTextureManager@@A" = 0x89ff08
+"?get_texture_size@TextureManager@@QAEXIPAI0@Z" = 0x405200
 "__real@4f800000" = 0x871554
 "__real@3f000000" = 0x8677a8
 
 [units.csprite-set-texture-options]
 artifact_kind = "coff"
 source = "src/ui/SpriteTextureOptions.cpp"
-inputs = ["src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp", "src/assets/ResourceHandleManager.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
 object = "build/ui/SpriteTextureOptions.obj"
 profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
 symbol = "?set_texture_options@CSprite@@UAEXUDesignTextureHandle@th123@@HHHHHH@Z"
@@ -19748,8 +19749,8 @@ target_address = 0x406590
 size = 334
 compare_size = 334
 [units.csprite-set-texture-options.symbols]
-"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x89ff08
-"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x405200
+"?g_texture_manager@@3UTextureManager@@A" = 0x89ff08
+"?get_texture_size@TextureManager@@QAEXIPAI0@Z" = 0x405200
 "__real@3f000000" = 0x8677a8
 "__real@4f800000" = 0x871554
 
@@ -25199,7 +25200,7 @@ artifact_kind = "coff"
 source = "src/ui/DesignBaseLoad.cpp"
 object = "build/ui/DesignBaseLoad.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["src/assets/FileReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/DesignTextureRectangle.hpp", "src/ui/Gage.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/assets/FileReader.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/DesignTextureRectangle.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 symbol = "??_GCDesignSprite@@UAEPAXI@Z"
 target_address = 0x0040BDA0
 size = 38

@@ -130,8 +130,3 @@ void Menu::render_profile_tiles()
 }
 
 } // namespace th123
-
-void CSprite::set_texture(th123::DesignTextureHandle handle, int x, int y, int width, int height)
-{
-    set_texture_options(handle, x, y, width, height, 0, 0);
-}

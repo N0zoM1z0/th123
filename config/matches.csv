@@ -285,7 +285,7 @@ accumulate-descriptor-pair-extents,0x00479C40,110,110,src/battle/HitGeometry.cpp
 accumulate-descriptor-extents,0x00479BF0,67,67,src/battle/HitGeometry.cpp,?accumulate_descriptor_extents@CollisionContext@th123@@QAEXPBUCollisionAabb@2@PBUShapeWords@2@0@Z,exact,replay-exact-units.py cold VC8 SP1 exact 67/67 B
 cmenuconnect-dtor,0x00448200,315,315,src/ui/MenuConnectLifetime.cpp,??1CMenuConnectLifetime@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 315/315 B
 replayheader-read-version,0x0042BF60,313,313,src/ui/ReplayHeaderRead.cpp,?read_header_code@ReplayHeaderServiceView@th123@@QAEHPBD@Z,exact,replay-exact-units.py cold VC8 SP1 exact 313/313 B
-cnumber-render,0x00414940,312,312,src/ui/CNumberRuntime.cpp,?render@CNumber@th123@@QAEXHMMHD@Z,exact,replay-exact-units.py cold VC8 SP1 exact 312/312 B
+cnumber-render,0x00414940,312,312,src/ui/CNumberIntegerRender.cpp,?render@CNumber@th123@@QAEXHMMHD@Z,exact,replay-exact-units.py cold VC8 SP1 exact 312/312 B
 load-spell-csv-via-32e20,0x00438450,161,161,src/battle/SpellCsvWrappers.cpp,?load_spell_csv_via_32e20@SpellDataOwner@th123@@QAEEHCE@Z,exact,replay-exact-units.py cold VC8 SP1 exact 161/161 B
 load-spell-csv-via-325b0,0x00437CB0,148,148,src/battle/SpellCsvWrappers.cpp,?load_spell_csv_via_325b0@SpellDataOwner@th123@@QAEEHCPAV?$deque@FV?$allocator@F@std@@@std@@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 148/148 B
 clogo-dtor,0x0041F8F0,105,105,src/ui/SceneLifetimeWave.cpp,??1CLogoLifetimeView@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 105/105 B
@@ -295,7 +295,7 @@ directsoundresource-load-wave,0x00418650,304,304,src/audio/DirectSoundWaveLoad.c
 menu-render-profile-player-slot,0x00443C10,103,103,src/ui/ProfileUiInfrastructure.cpp,?render_profile_player_slot@Menu@th123@@IAEXPAUPlayerSlotRecord@2@MM@Z,exact,replay-exact-units.py cold VC8 SP1 exact 103/103 B
 cprofilemenu-render-profile-menu-footer,0x004439F0,83,83,src/ui/ProfileUiInfrastructure.cpp,?render_profile_menu_footer@CProfileMenu@th123@@AAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 83/83 B
 menu-initialize-profile-menu,0x00443EA0,77,77,src/ui/ProfileUiInfrastructure.cpp,?initialize_profile_menu@Menu@th123@@IAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 77/77 B
-profilespriteview-set-texture,0x00406560,39,39,src/ui/ProfileUiInfrastructure.cpp,?set_texture@CSprite@@UAEXUDesignTextureHandle@th123@@HHHH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 39/39 B
+profilespriteview-set-texture,0x00406560,39,39,src/ui/SpriteTextureOptions.cpp,?set_texture@CSprite@@UAEXUDesignTextureHandle@th123@@HHHH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 39/39 B
 networkwinsock-acquire-runtime,0x0041D8C0,148,251,src/network/NetworkWinsockRuntime.cpp,_network_winsock_acquire,exact,replay-exact-units.py cold VC8 SP1 exact 251/251 B
 networkwinsock-show-error,0x0041D9F0,84,84,src/network/NetworkWinsockRuntime.cpp,?show_winsock_error@th123@@YGXPBD@Z,exact,replay-exact-units.py cold VC8 SP1 exact 84/84 B
 networkwinsock-bind-udp-socket,0x00413300,68,68,src/network/NetworkWinsockRuntime.cpp,?bind_udp_socket@th123@@YG_NPAVNetworkUdpInitializeView@1@H@Z,exact,replay-exact-units.py cold VC8 SP1 exact 68/68 B

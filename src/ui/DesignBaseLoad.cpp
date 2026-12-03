@@ -3,8 +3,8 @@
 #include "DesignBaseLifetime.hpp"
 #include "DesignObjects.hpp"
 #include "DesignTextureRectangle.hpp"
-#include "Title.hpp"
 #include "assets/FileReader.hpp"
+#include "assets/TextureManagerLifetime.hpp"
 
 #include <stdlib.h>
 #include <string.h>
@@ -34,7 +34,7 @@ static void __stdcall initialize_design_gage(CGage *gage,
     gage->pivot_y_84 = 0;
     gage->value_04 = handle;
     unsigned int texture_height;
-    g_title_resource_manager.get_texture_size(handle, &handle.value, &texture_height);
+    g_texture_manager.get_texture_size(handle, &handle.value, &texture_height);
     gage->u_span_94 = static_cast<float>(width) / handle.value;
     gage->v_span_98 = static_cast<float>(height) / texture_height;
     float left = 0.0f / handle.value;
@@ -80,9 +80,7 @@ void CDesignBase::load(const char *path)
         reader->read(&filename_size, 4);
         reader->read(filename, filename_size);
         wsprintfA(texture_path, "%s%s", directory, filename);
-        unsigned int handle;
-        g_title_resource_manager.load_texture(&handle, texture_path, 0, 0);
-        texture_handles_04.at(index) = handle;
+        texture_handles_04.at(index) = g_texture_manager.load_texture(texture_path, 0, 0);
         reader->read(&rectangles.at(index).x, 4);
         reader->read(&rectangles.at(index).y, 4);
         reader->read(&rectangles.at(index).width, 4);

@@ -61,6 +61,7 @@ NATIVE_IAT = 0x8572B0
 EXTRA = ('src/assets/BitmapTextureLoading.cpp', 'src/assets/CBitmapData.hpp',
          'src/assets/CBitmapDataRuntime.cpp', 'src/assets/CBitmapFileLoad.cpp',
          'src/assets/DdsTextureLoading.cpp', 'src/assets/Png125Runtime.hpp',
+         'src/assets/TextureFileLoading.hpp',
          'src/engine/D3DBackend.hpp', 'src/engine/D3DTextureQuery.hpp')
 COFF_SOURCES = ('src/assets/PackageArchiveStore.cpp', 'src/platform/BootstrapMode.cpp',
                 'src/assets/PackageFileIndexNode.cpp', 'src/engine/CriticalSectionWrapper.cpp',

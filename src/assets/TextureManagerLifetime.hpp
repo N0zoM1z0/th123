@@ -24,6 +24,7 @@ public:
     CHandleManager();
     virtual ~CHandleManager();
     T *lookup(unsigned token);
+    T *acquire(th123::ResourceHandleToken &token);
     void recycle(th123::ResourceHandleToken token);
 
     std::deque<T> cells;
@@ -36,6 +37,8 @@ public:
 
 struct TextureManager {
     TextureManager();
+    th123::DesignTextureHandle load_texture(const char *path, unsigned *width, unsigned *height);
+    void get_texture_size(unsigned handle, unsigned *width, unsigned *height);
     unsigned char release(th123::DesignTextureHandle handle);
     void bind(th123::DesignTextureHandle handle, int stage);
 

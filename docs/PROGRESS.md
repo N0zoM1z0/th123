@@ -306,7 +306,7 @@ Each exact row covers its complete declared function, switch payload, relocation
 | `accumulate-descriptor-extents` | `0x00479BF0` | 67 | 67 | `src/battle/HitGeometry.cpp` |
 | `cmenuconnect-dtor` | `0x00448200` | 315 | 315 | `src/ui/MenuConnectLifetime.cpp` |
 | `replayheader-read-version` | `0x0042BF60` | 313 | 313 | `src/ui/ReplayHeaderRead.cpp` |
-| `cnumber-render` | `0x00414940` | 312 | 312 | `src/ui/CNumberRuntime.cpp` |
+| `cnumber-render` | `0x00414940` | 312 | 312 | `src/ui/CNumberIntegerRender.cpp` |
 | `load-spell-csv-via-32e20` | `0x00438450` | 161 | 161 | `src/battle/SpellCsvWrappers.cpp` |
 | `load-spell-csv-via-325b0` | `0x00437CB0` | 148 | 148 | `src/battle/SpellCsvWrappers.cpp` |
 | `clogo-dtor` | `0x0041F8F0` | 105 | 105 | `src/ui/SceneLifetimeWave.cpp` |
@@ -316,7 +316,7 @@ Each exact row covers its complete declared function, switch payload, relocation
 | `menu-render-profile-player-slot` | `0x00443C10` | 103 | 103 | `src/ui/ProfileUiInfrastructure.cpp` |
 | `cprofilemenu-render-profile-menu-footer` | `0x004439F0` | 83 | 83 | `src/ui/ProfileUiInfrastructure.cpp` |
 | `menu-initialize-profile-menu` | `0x00443EA0` | 77 | 77 | `src/ui/ProfileUiInfrastructure.cpp` |
-| `profilespriteview-set-texture` | `0x00406560` | 39 | 39 | `src/ui/ProfileUiInfrastructure.cpp` |
+| `profilespriteview-set-texture` | `0x00406560` | 39 | 39 | `src/ui/SpriteTextureOptions.cpp` |
 | `networkwinsock-acquire-runtime` | `0x0041D8C0` | 148 | 251 | `src/network/NetworkWinsockRuntime.cpp` |
 | `networkwinsock-show-error` | `0x0041D9F0` | 84 | 84 | `src/network/NetworkWinsockRuntime.cpp` |
 | `networkwinsock-bind-udp-socket` | `0x00413300` | 68 | 68 | `src/network/NetworkWinsockRuntime.cpp` |

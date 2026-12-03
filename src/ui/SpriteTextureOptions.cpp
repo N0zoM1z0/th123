@@ -1,5 +1,5 @@
 #include "engine/Sprite.hpp"
-#include "ui/Title.hpp"
+#include "assets/TextureManagerLifetime.hpp"
 
 #pragma float_control(except, off, push)
 void CSprite::set_texture_options(th123::DesignTextureHandle handle, int x, int y,
@@ -13,7 +13,7 @@ void CSprite::set_texture_options(th123::DesignTextureHandle handle, int x, int 
 
     unsigned texture_width;
     unsigned texture_height;
-    th123::g_title_resource_manager.get_texture_size(
+    g_texture_manager.get_texture_size(
         handle, &texture_width, &texture_height);
 
     float left = static_cast<float>(x) / texture_width;
@@ -38,3 +38,8 @@ void CSprite::set_texture_options(th123::DesignTextureHandle handle, int x, int 
     angle_90 = 0.0f;
 }
 #pragma float_control(pop)
+
+void CSprite::set_texture(th123::DesignTextureHandle handle, int x, int y, int width, int height)
+{
+    set_texture_options(handle, x, y, width, height, 0, 0);
+}

@@ -1,6 +1,7 @@
 #include "assets/DdsTextureLoading.cpp"
 #include "assets/PaletteDataRuntime.hpp"
 #include "assets/CBitmapData.hpp"
+#include "assets/TextureFileLoading.hpp"
 #include "platform/BootstrapMode.hpp"
 #include <string.h>
 namespace th123 {
@@ -9,10 +10,6 @@ namespace th123 {
 extern int g_bitmap_texture_levels;
 extern int g_bitmap_texture_base_level;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
-struct TextureFileLoading {
-    static void __fastcall upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits);
-    static long __fastcall load(unsigned *height_out,const char *path,DdsTexture9 **output,unsigned *width_out);
-};
 void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits)
 {
     unsigned *destination=static_cast<unsigned *>(bits);
