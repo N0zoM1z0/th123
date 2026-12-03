@@ -14,8 +14,13 @@ owners are 1,917 B with 45 relocations. The mutable and const iterator
 entry aliases (and const vs. mutable copy) retain their typed COFF
 relocations without crediting duplicate native addresses. Both literals
 emitted in the assignment TU were verified separately against native data.
-The interval insertion implementation at `42D010/1818` and its EH are not
-credited; only its genuine range wrapper at `42DB50/88` is accepted.
+The genuine range wrapper at `42DB50/88` was verified first. The full
+bidirectional insertion body `42D010/1818` is now also exact, including its
+inline catch funclets at `42D288` and `42D5CF` and all 55 code relocations.
+The two associative sections (`84DC90/27` handler and `8794BC/140` xdata)
+match with nine further relocations and no separate owner or byte credit.
+The opt-in oracle also verifies both defined literals; seven positive and
+negative tests cover the accepted shape and rejection of malformed evidence.
 
 ## Checked deque access and vector range erase
 

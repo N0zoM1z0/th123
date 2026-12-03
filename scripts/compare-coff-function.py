@@ -5,6 +5,8 @@ Features:
 - Verifies canonical resources/th123.exe identity (size + SHA-256).
 - Extracts full COFF COMDAT function extent (including switch jump/index tables
   when compare_size covers the switch payload).
+- For opt-in VC8 inline EH owners, verifies the complete code COMDAT with
+  its catch funclets and both complete associative EH sections.
 - Handles >65535 relocations (IMAGE_SCN_LNK_NRELOC_OVFL).
 - Deterministically replays same-section (switch table / jump table) relocations
   without masking a single byte.
@@ -229,7 +231,7 @@ def object_functions(path: Path, contains: str = "") -> list[dict[str, object]]:
 
 
 def object_function(
-    path: Path, wanted: str
+    path: Path, wanted: str, *, inline_eh: bool = False
 ) -> tuple[bytearray, list[dict[str, object]], int, bytes, list[dict[str, object]]]:
     """Return (code_bytes, relocations, func_sec_num, coff_data, sections)."""
     data, sections, symbols = coff_object(path)
@@ -254,7 +256,12 @@ def object_function(
         and int(symbol["value"]) == 0
         and bool(int(section["flags"]) & 0x1000)
     )
-    if is_single_comdat:
+    if inline_eh:
+        from coff_eh import owned_sections
+
+        owned_sections(sections, symbols, symbol)
+        size = int(section["size"])
+    elif is_single_comdat:
         size = int(section["size"])
     elif int(symbol["aux_count"]) >= 1 and len(symbol["aux"]) >= 8:
         size = struct.unpack_from("<I", symbol["aux"], 4)[0]
@@ -271,12 +278,20 @@ def object_function(
     code = bytearray(data[start : start + size])
 
     relocations = []
+    eh_fields: set[int] = set()
     for raw_rel in section_relocations(data, section, symbols):
         local = int(raw_rel["rva"]) - func_val
         if not 0 <= local < size:
+            if inline_eh:
+                raise ValueError("relocation outside the inline EH COMDAT")
             continue
         if local + 4 > size:
             raise ValueError("relocation leaves the COFF function extent")
+        if inline_eh:
+            field = set(range(local, local + 4))
+            if field & eh_fields:
+                raise ValueError("overlapping inline EH relocations")
+            eh_fields.update(field)
         tsym = raw_rel["target"]
         same_sec = int(tsym["section"]) == sec_num
         relocations.append(
@@ -377,7 +392,12 @@ def compare_unit(name: str) -> dict[str, object]:
     object_path = (ROOT / str(unit["object"])).resolve()
     object_path.relative_to((ROOT / "build").resolve())
 
-    code, actual_relocs, _, coff_data, sections = object_function(object_path, str(unit["symbol"]))
+    inline_eh = "coff_eh" in unit
+    code, actual_relocs, _, coff_data, sections = object_function(
+        object_path, str(unit["symbol"]), inline_eh=inline_eh
+    )
+    if inline_eh and len(code) != compared_size:
+        raise ValueError("inline EH owner must use its full COMDAT extent")
     if len(code) < compared_size:
         raise ValueError(
             f"object function size {len(code)} is smaller than compare_size {compared_size}"
@@ -470,7 +490,18 @@ def compare_unit(name: str) -> dict[str, object]:
         if left != right
     ]
     coverage_diffs = sum(int(row["offset"], 0) < size for row in differences)
+    associated = {}
+    if inline_eh:
+        from coff_eh import compare_associations
+
+        data, eh_sections, symbols = coff_object(object_path)
+        associated["coff_eh"] = compare_associations(
+            data, eh_sections, symbols, unit, pe_data,
+            target_bytes=target_bytes, section_relocations=section_relocations,
+            verify_literal_symbol=verify_literal_symbol,
+        )
     return {
+        **associated,
         "unit": name,
         "artifact_kind": "coff",
         "result": "exact" if not differences else "mismatch",

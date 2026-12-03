@@ -93,6 +93,8 @@ def main() -> int:
             "config/match-units.toml",
             "scripts/replay-exact-units.py",
         ]
+        if "coff_eh" in unit:
+            provenance_files.append("scripts/coff_eh.py")
         if kind == "linked-pe":
             provenance_files += ["scripts/linked_pe.py", str(Path(unit["object"]).with_suffix(".map")),
                                  str(Path(unit["object"]).with_suffix(".link.json"))]
