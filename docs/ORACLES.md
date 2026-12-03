@@ -50,6 +50,23 @@ instructions verbatim and rejects absolute operands, PE relocations, and
 EH outside this contract. `scripts/test-design-render-pe.py` exercises
 in-memory mutations of the linked witness.
 
+## Design rectangle-vector construction (`design-loader-v1`)
+
+The genuine `CDesignBase::load` call retains VC8's private rectangle constructor
+at `40C920`, including its `RET 0Ch` ABI. The ordinary SDK instantiations in
+`src/library/DesignRectangleVector.cpp` establish allocation, fill and tidy
+boundaries; the caller and its file and drawing providers are context only.
+The verifier checks all 163 body bytes and five named relocations, the catch
+through its terminal trap at `40C9D4`, the cookie-checking handler, and all
+88 bytes of associated exception metadata. It verifies the linked caller and
+native call at `40B3F3` without giving the nonexact loader any coverage credit.
+
+`python3 scripts/replay-exact-units.py --unit design-rectangle-vector-construct`
+rebuilds the full bounded caller graph against the locked PNG/zlib inputs and
+the real texture manager. `scripts/test-design-loader-pe.py` rejects mutations
+to the constructor, callee binding, catch trap, handler, unwind state, map
+ownership and enclosing caller. Folded SDK providers are not counted again.
+
 ## Checked scalar-vector growth and access (`select-vector-v1`)
 
 The real VC8 SDK instantiations in `src/ui/SelectScalarVector.cpp` produce
