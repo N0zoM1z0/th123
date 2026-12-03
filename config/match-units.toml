@@ -24103,3 +24103,89 @@ compare_size = 130
 "??$_Uninit_fill_n@PAW4SelectCharacterKey@th123@@IW412@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@YAXPAW4SelectCharacterKey@th123@@IABW412@AAV?$allocator@W4SelectCharacterKey@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x004215A0
 "__invalid_parameter_noinfo" = 0x0081FF70
 "?insert@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@2@V32@ABW4SelectCharacterKey@th123@@@Z" = 0x00422230
+
+[units.select-scalar-vector-push-back]
+artifact_kind = "linked-pe"
+linked_contract = "select-vector-v1"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = []
+symbol = "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z"
+target_address = 0x0040DFC0
+size = 110
+compare_size = 110
+[units.select-scalar-vector-push-back.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?insert@?$vector@IV?$allocator@I@std@@@std@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@2@V32@ABI@Z" = 0x0040E1B0
+[units.select-scalar-vector-push-back.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.select-scalar-vector-push-back.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870F98
+size = 19
+
+[units.select-scalar-vector-insert-one]
+artifact_kind = "linked-pe"
+linked_contract = "select-vector-v1"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = []
+symbol = "?insert@?$vector@IV?$allocator@I@std@@@std@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@2@V32@ABI@Z"
+target_address = 0x0040E1B0
+size = 143
+compare_size = 143
+[units.select-scalar-vector-insert-one.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Insert_n@?$vector@IV?$allocator@I@std@@@std@@IAEXV?$_Vector_iterator@IV?$allocator@I@std@@@2@IABI@Z" = 0x0040E330
+[units.select-scalar-vector-insert-one.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.select-scalar-vector-insert-one.literals."??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870F98
+size = 19
+
+[units.select-scalar-vector-scalar-fill]
+artifact_kind = "coff"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$fill@PAII@std@@YAXPAI0ABI@Z"
+target_address = 0x00402AB0
+size = 30
+compare_size = 30
+
+[units.select-scalar-vector-move-backward]
+artifact_kind = "coff"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Unchecked_move_backward@PAIPAI@stdext@@YAPAIPAI00@Z"
+target_address = 0x00402AD0
+size = 47
+compare_size = 47
+[units.select-scalar-vector-move-backward.symbols]
+"_memmove_s" = 0x0081FCC1
+
+[units.select-scalar-vector-move-head]
+artifact_kind = "coff"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Umove@PAI@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAI00@Z"
+target_address = 0x00402A80
+size = 48
+compare_size = 48
+[units.select-scalar-vector-move-head.symbols]
+"_memmove_s" = 0x0081FCC1
+
+[units.select-scalar-vector-fill-head]
+artifact_kind = "coff"
+source = "src/ui/SelectScalarVector.cpp"
+object = "build/ui/SelectScalarVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Ufill@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAIIABI@Z"
+target_address = 0x0040E2A0
+size = 46
+compare_size = 46

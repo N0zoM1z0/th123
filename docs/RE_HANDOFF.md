@@ -175,8 +175,10 @@ and verifies its two unwind states. The design loader `40B310`, cleanup
 vector at select `+98` is a distinct element-wise VC8 specialization:
 `422990/130` push, `422230/137` insert and `421FE0/592` fill insertion are
 exact as a four-byte character-key enum. Both inline catches and all 167
-supporting EH bytes verify. The separate scalar vector path at `40DFC0` and
-`40E1B0` is still open.
+supporting EH bytes verify. The separate scalar vector push `40DFC0/110`
+and single insert `40E1B0/143` are exact in the real SDK CIL graph with a
+public fill-insertion boundary. Four ordinary scalar fill/move leaves also
+match; the `40E330/475` multi-insert callee remains context only.
 
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123
@@ -216,6 +218,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 | `texture-query-v1` | Two roots: `405200/148` dimension query and `415100/281` device reset. Real D3D backend storage and named Kernel32/CRT/lookup bindings; 32 code relocations and all authored literals verified. |
 | `texture-file-v1` | DDS `409150/696`, PNG `41AA20/703` and CV2 `41ADB0/448`. Real bitmap/file-reader and PNG/zlib CIL graph, named D3DX import thunk, bitmap vtable and callback checks, complete CFG/cleanup EH. The bitmap caller and upload are context only. |
 | `design-render-v1` | Seven native design virtuals, `40CEC0/121` lookup, and its `40D010/105` checked tree. Exact real CIL graph with ordinary VC8 SDK boundary, verified RTTI, full bodies and named call targets. |
+| `select-vector-v1` | Scalar vector wrappers `40DFC0/110` and `40E1B0/143`; real VC8 SDK CIL exports, named call replay and full literal checks. The multi-insert is context only. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |
 
 The file graph's normal CSV provider now uses `/GS`: actual constructor97 /

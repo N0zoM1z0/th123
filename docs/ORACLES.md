@@ -48,6 +48,18 @@ call instructions verbatim, and rejects absolute operands, PE relocations,
 and EH outside this contract. `scripts/test-design-render-pe.py` exercises
 in-memory mutations of the linked witness.
 
+## Checked select scalar-vector wrappers (`select-vector-v1`)
+
+The real pinned VC8 SDK instantiations in `src/ui/SelectScalarVector.cpp`
+produce complete push/insert wrappers at `40DFC0/110` and `40E1B0/143`
+under LTCG. `scripts/select_vector_pe.py` uses the existing strict linked
+body comparator for both wrappers, including seven named call relocations
+and two generated SDK literals. It checks the actual `_Insert_n` export and
+its stack ABI: the full 582-byte linked body is context only, not a match
+for the native 475-byte owner. Four independent leaf providers use ordinary
+COFF. `scripts/test-select-vector-pe.py` tests wrong call targets, stack
+cleanup, and literal bytes on in-memory copies.
+
 ## VC8 exception handling COMDATs
 
 The opt-in `coff_eh` unit verifies a complete root code COMDAT and the
