@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,147 |
-| Exact callable bytes | 1,015,411 |
-| Exact owned bytes, including tables | 1,055,516 |
-| Exact callable / whole `.text` | 22.35% |
+| Exact functions | 1,157 |
+| Exact callable bytes | 1,017,328 |
+| Exact owned bytes, including tables | 1,057,433 |
+| Exact callable / whole `.text` | 22.40% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -92,7 +92,9 @@ with the event cleanup caller (`419510/193`) in the same linked graph. Neither
 caller nor erase has been promoted.
 
 Checked short-deque begin/end/front and unsigned-vector range erase are exact
-SDK owners. `GuideOverlay::update` is verified at `443220/55` with its native
+SDK owners. Short-deque assignment `42DBB0/297` and nine checked helpers
+are exact in one SDK instantiation. The deeper insert implementation and
+EH at `42D010` are still open. `GuideOverlay::update` is verified at `443220/55` with its native
 8-bit fade steps and virtual color call.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate

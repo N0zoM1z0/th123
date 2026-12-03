@@ -5,6 +5,18 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Checked short-deque assignment and range helpers
+
+The VC8 `std::deque<short>` assignment instantiation at `42DBB0/297`
+also emits complete range erase, const iterator add, copy/copy-backward,
+their dispatch and element loops, and the range insert wrapper. The ten
+owners are 1,917 B with 45 relocations. The mutable and const iterator
+entry aliases (and const vs. mutable copy) retain their typed COFF
+relocations without crediting duplicate native addresses. Both literals
+emitted in the assignment TU were verified separately against native data.
+The interval insertion implementation at `42D010/1818` and its EH are not
+credited; only its genuine range wrapper at `42DB50/88` is accepted.
+
 ## Checked deque access and vector range erase
 
 Cold VC8 COFF verifies four SDK owners in `src/library/CheckedSequenceAccess.cpp`:

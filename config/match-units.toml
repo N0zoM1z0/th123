@@ -20623,6 +20623,138 @@ compare_size = 90
 "__invalid_parameter_noinfo" = 0x0081FF70
 "_memmove_s" = 0x0081FCC1
 
+[units.checked-short-deque-assign]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z"
+target_address = 0x0042DBB0
+size = 297
+compare_size = 297
+[units.checked-short-deque-assign.symbols]
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?begin@?$deque@FV?$allocator@F@std@@@std@@QAE?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@XZ" = 0x0042AA60
+"?end@?$deque@FV?$allocator@F@std@@@std@@QBE?AV?$_Deque_const_iterator@FV?$allocator@F@std@@$00@2@XZ" = 0x0042AA90
+"?begin@?$deque@FV?$allocator@F@std@@@std@@QBE?AV?$_Deque_const_iterator@FV?$allocator@F@std@@$00@2@XZ" = 0x0042AA60
+"??$copy@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$00@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@0@0V10@@Z" = 0x0042B930
+"?end@?$deque@FV?$allocator@F@std@@@std@@QAE?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@XZ" = 0x0042AA90
+"?erase@?$deque@FV?$allocator@F@std@@@std@@QAE?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@V32@0@Z" = 0x0042BC40
+"??H?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@QBE?AV01@H@Z" = 0x00433B90
+"??$insert@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@@?$deque@FV?$allocator@F@std@@@std@@QAEXV?$_Deque_iterator@FV?$allocator@F@std@@$00@1@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@1@1@Z" = 0x0042DB50
+
+[units.checked-short-deque-erase-range]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$deque@FV?$allocator@F@std@@@std@@QAE?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@V32@0@Z"
+target_address = 0x0042BC40
+size = 472
+compare_size = 472
+[units.checked-short-deque-erase-range.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$copy_backward@V?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V10@00@Z" = 0x0042B9B0
+"??$copy@V?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V10@00@Z" = 0x0042B930
+
+[units.checked-short-deque-const-iterator-add]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??H?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@QBE?AV01@H@Z"
+target_address = 0x00433B90
+size = 65
+compare_size = 65
+[units.checked-short-deque-const-iterator-add.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.checked-short-deque-copy]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$copy@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$00@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@0@0V10@@Z"
+target_address = 0x0042B930
+size = 115
+compare_size = 115
+[units.checked-short-deque-copy.symbols]
+"??$_Copy_opt@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$00@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042AF30
+
+[units.checked-short-deque-insert-range]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$insert@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@@?$deque@FV?$allocator@F@std@@@std@@QAEXV?$_Deque_iterator@FV?$allocator@F@std@@$00@1@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@1@1@Z"
+target_address = 0x0042DB50
+size = 88
+compare_size = 88
+[units.checked-short-deque-insert-range.symbols]
+"??$_Insert@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@@?$deque@FV?$allocator@F@std@@@std@@QAEXV?$_Deque_iterator@FV?$allocator@F@std@@$00@1@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@1@1Ubidirectional_iterator_tag@1@@Z" = 0x0042D010
+
+[units.checked-short-deque-copy-backward]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$copy_backward@V?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V10@00@Z"
+target_address = 0x0042B9B0
+size = 115
+compare_size = 115
+[units.checked-short-deque-copy-backward.symbols]
+"??$_Copy_backward_opt@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$00@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042AFF0
+
+[units.checked-short-deque-copy-checked]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_opt@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$00@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0042AF30
+size = 183
+compare_size = 183
+[units.checked-short-deque-copy-checked.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$_Copy_opt@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@2@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@0@0V10@Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042ABB0
+
+[units.checked-short-deque-copy-backward-checked]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_backward_opt@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$00@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0042AFF0
+size = 187
+compare_size = 187
+[units.checked-short-deque-copy-backward-checked.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$_Copy_backward_opt@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042AC70
+
+[units.checked-short-deque-copy-unchecked-iterators]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_opt@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@std@@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@2@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@V?$_Deque_const_iterator@FV?$allocator@F@std@@$0A@@0@0V10@Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0042ABB0
+size = 192
+compare_size = 192
+[units.checked-short-deque-copy-unchecked-iterators.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.checked-short-deque-copy-backward-unchecked-iterators]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_backward_opt@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0042AC70
+size = 203
+compare_size = 203
+[units.checked-short-deque-copy-backward-unchecked-iterators.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
 [units.checked-short-deque-tidy]
 artifact_kind = "coff"
 source = "src/library/DequeCleanup.cpp"
