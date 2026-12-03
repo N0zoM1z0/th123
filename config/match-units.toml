@@ -333,6 +333,16 @@ target_address = 0x004097A0
 size = 27
 compare_size = 27
 
+[units.square-int-value]
+artifact_kind = "coff"
+source = "src/engine/AngleMath.cpp"
+object = "build/engine/AngleMath.obj"
+profile = ["/O2", "/GS-", "/fp:strict", "/GR", "/EHsc", "/MT"]
+symbol = "?square_int_value@th123@@YAHH@Z"
+target_address = 0x004097C0
+size = 8
+compare_size = 8
+
 [units.transform-box-from-local-frame]
 artifact_kind = "coff"
 source = "src/battle/CollisionPreparation.cpp"

@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,091 |
-| Exact callable bytes | 1,011,437 |
-| Exact owned bytes, including tables | 1,051,542 |
+| Exact functions | 1,092 |
+| Exact callable bytes | 1,011,445 |
+| Exact owned bytes, including tables | 1,051,550 |
 | Exact callable / whole `.text` | 22.26% |
 | Classified origins | 0 / 5,558 |
 

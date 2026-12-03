@@ -18,6 +18,11 @@ float __cdecl square_float_value(float value)
     return static_cast<float>(promoted * promoted);
 }
 
+int __cdecl square_int_value(int value)
+{
+    return value * value;
+}
+
 #pragma float_control(except, off, push)
 
 float __cdecl lookup_orientation_sine(int angle)
