@@ -6,3 +6,4 @@ template std::basic_string<char> &std::basic_string<char>::assign(
     const char *, std::basic_string<char>::size_type);
 template std::basic_string<char> &std::basic_string<char>::append(
     const char *, std::basic_string<char>::size_type);
+template std::basic_string<char>::~basic_string();

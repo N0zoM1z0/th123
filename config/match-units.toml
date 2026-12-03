@@ -20088,6 +20088,33 @@ inputs = ["src/assets/String28.hpp"]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??1exception@std@@UAE@XZ" = 0x0081FDEB
 
+[units.string28-destructor]
+artifact_kind = "coff"
+source = "src/assets/String28Operations.cpp"
+object = "build/assets/String28Operations.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+target_address = 0x00401E00
+size = 38
+compare_size = 38
+inputs = ["src/assets/String28.hpp"]
+[units.string28-destructor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.length-error-copy-ctor]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0length_error@std@@QAE@ABV01@@Z"
+target_address = 0x00402620
+size = 25
+compare_size = 25
+inputs = ["src/assets/String28.hpp"]
+[units.length-error-copy-ctor.symbols]
+"??0logic_error@std@@QAE@ABV01@@Z" = 0x004017A0
+"??_7length_error@std@@6B@" = 0x00857A00
+
 [units.string-row-allocate-elements]
 artifact_kind = "coff"
 source = "src/assets/StringRowAllocation.cpp"
