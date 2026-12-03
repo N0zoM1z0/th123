@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Effect PAT allocation and tree balancing providers
+
+The existing effect loader translation unit supplies 23 additional exact SDK
+owners (2,224 bytes and 33 code relocations). These cover frame allocation,
+fill/copy/backward-move loops, vector range cleanup, and group-tree iterator,
+node and rotation helpers. Node insertion `4573F0/509` includes the complete
+length-error path and all 12 code relocations. Its 35-byte unwind code and
+44-byte metadata match with six relocations, without separate credit.
+Only the 23 new units were cold-replayed.
+
 ## Fighter resource initialization
 
 `46C0B0/381` is exact with all 17 relocations. It passes the real character

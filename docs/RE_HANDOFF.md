@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,199 |
-| Exact callable bytes | 1,030,241 |
-| Exact owned bytes, including tables | 1,070,346 |
-| Exact callable / whole `.text` | 22.68% |
+| Exact functions | 1,222 |
+| Exact callable bytes | 1,032,465 |
+| Exact owned bytes, including tables | 1,072,570 |
+| Exact callable / whole `.text` | 22.73% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -118,8 +118,9 @@ complete unwind sections. This validates the native 28-byte mode payload
 and the distinct pre-v5 and v5+ scale reads. Four direct helpers also match.
 Six additional callees from the same translation unit are now exact,
 including frame insertion `4235D0/880` and group-tree erase `439E00/695`.
-Remaining leads include the lower frame-vector construction helpers and
-unsigned texture-vector assignment `40C5F0/105`. Fighter resource
+The group-tree node insertion `4573F0/509` and 22 deeper allocation, copy,
+iterator and rotation helpers are also exact. Unsigned texture-vector
+assignment `40C5F0/105` remains open. Fighter resource
 initialization `46C0B0/381` now matches with the actual TH123 offsets and
 five-argument PAT call. Fighter PAT loading `4679E0/4078` is a full-size
 private candidate, not an accepted owner.
