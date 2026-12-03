@@ -942,7 +942,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0042E845,38,0x0042E86A,Catch_All@0042e845,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042E8F0,218,0x0042E9C9,FUN_0042e8f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042E9D0,238,0x0042EABD,FUN_0042e9d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0042EAC0,865,0x0042EE20,FUN_0042eac0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0042EAC0,872,0x0042EE27,FUN_0042eac0,,,unclassified,0.00,,,false,,Full replay loader including final cleanup and jump to shared epilogue,,
 0x0042EE30,15,0x0042EE3E,FUN_0042ee30,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042EE50,27,0x0042EE6A,FUN_0042ee50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042EE70,5,0x0042EE74,thunk_FUN_0040a150,,,unclassified,0.00,,,true,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

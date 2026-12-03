@@ -5,6 +5,23 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Complete replay recording loader and slot storage
+
+`42EAC0/872` is exact through the final seven bytes omitted by the native
+analysis inventory: it cleans up on a failed slot read and jumps to the
+shared epilogue. The pinned VC8 code matches all 38 relocations. The 73-byte
+unwind/handler and 60-byte xdata sections match with all 11 relocations,
+without separate credit. The path, header variant and slot count checks,
+per-slot read, and sequence/frame publication are part of the same owner.
+
+The slot envelope uses the native flat layout with naturally aligned scalar
+pairs. The copy constructor copies words; the custom assignment still copies
+side bytes separately. Six exact helpers cover vector clear, erase, copy and
+destroy plus envelope copy construction and destruction. Existing assignment,
+serialization, deserialization, and session configuration were replayed with
+the shared type. All twelve defined literals across the five affected objects
+were checked. Vector `_Assign_n` and `_Insert_n` are not credited.
+
 ## Fixed replay slot deserialization
 
 `42D7F0/359`, called by the native replay loader at `42ED62`, is exact with
@@ -12,7 +29,7 @@ all three external relocations. The complete reader uses the virtual file
 read slot, appends both side payloads, clears the private payload and rejects
 its length above `0x40000000` before appending it. The serialized layout is
 shared with the accepted `42B0C0/526` writer; both owners and the two object
-literals were verified. The outer replay loader is not credited.
+literals were verified. The outer replay loader was accepted separately above.
 
 ## Checked short-deque copy construction
 

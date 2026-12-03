@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,168 |
-| Exact callable bytes | 1,020,724 |
-| Exact owned bytes, including tables | 1,060,829 |
-| Exact callable / whole `.text` | 22.47% |
+| Exact functions | 1,175 |
+| Exact callable bytes | 1,022,034 |
+| Exact owned bytes, including tables | 1,062,139 |
+| Exact callable / whole `.text` | 22.50% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -100,9 +100,12 @@ allocation/throw providers now replay exactly, closing the insertion's direct
 SDK container callees. The separate `_Xlen` unwind funclet and metadata also
 match. The checked copy constructor at `42DCE0/254` is exact through its
 inline cleanup/rethrow and terminal INT3; its associative EH also matches.
-Replay loading is the next larger owner: `42EAC0` spans 872 bytes including
-its final failure cleanup. Its direct per-slot reader `42D7F0/359` is exact;
-the outer loader still differs (frame placement and block scheduling).
+Replay loading `42EAC0/872` now matches through the final failure cleanup
+and shared epilogue, with all unwind sections and literals verified. The
+per-slot reader `42D7F0/359`, vector clear/erase/copy/destroy, and slot copy
+constructor/destructor are also exact. The next substantial dependencies
+are vector `_Assign_n` (`42E8F0/218`) and `_Insert_n` (`42E5D0/786`); neither
+is credited.
 `GuideOverlay::update` is verified at
 `443220/55` with its native 8-bit fade steps and virtual color call.
 

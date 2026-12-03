@@ -2764,6 +2764,144 @@ compare_size = 526
 [units.fixedslotenvelope-serialize.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
 
+[units.replayheader-load-recording]
+artifact_kind = "coff"
+source = "src/battle/ReplayRecordingLoad.cpp"
+object = "build/battle/ReplayRecordingLoad.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/ReplayHeader.hpp","src/ui/ReplayHeaderService.hpp","scripts/coff_eh.py"]
+symbol = "?load_recording@ReplayHeaderServiceView@th123@@QAE_NPBD@Z"
+target_address = 0x0042EAC0
+size = 872
+compare_size = 872
+[units.replayheader-load-recording.symbols]
+"__ehhandler$?load_recording@ReplayHeaderServiceView@th123@@QAE_NPBD@Z" = 0x0084DE0B
+"___security_cookie" = 0x008943B8
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00408620
+"??_7CFileReader@@6B@" = 0x0085823C
+"__imp__CreateFileA@28" = 0x0085709C
+"__imp__CloseHandle@4" = 0x008570A4
+"??3@YAXPAX@Z" = 0x0081F6FA
+"__imp__ReadFile@20" = 0x00857098
+"?get_replay_header_variant@th123@@YAEXZ" = 0x0043DC10
+"?get_current_replay_header_code@th123@@YAHXZ" = 0x0043DC20
+"?clear@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QAEXXZ" = 0x0042E520
+"??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??0?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0042AEA0
+"??_L@YGXPAXIHP6EX0@Z1@Z" = 0x0082008B
+"?_Assign_n@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXIABUFixedSlotEnvelope@th123@@@Z" = 0x0042E8F0
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?deserialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAE_NPAVCFileReader@@@Z" = 0x0042D7F0
+"@__security_check_cookie@4" = 0x0081FB35
+[units.replayheader-load-recording.coff_eh]
+layout = "unwind"
+handler_address = 0x0084DE0B
+handler_size = 73
+xdata_address = 0x00879778
+xdata_size = 60
+[units.replayheader-load-recording.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1CFileReader@@UAE@XZ" = 0x0040D120
+"??1FixedSlotEnvelope@th123@@QAE@XZ" = 0x0042BA30
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.replayheader-load-recording.coff_eh.literals]
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.replay-slots-clear]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotStorage.cpp"
+object = "build/battle/ReplaySlotStorage.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "?clear@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QAEXXZ"
+target_address = 0x0042E520
+size = 57
+compare_size = 57
+[units.replay-slots-clear.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?erase@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@2@V32@0@Z" = 0x0042E3D0
+
+[units.replay-slots-erase]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotStorage.cpp"
+object = "build/battle/ReplaySlotStorage.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "?erase@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@2@V32@0@Z"
+target_address = 0x0042E3D0
+size = 108
+compare_size = 108
+[units.replay-slots-erase.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$_Copy_opt@PAUFixedSlotEnvelope@th123@@PAU12@@std@@YAPAUFixedSlotEnvelope@th123@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042E250
+"??$_Destroy_range@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAXPAUFixedSlotEnvelope@th123@@0AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z" = 0x0042D730
+
+[units.replay-slots-destroy-range]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotStorage.cpp"
+object = "build/battle/ReplaySlotStorage.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "??$_Destroy_range@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAXPAUFixedSlotEnvelope@th123@@0AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z"
+target_address = 0x0042D730
+size = 52
+compare_size = 52
+[units.replay-slots-destroy-range.symbols]
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+
+[units.replay-slots-copy-forward]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotStorage.cpp"
+object = "build/battle/ReplaySlotStorage.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "??$_Copy_opt@PAUFixedSlotEnvelope@th123@@PAU12@@std@@YAPAUFixedSlotEnvelope@th123@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0042E250
+size = 74
+compare_size = 74
+[units.replay-slots-copy-forward.symbols]
+"??4FixedSlotEnvelope@th123@@QAEAAU01@ABU01@@Z" = 0x0042DE00
+
+[units.fixedslotenvelope-copy-ctor]
+artifact_kind = "coff"
+source = "src/battle/ReplayRecordingLoad.cpp"
+object = "build/battle/ReplayRecordingLoad.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/ReplayHeader.hpp","src/ui/ReplayHeaderService.hpp"]
+symbol = "??0FixedSlotEnvelope@th123@@QAE@ABU01@@Z"
+target_address = 0x0042E1D0
+size = 116
+compare_size = 116
+[units.fixedslotenvelope-copy-ctor.symbols]
+"??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??0?$deque@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z" = 0x0042DCE0
+"??__C@YGXPAX0IHP6EX00@ZP6EX0@Z@Z" = 0x008207DD
+
+[units.fixedslotenvelope-dtor]
+artifact_kind = "coff"
+source = "src/battle/ReplayRecordingLoad.cpp"
+object = "build/battle/ReplayRecordingLoad.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/ReplayHeader.hpp","src/ui/ReplayHeaderService.hpp"]
+symbol = "??1FixedSlotEnvelope@th123@@QAE@XZ"
+target_address = 0x0042BA30
+size = 31
+compare_size = 31
+[units.fixedslotenvelope-dtor.symbols]
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+
 [units.fixedslotenvelope-deserialize]
 artifact_kind = "coff"
 source = "src/battle/FixedSlotEnvelopeSerialize.cpp"
@@ -5192,6 +5330,7 @@ artifact_kind = "coff"
 source = "src/battle/BattleInputSlotConfig.cpp"
 object = "build/battle/BattleInputSlotConfig.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
 symbol = "?configure_session_input_slots@BattleInputSlotConfigView@th123@@QAEXCC@Z"
 target_address = 0x0042E9D0
 size = 238
@@ -6070,7 +6209,8 @@ artifact_kind = "coff"
 source = "src/battle/FixedSlotEnvelope.cpp"
 object = "build/battle/FixedSlotEnvelope.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
-symbol = "??4FixedSlotEnvelopeView@th123@@QAEAAU01@ABU01@@Z"
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "??4FixedSlotEnvelope@th123@@QAEAAU01@ABU01@@Z"
 target_address = 0x0042DE00
 size = 162
 compare_size = 162
