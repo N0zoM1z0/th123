@@ -33,19 +33,21 @@ linking, data/resources, runtime behavior, and portability remain separate work.
 
 ## Checked design rendering and lookup (`design-render-v1`)
 
-`scripts/design_render_pe.py` replays nine complete CDesignBase and SDK
-`find` owners. The graph uses `src/ui/DesignBaseRender.cpp` as CIL and the
-real pinned SDK instantiation in `src/library/UiDesignObjectTree.cpp` as
-ordinary COFF. This preserves the checked tree's ECX/key/result-buffer
-boundary without exporting the tree or supplying a replacement body. The
-ordinary instantiation alone is not the exact tree owner.
+`scripts/design_render_pe.py` replays eleven complete CDesignBase and SDK
+owners. The graph uses `src/ui/DesignBaseRender.cpp` as CIL and the real
+SDK instantiation in `src/library/UiDesignObjectTree.cpp` as ordinary COFF
+for the checked find boundary. An actual SDK insertion in a separate CIL
+object retains value-node allocation and private iterator decrement. None
+of these private helpers is exported or replaced, and the insertion itself
+receives no exact credit.
 
 The verifier checks the native CDesignBase RTTI and seven slots at `857A30`,
-complete MAP/CFG extents, export identities, return stack pops, 45 named
-call relocations, and the generated SDK `bad allocation` literal at
-`870F7C`. It requires exact linked lookup providers, compares all virtual
-call instructions verbatim, and rejects absolute operands, PE relocations,
-and EH outside this contract. `scripts/test-design-render-pe.py` exercises
+complete MAP/CFG extents, export identities, return stack pops, 49 named
+call and tail relocations, and both generated SDK literals. It requires
+exact linked lookup providers and checks the decrement's two terminal
+jumps to the actual CRT failure handler. It compares all virtual-call
+instructions verbatim and rejects absolute operands, PE relocations, and
+EH outside this contract. `scripts/test-design-render-pe.py` exercises
 in-memory mutations of the linked witness.
 
 ## Checked select scalar-vector growth (`select-vector-v1`)

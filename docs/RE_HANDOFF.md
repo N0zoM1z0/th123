@@ -175,8 +175,10 @@ tree member matches. The seven virtuals are verified against the actual slots
 at `857A30`. Its implicit design ctor/dtor `422B20/153` and `422BC0/154`
 now match from the real scenario-result owner with complete EH. The deleting
 wrapper and eleven direct container/IColor providers match too, including tree
-erase `421C50/695`. The scenario-result ctor now calls the canonical lookup
-and verifies its two unwind states. The design loader `40B310`, cleanup
+erase `421C50/695`. The design insertion path also has exact value-node
+allocation `40CA90/56` and checked decrement `40CDE0/119`, including two
+terminal CRT tails. The scenario-result ctor calls the canonical lookup
+and verifies both unwind states. The design loader `40B310`, cleanup
 `40BE50` and the select texture manager remain open. The character-name key
 vector at select `+98` is a distinct element-wise VC8 specialization:
 `422990/130` push, `422230/137` insert and `421FE0/592` fill insertion are
@@ -225,7 +227,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
 | `texture-query-v1` | `405200/148` dimension query, `415100/281` device reset, `402810/167` token recycle and `4054D0/91` deque back. Real D3D storage, actual private EAX/ESI callers, named Kernel32 and SDK callees, all 41 code relocations and literals. |
 | `texture-file-v1` | DDS `409150/696`, PNG `41AA20/703` and CV2 `41ADB0/448`. Real bitmap/file-reader and PNG/zlib CIL graph, named D3DX import thunk, bitmap vtable and callback checks, complete CFG/cleanup EH. The bitmap caller and upload are context only. |
-| `design-render-v1` | Seven native design virtuals, `40CEC0/121` lookup, and its `40D010/105` checked tree. Exact real CIL graph with ordinary VC8 SDK boundary, verified RTTI, full bodies and named call targets. |
+| `design-render-v1` | Seven design virtuals, `40CEC0/121` lookup, `40D010/105` checked find, `40CA90/56` value-node allocation and `40CDE0/119` iterator decrement. Real VC8 boundaries, RTTI and complete branch/call bindings. |
 | `select-vector-v1` | Scalar push `40DFC0/110`, insert `40E1B0/143`, multi-insert `40E330/475` and aligned throw `413E90/124`. Real SDK CIL/COFF boundaries, named relocations, full literals and throw EH/metadata. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |
 

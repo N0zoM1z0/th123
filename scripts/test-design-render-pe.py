@@ -9,7 +9,7 @@ import design_render_pe as design
 class DesignRenderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        image, map_path, _, _ = design.artifacts()
+        image, map_path, *_ = design.artifacts()
         if not image.is_file() or not map_path.is_file():
             raise unittest.SkipTest("requires the cold design-render build")
         cls.image = image.read_bytes()
@@ -55,6 +55,12 @@ class DesignRenderTests(unittest.TestCase):
         symbol, _, size, _, _, _ = design.SPEC[name]
         with self.assertRaisesRegex(ValueError, 'design gap'):
             self.compare(name, self.mutate(self.graph.syms[symbol]['address'] + size, b'\x90'))
+
+    def test_checked_iterator_tail_target(self):
+        addr = self.graph.syms[design.DEC]['address'] + 0x20
+        wrong = self.graph.syms[design.NEW]['address']
+        with self.assertRaisesRegex(ValueError, 'invalid tail target'):
+            self.compare('design-base-tree-iterator-decrement', self.mutate(addr, struct.pack('<i', wrong - addr - 4)))
 
     def test_generated_literal_checked(self):
         address = self.graph.syms[next(iter(design.LITERALS))]['address']

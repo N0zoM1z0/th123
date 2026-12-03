@@ -23655,7 +23655,7 @@ symbol = "?set_color@CDesignBase@th123@@UAEXI@Z"
 target_address = 0x0040C2F0
 size = 81
 compare_size = 81
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-set-vertex-colors]
 artifact_kind = "linked-pe"
@@ -23667,7 +23667,7 @@ symbol = "?set_vertex_colors@CDesignBase@th123@@UAEXPBI@Z"
 target_address = 0x0040C350
 size = 81
 compare_size = 81
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-multiply-color]
 artifact_kind = "linked-pe"
@@ -23679,7 +23679,7 @@ symbol = "?multiply_color@CDesignBase@th123@@UAEXI@Z"
 target_address = 0x0040C3B0
 size = 81
 compare_size = 81
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-render]
 artifact_kind = "linked-pe"
@@ -23691,7 +23691,7 @@ symbol = "?render@CDesignBase@th123@@UAEXXZ"
 target_address = 0x0040BF90
 size = 135
 compare_size = 135
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-render-offset]
 artifact_kind = "linked-pe"
@@ -23703,7 +23703,7 @@ symbol = "?render_offset@CDesignBase@th123@@UAEXMM@Z"
 target_address = 0x0040C130
 size = 153
 compare_size = 153
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-render-through]
 artifact_kind = "linked-pe"
@@ -23715,7 +23715,7 @@ symbol = "?render_through@CDesignBase@th123@@UAEXI@Z"
 target_address = 0x0040C020
 size = 258
 compare_size = 258
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-render-offset-through]
 artifact_kind = "linked-pe"
@@ -23727,7 +23727,7 @@ symbol = "?render_offset_through@CDesignBase@th123@@UAEXMMI@Z"
 target_address = 0x0040C1D0
 size = 274
 compare_size = 274
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-find-object]
 artifact_kind = "linked-pe"
@@ -23739,7 +23739,7 @@ symbol = "?find_object@CDesignBase@th123@@QAEXPAPAUUiDesignObject@2@H@Z"
 target_address = 0x0040CEC0
 size = 121
 compare_size = 121
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-object-tree-find]
 artifact_kind = "linked-pe"
@@ -23751,7 +23751,31 @@ symbol = "?find@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@
 target_address = 0x0040D010
 size = 105
 compare_size = 105
-inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectInsertion.cpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-tree-allocate-value]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/library/UiDesignObjectInsertion.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBIPAUUiDesignObject@th123@@@2@D@Z"
+target_address = 0x0040CA90
+size = 56
+compare_size = 56
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignBaseRender.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-tree-iterator-decrement]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/library/UiDesignObjectInsertion.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ"
+target_address = 0x0040CDE0
+size = 119
+compare_size = 119
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignBaseRender.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
 
 [units.design-base-ctor]
 artifact_kind = "coff"
