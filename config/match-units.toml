@@ -20168,6 +20168,57 @@ inputs = ["src/assets/String28.hpp"]
 "??0logic_error@std@@QAE@ABV01@@Z" = 0x004017A0
 "??_7length_error@std@@6B@" = 0x00857A00
 
+[units.resource-handle-list-buy-head]
+artifact_kind = "coff"
+source = "src/library/ResourceHandleList.cpp"
+object = "build/library/ResourceHandleList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@XZ"
+target_address = 0x00412C80
+size = 26
+compare_size = 26
+[units.resource-handle-list-buy-head.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.resource-handle-list-erase]
+artifact_kind = "coff"
+source = "src/library/ResourceHandleList.cpp"
+object = "build/library/ResourceHandleList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z"
+target_address = 0x00402970
+size = 94
+compare_size = 94
+[units.resource-handle-list-erase.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.string-row-checked-subscript]
+artifact_kind = "coff"
+source = "src/library/CheckedDequeAccess.cpp"
+object = "build/library/CheckedDequeAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z"
+target_address = 0x00412C20
+size = 94
+compare_size = 94
+inputs = ["src/assets/String28.hpp", "src/characters/CpuActionPolicies.hpp"]
+[units.string-row-checked-subscript.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighter-sequence-checked-subscript]
+artifact_kind = "coff"
+source = "src/library/CheckedDequeAccess.cpp"
+object = "build/library/CheckedDequeAccess.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??A?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAEAAUFighterSequenceSlot@th123@@I@Z"
+target_address = 0x00456C80
+size = 94
+compare_size = 94
+inputs = ["src/assets/String28.hpp", "src/characters/CpuActionPolicies.hpp"]
+[units.fighter-sequence-checked-subscript.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
 [units.string-row-allocate-elements]
 artifact_kind = "coff"
 source = "src/assets/StringRowAllocation.cpp"

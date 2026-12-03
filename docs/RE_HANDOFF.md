@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,105 |
-| Exact callable bytes | 1,012,328 |
-| Exact owned bytes, including tables | 1,052,433 |
-| Exact callable / whole `.text` | 22.28% |
+| Exact functions | 1,109 |
+| Exact callable bytes | 1,012,636 |
+| Exact owned bytes, including tables | 1,052,741 |
+| Exact callable / whole `.text` | 22.29% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -42,6 +42,12 @@ with the new square helper; the path wrapper was replayed alone. The startup
 error dialog `409550/45` is also exact: it calls `MessageBoxA` and throws an
 `int` zero. The terminal trap and the whole primitive exception record chain
 were verified.
+
+Four more SDK container owners are exact: the resource-handle list head factory
+`412C80/26` and checked erase `402970/94`, and deque subscripts `412C20/94`
+(file-list strings) and `456C80/94` (fighter sequence slots). The same subscript
+algorithm occurs at two distinct native addresses. These are SDK bodies, not
+additional wrappers for the existing consumer declarations.
 
 Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
 `410670/97`, plus full 88-byte construction EH context verified without credit.
