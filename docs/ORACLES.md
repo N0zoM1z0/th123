@@ -31,6 +31,23 @@ local results; a fresh local replay establishes the current selected build.
 Exact units do not by themselves establish a linked runnable game. Whole-product
 linking, data/resources, runtime behavior, and portability remain separate work.
 
+## Checked design rendering and lookup (`design-render-v1`)
+
+`scripts/design_render_pe.py` replays nine complete CDesignBase and SDK
+`find` owners. The graph uses `src/ui/DesignBaseRender.cpp` as CIL and the
+real pinned SDK instantiation in `src/library/UiDesignObjectTree.cpp` as
+ordinary COFF. This preserves the checked tree's ECX/key/result-buffer
+boundary without exporting the tree or supplying a replacement body. The
+ordinary instantiation alone is not the exact tree owner.
+
+The verifier checks the native CDesignBase RTTI and seven slots at `857A30`,
+complete MAP/CFG extents, export identities, return stack pops, 45 named
+call relocations, and the generated SDK `bad allocation` literal at
+`870F7C`. It requires exact linked lookup providers, compares all virtual
+call instructions verbatim, and rejects absolute operands, PE relocations,
+and EH outside this contract. `scripts/test-design-render-pe.py` exercises
+in-memory mutations of the linked witness.
+
 ## VC8 exception handling COMDATs
 
 The opt-in `coff_eh` unit verifies a complete root code COMDAT and the

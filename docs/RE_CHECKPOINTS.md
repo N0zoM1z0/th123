@@ -1504,3 +1504,24 @@ source/native bytes and unaccepted. None is admitted by length alone, caller
 similarity, masks, source attributes or shortened owners.
 
 ---
+
+## Select constructor dependency: CDesignBase checked traversal
+
+Nine newly exact owners from the select/design call closure: rendering `40BF90`,
+`40C020`, `40C130`, `40C1D0`; color forwarding `40C2F0`, `40C350`, `40C3B0`;
+lookup `40CEC0`; and SDK tree find `40D010`. All 1,289 bytes and 45 direct-call
+relocations verify. Native RTTI and seven primary slots at `857A30` identify
+the virtuals. `40CEC0` is the shared 121-byte member, distinct from the already
+accepted 118-byte alternate binder `44E2B0`.
+
+The ordinary SDK instantiation is not credited. It keeps the normal
+result-buffer/key ABI when linked with the actual CIL lookup; without it the
+lookup emits 117 bytes and the tree 106. The linked tree emits exactly 105,
+including its four stack-byte differences from ordinary COFF. The through
+variants render the found object inclusively and preserve the next iterator
+unless traversal reached end, where they reset to begin. Tests mutate code,
+call bindings, the tree provider, trailing gap and the generated SDK literal.
+Only these nine owners were cold-replayed. The select constructor itself and
+its texture, design lifetime and checked-vector providers remain open.
+
+---

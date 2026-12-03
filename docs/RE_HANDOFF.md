@@ -158,6 +158,15 @@ link reproduces the `0x430` frame and leaves 27 differing bytes: palette32
 address induction/spill order around `41A42E..41A4CC` and the indexed 16-bit
 source SIB at `41A5F7`. Neither probe establishes an exact BMP match.
 
+Select construction `424280/5529` is still open. Its game-mode and match-setup
+getters `43DEA0/6` and `43DEB0/6` are exact. The select and scenario design
+lookup `40CEC0/121`, its checked SDK tree `40D010/105`, and seven neighboring
+`CDesignBase` virtuals are exact together (1,289 bytes, 45 code relocations).
+The ordinary tree instantiation preserves the ABI, but only the linked CIL
+tree member matches. The seven virtuals are verified against the actual slots
+at `857A30`. The constructor `422B20`, design loader `40B310`, and the texture
+manager/checked vector dependencies still need their own exact proofs.
+
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123
 prepared box/descriptor offsets and the actual x87 coordinate globals.
@@ -195,6 +204,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
 | `texture-query-v1` | Two roots: `405200/148` dimension query and `415100/281` device reset. Real D3D backend storage and named Kernel32/CRT/lookup bindings; 32 code relocations and all authored literals verified. |
 | `texture-file-v1` | DDS `409150/696`, PNG `41AA20/703` and CV2 `41ADB0/448`. Real bitmap/file-reader and PNG/zlib CIL graph, named D3DX import thunk, bitmap vtable and callback checks, complete CFG/cleanup EH. The bitmap caller and upload are context only. |
+| `design-render-v1` | Seven native design virtuals, `40CEC0/121` lookup, and its `40D010/105` checked tree. Exact real CIL graph with ordinary VC8 SDK boundary, verified RTTI, full bodies and named call targets. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |
 
 The file graph's normal CSV provider now uses `/GS`: actual constructor97 /

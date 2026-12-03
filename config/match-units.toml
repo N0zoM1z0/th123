@@ -23586,3 +23586,111 @@ size = 6
 compare_size = 6
 [units.get-match-setup.symbols]
 "?g_match_setup@th123@@3UMatchSetup@1@A" = 0x00899D08
+
+[units.design-base-set-color]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_color@CDesignBase@th123@@UAEXI@Z"
+target_address = 0x0040C2F0
+size = 81
+compare_size = 81
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-set-vertex-colors]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_vertex_colors@CDesignBase@th123@@UAEXPBI@Z"
+target_address = 0x0040C350
+size = 81
+compare_size = 81
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-multiply-color]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?multiply_color@CDesignBase@th123@@UAEXI@Z"
+target_address = 0x0040C3B0
+size = 81
+compare_size = 81
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-render]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CDesignBase@th123@@UAEXXZ"
+target_address = 0x0040BF90
+size = 135
+compare_size = 135
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-render-offset]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_offset@CDesignBase@th123@@UAEXMM@Z"
+target_address = 0x0040C130
+size = 153
+compare_size = 153
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-render-through]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_through@CDesignBase@th123@@UAEXI@Z"
+target_address = 0x0040C020
+size = 258
+compare_size = 258
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-render-offset-through]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_offset_through@CDesignBase@th123@@UAEXMMI@Z"
+target_address = 0x0040C1D0
+size = 274
+compare_size = 274
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-find-object]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?find_object@CDesignBase@th123@@QAEXPAPAUUiDesignObject@2@H@Z"
+target_address = 0x0040CEC0
+size = 121
+compare_size = 121
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-object-tree-find]
+artifact_kind = "linked-pe"
+linked_contract = "design-render-v1"
+source = "src/ui/DesignBaseRender.cpp"
+object = "build/ui/DesignBaseRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?find@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z"
+target_address = 0x0040D010
+size = 105
+compare_size = 105
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
