@@ -164,8 +164,12 @@ lookup `40CEC0/121`, its checked SDK tree `40D010/105`, and seven neighboring
 `CDesignBase` virtuals are exact together (1,289 bytes, 45 code relocations).
 The ordinary tree instantiation preserves the ABI, but only the linked CIL
 tree member matches. The seven virtuals are verified against the actual slots
-at `857A30`. The constructor `422B20`, design loader `40B310`, and the texture
-manager/checked vector dependencies still need their own exact proofs.
+at `857A30`. Its implicit design ctor/dtor `422B20/153` and `422BC0/154`
+now match from the real scenario-result owner with complete EH. The deleting
+wrapper and eleven direct container/IColor providers match too, including tree
+erase `421C50/695`. The scenario-result ctor now calls the canonical lookup
+and verifies its two unwind states. The design loader `40B310`, cleanup
+`40BE50` and the select texture manager/checked-vector dependencies remain open.
 
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123

@@ -1521,7 +1521,26 @@ including its four stack-byte differences from ordinary COFF. The through
 variants render the found object inclusively and preserve the next iterator
 unless traversal reached end, where they reset to begin. Tests mutate code,
 call bindings, the tree provider, trailing gap and the generated SDK literal.
-Only these nine owners were cold-replayed. The select constructor itself and
-its texture, design lifetime and checked-vector providers remain open.
+Only these nine owners were cold-replayed in that checkpoint. The select
+constructor itself and its texture and checked-vector providers remain open.
+
+### CDesignBase lifetime from the existing scenario-result constructor
+
+The real `src/battle/ScenarioResultConstructor.cpp` now calls `find_object`
+through the actual CDesignBase declaration, not a parallel receiver view.
+Its 298-byte constructor remains exact and now also verifies 101 B of
+supporting EH (eight relocations), including the real `CTile` destructor
+fold at `40AF50` and CDesignBase cleanup at `422BC0`.
+
+The same COFF emits fourteen new exact owners (1,655 callable bytes).
+Constructor `422B20/153`, destructor `422BC0/154`, and scalar-deleting wrapper
+`422C60/30` are the compiler's implicit lifetimes. Each normal lifetime verifies
+117 B of supporting EH with ten relocations. The range `421F10/201` and single
+node erase `421C50/695` match, with another 79 B of EH and six relocations for
+single erase. The latter, the design destructor and list tidy `72DB10/72`
+include all bytes through their actual final return; shorter inventory
+extents are not used. Complete SDK/IColor provider matches add no duplicate
+credit for already accepted folded sentinel, minimum, or iterator increment
+bodies. Cold replay was limited to these fifteen COFF selections.
 
 ---

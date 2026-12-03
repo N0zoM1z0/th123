@@ -5005,6 +5005,7 @@ artifact_kind = "coff"
 source = "src/battle/ScenarioResultConstructor.cpp"
 object = "build/battle/ScenarioResultConstructor.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "scripts/coff_eh.py"]
 symbol = "??0ScenarioResultResourceOwner128@th123@@QAE@XZ"
 target_address = 0x0045C2C0
 size = 298
@@ -5015,12 +5016,29 @@ compare_size = 298
 "??_C@_0CC@NJAKHFMP@data?1infoeffect?1result?1result?4da@" = 0x00859F5C
 "??_C@_0CE@ICDMCACM@data?1infoeffect?1result?1rankFont?4@" = 0x00859F38
 "?bind_object_alt@CDesignBase@th123@@QAEXPAPAUUiDesignObject@2@H@Z" = 0x0044E2B0
-"?bind_secondary@ScenarioSecondaryDesignView@th123@@QAEXPAPAUUiDesignObject@2@H@Z" = 0x0040CEC0
+"?find_object@CDesignBase@th123@@QAEXPAPAUUiDesignObject@2@H@Z" = 0x0040CEC0
 "?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
 "?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
 "?set_texture_options@CTile@@QAEXIHHHHHH@Z" = 0x00409CE0
 "___security_cookie" = 0x008943B8
 "__ehhandler$??0ScenarioResultResourceOwner128@th123@@QAE@XZ" = 0x00850A16
+[units.scenarioresultresource-ctor.coff_eh]
+layout = "unwind"
+handler_address = 0x00850A16
+handler_size = 49
+xdata_address = 0x0087BBE4
+xdata_size = 52
+[units.scenarioresultresource-ctor.coff_eh.symbols]
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1CTile@@UAE@XZ" = 0x0040AF50
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenarioresultresource-ctor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0CE@ICDMCACM@data?1infoeffect?1result?1rankFont?4@" = 0x00859F38
+"??_C@_0CC@NJAKHFMP@data?1infoeffect?1result?1result?4da@" = 0x00859F5C
 
 [units.update-profile-message]
 artifact_kind = "coff"
@@ -23694,3 +23712,257 @@ target_address = 0x0040D010
 size = 105
 compare_size = 105
 inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/UiDesignObjectTree.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.design-base-ctor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "scripts/coff_eh.py"]
+symbol = "??0CDesignBase@th123@@QAE@XZ"
+target_address = 0x00422B20
+size = 153
+compare_size = 153
+[units.design-base-ctor.symbols]
+"__ehhandler$??0CDesignBase@th123@@QAE@XZ" = 0x0084CE1E
+"___security_cookie" = 0x008943B8
+"??_7CDesignBase@th123@@6B@" = 0x00857A30
+"?_Buynode@?$list@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@2@XZ" = 0x00609410
+"?_Buynode@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@XZ" = 0x0041EC90
+[units.design-base-ctor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CE1E
+handler_size = 57
+xdata_address = 0x00878AF8
+xdata_size = 60
+[units.design-base-ctor.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+"??1IColor@@UAE@XZ" = 0x0040AF50
+"??1?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??1?$list@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE@XZ" = 0x004233D0
+[units.design-base-ctor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0CE@ICDMCACM@data?1infoeffect?1result?1rankFont?4@" = 0x00859F38
+"??_C@_0CC@NJAKHFMP@data?1infoeffect?1result?1result?4da@" = 0x00859F5C
+
+[units.design-base-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "scripts/coff_eh.py"]
+symbol = "??1CDesignBase@th123@@UAE@XZ"
+target_address = 0x00422BC0
+size = 154
+compare_size = 154
+[units.design-base-dtor.symbols]
+"__ehhandler$??1CDesignBase@th123@@UAE@XZ" = 0x0084CE5E
+"___security_cookie" = 0x008943B8
+"?erase@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x00421F10
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Tidy@?$list@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@IAEXXZ" = 0x0072DB10
+"??_7IColor@@6B@" = 0x00857658
+[units.design-base-dtor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CE5E
+handler_size = 57
+xdata_address = 0x00878B34
+xdata_size = 60
+[units.design-base-dtor.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+"??1IColor@@UAE@XZ" = 0x0040AF50
+"??1?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??1?$list@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE@XZ" = 0x004233D0
+[units.design-base-dtor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0CE@ICDMCACM@data?1infoeffect?1result?1rankFont?4@" = 0x00859F38
+"??_C@_0CC@NJAKHFMP@data?1infoeffect?1result?1result?4da@" = 0x00859F5C
+
+[units.design-base-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "??_GCDesignBase@th123@@UAEPAXI@Z"
+target_address = 0x00422C60
+size = 30
+compare_size = 30
+[units.design-base-scalar-deleting-dtor.symbols]
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.design-base-color-interface-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "??1IColor@@UAE@XZ"
+target_address = 0x0040AF50
+size = 7
+compare_size = 7
+[units.design-base-color-interface-dtor.symbols]
+"??_7IColor@@6B@" = 0x00857658
+
+[units.design-base-tree-allocate-sentinel]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@XZ"
+target_address = 0x0041EC90
+size = 55
+compare_size = 55
+[units.design-base-tree-allocate-sentinel.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.design-base-list-tidy]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "?_Tidy@?$list@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@IAEXXZ"
+target_address = 0x0072DB10
+size = 72
+compare_size = 72
+[units.design-base-list-tidy.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.design-base-list-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "??1?$list@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE@XZ"
+target_address = 0x004233D0
+size = 5
+compare_size = 5
+[units.design-base-list-dtor.symbols]
+"?_Tidy@?$list@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@IAEXXZ" = 0x0072DB10
+
+[units.design-base-vector-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "??1?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE@XZ"
+target_address = 0x005B8F20
+size = 42
+compare_size = 42
+[units.design-base-vector-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.design-base-tree-erase-range]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "?erase@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z"
+target_address = 0x00421F10
+size = 201
+compare_size = 201
+[units.design-base-tree-erase-range.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Erase@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x00439950
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x004203B0
+"?erase@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x00421C50
+
+[units.design-base-tree-erase-one]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "scripts/coff_eh.py"]
+symbol = "?erase@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z"
+target_address = 0x00421C50
+size = 695
+compare_size = 695
+[units.design-base-tree-erase-one.symbols]
+"__ehhandler$?erase@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x0084CB48
+"___security_cookie" = 0x008943B8
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"__TI3?AVout_of_range@std@@" = 0x0087FBC4
+"??_7out_of_range@std@@6B@" = 0x00857610
+"__CxxThrowException@8" = 0x0081FF80
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x004203B0
+"?_Min@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@PAU342@@Z" = 0x00464A00
+"?_Max@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@PAU342@@Z" = 0x0040CEA0
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x0040C9E0
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x0040CA30
+"??3@YAXPAX@Z" = 0x0081F6FA
+[units.design-base-tree-erase-one.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CB48
+handler_size = 35
+xdata_address = 0x008787EC
+xdata_size = 44
+[units.design-base-tree-erase-one.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+[units.design-base-tree-erase-one.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0CE@ICDMCACM@data?1infoeffect?1result?1rankFont?4@" = 0x00859F38
+"??_C@_0CC@NJAKHFMP@data?1infoeffect?1result?1result?4da@" = 0x00859F5C
+
+[units.design-base-tree-erase-subtree]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "?_Erase@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@@Z"
+target_address = 0x00439950
+size = 53
+compare_size = 53
+[units.design-base-tree-erase-subtree.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.design-base-tree-maximum]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "?_Max@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@PAU342@@Z"
+target_address = 0x0040CEA0
+size = 28
+compare_size = 28
+
+[units.design-base-tree-rotate-left]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "?_Lrotate@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@@Z"
+target_address = 0x0040C9E0
+size = 78
+compare_size = 78
+
+[units.design-base-tree-rotate-right]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultConstructor.cpp"
+object = "build/battle/ScenarioResultConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp"]
+symbol = "?_Rrotate@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@2@@Z"
+target_address = 0x0040CA30
+size = 82
+compare_size = 82
