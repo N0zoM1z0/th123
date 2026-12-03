@@ -25,6 +25,18 @@ LOAD = "?load@CsvReader@th123@@QAE_NPBD@Z"
 OWNER_DTOR = "??1FileReaderOwner@th123@@QAE@XZ"
 BUFFER_DTOR = "??1FileBuffer@th123@@QAE@XZ"
 PACKAGE = "?open_package_file_entry@th123@@YGPAXPBDPAK1@Z"
+LOGIC_STRING = "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z"
+LOGIC_COPY = "??0logic_error@std@@QAE@ABV01@@Z"
+LENGTH_COPY = "??0length_error@std@@QAE@ABV01@@Z"
+STRING_DTOR = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+THROW = "__CxxThrowException@8"
+ROW_XLEN = ("?_Xlen@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
+            "V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@KAXXZ")
+EXCEPTION_UNITS = {
+    "logic-error-string-ctor": (LOGIC_STRING, 0x401670, 107, False),
+    "logic-error-copy-ctor": (LOGIC_COPY, 0x4017A0, 113, False),
+    "string-row-length-error": (ROW_XLEN, 0x410430, 124, False),
+}
 SPEC = {
     "filebuffer-load-plain": (PLAIN, 0x419970, 234, True),
     "filebuffer-load-encoded": (ENCODED, 0x419A60, 267, False),
@@ -33,6 +45,7 @@ SPEC = {
     "csvreader-reset": (RESET, 0x40F950, 151, False),
     "filebuffer-destructor": (BUFFER_DTOR, 0x4055F0, 14, False),
     "csvreader-load": (LOAD, 0x40F370, 170, True),
+    **EXCEPTION_UNITS,
 }
 EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE]
 CODE = {
@@ -228,7 +241,7 @@ class Graph:
     def native(self, va, size):
         return common.coff().target_bytes(self.target, va, size)
 
-    def body(self, name, size, exported=False, cil=True, closed=True):
+    def body(self, name, size, exported=False, cil=True, closed=True, terminal_trap=False):
         entry = self.syms[name]
         require(entry["function"] and (not cil or entry["owner"] == Path(IMAGE).with_suffix(".ltcg.obj").name),
                 "owner is not actual authored CIL")
@@ -239,6 +252,10 @@ class Graph:
         require(following, "missing next MAP function")
         span = self.read(start, following[0] - start)
         raw = span.rstrip(b"\xcc")
+        if terminal_trap:
+            require(name == ROW_XLEN and not closed and span[len(raw):len(raw) + 1] == b"\xcc",
+                    "missing reviewed terminal throw trap")
+            raw = span[:len(raw) + 1]  # First CC terminates the owner; the rest is alignment.
         require(0 <= len(span) - len(raw) < 16 and len(raw) == size, "complete file function extent differs")
         return start, raw, common.closed_body(raw, start) if closed else [], len(span) - len(raw)
 
@@ -248,8 +265,10 @@ class Graph:
         return names[0]
 
     def normalize(self, raw, start, native_start):
+        return self.normalize_instructions(raw, start, native_start, common.closed_body(raw, start))
+
+    def normalize_instructions(self, raw, start, native_start, ins):
         code = bytearray(raw)
-        ins = common.closed_body(raw, start)
         relocations = []
         used = set()
         for i in ins:
@@ -294,10 +313,18 @@ class Graph:
         return bytes(code), relocations
 
     def compare(self, name, va, size, exported=False):
-        start, raw, _, gap = self.body(name, size, exported)
-        normalized, relocs = self.normalize(raw, start, va)
-        native = self.native(va, size)
-        common.closed_body(native, va)
+        if name == ROW_XLEN:
+            require((va, size, exported) == (0x410430, 124, False), "unreviewed throw owner")
+            start, raw, _, gap = self.body(name, size, closed=False, terminal_trap=True)
+            native = self.native(va, size)
+            ins = self.throw_body(raw, start, self.syms[THROW]["address"])
+            self.throw_body(native, va, self.code[THROW])
+            normalized, relocs = self.normalize_instructions(raw, start, va, ins)
+        else:
+            start, raw, _, gap = self.body(name, size, exported)
+            normalized, relocs = self.normalize(raw, start, va)
+            native = self.native(va, size)
+            common.closed_body(native, va)
         differences = [{"offset": i, "compiled": a, "target": b} for i, (a, b) in enumerate(zip(normalized, native)) if a != b]
         return {"result": "different" if differences else "exact", "size": size, "compared_size": size,
                 "matched_compared_bytes": size - len(differences), "relocation_count": len(relocs),
@@ -305,7 +332,18 @@ class Graph:
                 "first_differences": differences[:16], "relocations": relocs, "linked_address": start,
                 "following_CC": gap}
 
-    def eh_record(self, suffix, native_handler):
+    def throw_body(self, raw, start, throw_address):
+        ins = list(self.decoder.disasm(raw, start))
+        require(len(ins) >= 2 and sum(i.size for i in ins) == len(raw) and ins[-1].bytes == b"\xcc" and
+                ins[-2].bytes[0] == 0xE8 and ins[-2].operands[0].imm == throw_address,
+                "owner does not end in CxxThrowException and its terminal trap")
+        require(all(not i.group(capstone.CS_GRP_JUMP) and not i.group(capstone.CS_GRP_RET) and
+                    not i.group(capstone.CS_GRP_INT) and i.mnemonic not in {"hlt", "ud2"} and
+                    (not i.group(capstone.CS_GRP_CALL) or i.bytes[0] == 0xE8) for i in ins[:-1]),
+                "throw owner does not have the reviewed linear control flow")
+        return ins
+
+    def eh_record(self, suffix, native_handler, cleanup_provider=None):
         handler_name = "__ehhandler$" + suffix
         require(self.syms[handler_name]["owner"] == "module", "not a real linker EH handler")
         handler, raw, _, _ = self.body(handler_name, 27, cil=False, closed=False)
@@ -317,7 +355,9 @@ class Graph:
         require(fields[2] == info - 8, "unreviewed unwind layout")
         unwind = self.read(info - 8, 8, True)
         state, action = struct.unpack("<2I", unwind)
-        require(state == 0xFFFFFFFF and self.read(action, 3)[0] == 0x8D and self.read(action + 3, 1) == b"\xe9", "unreviewed cleanup")
+        exception_ctor = suffix in (LOGIC_STRING, LOGIC_COPY)
+        require(state == 0xFFFFFFFF and self.read(action, 3)[0] == (0x8B if exception_ctor else 0x8D) and
+                self.read(action + 3, 1) == b"\xe9", "unreviewed cleanup")
         native_raw = self.native(native_handler, 27)
         require(native_raw[17] == 0xB8, "native EH handler role differs")
         native_info = struct.unpack_from("<I", native_raw, 18)[0]
@@ -337,7 +377,8 @@ class Graph:
         cleanup = bytearray(cleanup_raw)
         dest = action + 8 + struct.unpack_from("<i", cleanup, 4)[0]
         name = self.code_name(dest)
-        require(name == (BUFFER_DTOR if suffix == LOAD else OWNER_DTOR), "wrong native cleanup provider")
+        expected = cleanup_provider or (BUFFER_DTOR if suffix == LOAD else OWNER_DTOR)
+        require(name == expected, "wrong native cleanup provider")
         native_dest = self.code[name]
         struct.pack_into("<I", cleanup, 4, (native_dest - native_action - 8) & 0xFFFFFFFF)
         require(cleanup == self.native(native_action, 8), "whole cleanup funclet differs")
@@ -352,6 +393,96 @@ class Graph:
                            "handler_exact": True, "handler_source_sha256": hashlib.sha256(out).hexdigest(),
                            "table_and_cleanup_exact": True}
         return bytes(out)
+
+    def exception_graph(self):
+        """Qualify the actual SDK throw types, slots and cleanup of the three new roots."""
+        logic_vtable = "??_7logic_error@std@@6B@"
+        length_vtable = "??_7length_error@std@@6B@"
+        logic_delete = "??_Glogic_error@std@@UAEPAXI@Z"
+        length_delete = "??_Glength_error@std@@UAEPAXI@Z"
+        length_dtor = "??1length_error@std@@UAE@XZ"
+        what = "?what@logic_error@std@@UBEPBDXZ"
+        exception_copy = "??0exception@std@@QAE@ABV01@@Z"
+        exception_dtor = "??1exception@std@@UAE@XZ"
+        self.code.update({LOGIC_STRING: 0x401670, LOGIC_COPY: 0x4017A0,
+                          LENGTH_COPY: 0x402620, STRING_DTOR: 0x401E00, THROW: 0x81FF80,
+                          logic_delete: 0x4016F0, length_delete: 0x4016F0, length_dtor: 0x401740,
+                          what: 0x4016E0, exception_copy: 0x81FD93, exception_dtor: 0x81FDEB,
+                          "??0exception@std@@QAE@XZ": 0x81FD1C,
+                          "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z": 0x4020D0,
+                          "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z": 0x402200})
+        literal = "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@"
+        ti = "__TI3?AVlength_error@std@@"
+        array = "__CTA3?AVlength_error@std@@"
+        tables = {logic_vtable: 0x857604, length_vtable: 0x857A00, ti: 0x87FC00,
+                  "??_7type_info@@6B@": 0x867894, array: 0x87FBF0}
+        for symbol, native, size in ((logic_vtable, 0x857604, 8), (length_vtable, 0x857A00, 8),
+                                     (ti, 0x87FC00, 16), (literal, 0x870FDC, 18)):
+            require(not self.syms[symbol]["function"], "exception data is code")
+            self.roles.append((symbol, self.syms[symbol]["address"], native, size))
+        for symbol, native, cleanup in ((LOGIC_STRING, 0x854358, exception_dtor),
+                                        (LOGIC_COPY, 0x854328, exception_dtor),
+                                        (ROW_XLEN, 0x8548E8, STRING_DTOR)):
+            handler = "__ehhandler$" + symbol
+            self.roles.append((handler, self.syms[handler]["address"], native, 1))
+            self.eh_record(symbol, native, cleanup_provider=cleanup)
+
+        # Include each vtable's complete-object locator, hierarchy, base array and
+        # descriptors; shared bases have one identity and one native address.
+        types = ("length_error", "logic_error", "exception")
+        td = lambda t: "??_R0?AV" + t + "@std@@@8"
+        base = lambda t: "??_R1A@?0A@EA@" + t + "@std@@8"
+        bases = lambda t: "??_R2" + t + "@std@@8"
+        hierarchy = lambda t: "??_R3" + t + "@std@@8"
+        locator = lambda t: "??_R4" + t + "@std@@6B@"
+        records = []
+        for t, type_va, base_va, array_va, hierarchy_va in zip(
+                types, (0x896C98, 0x896C78, 0x896C3C), (0x877EE0, 0x877F2C, 0x877F78),
+                (0x877ED0, 0x877F20, 0x877FA4), (0x877EC0, 0x877F10, 0x877F94)):
+            tables.update({td(t): type_va, base(t): base_va, bases(t): array_va, hierarchy(t): hierarchy_va})
+            inherited = types[types.index(t):]
+            records.extend([(td(t), 0, 9 + len(".?AV" + t + "@std@@"), {0: "??_7type_info@@6B@"}, False),
+                            (base(t), 0, 28, {0: td(t), 24: hierarchy(t)}, True),
+                            (bases(t), 0, 4 * len(inherited),
+                             {4 * i: base(b) for i, b in enumerate(inherited)}, True),
+                            (hierarchy(t), 0, 16, {12: bases(t)}, True)])
+        for t, vtable, delete, loc in (("length_error", length_vtable, length_delete, 0x877EAC),
+                                        ("logic_error", logic_vtable, logic_delete, 0x877EFC)):
+            tables[locator(t)] = loc
+            records.extend([(vtable, -4, 12, {0: locator(t), 4: delete, 8: what}, True),
+                            (locator(t), 0, 20, {12: td(t), 16: hierarchy(t)}, True)])
+
+        catches = []
+        for t, copy, va in zip(types, (LENGTH_COPY, LOGIC_COPY, exception_copy), (0x87FBD4, 0x87FB98, 0x87FB60)):
+            n = "__CT" + td(t) + copy + ("12" if t == "exception" else "40")
+            tables[n] = va
+            catches.append(n)
+            records.append((n, 0, 28, {4: td(t), 24: copy}, True))
+        records.extend([(array, 0, 16, {4 * (i + 1): n for i, n in enumerate(catches)}, True),
+                        (ti, 0, 16, {4: length_dtor, 12: array}, True)])
+        for symbol, addend, size, fields, readonly in records:
+            start = self.syms[symbol]["address"] + addend
+            resolved = bytearray(self.read(start, size, readonly))
+            require({a for a in self.highlow if start - 3 <= a < start + size} ==
+                    {start + off for off in fields}, "exception metadata relocation coverage differs")
+            for off, name in fields.items():
+                require(struct.unpack_from("<I", resolved, off)[0] == self.syms[name]["address"],
+                        "wrong exception metadata target: " + name)
+                struct.pack_into("<I", resolved, off, (tables | self.code)[name])
+            require(resolved == self.native(tables[symbol] + addend, size),
+                    "exception metadata differs: " + symbol)
+        for name, size in ((STRING_DTOR, 38), (LENGTH_COPY, 25), (logic_delete, 71),
+                           (length_delete, 71), (what, 14)):
+            require(self.compare(name, self.code[name], size)["result"] == "exact",
+                    "exception provider differs: " + name)
+        start, raw, _, _ = self.body(length_dtor, 50, closed=False)
+        ins = list(self.decoder.disasm(raw, start))
+        require(sum(i.size for i in ins) == 50 and ins[-1].bytes[0] == 0xE9 and
+                self.code_name(ins[-1].operands[0].imm) == exception_dtor, "wrong catchable cleanup tail")
+        normalized, _ = self.normalize_instructions(raw, start, self.code[length_dtor], ins)
+        require(normalized == self.native(self.code[length_dtor], 50), "catchable cleanup differs")
+        return {"bytes": sum(size for _, _, size, _, _ in records),
+                "relocations": sum(len(fields) for _, _, _, fields, _ in records)}
 
     def data_and_vtables(self):
         for n, (native, size) in DATA.items():
@@ -437,8 +568,11 @@ def compare_artifact(unit, image, map_text, target):
     verify_literals(graph, contract["literals"])
     graph.data_and_vtables()
     graph.verify_callers()
+    metadata = graph.exception_graph() if name in EXCEPTION_UNITS else None
     symbol, va, size, exported = SPEC[name]
     result = graph.compare(symbol, va, size, exported)
+    if metadata:
+        result["verified_exception_metadata"] = metadata
     result.update({"artifact_kind": "linked-pe", "unit": name, "associated_eh": graph.eh,
                    "caller_and_handler_exact": True, "verified_literals": contract["literals"]})
     return result

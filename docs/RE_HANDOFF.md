@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,101 |
-| Exact callable bytes | 1,011,939 |
-| Exact owned bytes, including tables | 1,052,044 |
-| Exact callable / whole `.text` | 22.27% |
+| Exact functions | 1,104 |
+| Exact callable bytes | 1,012,283 |
+| Exact owned bytes, including tables | 1,052,388 |
+| Exact callable / whole `.text` | 22.28% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -67,7 +67,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 
 | Contract | Accepted roots and important limits |
 | --- | --- |
-| `file-loading-v1` | Seven real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction. Actual `/GL /GS` graph; full caller and 79-byte EH regions exact, no partial-handler witness mode. |
+| `file-loading-v1` | Ten real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors and string-row `_Xlen`. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |
 
@@ -86,20 +86,21 @@ that file context. Row push91 is now exact in both contexts. Row advance
 Growmap `410050/341` still differs by35 save/call scheduling bytes; the extern
 length-error control emits357. The deque range-insert wrapper `410840/95`
 passes `this` on the stack and returns with `RET 28h`; the normal VC8 SDK
-instantiation is 88 B with register `this` and `RET 24h`. Keep the real SDK
-contract; see `.analysis/string-row-range-next/CURRENT.md` for the rejected
-probe and a lead for investigation in an actual LTCG caller graph. None of
-these remaining roots is accepted. Three range-body callees **are** exact:
+instantiation is 88 B with register `this` and `RET 24h`. In the current real
+LTCG file graph the wrapper instead inlines into the row copy constructor.
+See `.analysis/string-row-range-next/CURRENT.md` for both rejected shapes.
+None of these roots is accepted. Three range-body callees **are** exact:
 `push_front` `4110C0/92`, `pop_front` `411120/80`, `pop_back` `4103D0/85`.
 The same SDK TU also emits three now-accepted `logic_error` providers:
 `what` `4016E0/14`, scalar delete `4016F0/71`, destructor `401740/50`.
 The `length_error` copy constructor (`402620/25`, bound by its catchable type)
 and the checked-string destructor (`401E00/38`, seen in `_Xlen` cleanup) also
 passed cold replay as genuine SDK COFF owners.
-The two constructors at `401670` and `4017A0` have the right extents in the
-current COFF but a different vtable-store schedule. `_Xlen` at `410430` still
-needs its full terminal-trap boundary and source EH frame reconciled (118 B
-candidate vs. 124 B including the trap). None of these three roots is accepted.
+The two `logic_error` constructors (`401670/107`, `4017A0/113`) and string-row
+`_Xlen` (`410430/124`, including the terminal INT3) are exact in the linked
+file graph. Their ordinary COFF variants remain nonexact. All three 79 B EH
+regions and 425 B of associated exception records are checked, but not credited.
+`410430` is also called at `4177E8`; do not count a native folded entry twice.
 
 ## Large candidates
 

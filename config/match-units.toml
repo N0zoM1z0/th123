@@ -19860,6 +19860,45 @@ profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
 provider_source_lock = "config/file-loading-inputs.json"
 inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/CsvStringOperations.cpp", "src/assets/CsvStringOperations.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
 
+[units.logic-error-string-ctor]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+provider_source_lock = "config/file-loading-inputs.json"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/CsvStringOperations.cpp", "src/assets/CsvStringOperations.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+symbol = "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z"
+target_address = 0x00401670
+size = 107
+compare_size = 107
+
+[units.logic-error-copy-ctor]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+provider_source_lock = "config/file-loading-inputs.json"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/CsvStringOperations.cpp", "src/assets/CsvStringOperations.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+symbol = "??0logic_error@std@@QAE@ABV01@@Z"
+target_address = 0x004017A0
+size = 113
+compare_size = 113
+
+[units.string-row-length-error]
+artifact_kind = "linked-pe"
+linked_contract = "file-loading-v1"
+provider_source_lock = "config/file-loading-inputs.json"
+source = "src/assets/FileLoadingContext.cpp"
+object = "build/assets/FileLoadingContext.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["config/file-loading-inputs.json", "config/zlib-source-lock.json", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/CsvStringOperations.cpp", "src/assets/CsvStringOperations.hpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/String28.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/platform/BootstrapMode.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+symbol = "?_Xlen@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@KAXXZ"
+target_address = 0x00410430
+size = 124
+compare_size = 124
+
 [units.string28-end]
 artifact_kind = "linked-pe"
 linked_contract = "string-iterators-v1"

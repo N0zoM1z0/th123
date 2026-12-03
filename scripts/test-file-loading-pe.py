@@ -60,7 +60,7 @@ class FileLoadingOracleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message or '.'):
             self.compare(image=image)
 
-    def test_complete_seven_roots_and_eh(self):
+    def test_all_declared_roots_and_eh(self):
         total = relocs = 0
         for name in f.SPEC:
             r = self.compare(self.units[name])
@@ -71,7 +71,41 @@ class FileLoadingOracleTests(unittest.TestCase):
             self.assertTrue(r['associated_eh'][f.PLAIN]['handler_exact'])
             self.assertTrue(r['associated_eh'][f.LOAD]['handler_exact'])
             total += r['size']; relocs += r['relocation_count']
-        self.assertEqual((total, relocs), (1189, 38))
+        self.assertEqual((total, relocs), (1533, 56))
+
+    def test_exception_graph_and_handler(self):
+        unit = self.units['string-row-length-error']
+        result = self.compare(unit)
+        self.assertEqual(result['verified_exception_metadata'], {'bytes': 425, 'relocations': 39})
+        for key in f.EXCEPTION_UNITS:
+            symbol = f.SPEC[key][0]
+            handler = self.syms['__ehhandler$' + symbol]['address']
+            self.assertTrue(result['associated_eh'][symbol]['table_and_cleanup_exact'])
+            self.assertEqual(result['associated_eh'][symbol]['size'], 79)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'handler differs'):
+                self.compare(unit, image=self.mutate(handler + 6, b'\x08'))
+
+    def test_throw_owner_terminal_trap_and_callee_are_checked(self):
+        unit = self.units['string-row-length-error']
+        start = self.syms[f.ROW_XLEN]['address']
+        size = unit['size']
+        with self.assertRaisesRegex(ValueError, 'extent|terminal trap'):
+            self.compare(unit, image=self.mutate(start + size - 1, b'\x90'))
+        with self.assertRaisesRegex(ValueError, 'CxxThrowException'):
+            self.compare(unit, image=self.word(start + size - 5, 0))
+        with self.assertRaisesRegex(ValueError, 'relocation|pointer'):
+            self.compare(unit, image=self.remove_reloc(start + 101))
+
+    def test_exception_metadata_rejects_wrong_catch_record_and_vtable_slot(self):
+        unit = self.units['logic-error-copy-ctor']
+        array = self.syms['__CTA3?AVlength_error@std@@']['address']
+        vtable = self.syms['??_7length_error@std@@6B@']['address']
+        with self.assertRaisesRegex(ValueError, 'exception metadata differs'):
+            self.compare(unit, image=self.word(array, 2))
+        with self.assertRaisesRegex(ValueError, 'metadata target'):
+            self.compare(unit, image=self.word(vtable, self.syms[f.LOGIC_COPY]['address']))
+        with self.assertRaisesRegex(ValueError, 'metadata relocation coverage'):
+            self.compare(unit, image=self.remove_reloc(array + 4))
 
     def test_private_entries_remain_private(self):
         for name, (_, _, _, exported) in f.SPEC.items():

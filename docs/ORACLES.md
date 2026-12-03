@@ -76,7 +76,7 @@ the test script reports a skip; public metadata CI still needs only Python/Git.
 ## Real file-loading CIL graph
 
 The separate `file-loading-v1` contract in `scripts/file_loading_pe.py` accepts
-seven fixed complete owners from `src/assets/FileLoadingContext.cpp`. The shared
+ten fixed complete owners from `src/assets/FileLoadingContext.cpp`. The shared
 linked dispatcher selects this contract explicitly; codec restrictions remain
 unchanged. Actual file, package and CSV implementations are linked with real
 container/global owners, critical-section code, upstream CRC tables, ordinary
@@ -95,8 +95,14 @@ Plain loading, encoded loading and `CsvReader::load` each compare the full
 27-byte GS handler, eight-byte cleanup and 44-byte FuncInfo/unwind data, including
 all pointers/provider bindings. Native ICF shares the two loaders' EH region;
 associated bytes add no coverage. There is no optional nonexact handler mode.
-All branches close inside complete owners. Indirect jumps and switch payloads
-remain unsupported; real virtual calls retain their actual instructions.
+Returning roots close through their complete RET. Indirect jumps and switch
+payloads remain unsupported; real virtual calls retain their actual instructions.
+The one fixed non-returning root, string-row `_Xlen` at `410430`, must have
+linear control flow ending in the named `CxxThrowException` call and its
+compiler-emitted `INT3`. The owner includes that trap, not the following fill.
+The two `logic_error` constructors and `_Xlen` have their complete GS/EH checks
+plus vtable/RTTI/throw records, all bound to named code and data; those records
+earn no function coverage.
 
 The 170-byte CSV load caller is now wholly exact, including all seven relocations
 and all 79 associated EH bytes. Earlier nonexact caller/handler hash witnesses
@@ -115,7 +121,7 @@ owners, private exports, calls, literals, globals, vtables, CRC data, relocation
 full EH, exact callers, MAP ownership and stale inputs:
 
 ```bash
-python3 scripts/replay-exact-units.py --unit filebuffer-load-plain --unit filebuffer-load-encoded --unit filebuffer-load-csv --unit filereader-owner-open --unit csvreader-reset --unit filebuffer-destructor --unit csvreader-load
+python3 scripts/replay-exact-units.py --unit filebuffer-load-plain --unit filebuffer-load-encoded --unit filebuffer-load-csv --unit filereader-owner-open --unit csvreader-reset --unit filebuffer-destructor --unit csvreader-load --unit logic-error-string-ctor --unit logic-error-copy-ctor --unit string-row-length-error
 python3 scripts/test-file-loading-pe.py
 ```
 

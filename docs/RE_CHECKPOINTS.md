@@ -5,6 +5,22 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Linked SDK logic_error constructors and deque length throw
+
+The existing file-loading CIL graph already produces the full SDK string
+constructor `401670/107`, copy constructor `4017A0/113`, and string-row `_Xlen`
+helper `410430/124`. The COFF schedules were not promoted. `_Xlen` ends in
+the `CxxThrowException` call plus its terminal `INT3`, with four following
+alignment bytes. Only this fixed owner uses that proof; returning roots retain
+their RET/CFG oracle.
+
+In addition to 344 exact B and 18 code relocations, the proof checks three
+complete 79 B GS/EH regions, 425 B of vtable/RTTI/throw records (39 metadata
+relocations), and actual linked exception providers. The checked-string dtor
+and `length_error` copy were separately cold-replayed as COFF owners in the
+preceding checkpoint. Only the new and affected file units were cold-replayed
+(10 units, 1,533 B, 56 relocations); all 28 file graph tests passed.
+
 ## SDK logic_error virtual providers
 
 The checked string deque instantiations already emit the genuine SDK
