@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,132 |
-| Exact callable bytes | 1,013,966 |
-| Exact owned bytes, including tables | 1,054,071 |
+| Exact functions | 1,133 |
+| Exact callable bytes | 1,014,114 |
+| Exact owned bytes, including tables | 1,054,219 |
 | Exact callable / whole `.text` | 22.32% |
 | Classified origins | 0 / 5,558 |
 
@@ -76,8 +76,10 @@ profile type; the combined counters use the `+38` input subobject. These leaves
 bind real native globals without claiming reconstruction of their initialization.
 `shutdown_d3d_backend` (`415340/82`) is also accepted; it releases and clears
 swap chain, device, then Direct3D interface using the real global at `8A0E10`.
-The backend global lifetime (`414DD0` / `414E60`) remains a private lead for
-closing the texture-size query context.
+The texture-size query (`405200/148`) is exact with the real `D3DBackend`
+global linked from `src/engine/D3DBackendLifetime.cpp`. The native global-specific
+lifetime bodies (`414DD0` / `414E60`), token lookup and texture binding are
+source context only, not exact units.
 
 ## Accepted SDK allocation and bad_alloc
 
@@ -100,6 +102,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 | --- | --- |
 | `file-loading-v1` | Eleven real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors, string-row `_Xlen`, and the list size check. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
+| `texture-query-v1` | Exactly one root `405200/148`: native COM dimension query through the owning D3D backend, two Kernel32 lock imports and named texture lookup. Five relocations and all authored literals verified. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |
 
 The file graph's normal CSV provider now uses `/GS`: actual constructor97 /

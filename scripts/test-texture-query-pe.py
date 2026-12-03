@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Destructive tests on copies of the cold texture-query artifact."""
+from pathlib import Path
+import struct
+import sys
+import unittest
+
+import texture_query_pe as t
+
+if not (t.common.local(t.IMAGE).is_file() and t.common.local("resources/th123.exe").is_file()):
+    print("SKIP texture-query tests: requires the private target and a local linked cold build.")
+    sys.exit(0)
+
+
+class TextureQueryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = t.common.local(t.IMAGE)
+        cls.data = path.read_bytes()
+        cls.text = path.with_suffix(".map").read_text()
+        cls.target = t.common.coff().verified_target()
+        cls.pe = t.pefile.PE(data=cls.data)
+        cls.base = cls.pe.OPTIONAL_HEADER.ImageBase
+        cls.symbols = t.common.map_symbols(cls.text)
+        cls.start = cls.symbols[t.SYMBOL]["address"]
+
+    def altered(self, address, content):
+        index = self.pe.get_offset_from_rva(address - self.base)
+        return self.data[:index] + content + self.data[index + len(content):]
+
+    def word(self, address, value):
+        return self.altered(address, struct.pack("<I", value & 0xFFFFFFFF))
+
+    def compare(self, data=None, text=None):
+        return t.compared_image(self.data if data is None else data, self.text if text is None else text, self.target)
+
+    def test_complete_owner_and_five_relocations(self):
+        result = t.compare_unit(t.UNIT)
+        self.assertEqual((result['result'], result['size'], result['matched_compared_bytes']), ('exact', 148, 148))
+        self.assertEqual([s['offset'] for s in result['relocations']], [0x2F, 0x35, 0x3D, 0x82, 0x88])
+
+    def test_ordinary_byte_is_not_masked(self):
+        self.assertEqual(self.compare(self.altered(self.start + 0x1C, b'\x02'))['result'], 'different')
+
+    def test_wrong_lock_or_import(self):
+        with self.assertRaisesRegex(ValueError, 'wrong texture query operand'):
+            self.compare(self.word(self.start + 0x2F, self.symbols[t.GLOBAL]['address']))
+        with self.assertRaisesRegex(ValueError, 'wrong texture query operand'):
+            self.compare(self.word(self.start + 0x35, t.iat(self.pe)[b'LeaveCriticalSection']))
+
+    def test_lookup_redirect_rejected(self):
+        rel = self.symbols[t.BIND]['address'] - self.start - 0x41
+        with self.assertRaisesRegex(ValueError, 'wrong actual texture lookup'):
+            self.compare(self.word(self.start + 0x3D, rel))
+
+    def test_missing_highlow_rejected(self):
+        address = self.start + 0x82
+        entry = next(e for b in self.pe.DIRECTORY_ENTRY_BASERELOC for e in b.entries
+                     if self.base + e.rva == address and e.type == 3)
+        offset = entry.struct.get_file_offset()
+        encoded = struct.unpack_from('<H', self.data, offset)[0]
+        modified = self.data[:offset] + struct.pack('<H', encoded & 0xFFF) + self.data[offset + 2:]
+        with self.assertRaisesRegex(ValueError, 'HIGHLOW coverage'):
+            self.compare(modified)
+
+    def test_wrong_owner_or_extent(self):
+        for field, value in (('compare_size', 147), ('source', 'src/engine/D3DBackendShutdown.cpp')):
+            unit = dict(t.common.units()[t.UNIT], **{field: value})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'unreviewed'):
+                t.validate(t.UNIT, unit)
+        with self.assertRaisesRegex(ValueError, 'CIL owner differs'):
+            self.compare(text=self.text.replace('TextureSizeQuery.ltcg.obj', 'TextureSizeQuery.shutdown.obj'))
+        with self.assertRaisesRegex(ValueError, 'extent differs'):
+            self.compare(self.altered(self.start + 147, b'\xcc'))
+
+    def test_literal_mutation_rejected(self):
+        address = self.symbols['??_C@_0P@GHFPNOJB@bad?5allocation?$AA@']['address']
+        with self.assertRaisesRegex(ValueError, 'linked texture query literal differs'):
+            self.compare(self.altered(address, b'X'))
+
+
+if __name__ == '__main__':
+    unittest.main()

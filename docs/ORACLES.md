@@ -141,6 +141,24 @@ These additional provider checks add no byte coverage beyond their two declared
 COFF owners. The former unaccepted 89-byte row-size note omitted the two operands
 of `RET 4`; the complete native row owner is 91 bytes.
 
+## Direct3D texture-size query
+
+`texture-query-v1` admits only `TitleResourceManager::get_texture_size` at
+`405200/148`. The real `/GL /GS` query links with the checked token lookup,
+texture binding (a second real caller), the owning `D3DBackend` object,
+critical section and exact shutdown provider. Both query and binder are
+exported for reachability; only the query earns coverage. The DLL is not run.
+The verifier checks the writable backend storage and actual `+4` lock
+subobject, Kernel32 IAT identity, named lookup call, all four HIGHLOW slots,
+and every instruction, including the three COM calls. Every defined authored
+COFF/CIL literal is checked. Provider bodies and runtime initialization receive
+no exact coverage here.
+
+```bash
+python3 scripts/replay-exact-units.py --unit titleresourcemanager-get-texture-size
+python3 scripts/test-texture-query-pe.py
+```
+
 ## Fixed SDK string iterator owners
 
 `string-iterators-v1` in `scripts/string_iterators_pe.py` accepts exactly three

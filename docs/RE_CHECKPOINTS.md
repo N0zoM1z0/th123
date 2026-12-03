@@ -5,6 +5,18 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Direct3D texture-size query
+
+`405200/148` is exact in the genuine VC8 `/GL /GS` graph. The real backend
+object owns the `+04` critical section, the typed lookup is referenced at its
+actual CIL entry, and each COM call is retained byte for byte. All five code
+relocations and both defined literal values passed. The binder, token lookup,
+and backend lifetime code supply context but are not credited as exact.
+
+Because linked routing/receipt scripts changed, only the 17 linked units
+were cold-replayed; no COFF units were rebuilt for this change. All 67 tests
+across the four linked contract suites passed.
+
 ## Input-selection and session accessors
 
 Thirteen new normal COFF units add 122 complete callable bytes and 14
