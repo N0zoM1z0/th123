@@ -48,17 +48,20 @@ call instructions verbatim, and rejects absolute operands, PE relocations,
 and EH outside this contract. `scripts/test-design-render-pe.py` exercises
 in-memory mutations of the linked witness.
 
-## Checked select scalar-vector wrappers (`select-vector-v1`)
+## Checked select scalar-vector growth (`select-vector-v1`)
 
-The real pinned VC8 SDK instantiations in `src/ui/SelectScalarVector.cpp`
-produce complete push/insert wrappers at `40DFC0/110` and `40E1B0/143`
-under LTCG. `scripts/select_vector_pe.py` uses the existing strict linked
-body comparator for both wrappers, including seven named call relocations
-and two generated SDK literals. It checks the actual `_Insert_n` export and
-its stack ABI: the full 582-byte linked body is context only, not a match
-for the native 475-byte owner. Four independent leaf providers use ordinary
-COFF. `scripts/test-select-vector-pe.py` tests wrong call targets, stack
-cleanup, and literal bytes on in-memory copies.
+The real VC8 SDK instantiations in `src/ui/SelectScalarVector.cpp` produce
+exact linked push `40DFC0/110`, single insert `40E1B0/143`, fill insert
+`40E330/475`, and length error `413E90/124`. The ordinary SDK inputs keep
+both insertion and four-byte allocation boundaries; `allocator::allocate`
+inlines into the fill insertion and reaches the actual shared `_Allocate`
+entry. Its previously credited folded peer is not counted again.
+
+`scripts/select_vector_pe.py` checks all 27 body relocations, both generated
+literals, the throw's terminal trap and 79 associated EH bytes, and 213 bytes
+of length-error dispatch and exception metadata. Four independent leaves
+use ordinary COFF. In-memory negative controls cover wrong callees, return
+stack cleanup, the trap, literal bytes, and ThrowInfo.
 
 ## VC8 exception handling COMDATs
 

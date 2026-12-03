@@ -10,7 +10,7 @@ import select_vector_pe as select
 class SelectVectorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        image, mp, _ = select.artifacts()
+        image, mp, *_ = select.artifacts()
         if not image.is_file() or not mp.is_file():
             raise unittest.SkipTest("requires the cold select-vector build")
         cls.image = image.read_bytes()
@@ -29,7 +29,7 @@ class SelectVectorTests(unittest.TestCase):
     def compare(self, name, image):
         return select.compare_artifact(name, image, self.map_text, self.target)
 
-    def test_both_wrappers(self):
+    def test_complete_select_vector_family(self):
         for name, (_, size, _, relocations, _) in select.SPEC.items():
             with self.subTest(name=name):
                 r = self.compare(name, self.image)
@@ -45,12 +45,25 @@ class SelectVectorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unbound/ambiguous linked callee'):
             self.compare(name, self.patch(addr, struct.pack('<i', dest - addr - 4)))
 
-    def test_fill_context_return_abi(self):
+    def test_fill_return_is_compared(self):
         start = self.syms[select.FILL]['address']
-        code = select.common.pe_bytes(self.pe, start, 582)
+        code = select.common.pe_bytes(self.pe, start, 475)
         ret = next(i.address for i in select.common.closed_body(code, start) if i.mnemonic == 'ret')
-        with self.assertRaisesRegex(ValueError, 'context stack ABI differs'):
-            self.compare('select-scalar-vector-push-back', self.patch(ret + 1, b'\x0c'))
+        mutated = self.patch(ret + 1, b'\x0c')
+        self.assertEqual(self.compare('select-scalar-vector-insert-fill', mutated)['result'], 'different')
+        with self.assertRaisesRegex(ValueError, 'select vector dependency differs'):
+            self.compare('select-scalar-vector-push-back', mutated)
+
+    def test_length_error_terminal_trap(self):
+        start = self.syms[select.XLEN]['address']
+        self.assertEqual(self.compare(select.XLEN_UNIT, self.image)['associated_eh']['size'], 79)
+        with self.assertRaisesRegex(ValueError, 'length-error extent'):
+            self.compare(select.XLEN_UNIT, self.patch(start + 123, b'\x90'))
+
+    def test_length_error_throwinfo(self):
+        addr = self.syms['__TI3?AVlength_error@std@@']['address']
+        with self.assertRaisesRegex(ValueError, 'length-error metadata differs'):
+            self.compare(select.XLEN_UNIT, self.patch(addr, b'\x01'))
 
     def test_linked_literal(self):
         addr = self.syms[next(iter(select.LITERALS))]['address']

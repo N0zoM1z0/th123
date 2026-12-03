@@ -1,4 +1,4 @@
-#include <vector>
+#include "library/ScalarVectorAllocation.hpp"
 
 // The select constructor's variant/slot DWORD vectors use VC8's scalar path,
 // separate from the element-wise character-key vector at +0x98.
