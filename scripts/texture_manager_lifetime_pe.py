@@ -28,9 +28,10 @@ PROVIDERS = [
     (DESTRUCTOR, '.destructor.ltcg.obj', True),
     (RELEASE_SOURCE, '.release.ltcg.obj', True),
     (CLEANUP_SOURCE, '.cleanup.ltcg.obj', True),
+    ('src/assets/TextureHandleLock.cpp', '.guard.ltcg.obj', True),
 ]
 INPUTS = sorted([LOCK, *(s for s, _, _ in PROVIDERS if s != SOURCE),
-                 'src/assets/TextureManagerLifetime.hpp', 'src/assets/ResourceHandleManager.hpp',
+                 'src/assets/TextureHandleLock.hpp', 'src/assets/TextureManagerLifetime.hpp', 'src/assets/ResourceHandleManager.hpp',
                  'src/engine/CriticalSectionWrapper.hpp', 'src/engine/D3DBackend.hpp',
                  'src/engine/D3DTextureQuery.hpp', 'src/engine/TextureHandleValue.hpp',
                  'src/engine/Sprite.hpp', 'src/engine/ColorInterface.hpp', 'src/ui/DesignBaseLifetime.hpp',

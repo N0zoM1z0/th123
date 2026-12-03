@@ -1,21 +1,10 @@
 #include "TextureFileLoading.hpp"
-#include "TextureManagerLifetime.hpp"
+#include "TextureHandleLock.hpp"
 #include <string.h>
-
-namespace {
-struct AcquireSection {
-    th123::Win32CriticalSection24 *section;
-    explicit AcquireSection(CCriticalSection &lock) : section(&lock.section)
-    {
-        th123::EnterCriticalSection(section);
-    }
-    ~AcquireSection() { th123::LeaveCriticalSection(section); }
-};
-}
 
 template <class T> T *CHandleManager<T>::acquire(th123::ResourceHandleToken &token)
 {
-    AcquireSection guard(lock);
+    TextureHandleLock guard(lock);
     unsigned slot;
     if (free_slots.empty()) {
         slot = cells.size();

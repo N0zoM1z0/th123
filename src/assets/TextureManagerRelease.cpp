@@ -1,21 +1,10 @@
-#include "assets/TextureManagerLifetime.hpp"
+#include "TextureHandleLock.hpp"
 #include "engine/D3DTextureQuery.hpp"
 #include <string.h>
 
-namespace {
-struct ScopedSection {
-    CCriticalSection *lock;
-    explicit ScopedSection(CCriticalSection &section) : lock(&section)
-    {
-        th123::EnterCriticalSection(&lock->section);
-    }
-    ~ScopedSection() { th123::LeaveCriticalSection(&lock->section); }
-};
-}
-
 template <class T> T *CHandleManager<T>::lookup(unsigned token)
 {
-    ScopedSection guard(lock);
+    TextureHandleLock guard(lock);
     th123::ResourceHandleToken fields;
     memcpy(&fields, &token, sizeof(fields));
     if (generations.size() > fields.slot_00 && generations[fields.slot_00] == fields.generation_02)

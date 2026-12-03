@@ -95,7 +95,10 @@ the traps, literal bytes, and ThrowInfo.
 ## Texture manager lifetime (`texture-manager-lifetime-v1`)
 
 `src/assets/TextureManagerLifetime.cpp` defines the typed, initially empty
-owner at native `89FF08`. VC8 registers its static initializer and emits
+owner at native `89FF08`. The separate COFF guard destructor at `401870`
+verifies the saved lock pointer and named `LeaveCriticalSection` import;
+texture acquisition and lookup use the same guard, but their bodies remain
+uncredited. VC8 registers the manager's static initializer and emits
 its exit callback; neither is written as a source shim. The linked proof
 checks ten owners (960 B), both complete flat RTTI graphs and vtable
 slots, all cache writes, and registration in the CRT initializer range.
