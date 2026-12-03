@@ -1,6 +1,6 @@
 #include "RenderModeManager.hpp"
 
-#include "ui/Title.hpp"
+#include "assets/TextureManagerLifetime.hpp"
 
 #include <string.h>
 
@@ -101,11 +101,18 @@ int RenderModeManager::apply_render_mode(int mode, unsigned char flag)
     return result;
 }
 
+RenderModeManager g_render_mode_manager;
+
+void RenderModeManager::on_device_lost()
+{
+    g_texture_manager.bind(DesignTextureHandle(), 0);
+}
+
 void RenderModeManager::on_device_reset()
 {
     for (int i = 0; i < 8; ++i) {
         g_d3d_backend.device_020->SetTexture(i, 0);
-        g_title_resource_manager.cached_handles_64[i] = 0;
+        g_texture_manager.cached_handles[i] = 0;
     }
 
     RenderModeState28 saved = state_0c;

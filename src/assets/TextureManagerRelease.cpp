@@ -33,6 +33,17 @@ template <class T> void CHandleManager<T>::recycle(th123::ResourceHandleToken to
     th123::LeaveCriticalSection(&lock.section);
 }
 
+void TextureManager::bind(th123::DesignTextureHandle handle, int stage)
+{
+    if (!handle) {
+        th123::g_d3d_backend.device_020->SetTexture(stage, 0);
+        cached_handles[stage] = 0;
+    } else if (cached_handles[stage] != handle) {
+        th123::g_d3d_backend.device_020->SetTexture(stage, *handles.lookup(handle));
+        cached_handles[stage] = handle;
+    }
+}
+
 unsigned char TextureManager::release(th123::DesignTextureHandle handle)
 {
     if (!handle)

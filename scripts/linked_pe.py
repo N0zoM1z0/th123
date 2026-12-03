@@ -71,6 +71,9 @@ def backend(name):
     if unit.get("linked_contract") == "font-markup-v1":
         import font_markup_pe
         return font_markup_pe
+    if unit.get("linked_contract") == "number-render-v1":
+        import number_render_pe
+        return number_render_pe
     if unit.get("linked_contract") == "select-vector-v1":
         import select_vector_pe
         return select_vector_pe

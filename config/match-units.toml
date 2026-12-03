@@ -647,7 +647,7 @@ size = 329
 compare_size = 329
 [units.rendermodemanager-on-device-reset.symbols]
 "?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
-"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
 "?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
 "?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
 "?set_pair_state@RenderModeManager@th123@@QAEXEE@Z" = 0x00404CE0
@@ -3909,8 +3909,9 @@ compare_size = 441
 
 [units.rendermodemanager-set-mode]
 artifact_kind = "coff"
-source = "src/engine/RenderPrimitives.cpp"
-object = "build/engine/RenderPrimitives.obj"
+source = "src/engine/RenderModeSamplers.cpp"
+object = "build/engine/RenderModeSamplers.obj"
+inputs = ["src/engine/RenderModeManager.hpp", "src/engine/D3DBackend.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?set_mode@RenderModeManager@th123@@QAEXH@Z"
 target_address = 0x00404AF0
@@ -24690,3 +24691,291 @@ symbol = "?multiply_color@CDesignSprite@@UAEXI@Z"
 target_address = 0x0040B1E0
 size = 11
 compare_size = 11
+
+[units.design-number-render]
+artifact_kind = "linked-pe"
+linked_contract = "number-render-v1"
+source = "src/ui/DesignNumberRender.cpp"
+object = "build/ui/DesignNumberRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+symbol = "?render@CDesignNumber@@UAEXXZ"
+target_address = 0x0040B280
+size = 55
+compare_size = 55
+[units.design-number-render.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.design-number-render.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+[units.design-number-render.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.design-number-render.literals."__real@3f000000"]
+address = 0x008677A8
+size = 4
+[units.design-number-render.literals."__real@41200000"]
+address = 0x0086782C
+size = 4
+[units.design-number-render.literals."__real@44610000"]
+address = 0x0087154C
+size = 4
+[units.design-number-render.literals."__real@bf800000"]
+address = 0x0087150C
+size = 4
+[units.design-number-render.literals."__real@4066800000000000"]
+address = 0x00871510
+size = 8
+[units.design-number-render.literals."__real@400921fb54411744"]
+address = 0x00871518
+size = 8
+[units.design-number-render.literals."__real@4024000000000000"]
+address = 0x00871520
+size = 8
+[units.design-number-render.literals."__real@3ea8f5c3"]
+address = 0x00871558
+size = 4
+[units.design-number-render.literals."__real@3ff0000000000000"]
+address = 0x008677C8
+size = 8
+
+[units.design-number-render-offset]
+artifact_kind = "linked-pe"
+linked_contract = "number-render-v1"
+source = "src/ui/DesignNumberRender.cpp"
+object = "build/ui/DesignNumberRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+symbol = "?render_offset@CDesignNumber@@UAEXMM@Z"
+target_address = 0x0040B2C0
+size = 63
+compare_size = 63
+[units.design-number-render-offset.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.design-number-render-offset.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+[units.design-number-render-offset.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.design-number-render-offset.literals."__real@3f000000"]
+address = 0x008677A8
+size = 4
+[units.design-number-render-offset.literals."__real@41200000"]
+address = 0x0086782C
+size = 4
+[units.design-number-render-offset.literals."__real@44610000"]
+address = 0x0087154C
+size = 4
+[units.design-number-render-offset.literals."__real@bf800000"]
+address = 0x0087150C
+size = 4
+[units.design-number-render-offset.literals."__real@4066800000000000"]
+address = 0x00871510
+size = 8
+[units.design-number-render-offset.literals."__real@400921fb54411744"]
+address = 0x00871518
+size = 8
+[units.design-number-render-offset.literals."__real@4024000000000000"]
+address = 0x00871520
+size = 8
+[units.design-number-render-offset.literals."__real@3ea8f5c3"]
+address = 0x00871558
+size = 4
+[units.design-number-render-offset.literals."__real@3ff0000000000000"]
+address = 0x008677C8
+size = 8
+
+[units.number-render-bound-value]
+artifact_kind = "linked-pe"
+linked_contract = "number-render-v1"
+source = "src/ui/DesignNumberRender.cpp"
+object = "build/ui/DesignNumberRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+symbol = "?render_bound@th123@@YGXPAVCNumber@1@MM@Z"
+target_address = 0x004148E0
+size = 95
+compare_size = 95
+[units.number-render-bound-value.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.number-render-bound-value.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+[units.number-render-bound-value.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.number-render-bound-value.literals."__real@3f000000"]
+address = 0x008677A8
+size = 4
+[units.number-render-bound-value.literals."__real@41200000"]
+address = 0x0086782C
+size = 4
+[units.number-render-bound-value.literals."__real@44610000"]
+address = 0x0087154C
+size = 4
+[units.number-render-bound-value.literals."__real@bf800000"]
+address = 0x0087150C
+size = 4
+[units.number-render-bound-value.literals."__real@4066800000000000"]
+address = 0x00871510
+size = 8
+[units.number-render-bound-value.literals."__real@400921fb54411744"]
+address = 0x00871518
+size = 8
+[units.number-render-bound-value.literals."__real@4024000000000000"]
+address = 0x00871520
+size = 8
+[units.number-render-bound-value.literals."__real@3ea8f5c3"]
+address = 0x00871558
+size = 4
+[units.number-render-bound-value.literals."__real@3ff0000000000000"]
+address = 0x008677C8
+size = 8
+
+[units.number-render-fractional]
+artifact_kind = "linked-pe"
+linked_contract = "number-render-v1"
+source = "src/ui/DesignNumberRender.cpp"
+object = "build/ui/DesignNumberRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+symbol = "?render_floating@th123@@YGXPAVCNumber@1@MMMHHD@Z"
+target_address = 0x00414A80
+size = 581
+compare_size = 581
+[units.number-render-fractional.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.number-render-fractional.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+[units.number-render-fractional.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.number-render-fractional.literals."__real@3f000000"]
+address = 0x008677A8
+size = 4
+[units.number-render-fractional.literals."__real@41200000"]
+address = 0x0086782C
+size = 4
+[units.number-render-fractional.literals."__real@44610000"]
+address = 0x0087154C
+size = 4
+[units.number-render-fractional.literals."__real@bf800000"]
+address = 0x0087150C
+size = 4
+[units.number-render-fractional.literals."__real@4066800000000000"]
+address = 0x00871510
+size = 8
+[units.number-render-fractional.literals."__real@400921fb54411744"]
+address = 0x00871518
+size = 8
+[units.number-render-fractional.literals."__real@4024000000000000"]
+address = 0x00871520
+size = 8
+[units.number-render-fractional.literals."__real@3ea8f5c3"]
+address = 0x00871558
+size = 4
+[units.number-render-fractional.literals."__real@3ff0000000000000"]
+address = 0x008677C8
+size = 8
+
+[units.orientation-math-startup-ctor]
+artifact_kind = "linked-pe"
+linked_contract = "number-render-v1"
+source = "src/ui/DesignNumberRender.cpp"
+object = "build/ui/DesignNumberRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+symbol = "??0MathStartup@th123@@QAE@XZ"
+target_address = 0x004097D0
+size = 177
+compare_size = 177
+[units.orientation-math-startup-ctor.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.orientation-math-startup-ctor.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+[units.orientation-math-startup-ctor.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.orientation-math-startup-ctor.literals."__real@3f000000"]
+address = 0x008677A8
+size = 4
+[units.orientation-math-startup-ctor.literals."__real@41200000"]
+address = 0x0086782C
+size = 4
+[units.orientation-math-startup-ctor.literals."__real@44610000"]
+address = 0x0087154C
+size = 4
+[units.orientation-math-startup-ctor.literals."__real@bf800000"]
+address = 0x0087150C
+size = 4
+[units.orientation-math-startup-ctor.literals."__real@4066800000000000"]
+address = 0x00871510
+size = 8
+[units.orientation-math-startup-ctor.literals."__real@400921fb54411744"]
+address = 0x00871518
+size = 8
+[units.orientation-math-startup-ctor.literals."__real@4024000000000000"]
+address = 0x00871520
+size = 8
+[units.orientation-math-startup-ctor.literals."__real@3ea8f5c3"]
+address = 0x00871558
+size = 4
+[units.orientation-math-startup-ctor.literals."__real@3ff0000000000000"]
+address = 0x008677C8
+size = 8
+
+[units.orientation-math-static-init]
+artifact_kind = "linked-pe"
+linked_contract = "number-render-v1"
+source = "src/ui/DesignNumberRender.cpp"
+object = "build/ui/DesignNumberRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
+inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+symbol = "??__Eg_math_startup@th123@@YAXXZ"
+target_address = 0x008551F0
+size = 5
+compare_size = 5
+[units.orientation-math-static-init.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.orientation-math-static-init.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+[units.orientation-math-static-init.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.orientation-math-static-init.literals."__real@3f000000"]
+address = 0x008677A8
+size = 4
+[units.orientation-math-static-init.literals."__real@41200000"]
+address = 0x0086782C
+size = 4
+[units.orientation-math-static-init.literals."__real@44610000"]
+address = 0x0087154C
+size = 4
+[units.orientation-math-static-init.literals."__real@bf800000"]
+address = 0x0087150C
+size = 4
+[units.orientation-math-static-init.literals."__real@4066800000000000"]
+address = 0x00871510
+size = 8
+[units.orientation-math-static-init.literals."__real@400921fb54411744"]
+address = 0x00871518
+size = 8
+[units.orientation-math-static-init.literals."__real@4024000000000000"]
+address = 0x00871520
+size = 8
+[units.orientation-math-static-init.literals."__real@3ea8f5c3"]
+address = 0x00871558
+size = 4
+[units.orientation-math-static-init.literals."__real@3ff0000000000000"]
+address = 0x008677C8
+size = 8

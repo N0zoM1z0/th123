@@ -98,6 +98,22 @@ proof includes eight body relocations, 79 EH bytes and 213 bytes of
 exception metadata. The 51-byte node allocation provider is checked again
 without claiming the font-color caller or a folded alias.
 
+## Number drawing and orientation startup (`number-render-v1`)
+
+The real CDesignNumber virtuals `40B280/55` and `40B2C0/63` retain the
+private `4148E0/95` value-dispatch entry. It calls the ordinary exact
+integer provider or the linked fractional renderer `414A80/581`. All five
+fractional tile calls resolve to the genuine `CTile::render`, which is
+context only; its whole body is not yet exact. The binder and float-angle
+lookup bodies are also uncredited context.
+
+The same build checks the orientation/PRNG constructor `4097D0/177` and
+its compiler-generated CRT init tail `8551F0/5`. It verifies the complete
+CRT registration, the actual cosine table and PRNG storage, and all table
+and seed writes. The original pi literal is `3.1415926535`, not the nearest
+double approximation to pi. Twelve authored literals are checked directly
+against the pinned PE, alongside 29 body relocations across these six roots.
+
 ## VC8 exception handling COMDATs
 
 The opt-in `coff_eh` unit verifies a complete root code COMDAT and the

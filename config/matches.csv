@@ -229,7 +229,7 @@ opening-render,0x0041FA70,53,53,src/ui/RenderSceneConsumers.cpp,?render@Opening@
 cfade-update-fade,0x0041E350,30,30,src/ui/RenderSceneConsumers.cpp,?update_fade@CFade@th123@@UAE_NXZ,exact,replay-exact-units.py cold VC8 SP1 exact 30/30 B
 cfade-advance-to-midpoint,0x0041E370,30,30,src/ui/RenderSceneConsumers.cpp,?advance_to_midpoint@CFade@th123@@UAE_NXZ,exact,replay-exact-units.py cold VC8 SP1 exact 30/30 B
 auxiliarysprite-render-auxiliary,0x004389D0,441,441,src/battle/AnimationAuxiliaryRender.cpp,?render_auxiliary@AuxiliarySpriteRuntimeView@th123@@QAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 441/441 B
-rendermodemanager-set-mode,0x00404AF0,137,137,src/engine/RenderPrimitives.cpp,?set_mode@RenderModeManager@th123@@QAEXH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 137/137 B
+rendermodemanager-set-mode,0x00404AF0,137,137,src/engine/RenderModeSamplers.cpp,?set_mode@RenderModeManager@th123@@QAEXH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 137/137 B
 present-d3d-frame,0x00401060,81,81,src/engine/RenderPrimitives.cpp,?present_d3d_frame@th123@@YA_NXZ,exact,replay-exact-units.py cold VC8 SP1 exact 81/81 B
 rendermodemanager-submit-textured-primitive,0x00401130,77,77,src/engine/RenderPrimitives.cpp,?submit_textured_primitive@RenderModeManager@th123@@QAEJUDesignTextureHandle@2@IIPBXII@Z,exact,replay-exact-units.py cold VC8 SP1 exact 77/77 B
 rendermodemanager-submit-primitive,0x004010F0,60,60,src/engine/RenderPrimitives.cpp,?submit_primitive@RenderModeManager@th123@@QAEJIIPBXII@Z,exact,replay-exact-units.py cold VC8 SP1 exact 60/60 B
@@ -1353,3 +1353,9 @@ font-color-list-incsize,0x00408710,154,154,src/assets/TextFontMarkup.cpp,?_Incsi
 design-object-set-color,0x0040B1D0,11,11,src/ui/DesignObjectColors.cpp,?set_color@CDesignSprite@@UAEXI@Z,exact,complete shared color dispatch through the design object member at +0x18
 design-object-set-vertex-colors,0x0040B300,11,11,src/ui/DesignObjectColors.cpp,?set_vertex_colors@CDesignSprite@@UAEXPBI@Z,exact,complete shared color dispatch through the design object member at +0x18
 design-object-multiply-color,0x0040B1E0,11,11,src/ui/DesignObjectColors.cpp,?multiply_color@CDesignSprite@@UAEXI@Z,exact,complete shared color dispatch through the design object member at +0x18
+design-number-render,0x0040B280,55,55,src/ui/DesignNumberRender.cpp,?render@CDesignNumber@@UAEXXZ,exact,full VC8 graphics graph owner with typed providers and named relocations
+design-number-render-offset,0x0040B2C0,63,63,src/ui/DesignNumberRender.cpp,?render_offset@CDesignNumber@@UAEXMM@Z,exact,full VC8 graphics graph owner with typed providers and named relocations
+number-render-bound-value,0x004148E0,95,95,src/ui/DesignNumberRender.cpp,?render_bound@th123@@YGXPAVCNumber@1@MM@Z,exact,full VC8 graphics graph owner with typed providers and named relocations
+number-render-fractional,0x00414A80,581,581,src/ui/DesignNumberRender.cpp,?render_floating@th123@@YGXPAVCNumber@1@MMMHHD@Z,exact,full VC8 graphics graph owner with typed providers and named relocations
+orientation-math-startup-ctor,0x004097D0,177,177,src/ui/DesignNumberRender.cpp,??0MathStartup@th123@@QAE@XZ,exact,full VC8 graphics graph owner with typed providers and named relocations
+orientation-math-static-init,0x008551F0,5,5,src/ui/DesignNumberRender.cpp,??__Eg_math_startup@th123@@YAXXZ,exact,full VC8 graphics graph owner with typed providers and named relocations

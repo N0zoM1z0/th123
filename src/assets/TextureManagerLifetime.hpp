@@ -37,6 +37,7 @@ public:
 struct TextureManager {
     TextureManager();
     unsigned char release(th123::DesignTextureHandle handle);
+    void bind(th123::DesignTextureHandle handle, int stage);
 
     CHandleManager<IDirect3DTexture9 *> handles;
     unsigned cached_handles[8];
