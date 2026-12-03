@@ -13,9 +13,11 @@ require = common.require
 UNIT = "titleresourcemanager-get-texture-size"
 RESET_UNIT = "reset-application-d3d-device"
 RECYCLE_UNIT = "texture-handle-recycle"
+BACK_UNIT = "texture-cell-deque-back"
 SOURCE = "src/assets/TextureSizeQuery.cpp"
 RESET_SOURCE = "src/engine/D3DBackendReset.cpp"
 RECYCLE_SOURCE = "src/assets/TextureHandleRecycle.cpp"
+ACQUIRE_SOURCE = "src/assets/TextureHandleAcquire.cpp"
 LIST_SOURCE = "src/library/TextureHandleList.cpp"
 IMAGE = "build/assets/TextureSizeQuery.dll"
 LOCK = "config/texture-query-inputs.json"
@@ -30,19 +32,25 @@ RECYCLE = "?recycle@TextureTokenManager@th123@@QAEXUResourceHandleToken@2@@Z"
 RELEASE = "?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z"
 LIST_BUY = "?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@PAU342@0ABI@Z"
 LIST_GROW = "?_Incsize@?$list@IV?$allocator@I@std@@@std@@IAEXI@Z"
+ACQUIRE = "?acquire@TextureTokenManager@th123@@QAEPAPAXAAUResourceHandleToken@2@@Z"
+CELL_PUSH = "?push_back@?$deque@PAXV?$allocator@PAX@std@@@std@@QAEXABQAX@Z"
+CELL_BACK = "?back@?$deque@PAXV?$allocator@PAX@std@@@std@@QAEAAPAXXZ"
 SPECS = {UNIT: (SOURCE, SYMBOL, VA, SIZE, ".ltcg.obj"),
          RESET_UNIT: (RESET_SOURCE, RESET, 0x415100, 281, ".reset.ltcg.obj"),
-         RECYCLE_UNIT: (SOURCE, RECYCLE, 0x402810, 167, ".ltcg.obj")}
-PROVIDERS = ["src/engine/D3DBackendLifetime.cpp", "src/engine/CriticalSectionWrapper.cpp",
-             RESET_SOURCE, "src/engine/D3DBackendShutdown.cpp"]
+         RECYCLE_UNIT: (SOURCE, RECYCLE, 0x402810, 167, ".ltcg.obj"),
+         BACK_UNIT: (ACQUIRE_SOURCE, CELL_BACK, 0x4054D0, 91, ".acquire.ltcg.obj")}
+CIL_PROVIDERS = [SOURCE, "src/engine/D3DBackendLifetime.cpp", "src/engine/CriticalSectionWrapper.cpp",
+                 RESET_SOURCE, ACQUIRE_SOURCE]
+COFF_PROVIDERS = ["src/engine/D3DBackendShutdown.cpp", LIST_SOURCE]
 HEADERS = ["src/assets/ResourceHandleManager.hpp", "src/engine/ColorInterface.hpp",
            "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp",
            "src/engine/D3DTextureQuery.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp",
            "src/engine/TextureHandleValue.hpp", "src/ui/MenuCursor.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp",
            "src/engine/RenderModeManager.hpp"]
-INPUTS = sorted([LOCK, SOURCE, RECYCLE_SOURCE, LIST_SOURCE, *PROVIDERS, *HEADERS])
-CIL_SUFFIXES = [".ltcg.obj", ".lifetime.ltcg.obj", ".lock.ltcg.obj", ".reset.ltcg.obj"]
-COFF_SUFFIXES = [".literals.obj", ".lifetime.literals.obj", ".lock.literals.obj", ".reset.literals.obj", ".shutdown.obj", ".list.obj"]
+INPUTS = sorted([LOCK, RECYCLE_SOURCE, "src/assets/TextureTokenManager.hpp", *CIL_PROVIDERS, *COFF_PROVIDERS, *HEADERS])
+CIL_SUFFIXES = [".ltcg.obj", ".lifetime.ltcg.obj", ".lock.ltcg.obj", ".reset.ltcg.obj", ".acquire.ltcg.obj"]
+COFF_SUFFIXES = [".literals.obj", ".lifetime.literals.obj", ".lock.literals.obj", ".reset.literals.obj",
+                 ".acquire.literals.obj", ".shutdown.obj", ".list.obj"]
 
 
 def validate(name, unit):
@@ -104,9 +112,9 @@ def build(name):
             result = subprocess.run(cmd, cwd=common.ROOT, env=env, stdout=output, stderr=subprocess.STDOUT, timeout=120)
         require(result.returncode == 0, "texture query build failed: " + str(log))
 
-    sources = [SOURCE, *PROVIDERS, LIST_SOURCE]
-    for suffixes, profile in ((CIL_SUFFIXES, PROFILE), (COFF_SUFFIXES, [f for f in PROFILE if f != "/GL"])):
-        for source, suffix in zip(sources, suffixes):
+    for sources, suffixes, profile in ((CIL_PROVIDERS, CIL_SUFFIXES, PROFILE),
+                                      (CIL_PROVIDERS + COFF_PROVIDERS, COFF_SUFFIXES, [f for f in PROFILE if f != "/GL"])):
+        for source, suffix in zip(sources, suffixes, strict=True):
             obj = image.with_suffix(suffix)
             obj.unlink(missing_ok=True)
             run(["scripts/compile-unit.sh", source, str(obj), *profile], obj.with_suffix(".compile.log"))
@@ -117,9 +125,9 @@ def build(name):
     run(["scripts/run-headless-wine.sh", "wine", str(vc / "bin/link.exe"), "/nologo", "/DLL", "/LTCG",
          "/NODEFAULTLIB", "/OPT:REF", "/OPT:NOICF", "/BASE:0x10000000", "/FIXED:NO",
          "/MAP:" + win(image.with_suffix(".map")), "/OUT:" + win(image),
-         "/EXPORT:" + SYMBOL, "/EXPORT:" + BIND, "/EXPORT:" + RESET, "/EXPORT:" + RELEASE,
+         "/EXPORT:" + SYMBOL, "/EXPORT:" + BIND, "/EXPORT:" + RESET, "/EXPORT:" + RELEASE, "/EXPORT:" + ACQUIRE,
          *map(win, [*objects, *libraries])], image.with_suffix(".link.log"))
-    receipt.write_text(json.dumps({"schema": "th123-texture-query-pe-v2", "tools": tools, "commands": commands,
+    receipt.write_text(json.dumps({"schema": "th123-texture-query-pe-v3", "tools": tools, "commands": commands,
                                    "parsers": [capstone.__version__, pefile.__version__],
                                    "sha256": {p: common.sha(common.local(p)) for p in sorted(artifacts())}}, indent=2) + "\n")
 
@@ -189,6 +197,21 @@ def verify_recycle_caller(pe, symbols, target):
     require(compiled == c.target_bytes(target, 0x415530, 51), "resource list allocation differs")
 
 
+def verify_cell_back_caller(pe, symbols, target):
+    start = symbols[ACQUIRE]["address"]
+    end = min((v["address"] for v in symbols.values() if v["function"] and v["address"] > start), default=start)
+    body = common.pe_bytes(pe, start, end - start).rstrip(b"\xcc")
+    native = common.coff().target_bytes(target, 0x4026A0, 364)
+    for raw, address, push, back in ((body, start, symbols[CELL_PUSH]["address"], symbols[CELL_BACK]["address"]),
+                                     (native, 0x4026A0, 0x405BB0, 0x4054D0)):
+        ins = common.closed_body(raw, address)
+        edges = [j for j, i in enumerate(ins) if i.bytes[0] == 0xE8 and i.operands[0].imm == back]
+        require(len(edges) == 1 and edges[0] > 0, "wrong actual cell back caller")
+        previous = ins[edges[0] - 1]
+        require(previous.bytes[0] == 0xE8 and previous.operands[0].imm == push,
+                "cell back is not called on the owning texture deque after insertion")
+
+
 def compared_image(image, map_text, target, name=UNIT):
     require(name in SPECS, "unknown texture root")
     _, root, va, size, _ = SPECS[name]
@@ -198,8 +221,10 @@ def compared_image(image, map_text, target, name=UNIT):
     owner = Path(IMAGE).with_suffix(".ltcg.obj").name
     base = pe.OPTIONAL_HEADER.ImageBase
     reset_owner = Path(IMAGE).with_suffix(SPECS[RESET_UNIT][-1]).name
+    acquire_owner = Path(IMAGE).with_suffix(SPECS[BACK_UNIT][-1]).name
     for symbol, obj in ((SYMBOL, owner), (BIND, owner), (LOOKUP, owner), (RESET, reset_owner),
-                        (RELEASE, owner), (RECYCLE, owner), (LIST_BUY, owner), (LIST_GROW, owner)):
+                        (RELEASE, owner), (RECYCLE, owner), (LIST_BUY, owner), (LIST_GROW, owner),
+                        (ACQUIRE, acquire_owner), (CELL_PUSH, acquire_owner), (CELL_BACK, acquire_owner)):
         entry = symbols[symbol]
         section = pe.get_section_by_rva(entry["address"] - base)
         require(entry["function"] and entry["owner"] == obj and section and
@@ -207,7 +232,7 @@ def compared_image(image, map_text, target, name=UNIT):
                 "texture query CIL owner differs")
     start = symbols[root]["address"]
     exports = {e.name.decode(): base + e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
-    require(exports == {n: symbols[n]["address"] for n in (SYMBOL, BIND, RESET, RELEASE)},
+    require(exports == {n: symbols[n]["address"] for n in (SYMBOL, BIND, RESET, RELEASE, ACQUIRE)},
             "texture query export graph differs")
     following = min((s["address"] for s in symbols.values() if s["function"] and s["address"] > start), default=0)
     require(0 < following - start < size + 16, "no nearby next texture query owner")
@@ -247,6 +272,13 @@ def compared_image(image, map_text, target, name=UNIT):
         callees = {0x34: ("__invalid_parameter_noinfo", 0x81FF70),
                    0x57: ("__invalid_parameter_noinfo", 0x81FF70),
                    0x7C: (LIST_BUY, 0x415530), 0x87: (LIST_GROW, 0x4029D0)}
+    elif root == CELL_BACK:
+        verify_cell_back_caller(pe, symbols, target)
+        require(all(i.bytes == b"\xc3" for i in instructions if i.mnemonic == "ret")
+                and symbols["__invalid_parameter_noinfo"]["owner"] == "libcmt:invarg.obj",
+                "texture cell access ABI or CRT provider differs")
+        globals_, imports = {}, {}
+        callees = dict.fromkeys((0x10, 0x28, 0x41), ("__invalid_parameter_noinfo", 0x81FF70))
     else:
         globals_ = {9: 0x1C, 23: 0x20, 36: 0x1A4, 52: 0x178, 60: 0x19C, 65: 0x160,
                     73: 0x160, 82: 4, 94: 0x1B0, 102: 0x1B0, 119: 0x1B0, 135: 0x24,
@@ -282,7 +314,7 @@ def compared_image(image, map_text, target, name=UNIT):
     for off, (symbol, target_va) in callees.items():
         call = direct[off]
         edge_error = {SYMBOL: "wrong actual texture lookup provider", RESET: "wrong reset validation provider",
-                      RECYCLE: "wrong resource recycle provider"}[root]
+                      RECYCLE: "wrong resource recycle provider", CELL_BACK: "wrong cell access validation provider"}[root]
         require(call.size == 5 and symbols[symbol]["function"] and call.operands[0].imm == symbols[symbol]["address"],
                 edge_error)
         struct.pack_into("<i", code, off, target_va - (va + off + 4))
@@ -299,7 +331,7 @@ def compare_unit(name):
     validate(name, common.units()[name])
     image = common.local(IMAGE)
     receipt = json.loads(image.with_suffix(".link.json").read_text())
-    require(receipt["schema"] == "th123-texture-query-pe-v2" and receipt["tools"] == tooling() and
+    require(receipt["schema"] == "th123-texture-query-pe-v3" and receipt["tools"] == tooling() and
             receipt["parsers"] == [capstone.__version__, pefile.__version__] and
             set(receipt["sha256"]) == artifacts(), "incomplete texture query receipt")
     for path, digest in receipt["sha256"].items():

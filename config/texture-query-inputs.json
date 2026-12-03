@@ -8,6 +8,8 @@
   "literals": {
     "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@": {"address": 8851324, "size": 15},
     "??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@": {"address": 8851372, "size": 28},
-    "??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@": {"address": 8851400, "size": 17}
+    "??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@": {"address": 8851400, "size": 17},
+    "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@": {"address": 8851352, "size": 19},
+    "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@": {"address": 8851420, "size": 18}
   }
 }

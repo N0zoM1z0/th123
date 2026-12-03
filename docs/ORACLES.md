@@ -221,13 +221,15 @@ No candidate DLL is executed and no code bytes are synthesized.
 ## Direct3D texture query, device reset and token recycling
 
 `texture-query-v1` admits the texture-size query `405200/148`, device reset
-`415100/281`, and token recycle `402810/167`. The real `/GL /GS` graph links
-checked lookup, texture binding, the owning `D3DBackend` object, critical
-sections and exact shutdown. The actual release method supplies the recycler's
+`415100/281`, token recycle `402810/167`, and checked deque back access `4054D0/91`.
+The real `/GL /GS` graph links checked lookup, texture binding, the owning
+`D3DBackend` object, critical sections and exact shutdown. The actual release method supplies the recycler's
 private EAX receiver and packed stack token, while ordinary SDK list members
 preserve the checked node-allocation and growth call boundaries. The verifier
-checks the caller edge and both named Win32 lock slots. Binding and release
-remain context only, and the DLL is never run.
+checks the caller edge and both named Win32 lock slots. The actual texture
+allocator calls deque `back()` after inserting into that deque, preserving
+its private ESI receiver. Binding, release and allocation are context only,
+and the DLL is never run.
 
 The verifier checks writable backend storage, exact backend member addends,
 Kernel32 IAT identity, the named lookup and CRT checked-iterator calls, and
@@ -236,7 +238,7 @@ calls. Every defined authored COFF/CIL literal is checked. Provider bodies and
 runtime initialization receive no exact coverage here.
 
 ```bash
-python3 scripts/replay-exact-units.py --unit titleresourcemanager-get-texture-size --unit reset-application-d3d-device --unit texture-handle-recycle
+python3 scripts/replay-exact-units.py --unit titleresourcemanager-get-texture-size --unit reset-application-d3d-device --unit texture-handle-recycle --unit texture-cell-deque-back
 python3 scripts/test-texture-query-pe.py
 ```
 

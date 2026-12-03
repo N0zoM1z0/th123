@@ -104,6 +104,20 @@ class TextureQueryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'EAX receiver'):
             t.compared_image(self.altered(a + i + 2, b'\xcb'), self.text, self.target, t.RECYCLE_UNIT)
 
+    def test_cell_back_owner_and_caller(self):
+        result = t.compare_unit(t.BACK_UNIT)
+        self.assertEqual((result['result'], result['size'], result['relocation_count']), ('exact', 91, 3))
+        a = self.symbols[t.ACQUIRE]['address']
+        dst = self.symbols[t.CELL_BACK]['address']
+        end = min(s['address'] for s in self.symbols.values() if s['function'] and s['address'] > a)
+        code = t.common.pe_bytes(self.pe, a, end - a).rstrip(b'\xcc')
+        ins = t.common.closed_body(code, a)
+        j = next(j for j, i in enumerate(ins) if i.bytes[0] == 0xe8 and i.operands[0].imm == dst)
+        previous = ins[j - 1].address
+        redirected = self.word(previous + 1, self.symbols[t.RECYCLE]['address'] - previous - 5)
+        with self.assertRaisesRegex(ValueError, 'after insertion'):
+            t.compared_image(redirected, self.text, self.target, t.BACK_UNIT)
+
     def test_literal_mutation_rejected(self):
         address = self.symbols['??_C@_0P@GHFPNOJB@bad?5allocation?$AA@']['address']
         with self.assertRaisesRegex(ValueError, 'linked texture query literal differs'):
