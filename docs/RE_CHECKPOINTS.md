@@ -1056,3 +1056,42 @@ product. Full boundaries, actual object/DLL provider proofs and provenance:
 `.analysis/csv-insert-next/accepted.json` and `CURRENT.md`.
 
 ---
+
+## Complete string-row push and GS placement construction
+
+Two complete SDK owners add 188 callable/owned bytes and six relocation sites:
+row push `40FB10/91` and placement construct `410670/97`. They arise naturally
+from actual SDK template instantiations in `StringRowOperations.cpp`, `/GS`.
+The row function includes the full three-byte RET4 at `40FB68`, ending `40FB6B`
+with five CC bytes. Earlier unaccepted 89-byte row notes were a return-operand
+counting error; native inventory already said 91. No accepted ledger extent was
+truncated and no byte mismatch was hidden.
+
+The complete constructor EH code/data also match: 17-byte placement-delete
+cleanup plus 27-byte GS handler plus 44-byte FuncInfo/unwind data, 88 bytes and
+six relocations. The actual SDK placement delete's one-byte RET matches at
+`40B170`, without new coverage. No handmade SDK implementation, ABI shim, empty
+stub, forced attribute, source assembly/bytes or inert padding is introduced.
+
+The normal CSV provider in the actual file graph now compiles with `/GS`,
+preserving the native 97-byte constructor instead of its 84-byte normal
+`/GS-` instance. All seven existing file owners remain complete exact. Both
+new bodies and the full 88-byte constructor context also match in the actual
+DLL, with complete function/funclet/handler boundaries, real call identities,
+read-only data and all five relevant HIGHLOW fields accounted for. Associated
+provider/EH bytes add no duplicate credit.
+
+Only two new plus seven affected owners were cold-replayed: nine functions,
+1,377 bytes and 44 relocation sites. All ten defined literals in eight normal
+objects and every current cold source/input/object/artifact hash match. All
+25 existing file refusal tests pass after the build completed. No shared header,
+compiler/default profile or COFF oracle change, SDK iterator/codec rebuild or
+full replay. Private complete boundaries and constructor code/data/actual-DLL
+proof: `.analysis/csv-deque-next/accepted.json` and `CURRENT.md`.
+
+The 341-byte growmap controls still differ by 35 bytes of save/call scheduling;
+an extern length-error control emits 357. Stream parsing remains 583/635 owned
+source/native bytes and unaccepted. None is admitted by length alone, caller
+similarity, masks, source attributes or shortened owners.
+
+---

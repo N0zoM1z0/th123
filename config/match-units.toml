@@ -19953,3 +19953,33 @@ profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 inputs = ["src/assets/String28.hpp"]
 [units.string28-assign-fill.symbols]
 "_memset" = 8520112
+
+[units.string28-placement-construct]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@@Z"
+target_address = 4261488
+size = 97
+compare_size = 97
+inputs = ["src/assets/String28.hpp"]
+[units.string28-placement-construct.symbols]
+"__ehhandler$??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@@Z" = 8733585
+"___security_cookie" = 8995768
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 4202704
+
+[units.csv-row-push]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?push_back@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
+target_address = 4258576
+size = 91
+compare_size = 91
+inputs = ["src/assets/String28.hpp"]
+[units.csv-row-push.symbols]
+"?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z" = 4259920
+"??2@YAPAXI@Z" = 8518620
+"??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@@Z" = 4261488

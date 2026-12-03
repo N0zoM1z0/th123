@@ -119,6 +119,15 @@ python3 scripts/test-file-loading-pe.py
 ```
 
 
+The normal CSV provider uses the native-evidenced `/GS` profile. The registered
+97-byte placement constructor and 91-byte row push come from real SDK member
+instantiations; complete constructor cleanup/GS handler/FuncInfo (88 bytes) is
+verified separately in the private row checkpoint, including actual DLL bodies,
+code/data boundaries, placement delete and all five associated HIGHLOW fields.
+These additional provider checks add no byte coverage beyond their two declared
+COFF owners. The former unaccepted 89-byte row-size note omitted the two operands
+of `RET 4`; the complete native row owner is 91 bytes.
+
 ## Fixed SDK string iterator owners
 
 `string-iterators-v1` in `scripts/string_iterators_pe.py` accepts exactly three

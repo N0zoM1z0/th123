@@ -1,7 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-03 after accepting the complete checked-string iterator
-insert and its three real normal SDK providers.
+Updated 2026-12-03 after accepting complete string-row insertion and placement
+construction, correcting the former unaccepted row-size note.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Start here
@@ -22,9 +22,9 @@ inspect / natural C++ / compile / complete compare / affected replay loop.
 | Measure | Current accepted value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 functions |
-| Registered exact functions | 1,084 |
-| Exact callable bytes | 1,010,989 |
-| Exact owned bytes, including switch tables | 1,051,094 |
+| Registered exact functions | 1,086 |
+| Exact callable bytes | 1,011,177 |
+| Exact owned bytes, including switch tables | 1,051,282 |
 | Classified origins | 0 / 5,558 |
 
 The ledgers `config/matches.csv` and `config/match-units.toml` are the acceptance
@@ -32,10 +32,44 @@ authority. Do not add a private candidate to these counts. Coverage includes
 library code and unreviewed candidate boundaries; no linked runnable product
 or authored-only coverage has been established.
 
-Resumed reconstruction adds 117 functions, 28,094 callable / 28,124 owned bytes.
-Latest: iterator insert and three SDK providers, 674 bytes /14 relocations.
-The prior end/range erase and complete CSV file caller remain exact.
+Resumed reconstruction adds 119 functions, 28,282 callable /28,312 owned bytes.
+Latest: whole row push and placement construction, 188 bytes /six relocations,
+plus 88 associated EH bytes verified without additional coverage.
 All checkpoints passed only selected new/affected cold replay.
+
+## Full string-row insertion and placement construction accepted
+
+Two whole SDK owners add 188 bytes and six relocations: row push `40FB10/91`
+and placement construct `410670/97`, from `StringRowOperations.cpp` with native-
+evidenced `/GS`. The complete row push ends at `40FB6B`, including all three
+bytes of `RET 4` at `40FB68`, then five CC bytes. Previous unaccepted 89-byte
+notes omitted two return-operand bytes. The inventory already recorded 91;
+no accepted owner was truncated or hidden to admit a candidate.
+
+The constructor's entire GS/EH context matches: 17-byte placement-delete cleanup,
+27-byte handler and 44-byte FuncInfo/unwind table, 88 bytes /six relocations.
+The cleanup calls the genuine SDK placement delete at `40B170`; its complete
+one-byte RET also matches with no extra credit. No source SDK implementations,
+ABIs, empty stubs, assembly, bytes, forced attributes or padding are invented.
+
+The file graph's normal CSV provider now uses `/GS`, matching the real 97-byte
+constructor rather than the former 84-byte normal `/GS-` instance. All seven
+registered file owners remain complete exact. The actual DLL constructor/row
+bodies and full 88-byte EH context also match, including all five relevant
+HIGHLOW fields, whole funclet/handler boundaries and real call targets. These
+associated checks add no duplicate coverage.
+
+Only two new plus seven affected file owners were cold-replayed: nine functions,
+1,377 bytes /44 relocations. Ten defined literals in eight normal objects and
+all current cold hashes match. All 25 file mutation tests pass sequentially after
+cold replay. No shared headers, compiler/COFF oracle/default profile change,
+SDK iterator/codec replay or full replay. Current evidence:
+`.analysis/csv-deque-next/accepted.json` / `CURRENT.md`.
+
+Growmap remains unaccepted: ordinary visible-body and real CIL controls emit
+341 bytes with 35 unequal bytes from delayed register saves; extern length-error
+suppression emits 357. None is admitted or repaired with padding/attributes.
+The stream parser also remains unaccepted (583/635 owned source/native bytes).
 
 ## Checked-string iterator insertion and exact normal providers accepted
 
@@ -125,10 +159,11 @@ added. Two ordinary tidy providers recheck exact at 152/125 bytes in the new
 object without duplicate credit.
 
 The parser remains unaccepted: current source 583 owned bytes versus native
-575 callable/635 owned. Three ordinary SDK context providers also differ:
-end 39/90, insert 216/244, row push 91/89 source/native bytes. They are actual SDK
-implementations and have no coverage credit. Package opening, global startup/
-cleanup and a runnable reconstructed product remain unaccepted.
+575 callable/635 owned. Two ordinary SDK context providers still differ:
+end 39/90 and insert 216/244 source/native bytes. Row push is 91 bytes in both
+source and native and is now independently accepted; the old 89-byte note was
+incorrect. Package opening, global startup/cleanup and a runnable reconstructed
+product remain unaccepted.
 
 Latest cold replay selected only one new plus six affected linked owners,
 1,189 bytes /38 relocations. All 25 focused mutation tests pass with complete

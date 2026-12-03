@@ -152,7 +152,7 @@ def build(name):
                (SOURCES[7], folder / "node.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
                (SOURCES[8], folder / "critical.obj", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]),
                ("third_party/zlib-1.2.3/crc32.c", folder / "crc32.obj", ["/TC", "/O2", "/MT", "/GS-"]),
-               (SOURCES[9], folder / "csv-operations.obj", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"])]
+               (SOURCES[9], folder / "csv-operations.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"])]
     for source, output, profile in recipes:
         output.unlink(missing_ok=True)
         cmd = ["scripts/compile-unit.sh", source, str(output), *profile]

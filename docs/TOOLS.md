@@ -59,3 +59,9 @@ C++ runtime/literal lock is `config/string-iterator-inputs.json`. Run
 `scripts/test-string-iterators-pe.py` against a local cold build; without private
 artifacts it reports a skip. The shared direct-call PE proof retains all existing
 refusal rules; no COFF oracle or compiler-profile change is needed.
+
+
+`StringRowOperations.cpp` uses `/GS` for the actual 97-byte placement-construction
+frame. The normal CSV provider within the file-loading graph also uses `/GS`
+for that same native constructor/cleanup evidence. Other profiles are unchanged;
+replay only the two row units and seven file roots when changing this recipe.
