@@ -21481,6 +21481,20 @@ compare_size = 6
 [units.get-score-data.symbols]
 "?g_score_data@th123@@3UScoreData@1@A" = 0x00899F60
 
+[units.score-has-available-item]
+artifact_kind = "coff"
+source = "src/config/ScoreData.cpp"
+object = "build/config/ScoreData.obj"
+inputs = ["src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?has_available_item@ScoreData@th123@@QAE_NH@Z"
+target_address = 0x0042FEA0
+size = 71
+compare_size = 71
+[units.score-has-available-item.symbols]
+"?find@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z" = 0x0042F780
+"__invalid_parameter_noinfo" = 0x0081FF70
+
 [units.score-record-sequence-result]
 artifact_kind = "coff"
 source = "src/config/ScoreSequenceResult.cpp"

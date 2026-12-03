@@ -32,6 +32,7 @@ struct ScoreData {
     void refresh_story_progress();
     void record_story_event(int event_id, int selected_column);
     void clear_record_keys();
+    bool has_available_item(int item);
 
     unsigned char initialized_00;
     unsigned char unknown_01[3];
@@ -64,6 +65,8 @@ struct ScoreData {
 
 typedef char ScoreData_music_offset[
     offsetof(ScoreData, music_paths_44) == 0x44 ? 1 : -1];
+typedef char ScoreData_available_items_offset[
+    offsetof(ScoreData, available_items_50) == 0x50 ? 1 : -1];
 typedef char ScoreData_common_counts_offset[
     offsetof(ScoreData, common_counts_9c) == 0x9c ? 1 : -1];
 typedef char ScoreData_character_counts_offset[

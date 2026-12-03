@@ -159,7 +159,9 @@ address induction/spill order around `41A42E..41A4CC` and the indexed 16-bit
 source SIB at `41A5F7`. Neither probe establishes an exact BMP match.
 
 Select construction `424280/5529` is still open. Its game-mode and match-setup
-getters `43DEA0/6` and `43DEB0/6` are exact. The select and scenario design
+getters `43DEA0/6` and `43DEB0/6` are exact. The select score predicate
+`42FEA0/71` now uses the checked unsigned set at `ScoreData +50` and matches
+its two named calls. The select and scenario design
 lookup `40CEC0/121`, its checked SDK tree `40D010/105`, and seven neighboring
 `CDesignBase` virtuals are exact together (1,289 bytes, 45 code relocations).
 The ordinary tree instantiation preserves the ABI, but only the linked CIL
