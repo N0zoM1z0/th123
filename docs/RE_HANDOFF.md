@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,115 |
-| Exact callable bytes | 1,013,128 |
-| Exact owned bytes, including tables | 1,053,233 |
+| Exact functions | 1,116 |
+| Exact callable bytes | 1,013,293 |
+| Exact owned bytes, including tables | 1,053,398 |
 | Exact callable / whole `.text` | 22.30% |
 | Classified origins | 0 / 5,558 |
 
@@ -53,9 +53,9 @@ and checked character move `4028C0/33` are also exact. List teardown `402420/72`
 includes freeing the sentinel and clearing the head; the old 60-byte analysis
 boundary split the last deallocation/cell-clear sequence. Checked byte comparison
 `405C70/110` and the SDK character traits comparison `405560/142` also match.
-The list size check `4029D0/165` and handle recycle `402810/167` remain
-unaccepted: the ordinary SDK size-check build lacks the native aligned EH
-frame, and the recycle entry receives its manager in EAX. Current diagnostics:
+The list size check `4029D0/165` is exact in the real linked SDK context;
+normal COFF lacks its aligned EH frame. The handle recycle `402810/167` is
+unaccepted and receives its manager in EAX. Current diagnostics:
 `.analysis/resource-handle-providers-next/CURRENT.md`.
 
 Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
@@ -85,7 +85,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 
 | Contract | Accepted roots and important limits |
 | --- | --- |
-| `file-loading-v1` | Ten real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors and string-row `_Xlen`. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
+| `file-loading-v1` | Eleven real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors, string-row `_Xlen`, and the list size check. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |
 

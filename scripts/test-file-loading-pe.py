@@ -66,12 +66,12 @@ class FileLoadingOracleTests(unittest.TestCase):
             r = self.compare(self.units[name])
             self.assertEqual(r['result'], 'exact')
             self.assertEqual(r['matched_compared_bytes'], r['compared_size'])
-            self.assertEqual(len(r['verified_literals']), 4)
+            self.assertEqual(len(r['verified_literals']), 5)
             self.assertTrue(r['caller_and_handler_exact'])
             self.assertTrue(r['associated_eh'][f.PLAIN]['handler_exact'])
             self.assertTrue(r['associated_eh'][f.LOAD]['handler_exact'])
             total += r['size']; relocs += r['relocation_count']
-        self.assertEqual((total, relocs), (1533, 56))
+        self.assertEqual((total, relocs), (1698, 64))
 
     def test_exception_graph_and_handler(self):
         unit = self.units['string-row-length-error']
@@ -106,6 +106,17 @@ class FileLoadingOracleTests(unittest.TestCase):
             self.compare(unit, image=self.word(vtable, self.syms[f.LOGIC_COPY]['address']))
         with self.assertRaisesRegex(ValueError, 'metadata relocation coverage'):
             self.compare(unit, image=self.remove_reloc(array + 4))
+
+    def test_list_size_owner_binds_its_own_cil_and_literal(self):
+        unit = self.units['resource-handle-list-incsize']
+        literal = '??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@'
+        result = self.compare(unit)
+        self.assertEqual(result['verified_literals'][literal], {'address': 0x870FC8, 'size': 17})
+        with self.assertRaisesRegex(ValueError, 'literal differs'):
+            self.compare(unit, image=self.mutate(self.syms[literal]['address'], b'X'))
+        with self.assertRaisesRegex(ValueError, 'authored CIL'):
+            self.compare(unit, map_text=self.map_text.replace('FileLoadingContext.list-growth.ltcg.obj',
+                                                              'FileLoadingContext.ltcg.obj'))
 
     def test_private_entries_remain_private(self):
         for name, (_, _, _, exported) in f.SPEC.items():

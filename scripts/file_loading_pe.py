@@ -14,6 +14,7 @@ ROOT = common.ROOT
 require = common.require
 PROFILE = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
 SOURCE = "src/assets/FileLoadingContext.cpp"
+LIST_GROWTH_SOURCE = "src/library/ResourceHandleListGrowth.cpp"
 IMAGE = "build/assets/FileLoadingContext.dll"
 LOCK = "config/file-loading-inputs.json"
 PLAIN = "?load_plain@FileBuffer@th123@@QAE_NPBD@Z"
@@ -32,7 +33,9 @@ STRING_DTOR = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q
 THROW = "__CxxThrowException@8"
 ROW_XLEN = ("?_Xlen@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
             "V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@KAXXZ")
+LIST_GROWTH = "?_Incsize@?$list@IV?$allocator@I@std@@@std@@IAEXI@Z"
 EXCEPTION_UNITS = {
+    "resource-handle-list-incsize": (LIST_GROWTH, 0x4029D0, 165, True),
     "logic-error-string-ctor": (LOGIC_STRING, 0x401670, 107, False),
     "logic-error-copy-ctor": (LOGIC_COPY, 0x4017A0, 113, False),
     "string-row-length-error": (ROW_XLEN, 0x410430, 124, False),
@@ -47,7 +50,7 @@ SPEC = {
     "csvreader-load": (LOAD, 0x40F370, 170, True),
     **EXCEPTION_UNITS,
 }
-EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE]
+EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE, LIST_GROWTH]
 CODE = {
     PLAIN: 0x419970, ENCODED: 0x419A60, CSV: 0x408AB0, OPEN: 0x40D1E0,
     RESET: 0x40F950, LOAD: 0x40F370, BUFFER_DTOR: 0x4055F0,
@@ -70,7 +73,7 @@ SOURCES = [
     "src/assets/FileReader.cpp", "src/assets/FileBufferLoading.cpp", "src/assets/CsvFileLoading.cpp",
     "src/assets/PackageArchiveStore.cpp", "src/platform/BootstrapMode.cpp",
     "src/assets/PackageFileIndexNode.cpp", "src/engine/CriticalSectionWrapper.cpp",
-    "src/assets/CsvStringOperations.cpp",
+    "src/assets/CsvStringOperations.cpp", LIST_GROWTH_SOURCE,
 ]
 HEADERS = [
     "src/assets/FileBuffer.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp",
@@ -108,7 +111,8 @@ def validate(unit, name=None):
     require(len(matches) == 1 and (name is None or name == matches[0]), "unreviewed file owner/extent")
     require(unit.get("artifact_kind") == "linked-pe" and unit.get("linked_contract") == "file-loading-v1",
             "unreviewed linked contract")
-    require(unit["source"] == SOURCE and unit["object"] == IMAGE and unit["profile"] == PROFILE,
+    expected_source = LIST_GROWTH_SOURCE if unit["symbol"] == LIST_GROWTH else SOURCE
+    require(unit["source"] == expected_source and unit["object"] == IMAGE and unit["profile"] == PROFILE,
             "file graph recipe differs")
     require(unit.get("compare_size", unit["size"]) == unit["size"], "file owner cannot be shortened")
     require(not any(unit.get(k) for k in ("symbols", "relocations", "literals")),
@@ -123,6 +127,7 @@ def artifact_paths():
     folder = image.with_suffix(".sdk")
     return {common.local(SOURCE), *map(common.local, inputs()), image, image.with_suffix(".map"),
             image.with_suffix(".ltcg.obj"), image.with_suffix(".literals.obj"),
+            image.with_suffix(".list-growth.ltcg.obj"), image.with_suffix(".list-growth.literals.obj"),
             *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")],
             *[ROOT / p for p in ("config/match-units.toml", "config/target.toml", "config/tools.lock.toml",
                                  "scripts/file_loading_pe.py", "scripts/linked_pe.py", "scripts/compile-unit.sh",
@@ -165,7 +170,10 @@ def build(name):
                (SOURCES[7], folder / "node.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
                (SOURCES[8], folder / "critical.obj", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]),
                ("third_party/zlib-1.2.3/crc32.c", folder / "crc32.obj", ["/TC", "/O2", "/MT", "/GS-"]),
-               (SOURCES[9], folder / "csv-operations.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"])]
+               (SOURCES[9], folder / "csv-operations.obj", ["/O2", "/GS", "/GR", "/EHsc", "/MT"]),
+               (LIST_GROWTH_SOURCE, image.with_suffix(".list-growth.ltcg.obj"), PROFILE),
+               (LIST_GROWTH_SOURCE, image.with_suffix(".list-growth.literals.obj"),
+                ["/O2", "/GS", "/GR", "/EHsc", "/MT"])]
     for source, output, profile in recipes:
         output.unlink(missing_ok=True)
         cmd = ["scripts/compile-unit.sh", source, str(output), *profile]
@@ -173,7 +181,7 @@ def build(name):
         with output.with_suffix(".compile.log").open("w") as stream:
             done = subprocess.run(cmd, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
         require(done.returncode == 0, "file graph compile failed: " + source)
-        if output != image.with_suffix(".literals.obj"):
+        if not output.name.endswith(".literals.obj"):
             objects.append(output)
     for path in (image, image.with_suffix(".map"), image.with_suffix(".link.json")):
         path.unlink(missing_ok=True)
@@ -243,7 +251,8 @@ class Graph:
 
     def body(self, name, size, exported=False, cil=True, closed=True, terminal_trap=False):
         entry = self.syms[name]
-        require(entry["function"] and (not cil or entry["owner"] == Path(IMAGE).with_suffix(".ltcg.obj").name),
+        suffix = ".list-growth.ltcg.obj" if name == LIST_GROWTH else ".ltcg.obj"
+        require(entry["function"] and (not cil or entry["owner"] == Path(IMAGE).with_suffix(suffix).name),
                 "owner is not actual authored CIL")
         start = entry["address"]
         if exported:
@@ -412,17 +421,19 @@ class Graph:
                           "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z": 0x4020D0,
                           "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z": 0x402200})
         literal = "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@"
+        list_literal = "??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"
         ti = "__TI3?AVlength_error@std@@"
         array = "__CTA3?AVlength_error@std@@"
         tables = {logic_vtable: 0x857604, length_vtable: 0x857A00, ti: 0x87FC00,
                   "??_7type_info@@6B@": 0x867894, array: 0x87FBF0}
         for symbol, native, size in ((logic_vtable, 0x857604, 8), (length_vtable, 0x857A00, 8),
-                                     (ti, 0x87FC00, 16), (literal, 0x870FDC, 18)):
+                                     (ti, 0x87FC00, 16), (literal, 0x870FDC, 18), (list_literal, 0x870FC8, 17)):
             require(not self.syms[symbol]["function"], "exception data is code")
             self.roles.append((symbol, self.syms[symbol]["address"], native, size))
         for symbol, native, cleanup in ((LOGIC_STRING, 0x854358, exception_dtor),
                                         (LOGIC_COPY, 0x854328, exception_dtor),
-                                        (ROW_XLEN, 0x8548E8, STRING_DTOR)):
+                                        (ROW_XLEN, 0x8548E8, STRING_DTOR),
+                                        (LIST_GROWTH, 0x8548E8, STRING_DTOR)):
             handler = "__ehhandler$" + symbol
             self.roles.append((handler, self.syms[handler]["address"], native, 1))
             self.eh_record(symbol, native, cleanup_provider=cleanup)
@@ -540,7 +551,7 @@ class Graph:
 
 def verify_literals(graph, contract):
     image = common.local(IMAGE)
-    objects = [image.with_suffix(".literals.obj"),
+    objects = [image.with_suffix(".literals.obj"), image.with_suffix(".list-growth.literals.obj"),
                *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")]]
     seen = set()
     for obj in objects:
@@ -557,7 +568,9 @@ def verify_literals(graph, contract):
             if name in graph.syms:
                 require(graph.read(graph.syms[name]["address"], len(raw), True) == raw, "actual CIL literal differs")
     require(seen == set(contract), "unused literal contract")
-    authored = {n for n, s in graph.syms.items() if s["owner"] == Path(IMAGE).with_suffix(".ltcg.obj").name and n.startswith(("??_C@", "__real@", "__xmm@"))}
+    cil_owners = {image.with_suffix(suffix).name for suffix in (".ltcg.obj", ".list-growth.ltcg.obj")}
+    authored = {n for n, s in graph.syms.items() if s["owner"] in cil_owners and
+                n.startswith(("??_C@", "__real@", "__xmm@"))}
     require(authored <= set(contract), "unqualified authored CIL literal")
 
 

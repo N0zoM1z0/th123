@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Linked resource-list size check
+
+`4029D0/165` is the real VC8 `std::list<unsigned>::_Incsize`. The ordinary
+SDK build emitted 160 B; the separate `/GL /GS` instantiation linked with
+file/CSV SDK providers emits the native aligned EH frame and all eight
+relocations. The exact 79-byte handler/data/cleanup graph is folded with
+`_Xlen` in the target; the 17-byte `list<T> too long` literal is independently
+verified in COFF and the actual PE. The eleven affected file units were cold
+replayed (1,698 B, 64 relocations), and 29 mutation/contract tests passed.
+
 ## Resource-list and string SDK providers
 
 Six normal COFF owners over two checkpoints: list node factory `415530/51`,

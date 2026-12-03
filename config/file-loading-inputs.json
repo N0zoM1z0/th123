@@ -6,6 +6,10 @@
     "sha256": "e1b17cb213bfcf77e3c0988f8cb33ec8be143872d1c52de62c5da07ea1eb8031"
   },
   "literals": {
+    "??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@": {
+      "address": 8851400,
+      "size": 17
+    },
     "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@": {
       "address": 8851324,
       "size": 15

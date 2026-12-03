@@ -76,8 +76,10 @@ the test script reports a skip; public metadata CI still needs only Python/Git.
 ## Real file-loading CIL graph
 
 The separate `file-loading-v1` contract in `scripts/file_loading_pe.py` accepts
-ten fixed complete owners from `src/assets/FileLoadingContext.cpp`. The shared
-linked dispatcher selects this contract explicitly; codec restrictions remain
+eleven fixed complete owners: ten authored by `src/assets/FileLoadingContext.cpp`
+and the real SDK list `_Incsize` instantiation in
+`src/library/ResourceHandleListGrowth.cpp`. The shared linked dispatcher selects
+this contract explicitly; codec restrictions remain
 unchanged. Actual file, package and CSV implementations are linked with real
 container/global owners, critical-section code, upstream CRC tables, ordinary
 SDK template providers and the pinned static C/C++ runtimes. No DLL is executed
@@ -100,9 +102,13 @@ payloads remain unsupported; real virtual calls retain their actual instructions
 The one fixed non-returning root, string-row `_Xlen` at `410430`, must have
 linear control flow ending in the named `CxxThrowException` call and its
 compiler-emitted `INT3`. The owner includes that trap, not the following fill.
-The two `logic_error` constructors and `_Xlen` have their complete GS/EH checks
-plus vtable/RTTI/throw records, all bound to named code and data; those records
-earn no function coverage.
+The two `logic_error` constructors, `_Xlen`, and the list size check have
+complete GS/EH checks plus vtable/RTTI/throw records, all bound to named code
+and data. The list check is exported from its own CIL input; its capacity
+failure uses the native handler shared with `_Xlen`, but the function returns
+normally when the count fits and uses the ordinary RET/CFG proof. Its 17-byte
+error text is verified in both the normal literal witness and linked image.
+Metadata adds no function coverage.
 
 The 170-byte CSV load caller is now wholly exact, including all seven relocations
 and all 79 associated EH bytes. Earlier nonexact caller/handler hash witnesses
@@ -121,7 +127,7 @@ owners, private exports, calls, literals, globals, vtables, CRC data, relocation
 full EH, exact callers, MAP ownership and stale inputs:
 
 ```bash
-python3 scripts/replay-exact-units.py --unit filebuffer-load-plain --unit filebuffer-load-encoded --unit filebuffer-load-csv --unit filereader-owner-open --unit csvreader-reset --unit filebuffer-destructor --unit csvreader-load --unit logic-error-string-ctor --unit logic-error-copy-ctor --unit string-row-length-error
+python3 scripts/replay-exact-units.py --unit filebuffer-load-plain --unit filebuffer-load-encoded --unit filebuffer-load-csv --unit filereader-owner-open --unit csvreader-reset --unit filebuffer-destructor --unit csvreader-load --unit logic-error-string-ctor --unit logic-error-copy-ctor --unit string-row-length-error --unit resource-handle-list-incsize
 python3 scripts/test-file-loading-pe.py
 ```
 
