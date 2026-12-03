@@ -71,7 +71,7 @@ class FileLoadingOracleTests(unittest.TestCase):
             self.assertTrue(r['associated_eh'][f.PLAIN]['handler_exact'])
             self.assertTrue(r['associated_eh'][f.LOAD]['handler_exact'])
             total += r['size']; relocs += r['relocation_count']
-        self.assertEqual((total, relocs), (2673, 98))
+        self.assertEqual((total, relocs), (2811, 99))
 
     def test_script_load_binds_private_providers_and_unwind(self):
         unit = self.units['filebuffer-load-script-text']
@@ -86,6 +86,17 @@ class FileLoadingOracleTests(unittest.TestCase):
         handler = self.syms['__ehhandler$' + f.SCRIPT_LOAD]['address']
         with self.assertRaisesRegex(ValueError, 'handler pointer coverage'):
             self.compare(unit, image=self.remove_reloc(handler + 18))
+
+    def test_script_lower_bound_requires_actual_find_caller(self):
+        unit = self.units['script-factory-map-lower-bound']
+        find, _, ins, _ = self.graph.body(f.SCRIPT_FIND, 120)
+        bound = self.syms[f.SCRIPT_BOUND]['address']
+        site = next(i.address + 1 for i in ins if i.bytes[0] == 0xE8 and i.operands[0].imm == bound)
+        with self.assertRaisesRegex(ValueError, 'wrong factory-map caller'):
+            self.compare(unit, image=self.word(site, (find - site - 4) & 0xffffffff))
+        char_compare = self.syms[f.CHAR_COMPARE]['address']
+        with self.assertRaisesRegex(ValueError, 'factory-map comparator differs'):
+            self.compare(unit, image=self.mutate(char_compare + 6, b'\x05'))
 
     def test_script_delimiter_bytes(self):
         unit = self.units['script-load-file']

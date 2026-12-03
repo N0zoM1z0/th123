@@ -12,15 +12,27 @@ import linked_pe as common
 
 ROOT = common.ROOT
 require = common.require
+BUILD_ONCE_PER_IMAGE = True
 PROFILE = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
 SOURCE = "src/assets/FileLoadingContext.cpp"
 LIST_GROWTH_SOURCE = "src/library/ResourceHandleListGrowth.cpp"
 SCRIPT_SOURCE = "src/battle/ScriptFileLoading.cpp"
 SCRIPT_LIFE_SOURCE = "src/battle/ScriptLifecycle.cpp"
+SCRIPT_COMPARE_SOURCE = "src/library/ScriptStringCompare.cpp"
 SCRIPT_LOAD = "?load@CScript@@QAE_NPBDH@Z"
 SCRIPT_CLEAR = "?clear_pending_commands@CScript@@QAEXXZ"
 SCRIPT_TEXT = "?load_text@th123@@YA_NAAVFileBuffer@1@PBD@Z"
 SCRIPT_PARSE = "?parse_script_line@th123@@YGXPAVCScript@@PAD@Z"
+STRING = "V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
+FACTORY = "PAVCCommandFactoryBase@CScript@@"
+SCRIPT_TRAITS = ("V?$_Tmap_traits@" + STRING + FACTORY + "U?$less@" + STRING + "@2@V?$allocator@U?$pair@$$CB"
+                 + STRING + FACTORY + "@std@@@2@$0A@@std@@")
+SCRIPT_TREE = "?$_Tree@" + SCRIPT_TRAITS + "@std@@"
+SCRIPT_KEY_PARAM = "AB" + STRING.removesuffix("std@@") + "2@@Z"
+SCRIPT_FIND = "?find@" + SCRIPT_TREE + "QAE?AViterator@12@" + SCRIPT_KEY_PARAM
+SCRIPT_BOUND = ("?_Lbound@" + SCRIPT_TREE + "IBEPAU_Node@?$_Tree_nod@" + SCRIPT_TRAITS
+                + "@2@" + SCRIPT_KEY_PARAM)
+CHAR_COMPARE = "?compare@?$char_traits@D@std@@SAHPBD0I@Z"
 SCRIPT_DELIMITER = "??_C@_02PCIJFNDE@?$AN?6?$AA@"
 SCRIPT_LITERALS = {SCRIPT_DELIMITER: {"address": 0x871010, "size": 3}}
 IMAGE = "build/assets/FileLoadingContext.dll"
@@ -60,6 +72,7 @@ SCRIPT_UNITS = {
     "script-load-file": (SCRIPT_LOAD, 0x405810, 282, True),
     "script-clear-pending-commands": (SCRIPT_CLEAR, 0x405770, 147, False),
     "filebuffer-load-script-text": (SCRIPT_TEXT, 0x408A20, 140, False),
+    "script-factory-map-lower-bound": (SCRIPT_BOUND, 0x405FF0, 138, False),
 }
 SPEC = {
     "filebuffer-load-plain": (PLAIN, 0x419970, 234, True),
@@ -87,6 +100,7 @@ CODE = {
     "_strcpy_s": 0x820C26, "@__security_check_cookie@4": 0x81FB35,
     "___CxxFrameHandler3": 0x81F7F7, "__invalid_parameter_noinfo": 0x81FF70,
     **{s: va for s, va, _, _ in SCRIPT_UNITS.values()}, SCRIPT_PARSE: 0x405930, "_strtok_s": 0x82107F,
+    CHAR_COMPARE: 0x405560,
 }
 DATA = {
     "___security_cookie": (0x8943B8, 4), SCRIPT_DELIMITER: (0x871010, 3),
@@ -135,19 +149,19 @@ def inputs():
 
 def graph_inputs():
     # The standalone bitmap graph shares the base files, not the script owners.
-    return sorted([*inputs(), SCRIPT_SOURCE, SCRIPT_LIFE_SOURCE, "src/battle/ScriptCommandRegistry.hpp",
+    return sorted([*inputs(), SCRIPT_SOURCE, SCRIPT_LIFE_SOURCE, SCRIPT_COMPARE_SOURCE, "src/battle/ScriptCommandRegistry.hpp",
                    "src/battle/ScriptCommandRuntime.hpp"])
 
 
 def unit_source(symbol):
     return {LIST_GROWTH: LIST_GROWTH_SOURCE, SCRIPT_LOAD: SCRIPT_SOURCE, SCRIPT_TEXT: SCRIPT_SOURCE,
-            SCRIPT_CLEAR: SCRIPT_LIFE_SOURCE}.get(symbol, SOURCE)
+            SCRIPT_BOUND: SCRIPT_SOURCE, SCRIPT_CLEAR: SCRIPT_LIFE_SOURCE}.get(symbol, SOURCE)
 
 
 def owner_suffix(symbol):
-    return {LIST_GROWTH: ".list-growth.ltcg.obj", SCRIPT_LOAD: ".script.ltcg.obj",
-            SCRIPT_TEXT: ".script.ltcg.obj", SCRIPT_PARSE: ".script.ltcg.obj",
-            SCRIPT_CLEAR: ".script-life.ltcg.obj"}.get(symbol, ".ltcg.obj")
+    if symbol in (SCRIPT_LOAD, SCRIPT_TEXT, SCRIPT_PARSE, SCRIPT_FIND, SCRIPT_BOUND, CHAR_COMPARE):
+        return ".script.ltcg.obj"
+    return {LIST_GROWTH: ".list-growth.ltcg.obj", SCRIPT_CLEAR: ".script-life.ltcg.obj"}.get(symbol, ".ltcg.obj")
 
 
 def validate(unit, name=None):
@@ -172,7 +186,7 @@ def artifact_paths():
     return {common.local(SOURCE), *map(common.local, graph_inputs()), image, image.with_suffix(".map"),
             *(image.with_suffix(prefix + suffix) for prefix in ("", ".list-growth", ".script", ".script-life")
               for suffix in (".ltcg.obj", ".literals.obj")),
-            *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")],
+            *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj", "script-compare.obj")],
             *[ROOT / p for p in ("config/match-units.toml", "config/target.toml", "config/tools.lock.toml",
                                  "scripts/file_loading_pe.py", "scripts/linked_pe.py", "scripts/compile-unit.sh",
                                  "scripts/run-headless-wine.sh", "scripts/build-linked-unit.py",
@@ -221,7 +235,8 @@ def build(name):
                (SCRIPT_SOURCE, image.with_suffix(".script.ltcg.obj"), PROFILE),
                (SCRIPT_SOURCE, image.with_suffix(".script.literals.obj"), ordinary),
                (SCRIPT_LIFE_SOURCE, image.with_suffix(".script-life.ltcg.obj"), PROFILE),
-               (SCRIPT_LIFE_SOURCE, image.with_suffix(".script-life.literals.obj"), ordinary)]
+               (SCRIPT_LIFE_SOURCE, image.with_suffix(".script-life.literals.obj"), ordinary),
+               (SCRIPT_COMPARE_SOURCE, folder / "script-compare.obj", ordinary)]
     for source, output, profile in recipes:
         output.unlink(missing_ok=True)
         cmd = ["scripts/compile-unit.sh", source, str(output), *profile]
@@ -601,6 +616,18 @@ class Graph:
         require(self.compare(BUFFER_DTOR, 0x4055F0, 14)["result"] == "exact", "actual private buffer destructor differs")
 
 
+    def verify_script_bound_callers(self):
+        for caller, size, callee, native_site, native_target in (
+            (SCRIPT_PARSE, 399, SCRIPT_FIND, 0x4059E9, 0x405B30),
+            (SCRIPT_FIND, 120, SCRIPT_BOUND, 0x405B42, 0x405FF0),
+        ):
+            _, _, instructions, _ = self.body(caller, size)
+            linked_target = self.syms[callee]["address"]
+            calls = [i for i in instructions if i.bytes[0] == 0xE8 and i.operands[0].imm == linked_target]
+            require(len(calls) == 1 and self.native(native_site, 5) == b"\xe8" +
+                    struct.pack("<i", native_target - native_site - 5), "wrong factory-map caller")
+        require(self.compare(CHAR_COMPARE, 0x405560, 142)["result"] == "exact", "factory-map comparator differs")
+
     def verify_palette(self):
         require(PALETTE_RAW not in self.exports, "raw palette entry must stay private")
         self.eh_record(PALETTE_RAW, 0x854698)
@@ -616,7 +643,7 @@ def verify_literals(graph, contract):
     contract = {**contract, **SCRIPT_LITERALS}
     image = common.local(IMAGE)
     objects = [*(image.with_suffix(p + ".literals.obj") for p in ("", ".list-growth", ".script", ".script-life")),
-               *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj")]]
+               *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj", "script-compare.obj")]]
     seen = set()
     for obj in objects:
         data, sections, syms = common.coff().coff_object(obj)
@@ -653,6 +680,7 @@ def compare_artifact(unit, image, map_text, target):
         require(parser["function"] and parser["owner"] == Path(IMAGE).with_suffix(owner_suffix(SCRIPT_PARSE)).name,
                 "missing real command parser")
         graph.eh_record(SCRIPT_LOAD, 0x854978, BUFFER_DTOR)
+        graph.verify_script_bound_callers()
         # The text-loader and deque-clear entries use private receiver ABIs.
         script_graph = {n: graph.compare(*sig) for n, sig in SCRIPT_UNITS.items()}
         require(all(r["result"] == "exact" for n, r in script_graph.items() if n != name),

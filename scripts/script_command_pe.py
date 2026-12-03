@@ -12,6 +12,7 @@ import linked_pe as common
 from linked_pe import require
 
 CONTRACT = 'script-command-v1'
+BUILD_ONCE_PER_IMAGE = True
 SOURCE = 'src/battle/ScriptNextCommand.cpp'
 DEQUE_SOURCE = 'src/library/ScriptCommandDeque.cpp'
 HEADERS = ['src/battle/ScriptCommandRegistry.hpp', 'src/battle/ScriptCommandRuntime.hpp']

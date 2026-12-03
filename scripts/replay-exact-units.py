@@ -58,7 +58,11 @@ def main() -> int:
             linked = load_module("linked", "linked_pe.py")
         handler = linked.backend(name) if kind == "linked-pe" else None
         profile = tuple(unit.get("profile", ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]))
-        recipe = (str(unit["source"]), str(unit["object"]), profile)
+        # An opted-in linked backend validates and builds the entire image,
+        # independent of which source file owns the selected root.
+        build_source = (unit["linked_contract"] if getattr(handler, "BUILD_ONCE_PER_IMAGE", False)
+                        else str(unit["source"]))
+        recipe = (build_source, str(unit["object"]), profile)
         if recipe not in built:
             if kind == "linked-pe":
                 handler.build(name)
