@@ -5,8 +5,8 @@
 
 namespace th123 {
 
-// Neutral source-facing layouts recovered from 0x00460B50.  Names describe
-// ownership and storage only; the original .pat field terminology is unknown.
+// Frame layouts verified against the TH123 fighter PAT loader at 0x004679E0.
+// Names describe storage and known uses, not original field names.
 struct PaletteHandleVectorView {
     unsigned char allocator_00[4];
     unsigned *begin_04;
@@ -53,6 +53,7 @@ typedef char FrameData_last_word_offset[offsetof(FrameData, texture_height_bits_
 typedef char FrameData_tag_offset[offsetof(FrameData, tag_14) == 0x14 ? 1 : -1];
 typedef char FrameData_payload_offset[offsetof(FrameData, optional_mode_payload_18) == 0x18 ? 1 : -1];
 
+// Historical reconstruction name; the TH123 record is 0xA8 bytes.
 class PatRecord88 : public FrameData {
 public:
     PatRecord88();
@@ -90,6 +91,9 @@ public:
     std::vector<PatRaw16> group_b_collision_boxes_58;
     std::vector<PatRaw16> group_a_collision_boxes_68;
     std::vector<PatRaw16 *> group_a_descriptors_78;
+    // Serialized separately by the fighter loader for PAT version 4 and later.
+    unsigned char followup_data_88[24];
+    unsigned char followup_tags_a0[6];
 };
 
 struct PatGroup {
@@ -131,8 +135,12 @@ typedef char PatOptionalModePayload1c_size_must_be_0x1c[
     sizeof(PatOptionalModePayload1c) == 0x1c ? 1 : -1];
 typedef char FrameData_size_must_be_0x1c[
     sizeof(FrameData) == 0x1C ? 1 : -1];
-typedef char PatRecord88_size_must_be_0x88[
-    sizeof(PatRecord88) == 0x88 ? 1 : -1];
+typedef char PatRecord88_size_must_be_0xa8[
+    sizeof(PatRecord88) == 0xa8 ? 1 : -1];
+typedef char PatRecord88_followup_data_must_be_at_0x88[
+    offsetof(PatRecord88, followup_data_88) == 0x88 ? 1 : -1];
+typedef char PatRecord88_followup_tags_must_be_at_0xa0[
+    offsetof(PatRecord88, followup_tags_a0) == 0xa0 ? 1 : -1];
 typedef char PatRecord88_tag_must_be_at_0x14[
     offsetof(PatRecord88, tag_14) == 0x14 ? 1 : -1];
 typedef char PatRecord88_nested_vectors_must_begin_at_0x58[

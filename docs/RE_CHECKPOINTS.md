@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## TH123 fighter PAT frame layout and constructor
+
+The TH123 fighter frame has stride `0xA8`, not the inherited `0x88`.
+The PAT decoder reads 24 bytes at `+0x88` and six at `+0xA0` for format
+version 4 and later. The historical `PatRecord88` type name is retained.
+Its constructor `466E20/300` matches with all 13 body relocations, including
+its `memset` of `0xA8` bytes. The associated 57 bytes of unwind code and
+60 bytes of metadata match with all 10 relocations. The fighter loader
+itself remains uncredited.
+
 ## Effect PAT allocation and tree balancing providers
 
 The existing effect loader translation unit supplies 23 additional exact SDK

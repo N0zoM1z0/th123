@@ -170,6 +170,7 @@ application-dispatch-window-message,0x00408260,240,240,src/platform/ApplicationW
 move-profile-input-cursor,0x0040EDE0,157,157,src/platform/ApplicationWindowMessages.cpp,?move_profile_input_cursor@th123@@YGXH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 157/157 B
 application-change-window-mode,0x00408350,126,126,src/platform/ApplicationWindowMessages.cpp,?change_application_window_mode@th123@@YG_NPAUApplicationWindowView@1@_N@Z,exact,replay-exact-units.py cold VC8 SP1 exact 126/126 B
 application-window-proc,0x007FB560,33,33,src/platform/ApplicationWindowMessages.cpp,_application_window_proc@16,exact,replay-exact-units.py cold VC8 SP1 exact 33/33 B
+patrecord88-construct,0x00466E20,300,300,src/battle/PatRecordLifetime.cpp,??0PatRecord88@th123@@QAE@XZ,exact,whole 300/300 B and associated unwind verified by VC8 SP1 cold replay
 patrecord88-destroy,0x00465770,515,515,src/battle/PatRecordLifetime.cpp,??1PatRecord88@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 515/515 B
 framedata-dtor,0x00422DA0,21,21,src/battle/PatRecordLifetime.cpp,??1FrameData@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
 fixedslotenvelope-serialize,0x0042B0C0,526,526,src/battle/FixedSlotEnvelopeSerialize.cpp,?serialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAEXPAVCFileWriter@@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 526/526 B

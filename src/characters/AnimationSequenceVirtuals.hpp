@@ -70,8 +70,8 @@ public:
 
 };
 
-typedef char AnimationSequenceFrame_size_must_be_0x88[
-    sizeof(AnimationSequenceFrame) == 0x88 ? 1 : -1];
+typedef char AnimationSequenceFrame_size_must_be_0xa8[
+    sizeof(AnimationSequenceFrame) == 0xa8 ? 1 : -1];
 typedef char AnimationSequenceBlock_size_must_be_0x20[
     sizeof(AnimationSequenceBlock) == 0x20 ? 1 : -1];
 typedef char AnimationSequenceObject_action_offset_must_be_0x13c[
