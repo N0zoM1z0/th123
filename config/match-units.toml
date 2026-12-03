@@ -20006,6 +20006,47 @@ inputs = ["src/assets/String28.hpp"]
 "??2@YAPAXI@Z" = 8518620
 "??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@@Z" = 4261488
 
+[units.string-row-push-front]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?push_front@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
+target_address = 0x004110C0
+size = 92
+compare_size = 92
+inputs = ["src/assets/String28.hpp"]
+[units.string-row-push-front.symbols]
+"?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z" = 0x00410050
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@@Z" = 0x00410670
+
+[units.string-row-pop-front]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?pop_front@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ"
+target_address = 0x00411120
+size = 80
+compare_size = 80
+inputs = ["src/assets/String28.hpp"]
+[units.string-row-pop-front.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.string-row-pop-back]
+artifact_kind = "coff"
+source = "src/assets/StringRowOperations.cpp"
+object = "build/assets/StringRowOperations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?pop_back@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ"
+target_address = 0x004103D0
+size = 85
+compare_size = 85
+inputs = ["src/assets/String28.hpp"]
+[units.string-row-pop-back.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
 [units.string-row-allocate-elements]
 artifact_kind = "coff"
 source = "src/assets/StringRowAllocation.cpp"

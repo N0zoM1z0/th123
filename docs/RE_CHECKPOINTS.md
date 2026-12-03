@@ -5,6 +5,17 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Checked string deque insertion and removal leaves
+
+The native range body at `4108A0` identifies SDK `push_front` (`4110C0`, 92 B)
+and `pop_front` (`411120`, 80 B); the latter works alongside `pop_back`
+(`4103D0`, 85 B), called in the back-insertion cleanup. The front push calls
+map growth, operator new and the accepted placement constructor. Each pop
+inlines checked-string teardown and calls operator delete only for heap storage.
+Three new complete owners (257 B, five relocations) and both existing owners
+in `src/assets/StringRowOperations.cpp` passed selected cold replay. The range
+wrapper and its bidirectional body remain unaccepted.
+
 ## String-row allocation and SDK exception providers
 
 The genuine VC8 SDK `_Allocate` instantiations for deque elements (`410600`,

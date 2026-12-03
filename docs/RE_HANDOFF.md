@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,093 |
-| Exact callable bytes | 1,011,484 |
-| Exact owned bytes, including tables | 1,051,589 |
-| Exact callable / whole `.text` | 22.26% |
+| Exact functions | 1,096 |
+| Exact callable bytes | 1,011,741 |
+| Exact owned bytes, including tables | 1,051,846 |
+| Exact callable / whole `.text` | 22.27% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -84,7 +84,13 @@ that file context. Row push91 is now exact in both contexts. Row advance
 `.analysis/csv-deque-next/`, `csv-stream-next/`, `csv-closure-next/`,
 `csv-insert-next/` and `csv-sdk-next/` before repeating old extern/member controls.
 Growmap `410050/341` still differs by35 save/call scheduling bytes; the extern
-length-error control emits357. All remain unaccepted.
+length-error control emits357. The deque range-insert wrapper `410840/95`
+passes `this` on the stack and returns with `RET 28h`; the normal VC8 SDK
+instantiation is 88 B with register `this` and `RET 24h`. Keep the real SDK
+contract; see `.analysis/string-row-range-next/CURRENT.md` for the rejected
+probe and a lead for investigation in an actual LTCG caller graph. None of
+these remaining roots is accepted. Three range-body callees **are** exact:
+`push_front` `4110C0/92`, `pop_front` `411120/80`, `pop_back` `4103D0/85`.
 
 ## Large candidates
 
