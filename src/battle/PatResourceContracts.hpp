@@ -18,15 +18,14 @@ struct PatGroupDequeView {
     unsigned char storage_00[0x14];
 };
 
-struct PatOptionalModePayload20 {
+struct PatOptionalModePayload1c {
     unsigned mode_00;
     unsigned char bytes_04[4];
     float shared_scale_08;
     float shared_scale_0c;
-    float shared_scale_10;
+    float scale_10;
     float scale_14;
     float scale_18;
-    float scale_1c;
 };
 
 struct PatRaw16 {
@@ -45,7 +44,7 @@ public:
     unsigned short texture_width_bits_10, texture_height_bits_12;
     unsigned char tag_14;
     // +15..+17 are natural alignment padding, not assignment members.
-    PatOptionalModePayload20 *optional_mode_payload_18;
+    PatOptionalModePayload1c *optional_mode_payload_18;
 };
 
 typedef char FrameData_base_size[sizeof(FrameData) == 0x1c ? 1 : -1];
@@ -128,8 +127,8 @@ typedef char PatGroup_size_must_be_0x20[
     sizeof(PatGroup) == 0x20 ? 1 : -1];
 typedef char PatGroup_links_must_begin_at_0x18[
     offsetof(PatGroup, previous_18) == 0x18 ? 1 : -1];
-typedef char PatOptionalModePayload20_size_must_be_0x20[
-    sizeof(PatOptionalModePayload20) == 0x20 ? 1 : -1];
+typedef char PatOptionalModePayload1c_size_must_be_0x1c[
+    sizeof(PatOptionalModePayload1c) == 0x1c ? 1 : -1];
 typedef char FrameData_size_must_be_0x1c[
     sizeof(FrameData) == 0x1C ? 1 : -1];
 typedef char PatRecord88_size_must_be_0x88[

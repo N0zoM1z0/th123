@@ -105,7 +105,11 @@ using ::CPackageFileReader;
 
 class FileReaderOwner {
 public:
+#ifdef TH123_FILE_READER_OWNER_CTOR_OUT_OF_LINE
+    FileReaderOwner();
+#else
     FileReaderOwner() : reader(0) {}
+#endif
 #ifdef TH123_FILE_READER_OWNER_DTOR_VISIBLE
     ~FileReaderOwner()
     {

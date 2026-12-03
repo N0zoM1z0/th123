@@ -5,6 +5,26 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Complete effect PAT resource load
+
+`43B460/2608` is exact through normal and early-return cleanup, with all
+72 code relocations. The 112-byte unwind/handler and 84-byte metadata
+sections match with 17 further relocations. The original parser uses
+260-byte path buffers and a 28-byte optional frame payload. Version 5+
+reads independent scaled values at `+08/+0C`; previous versions reuse one
+value. The loader keeps the original group chains, alias lists and
+per-frame file reads.
+
+Four direct providers also match: the real file-resource owner constructor
+`414CD0/9`, frame-vector count assignment `423B20/256`, group-tree lookup
+`43F2F0/105`, and group placement copy `423EC0/117`. The assignment and
+placement copy verify their own associative EH, without separate credit.
+Shared EffectManager, FrameData and FileReader header changes required
+cold replay of 380 new or affected units, selected through include and
+recipe dependencies. No whole-inventory replay. All receipts matched; ten
+linked receipts retain the earlier builds of the shared FileLoadingContext
+artifact path.
+
 ## Replay slot allocation and uninitialized construction
 
 The strict-GS vector translation unit also supplies nine verified callees

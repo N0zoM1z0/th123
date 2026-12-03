@@ -2744,6 +2744,7 @@ artifact_kind = "coff"
 source = "src/battle/PatRecordLifetime.cpp"
 object = "build/battle/PatRecordLifetime.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp", "src/battle/FrameDataLifetime.inl"]
 symbol = "??1PatRecord88@th123@@UAE@XZ"
 target_address = 0x00465770
 size = 515
@@ -2760,6 +2761,7 @@ artifact_kind = "coff"
 source = "src/battle/PatRecordLifetime.cpp"
 object = "build/battle/PatRecordLifetime.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/PatResourceContracts.hpp", "src/battle/FrameDataLifetime.inl"]
 symbol = "??1FrameData@th123@@UAE@XZ"
 target_address = 0x00422DA0
 size = 21
@@ -5451,6 +5453,167 @@ compare_size = 269
 "_connect_empty_string" = 0x00871030
 "_strncpy_s" = 0x0082116B
 "_strtok_s" = 0x0082107F
+
+[units.effect-resource-load]
+artifact_kind = "coff"
+source = "src/battle/EffectResourceLoading.cpp"
+object = "build/battle/EffectResourceLoading.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp","src/battle/EffectManager.hpp","src/battle/EffectResourceGroup.hpp","src/battle/FrameDataLifetime.inl","src/battle/PatResourceContracts.hpp","src/platform/SystemUtilities.hpp","src/ui/Title.hpp","scripts/coff_eh.py"]
+symbol = "?load_effect_resource@IEffectManager@@QAEXPBD@Z"
+target_address = 0x0043B460
+size = 2608
+compare_size = 2608
+[units.effect-resource-load.symbols]
+"__ehhandler$?load_effect_resource@IEffectManager@@QAEXPBD@Z" = 0x0084E802
+"___security_cookie" = 0x008943B8
+"??0FileReaderOwner@th123@@QAE@XZ" = 0x00414CD0
+"?open@FileReaderOwner@th123@@QAE_NPBD@Z" = 0x0040D1E0
+"?g_module_path_text@th123@@3UModulePathTextView@1@A" = 0x008A0088
+"?split_path_components@ModulePathTextView@th123@@QAEHPBDPAD1@Z" = 0x0040D350
+"?_Assign_n@?$vector@IV?$allocator@I@std@@@std@@IAEXIABI@Z" = 0x0040C5F0
+"??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@" = 0x0087107C
+"__imp__wsprintfA" = 0x008571D8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ" = 0x00609410
+"?find@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?erase@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x00439E00
+"??0EffectResourceGroup@th123@@QAE@XZ" = 0x00423C20
+"?_Growmap@?$deque@UEffectResourceGroup@th123@@V?$allocator@UEffectResourceGroup@th123@@@std@@@std@@IAEXI@Z" = 0x004659F0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??$_Construct@UEffectResourceGroup@th123@@U12@@std@@YAXPAUEffectResourceGroup@th123@@ABU12@@Z" = 0x00423EC0
+"??1EffectResourceGroup@th123@@UAE@XZ" = 0x00423940
+"?insert@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th123@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHPAUEffectResourceGroup@th123@@@2@@Z" = 0x00457BE0
+"?_Xran@?$vector@IV?$allocator@I@std@@@std@@KAXXZ" = 0x0040C660
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z" = 0x006FB680
+"?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z" = 0x0047D030
+"?_Assign_n@?$vector@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@std@@IAEXIABVFrameData@th123@@@Z" = 0x00423B20
+"__real@4059000000000000" = 0x00857B20
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??1FileReaderOwner@th123@@QAE@XZ" = 0x0040D1C0
+"@__security_check_cookie@4" = 0x0081FB35
+[units.effect-resource-load.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E802
+handler_size = 112
+xdata_address = 0x0087A048
+xdata_size = 84
+[units.effect-resource-load.coff_eh.symbols]
+"??1FileReaderOwner@th123@@QAE@XZ" = 0x0040D1C0
+"??1?$list@HV?$allocator@H@std@@@std@@QAE@XZ" = 0x004233D0
+"??1EffectResourceGroup@th123@@UAE@XZ" = 0x00423940
+"??1FrameData@th123@@UAE@XZ" = 0x00422DA0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.effect-resource-load.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@" = 0x00870FAC
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"__real@4059000000000000" = 0x00857B20
+"??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@" = 0x0087107C
+
+[units.file-reader-owner-construction]
+artifact_kind = "coff"
+source = "src/assets/FileReaderOwnerConstruction.cpp"
+object = "build/assets/FileReaderOwnerConstruction.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp"]
+symbol = "??0FileReaderOwner@th123@@QAE@XZ"
+target_address = 0x00414CD0
+size = 9
+compare_size = 9
+
+[units.effect-frame-vector-assign]
+artifact_kind = "coff"
+source = "src/battle/EffectResourceLoading.cpp"
+object = "build/battle/EffectResourceLoading.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp","src/battle/EffectManager.hpp","src/battle/EffectResourceGroup.hpp","src/battle/FrameDataLifetime.inl","src/battle/PatResourceContracts.hpp","src/platform/SystemUtilities.hpp","src/ui/Title.hpp","scripts/coff_eh.py"]
+symbol = "?_Assign_n@?$vector@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@std@@IAEXIABVFrameData@th123@@@Z"
+target_address = 0x00423B20
+size = 256
+compare_size = 256
+[units.effect-frame-vector-assign.symbols]
+"__ehhandler$?_Assign_n@?$vector@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@std@@IAEXIABVFrameData@th123@@@Z" = 0x0084CFC8
+"___security_cookie" = 0x008943B8
+"??_7FrameData@th123@@6B@" = 0x00857A8C
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?erase@?$vector@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@2@V32@0@Z" = 0x004234C0
+"?_Insert_n@?$vector@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@std@@IAEXV?$_Vector_iterator@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@2@IABVFrameData@th123@@@Z" = 0x004235D0
+"??3@YAXPAX@Z" = 0x0081F6FA
+[units.effect-frame-vector-assign.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CFC8
+handler_size = 35
+xdata_address = 0x00878D2C
+xdata_size = 44
+[units.effect-frame-vector-assign.coff_eh.symbols]
+"??1FrameData@th123@@UAE@XZ" = 0x00422DA0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.effect-frame-vector-assign.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@" = 0x00870FAC
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"__real@4059000000000000" = 0x00857B20
+"??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@" = 0x0087107C
+
+[units.effect-group-tree-find]
+artifact_kind = "coff"
+source = "src/battle/EffectResourceLoading.cpp"
+object = "build/battle/EffectResourceLoading.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp","src/battle/EffectManager.hpp","src/battle/EffectResourceGroup.hpp","src/battle/FrameDataLifetime.inl","src/battle/PatResourceContracts.hpp","src/platform/SystemUtilities.hpp","src/ui/Title.hpp"]
+symbol = "?find@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z"
+target_address = 0x0043F2F0
+size = 105
+compare_size = 105
+
+[units.effect-group-copy-construct]
+artifact_kind = "coff"
+source = "src/battle/EffectResourceLoading.cpp"
+object = "build/battle/EffectResourceLoading.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/FileReader.hpp","src/battle/EffectManager.hpp","src/battle/EffectResourceGroup.hpp","src/battle/FrameDataLifetime.inl","src/battle/PatResourceContracts.hpp","src/platform/SystemUtilities.hpp","src/ui/Title.hpp","scripts/coff_eh.py"]
+symbol = "??$_Construct@UEffectResourceGroup@th123@@U12@@std@@YAXPAUEffectResourceGroup@th123@@ABU12@@Z"
+target_address = 0x00423EC0
+size = 117
+compare_size = 117
+[units.effect-group-copy-construct.symbols]
+"__ehhandler$??$_Construct@UEffectResourceGroup@th123@@U12@@std@@YAXPAUEffectResourceGroup@th123@@ABU12@@Z" = 0x0084D071
+"___security_cookie" = 0x008943B8
+"??_7EffectResourceGroup@th123@@6B@" = 0x00857B18
+"??0?$vector@VFrameData@th123@@V?$allocator@VFrameData@th123@@@std@@@std@@QAE@ABV01@@Z" = 0x00423A50
+[units.effect-group-copy-construct.coff_eh]
+layout = "unwind"
+handler_address = 0x0084D071
+handler_size = 44
+xdata_address = 0x00878DC0
+xdata_size = 44
+[units.effect-group-copy-construct.coff_eh.symbols]
+"??3@YAXPAX0@Z" = 0x0040B170
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.effect-group-copy-construct.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@" = 0x00870FAC
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"__real@4059000000000000" = 0x00857B20
+"??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@" = 0x0087107C
 
 [units.effectresourcegroup-dtor]
 artifact_kind = "coff"

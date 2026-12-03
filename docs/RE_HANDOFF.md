@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,187 |
-| Exact callable bytes | 1,024,335 |
-| Exact owned bytes, including tables | 1,064,440 |
-| Exact callable / whole `.text` | 22.55% |
+| Exact functions | 1,192 |
+| Exact callable bytes | 1,027,430 |
+| Exact owned bytes, including tables | 1,067,535 |
+| Exact callable / whole `.text` | 22.62% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -112,6 +112,12 @@ allocation/construction helpers, including their EH. Native ordinary fill
 `42E2F0` and unchecked backward move `42E440` are still open.
 `GuideOverlay::update` is verified at
 `443220/55` with its native 8-bit fade steps and virtual color call.
+
+Effect PAT loading `43B460/2608` is exact with 72 code relocations and the
+complete unwind sections. This validates the native 28-byte mode payload
+and the distinct pre-v5 and v5+ scale reads. Four direct helpers also match.
+The next large owners in the same graph are frame insertion `4235D0/880`
+and group-tree erase `439E00/695`; they remain uncredited.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with

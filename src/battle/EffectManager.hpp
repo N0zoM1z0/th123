@@ -19,7 +19,7 @@ public:
     // lifetime as a direct IEffectManager-vptr restore.
     virtual ~IEffectManager() {}
 
-    int load_effect_resource(const char *path);
+    void load_effect_resource(const char *path);
 };
 
 
