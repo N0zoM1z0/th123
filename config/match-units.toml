@@ -23560,3 +23560,29 @@ compare_size = 11
 [units.bad-alloc-dtor.symbols]
 "??_7bad_alloc@std@@6B@" = 8746448
 "??1exception@std@@UAE@XZ" = 8519147
+
+[units.get-game-mode]
+artifact_kind = "coff"
+source = "src/battle/GameMode.cpp"
+object = "build/battle/GameMode.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/GameMode.hpp"]
+symbol = "?get_game_mode@th123@@YA?AW4GameMode@1@XZ"
+target_address = 0x0043DEA0
+size = 6
+compare_size = 6
+[units.get-game-mode.symbols]
+"?g_game_mode@th123@@3W4GameMode@1@A" = 0x00898690
+
+[units.get-match-setup]
+artifact_kind = "coff"
+source = "src/battle/GameMode.cpp"
+object = "build/battle/GameMode.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/GameMode.hpp"]
+symbol = "?get_match_setup@th123@@YAPAUMatchSetup@1@XZ"
+target_address = 0x0043DEB0
+size = 6
+compare_size = 6
+[units.get-match-setup.symbols]
+"?g_match_setup@th123@@3UMatchSetup@1@A" = 0x00899D08

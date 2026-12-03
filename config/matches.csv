@@ -1286,3 +1286,5 @@ string-row-allocate-map,0x004106E0,91,91,src/assets/StringRowAllocation.cpp,??$_
 bad-alloc-scalar-deleting-dtor,0x00401640,36,36,src/assets/StringRowAllocation.cpp,??_Gbad_alloc@std@@UAEPAXI@Z,exact,replay-exact-units.py cold VC8 SP1 complete 36/36 B; all relocations verified; emitted by actual SDK allocation instantiations
 bad-alloc-copy-ctor,0x00402950,25,25,src/assets/StringRowAllocation.cpp,??0bad_alloc@std@@QAE@ABV01@@Z,exact,replay-exact-units.py cold VC8 SP1 complete 25/25 B; all relocations verified; emitted by actual SDK allocation instantiations
 bad-alloc-dtor,0x00401630,11,11,src/assets/StringRowAllocation.cpp,??1bad_alloc@std@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 complete 11/11 B; all relocations verified; emitted by actual SDK allocation instantiations
+get-game-mode,0x0043DEA0,6,6,src/battle/GameMode.cpp,?get_game_mode@th123@@YA?AW4GameMode@1@XZ,exact,whole native game-mode getter with independently verified global relocation
+get-match-setup,0x0043DEB0,6,6,src/battle/GameMode.cpp,?get_match_setup@th123@@YAPAUMatchSetup@1@XZ,exact,whole native match-setup getter with independently verified global relocation
