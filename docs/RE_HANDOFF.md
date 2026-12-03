@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,137 |
-| Exact callable bytes | 1,014,710 |
-| Exact owned bytes, including tables | 1,054,815 |
+| Exact functions | 1,140 |
+| Exact callable bytes | 1,014,932 |
+| Exact owned bytes, including tables | 1,055,037 |
 | Exact callable / whole `.text` | 22.34% |
 | Classified origins | 0 / 5,558 |
 
@@ -55,7 +55,8 @@ boundary split the last deallocation/cell-clear sequence. Checked byte compariso
 `405C70/110` and the SDK character traits comparison `405560/142` also match.
 Real substring assign `4020D0/218` and append `4087B0/251` are exact; the
 normal SDK C-string constructor differs at the native `RET 4` vs. COFF
-`RET 8` (unused allocator parameter removed).
+`RET 8` (unused allocator parameter removed). The genuine `c_str` (`401E30/14`)
+and both checked scalar deque teardowns (`433A50/104`, `413C70/104`) are exact.
 The list size check `4029D0/165` is exact in the real linked SDK context;
 normal COFF lacks its aligned EH frame. Handle recycle `402810/167` remains
 unaccepted: the typed-token CIL probe keeps the stack argument but uses ECX

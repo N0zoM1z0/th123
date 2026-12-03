@@ -20522,6 +20522,41 @@ size = 142
 compare_size = 142
 inputs = ["src/assets/String28.hpp"]
 
+[units.string28-c-str]
+artifact_kind = "coff"
+source = "src/assets/String28Operations.cpp"
+object = "build/assets/String28Operations.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+target_address = 0x00401E30
+size = 14
+compare_size = 14
+inputs = ["src/assets/String28.hpp"]
+
+[units.checked-short-deque-tidy]
+artifact_kind = "coff"
+source = "src/library/DequeCleanup.cpp"
+object = "build/library/DequeCleanup.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ"
+target_address = 0x00433A50
+size = 104
+compare_size = 104
+[units.checked-short-deque-tidy.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.checked-dword-deque-tidy]
+artifact_kind = "coff"
+source = "src/library/DequeCleanup.cpp"
+object = "build/library/DequeCleanup.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ"
+target_address = 0x00413C70
+size = 104
+compare_size = 104
+[units.checked-dword-deque-tidy.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
 [units.string28-assign-substring]
 artifact_kind = "coff"
 source = "src/assets/String28Operations.cpp"
