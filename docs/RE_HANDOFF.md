@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,109 |
-| Exact callable bytes | 1,012,636 |
-| Exact owned bytes, including tables | 1,052,741 |
-| Exact callable / whole `.text` | 22.29% |
+| Exact functions | 1,112 |
+| Exact callable bytes | 1,012,804 |
+| Exact owned bytes, including tables | 1,052,909 |
+| Exact callable / whole `.text` | 22.30% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -47,7 +47,12 @@ Four more SDK container owners are exact: the resource-handle list head factory
 `412C80/26` and checked erase `402970/94`, and deque subscripts `412C20/94`
 (file-list strings) and `456C80/94` (fighter sequence slots). The same subscript
 algorithm occurs at two distinct native addresses. These are SDK bodies, not
-additional wrappers for the existing consumer declarations.
+additional wrappers for the existing consumer declarations. The value-node
+factory `415530/51`, character allocator `4028F0/84` (including terminal trap)
+and checked character move `4028C0/33` are also exact. The list size check
+`4029D0/165` and the handle recycle entry `402810/167` remain unaccepted:
+respectively the ordinary SDK build lacks the native aligned EH frame, and
+the recycle entry receives its manager in EAX.
 
 Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
 `410670/97`, plus full 88-byte construction EH context verified without credit.

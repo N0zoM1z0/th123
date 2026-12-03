@@ -57,7 +57,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004026A0,364,0x0040280B,FUN_004026a0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402810,167,0x004028B6,FUN_00402810,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004028C0,33,0x004028E0,FUN_004028c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004028F0,83,0x00402942,FUN_004028f0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004028F0,84,0x00402943,FUN_004028f0,,,unclassified,0.00,,,false,,Full VC8 SDK COMDAT; terminal INT3 after CxxThrowException included,,
 0x00402970,94,0x004029CD,FUN_00402970,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004029D0,165,0x00402A74,FUN_004029d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402A80,48,0x00402AAF,FUN_00402a80,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
