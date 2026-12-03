@@ -23966,3 +23966,126 @@ symbol = "?_Rrotate@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@
 target_address = 0x0040CA30
 size = 82
 compare_size = 82
+
+[units.select-character-vector-uninitialized-copy]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp"]
+symbol = "??$_Uninit_copy@PAW4SelectCharacterKey@th123@@PAW412@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@YAPAW4SelectCharacterKey@th123@@PAW412@00AAV?$allocator@W4SelectCharacterKey@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00421370
+size = 37
+compare_size = 37
+
+[units.select-character-vector-uninitialized-fill]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp"]
+symbol = "??$_Uninit_fill_n@PAW4SelectCharacterKey@th123@@IW412@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@YAXPAW4SelectCharacterKey@th123@@IABW412@AAV?$allocator@W4SelectCharacterKey@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x004215A0
+size = 37
+compare_size = 37
+
+[units.select-character-vector-move-backward]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp"]
+symbol = "??$_Unchecked_move_backward@PAW4SelectCharacterKey@th123@@PAW412@@stdext@@YAPAW4SelectCharacterKey@th123@@PAW412@00@Z"
+target_address = 0x00421A20
+size = 53
+compare_size = 53
+
+[units.select-character-vector-fill-head]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp"]
+symbol = "?_Ufill@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@IAEPAW4SelectCharacterKey@th123@@PAW434@IABW434@@Z"
+target_address = 0x00421A60
+size = 51
+compare_size = 51
+[units.select-character-vector-fill-head.symbols]
+"??$_Uninit_fill_n@PAW4SelectCharacterKey@th123@@IW412@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@YAXPAW4SelectCharacterKey@th123@@IABW412@AAV?$allocator@W4SelectCharacterKey@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x004215A0
+
+[units.select-character-vector-move-head]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp"]
+symbol = "??$_Umove@PAW4SelectCharacterKey@th123@@@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@IAEPAW4SelectCharacterKey@th123@@PAW423@00@Z"
+target_address = 0x00421C20
+size = 41
+compare_size = 41
+[units.select-character-vector-move-head.symbols]
+"??$_Uninit_copy@PAW4SelectCharacterKey@th123@@PAW412@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@YAPAW4SelectCharacterKey@th123@@PAW412@00AAV?$allocator@W4SelectCharacterKey@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00421370
+
+[units.select-character-vector-insert-fill]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp", "scripts/coff_eh.py"]
+symbol = "?_Insert_n@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@IAEXV?$_Vector_iterator@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@2@IABW4SelectCharacterKey@th123@@@Z"
+target_address = 0x00421FE0
+size = 592
+compare_size = 592
+[units.select-character-vector-insert-fill.symbols]
+"__ehhandler$?_Insert_n@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@IAEXV?$_Vector_iterator@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@2@IABW4SelectCharacterKey@th123@@@Z" = 0x0084CD80
+"___security_cookie" = 0x008943B8
+"?_Xlen@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@KAXXZ" = 0x0042BE20
+"??$_Allocate@W4SelectCharacterKey@th123@@@std@@YAPAW4SelectCharacterKey@th123@@IPAW412@@Z" = 0x0044DC00
+"??$_Uninit_copy@PAW4SelectCharacterKey@th123@@PAW412@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@YAPAW4SelectCharacterKey@th123@@PAW412@00AAV?$allocator@W4SelectCharacterKey@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00421370
+"?_Ufill@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@IAEPAW4SelectCharacterKey@th123@@PAW434@IABW434@@Z" = 0x00421A60
+"??3@YAXPAX@Z" = 0x0081F6FA
+"__CxxThrowException@8" = 0x0081FF80
+"??$_Umove@PAW4SelectCharacterKey@th123@@@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@IAEPAW4SelectCharacterKey@th123@@PAW423@00@Z" = 0x00421C20
+"??$fill@PAW4SelectCharacterKey@th123@@W412@@std@@YAXPAW4SelectCharacterKey@th123@@0ABW412@@Z" = 0x00839AB0
+"??$_Unchecked_move_backward@PAW4SelectCharacterKey@th123@@PAW412@@stdext@@YAPAW4SelectCharacterKey@th123@@PAW412@00@Z" = 0x00421A20
+[units.select-character-vector-insert-fill.coff_eh]
+layout = "inline-catch"
+handler_address = 0x0084CD80
+handler_size = 27
+xdata_address = 0x00878A14
+xdata_size = 140
+[units.select-character-vector-insert-fill.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.select-character-vector-insert-fill.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.select-character-vector-insert-one]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp"]
+symbol = "?insert@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@2@V32@ABW4SelectCharacterKey@th123@@@Z"
+target_address = 0x00422230
+size = 137
+compare_size = 137
+[units.select-character-vector-insert-one.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Insert_n@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@IAEXV?$_Vector_iterator@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@2@IABW4SelectCharacterKey@th123@@@Z" = 0x00421FE0
+
+[units.select-character-vector-push-back]
+artifact_kind = "coff"
+source = "src/ui/SelectCharacterVector.cpp"
+object = "build/ui/SelectCharacterVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/SelectCharacterKey.hpp"]
+symbol = "?push_back@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@QAEXABW4SelectCharacterKey@th123@@@Z"
+target_address = 0x00422990
+size = 130
+compare_size = 130
+[units.select-character-vector-push-back.symbols]
+"??$_Uninit_fill_n@PAW4SelectCharacterKey@th123@@IW412@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@YAXPAW4SelectCharacterKey@th123@@IABW412@AAV?$allocator@W4SelectCharacterKey@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x004215A0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?insert@?$vector@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@W4SelectCharacterKey@th123@@V?$allocator@W4SelectCharacterKey@th123@@@std@@@2@V32@ABW4SelectCharacterKey@th123@@@Z" = 0x00422230

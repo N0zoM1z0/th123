@@ -169,7 +169,12 @@ now match from the real scenario-result owner with complete EH. The deleting
 wrapper and eleven direct container/IColor providers match too, including tree
 erase `421C50/695`. The scenario-result ctor now calls the canonical lookup
 and verifies its two unwind states. The design loader `40B310`, cleanup
-`40BE50` and the select texture manager/checked-vector dependencies remain open.
+`40BE50` and the select texture manager remain open. The character-name key
+vector at select `+98` is a distinct element-wise VC8 specialization:
+`422990/130` push, `422230/137` insert and `421FE0/592` fill insertion are
+exact as a four-byte character-key enum. Both inline catches and all 167
+supporting EH bytes verify. The separate scalar vector path at `40DFC0` and
+`40E1B0` is still open.
 
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123
