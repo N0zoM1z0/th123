@@ -9749,6 +9749,19 @@ compare_size = 16
 [units.battlebaseeffect-ctor.symbols]
 "??_7BattleBaseEffectLifetimeView@th123@@6B@" = 0x00871334
 
+[units.dds-load-texture]
+artifact_kind = "linked-pe"
+linked_contract = "texture-file-v1"
+source = "src/assets/TextureFileLoadingContext.cpp"
+object = "build/assets/TextureFileLoadingContext.dll"
+profile = ["/O2","/GL","/GS","/GR","/EHsc","/MT"]
+symbol = "?load_dds_texture@th123@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z"
+target_address = 0x00409150
+size = 696
+compare_size = 696
+provider_source_lock = "config/texture-file-inputs.json"
+inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/String28.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
+
 [units.create-file-texture]
 artifact_kind = "coff"
 source = "src/assets/DdsTextureLoading.cpp"

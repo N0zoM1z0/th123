@@ -59,6 +59,9 @@ def backend(name):
     if unit.get("linked_contract") == "texture-query-v1":
         import texture_query_pe
         return texture_query_pe
+    if unit.get("linked_contract") == "texture-file-v1":
+        import texture_file_pe
+        return texture_file_pe
     require("linked_contract" not in unit, "unsupported linked contract")
     from types import SimpleNamespace
     return SimpleNamespace(build=build, compare_unit=compare_unit)

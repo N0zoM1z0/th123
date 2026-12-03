@@ -159,6 +159,32 @@ These additional provider checks add no byte coverage beyond their two declared
 COFF owners. The former unaccepted 89-byte row-size note omitted the two operands
 of `RET 4`; the complete native row owner is 91 bytes.
 
+## DDS texture-file loading
+
+`texture-file-v1` accepts only the complete DDS reader `409150/696`. It
+builds the actual bitmap fallback, reader and DDS sources with VC8 LTCG
+and links the real PNG, zlib and import providers. Neither the bitmap
+fallback nor its pixel upload is credited. The native DDS caller edge,
+public reader paths, Direct3D creation helper and D3DX import thunk are
+checked independently. The last cold block jumps back into the owner's
+common `RET 10h` epilogue; the CFG must cover all 696 bytes and all
+relocations and literals are verified. The separate cleanup funclet,
+GS handler, FuncInfo and unwind map add 88 verified supporting bytes.
+
+The build uses the local source cache verified by
+`config/texture-file-inputs.json`. This can be seeded from a previously
+verified upstream cache or fetched from the pinned upstream revisions:
+
+```bash
+python3 scripts/texture_file_pe.py --prepare
+python3 scripts/replay-exact-units.py --unit dds-load-texture
+python3 scripts/test-texture-file-pe.py
+```
+
+The D3DX import library is generated with the pinned VC8 librarian, with
+only the short-import name policy set to the verified undecorated export.
+No candidate DLL is executed and no code bytes are synthesized.
+
 ## Direct3D texture query and device reset
 
 `texture-query-v1` admits two fixed roots: the texture-size query `405200/148`

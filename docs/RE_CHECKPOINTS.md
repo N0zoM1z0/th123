@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## DDS texture-file reader
+
+`409150/696` now matches all 219 native instructions and six code
+relocations, including the final cold block that returns via the common
+epilogue. The actual bitmap caller keeps the same stack ABI without
+exporting the DDS reader from the witness DLL. The independent D3DX and
+file-reader provider checks pass; 88 EH bytes and six EH relocations are
+verified separately. The bitmap fallback and pixel upload remain nonexact
+context. Rebuild and input-cache preparation are documented in `ORACLES.md`.
+
 ## PAT palette dispatch and raw reader
 
 The complete `408BE0/163` dispatcher and `419F90/243` raw reader are exact

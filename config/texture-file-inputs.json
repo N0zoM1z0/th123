@@ -1,0 +1,190 @@
+{
+  "schema": "th123-texture-file-inputs-v1",
+  "libpng-1.5.2": {
+    "repository": "https://github.com/pnggroup/libpng",
+    "commit": "dcc3505c7bd0660876fc80110f8e3581900a186a",
+    "tag": "v1.5.2",
+    "files": [
+      {
+        "path": "png.c",
+        "git_blob_sha1": "7d09b0dbd2104d5a0f1da7090b7eb0bf9e549e9c",
+        "size": 72922,
+        "sha256": "eea3192e4f8f163914391f5f01021039e382007a6cfd2a9f07fc0dc153013ae3"
+      },
+      {
+        "path": "png.h",
+        "git_blob_sha1": "0af42b170ecd9fb2b5acb4be956aa64496830167",
+        "size": 96494,
+        "sha256": "0d8027f5bf501e3a9a83453203d5b753a12f795e6c8a71c600ca30743bda9ff0"
+      },
+      {
+        "path": "pngconf.h",
+        "git_blob_sha1": "c82fa5866c1e5119235121304f36ee21a649ac0b",
+        "size": 23317,
+        "sha256": "cebcbc640c05751bf65862cdc8a8c45a726057e9aa391e0c328924f765094a96"
+      },
+      {
+        "path": "pngdebug.h",
+        "git_blob_sha1": "16f81fdd141bb3a8cadc160162d76ca09b6ec7d8",
+        "size": 5403,
+        "sha256": "e22cee0df3e0eb2b6032503d3e8a6072331619a20a04e14e36c130620d450002"
+      },
+      {
+        "path": "pngerror.c",
+        "git_blob_sha1": "8290bb4106efbd5f18563a7c69f82e73bf47982c",
+        "size": 12970,
+        "sha256": "8bbb9495ef3123c11025bb2b99bb73469df6825b272c8e05ad5af3f847471d64"
+      },
+      {
+        "path": "pngget.c",
+        "git_blob_sha1": "b5e5798c020d12161f5e25f296a38b55d9ec0236",
+        "size": 27518,
+        "sha256": "83993d88c107e7f4e3dd6a7d817cab74cd31f54d03e080aa53dbc804f3e7636b"
+      },
+      {
+        "path": "pnginfo.h",
+        "git_blob_sha1": "fa19f85e72c00895f5de3be5557e25cfb79b680d",
+        "size": 12463,
+        "sha256": "3046e2bef64d190ad12c0a94a1bbce9d548c5e348c1d588ffe95912bf6c2880d"
+      },
+      {
+        "path": "pngmem.c",
+        "git_blob_sha1": "a15d8b085936b5eb3271eaf3d4602198b12bad03",
+        "size": 17292,
+        "sha256": "9e61389845fb1eb3dc5de2b69400ac9a7b2356bd7f58387c943f8021e5fb1da2"
+      },
+      {
+        "path": "pngpread.c",
+        "git_blob_sha1": "5ab9007a161696492b3a0f5b02f0f7dc7c3557fb",
+        "size": 51196,
+        "sha256": "ca6f1679fa93dbce2bb671bb627bd5673683665c4f8590bf378d428e27ec6034"
+      },
+      {
+        "path": "pngpriv.h",
+        "git_blob_sha1": "a7e3b5272700ddebe49f33fec0f7d55045ec66ff",
+        "size": 47718,
+        "sha256": "2d6348f40d83b1a04f2b7158db047276aa9b1fa12eb8f43f6148d181b41be153"
+      },
+      {
+        "path": "pngread.c",
+        "git_blob_sha1": "aa84001c4523559fcf4857ab26eb2fdafdb1e187",
+        "size": 42595,
+        "sha256": "3fff2dca79eddf0bb2ebf37c049e4d6c65b19fb518a62f7691e31927caee532a"
+      },
+      {
+        "path": "pngrio.c",
+        "git_blob_sha1": "e9c381c5ba41f79eaaae9770cf7f0c7e222d2186",
+        "size": 5222,
+        "sha256": "9832dcbef694d630cfef9e26cb82c9f0a43849ebfd4f0a2671cfc2811e6322a7"
+      },
+      {
+        "path": "pngrtran.c",
+        "git_blob_sha1": "de5871add02319793b487e5f07625283b67e9d9a",
+        "size": 138249,
+        "sha256": "9bc396063f169a96ae0e8e2b3e03a99011575487bf6f7aa736a35c9bdded86ea"
+      },
+      {
+        "path": "pngrutil.c",
+        "git_blob_sha1": "d4764317444f4ae85282c8e87d139329186971df",
+        "size": 99827,
+        "sha256": "ece6c8b8e77e4433098616b552f9e193151e09e265e63d3cd69b67999a6a7147"
+      },
+      {
+        "path": "pngset.c",
+        "git_blob_sha1": "2cfcf33bdf97f41486d09cf4a0888b2b07957153",
+        "size": 34053,
+        "sha256": "1d234be6e92c132893a7bb7175e7d7367c96a01074774fd91fc17cb38cf41bdd"
+      },
+      {
+        "path": "pngstruct.h",
+        "git_blob_sha1": "8d781faefecae306ff4c27cd391e10ee6b74cf05",
+        "size": 13563,
+        "sha256": "450c741c6022f2ce291ed450f376b91a637610148d0436e74d1f82b645b20ce1"
+      },
+      {
+        "path": "pngtrans.c",
+        "git_blob_sha1": "cf7622cdc6e4b0b220b7ab64f5d0e60bf6e3a2c7",
+        "size": 19600,
+        "sha256": "4be30cc2f177043183d41cf7ed5d3116ac9c966a87b721e3d1892c72eaedf99b"
+      },
+      {
+        "path": "pngwio.c",
+        "git_blob_sha1": "95ffb3429f1373e7c061d46290ee2b20518601b2",
+        "size": 7635,
+        "sha256": "8ea78993bd3f388735953eb828fc155fca84cfb65538d34e2af8d2ff44380872"
+      },
+      {
+        "path": "pngwrite.c",
+        "git_blob_sha1": "9277a951628fd9aef31a13d685cff4b291ddf8a8",
+        "size": 49406,
+        "sha256": "b27c90718f372c309747a26afc9eb11dbb8575281a05461cff29c019e07bc4f7"
+      },
+      {
+        "path": "pngwtran.c",
+        "git_blob_sha1": "bbf4a25b92e72b9f8400491691c084b480e31ba8",
+        "size": 17383,
+        "sha256": "cc6f7a4e2e8ea87b356a5dc23f69284615ac978d68e6137eeb5d8caaf31236f3"
+      },
+      {
+        "path": "pngwutil.c",
+        "git_blob_sha1": "2c35785aa125a2138a069b75801e7449cc27c7c0",
+        "size": 83529,
+        "sha256": "4bdf1e2e19eec2673fd53109219dbdf6a4f420996cea7ceecfc35fa306133be5"
+      },
+      {
+        "path": "LICENSE",
+        "git_blob_sha1": "6e4808cc0bc2df01d16b6c43c544814e5fb31fd5",
+        "size": 4196,
+        "sha256": "5536150c4cda93cf04f24582f213123f68445a0bd7cf802160dce933b0c37242"
+      },
+      {
+        "path": "scripts/pnglibconf.h.prebuilt",
+        "git_blob_sha1": "5f0c8525bea233036d6396be6ae8084e58d36326",
+        "size": 6031,
+        "sha256": "b5586cb3e05fc0868c7722be51c9fefb834b5281035d0f5e5ddfc7f454fcacc7"
+      }
+    ]
+  },
+  "zlib-1.2.5-headers": {
+    "repository": "https://github.com/madler/zlib",
+    "commit": "9712272c78b9d9c93746d9c8e156a3728c65ca72",
+    "tag": "v1.2.5",
+    "files": [
+      {
+        "path": "zlib.h",
+        "git_blob_sha1": "bfbba83e8ee0902abe8bcbfab8bdebbbc07dca69",
+        "size": 79564,
+        "sha256": "8d9049f1317cbb45e7da3a19752dd01e8c03561637b70afc0b2da9aabc5f12d5"
+      },
+      {
+        "path": "zconf.h",
+        "git_blob_sha1": "02ce56c4313b7e7490c0416ed52bfd9c65694553",
+        "size": 13375,
+        "sha256": "78eede3c265117bc8a1b0cb042e2ba8333fdbba6b78eb25094eb52b1fdc04bed"
+      }
+    ]
+  },
+  "user32_sha256": "ad95124a0182d955a0065f5817ee92746f602d0535a1c359a2789c422b830c2a",
+  "literals": {
+    "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@": [
+      8851324,
+      15
+    ],
+    "??_C@_05OHLMCMDJ@1?45?42?$AA@": [
+      8852584,
+      6
+    ],
+    "??_C@_07GLGIIGGC@failed?6?$AA@": [
+      8851556,
+      8
+    ],
+    "??_C@_09HOCHJFHI@?$CFs_?$CFd?4bmp?$AA@": [
+      8851544,
+      10
+    ],
+    "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@": [
+      8851420,
+      18
+    ]
+  }
+}
