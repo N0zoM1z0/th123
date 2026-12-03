@@ -108,6 +108,8 @@ def main() -> int:
                 provenance_files += ["scripts/texture_file_pe.py", "scripts/file_loading_pe.py"]
             if unit.get("linked_contract") == "design-render-v1":
                 provenance_files += ["scripts/design_render_pe.py"]
+            if unit.get("linked_contract") == "texture-manager-lifetime-v1":
+                provenance_files += ["scripts/texture_manager_lifetime_pe.py", "scripts/file_loading_pe.py"]
             if unit.get("linked_contract") == "select-vector-v1":
                 provenance_files += ["scripts/select_vector_pe.py", "scripts/file_loading_pe.py"]
         result["sha256"] = {

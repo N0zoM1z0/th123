@@ -66,6 +66,21 @@ generated literals, each throw's terminal trap, 79 associated EH bytes and
 ordinary COFF. In-memory controls cover wrong callees, return stack cleanup,
 the traps, literal bytes, and ThrowInfo.
 
+## Texture manager lifetime (`texture-manager-lifetime-v1`)
+
+`src/assets/TextureManagerLifetime.cpp` defines the typed, initially empty
+owner at native `89FF08`. VC8 registers its static initializer and emits
+its exit callback; neither is written as a source shim. The linked proof
+checks eight owners (535 B), both complete flat RTTI graphs and vtable
+slots, all cache writes, and registration in the CRT initializer range.
+
+The constructor `4052A0/193` verifies all three unwind states (120 B of
+EH code and data, ten bindings). Normal destruction `405370/98` inlines
+both vector cleanups; its deque cleanup retains a private ESI receiver.
+The ordinary list and generation-vector inputs preserve the genuine SDK
+boundaries. The shared list, vector and lock bodies are compared again
+as supporting edges, without additional byte credit.
+
 ## VC8 exception handling COMDATs
 
 The opt-in `coff_eh` unit verifies a complete root code COMDAT and the

@@ -24418,3 +24418,123 @@ compare_size = 31
 [units.cspriteex-scalar-deleting-dtor.symbols]
 "??_7IColor@@6B@" = 0x00857658
 "??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.texture-handle-manager-ctor]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "??0?$CHandleManager@PAUIDirect3DTexture9@@@@QAE@XZ"
+target_address = 0x004052A0
+size = 193
+compare_size = 193
+[units.texture-handle-manager-ctor.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+
+[units.texture-handle-manager-dtor]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "??1?$CHandleManager@PAUIDirect3DTexture9@@@@UAE@XZ"
+target_address = 0x00405370
+size = 98
+compare_size = 98
+[units.texture-handle-manager-dtor.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+
+[units.texture-handle-manager-deleting-dtor]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "??_G?$CHandleManager@PAUIDirect3DTexture9@@@@UAEPAXI@Z"
+target_address = 0x004053E0
+size = 30
+compare_size = 30
+[units.texture-handle-manager-deleting-dtor.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+
+[units.texture-manager-static-init]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "??__Eg_texture_manager@@YAXXZ"
+target_address = 0x00855180
+size = 59
+compare_size = 59
+[units.texture-manager-static-init.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+
+[units.texture-manager-static-exit]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "??__Fg_texture_manager@@YAXXZ"
+target_address = 0x008559A0
+size = 10
+compare_size = 10
+[units.texture-manager-static-exit.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+
+[units.texture-resource-deque-dtor]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "??1?$deque@PAUIDirect3DTexture9@@V?$allocator@PAUIDirect3DTexture9@@@std@@@std@@QAE@XZ"
+target_address = 0x004021C0
+size = 5
+compare_size = 5
+[units.texture-resource-deque-dtor.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+
+[units.texture-resource-deque-tidy]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "?_Tidy@?$deque@PAUIDirect3DTexture9@@V?$allocator@PAUIDirect3DTexture9@@@std@@@std@@IAEXXZ"
+target_address = 0x00402470
+size = 102
+compare_size = 102
+[units.texture-resource-deque-tidy.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+
+[units.texture-slot-vector-dtor]
+artifact_kind = "linked-pe"
+linked_contract = "texture-manager-lifetime-v1"
+source = "src/assets/TextureManagerLifetime.cpp"
+object = "build/assets/TextureManagerLifetime.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp"]
+symbol = "??1?$vector@PAPAUIDirect3DTexture9@@V?$allocator@PAPAUIDirect3DTexture9@@@std@@@std@@QAE@XZ"
+target_address = 0x004021D0
+size = 38
+compare_size = 38
+[units.texture-slot-vector-dtor.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
