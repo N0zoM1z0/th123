@@ -35,13 +35,14 @@ linking, data/resources, runtime behavior, and portability remain separate work.
 
 The opt-in `coff_eh` unit verifies a complete root code COMDAT and the
 associative handler and xdata sections declared by VC8. Supported layouts
-are `inline-catch` (catch funclets inside the root section) and `unwind`
-(unwind funclets preceding the handler in its own section). Associated bytes,
+are `inline-catch` (catch funclets inside the root section), `unwind`
+(unwind funclets preceding the handler in its own section), and
+`inline-catch-unwind` (both). Associated bytes,
 bindings and object literals are verified without separate function or byte
 credit. Discardable `.debug$F` frame records are not runtime EH sections.
 
 ```bash
-python3 scripts/replay-exact-units.py --unit checked-short-deque-insert-bidirectional --unit checked-short-deque-length-error
+python3 scripts/replay-exact-units.py --unit checked-short-deque-insert-bidirectional --unit checked-short-deque-length-error --unit replay-slots-insert-count
 python3 scripts/test-coff-eh.py
 ```
 

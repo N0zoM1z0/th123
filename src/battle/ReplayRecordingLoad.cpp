@@ -3,8 +3,6 @@
 #include "battle/ReplayRecordingState.hpp"
 #include "ui/ReplayHeaderService.hpp"
 
-extern template void std::vector<th123::FixedSlotEnvelope>::clear();
-
 namespace th123 {
 
 bool ReplayHeaderServiceView::load_recording(const char *path)

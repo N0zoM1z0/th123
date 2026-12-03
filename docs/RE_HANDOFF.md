@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,176 |
-| Exact callable bytes | 1,022,609 |
-| Exact owned bytes, including tables | 1,062,714 |
-| Exact callable / whole `.text` | 22.51% |
+| Exact functions | 1,178 |
+| Exact callable bytes | 1,023,613 |
+| Exact owned bytes, including tables | 1,063,718 |
+| Exact callable / whole `.text` | 22.53% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -106,9 +106,10 @@ splitter as a real member and the real `CFileWriter`. Replay loading
 `42EAC0/872` now matches through the final failure cleanup
 and shared epilogue, with all unwind sections and literals verified. The
 per-slot reader `42D7F0/359`, vector clear/erase/copy/destroy, and slot copy
-constructor/destructor are also exact. The next substantial dependencies
-are vector `_Assign_n` (`42E8F0/218`) and `_Insert_n` (`42E5D0/786`); neither
-is credited.
+constructor/destructor are also exact. Vector `_Assign_n` (`42E8F0/218`)
+and `_Insert_n` (`42E5D0/786`) match in their genuine strict-GS instantiation.
+Their mixed catch/unwind and standalone unwind sections also match. The
+vector allocation and uninitialized-copy helpers are next in that graph.
 `GuideOverlay::update` is verified at
 `443220/55` with its native 8-bit fade steps and virtual color call.
 

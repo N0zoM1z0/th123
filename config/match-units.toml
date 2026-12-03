@@ -2786,7 +2786,7 @@ artifact_kind = "coff"
 source = "src/battle/ReplayRecordingSave.cpp"
 object = "build/battle/ReplayRecordingSave.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["src/battle/FixedSlotEnvelope.hpp", "src/battle/ReplayRecordingState.hpp", "src/assets/FileReader.hpp", "src/assets/ReplayHeader.hpp", "src/platform/SystemUtilities.hpp", "src/ui/ReplayHeaderService.hpp", "scripts/coff_eh.py"]
+inputs = ["src/battle/ReplaySlotVector.hpp", "src/battle/FixedSlotEnvelope.hpp", "src/battle/ReplayRecordingState.hpp", "src/assets/FileReader.hpp", "src/assets/ReplayHeader.hpp", "src/platform/SystemUtilities.hpp", "src/ui/ReplayHeaderService.hpp", "scripts/coff_eh.py"]
 symbol = "?save_recording@ReplayHeaderServiceView@th123@@QAEXPBD@Z"
 target_address = 0x0042B2D0
 size = 575
@@ -2826,7 +2826,7 @@ artifact_kind = "coff"
 source = "src/battle/ReplayRecordingLoad.cpp"
 object = "build/battle/ReplayRecordingLoad.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["src/battle/FixedSlotEnvelope.hpp","src/battle/ReplayRecordingState.hpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/ReplayHeader.hpp","src/ui/ReplayHeaderService.hpp","scripts/coff_eh.py"]
+inputs = ["src/battle/ReplaySlotVector.hpp", "src/battle/FixedSlotEnvelope.hpp","src/battle/ReplayRecordingState.hpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/ReplayHeader.hpp","src/ui/ReplayHeaderService.hpp","scripts/coff_eh.py"]
 symbol = "?load_recording@ReplayHeaderServiceView@th123@@QAE_NPBD@Z"
 target_address = 0x0042EAC0
 size = 872
@@ -2868,6 +2868,85 @@ xdata_size = 60
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.replayheader-load-recording.coff_eh.literals]
 "??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.replay-slots-assign-count]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp", "scripts/coff_eh.py"]
+symbol = "?_Assign_n@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXIABUFixedSlotEnvelope@th123@@@Z"
+target_address = 0x0042E8F0
+size = 218
+compare_size = 218
+[units.replay-slots-assign-count.symbols]
+"__ehhandler$?_Assign_n@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXIABUFixedSlotEnvelope@th123@@@Z" = 0x0084DD98
+"___security_cookie" = 0x008943B8
+"??0FixedSlotEnvelope@th123@@QAE@ABU01@@Z" = 0x0042E1D0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?erase@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@2@V32@0@Z" = 0x0042E3D0
+"?_Insert_n@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXV?$_Vector_iterator@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@2@IABUFixedSlotEnvelope@th123@@@Z" = 0x0042E5D0
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"@__security_check_cookie@4" = 0x0081FB35
+[units.replay-slots-assign-count.coff_eh]
+layout = "unwind"
+handler_address = 0x0084DD98
+handler_size = 48
+xdata_address = 0x00879720
+xdata_size = 44
+[units.replay-slots-assign-count.coff_eh.symbols]
+"??1FixedSlotEnvelope@th123@@QAE@XZ" = 0x0042BA30
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.replay-slots-assign-count.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.replay-slots-insert-count]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp", "scripts/coff_eh.py"]
+symbol = "?_Insert_n@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXV?$_Vector_iterator@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@2@IABUFixedSlotEnvelope@th123@@@Z"
+target_address = 0x0042E5D0
+size = 786
+compare_size = 786
+[units.replay-slots-insert-count.symbols]
+"__ehhandler$?_Insert_n@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXV?$_Vector_iterator@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@2@IABUFixedSlotEnvelope@th123@@@Z" = 0x0084DD68
+"___security_cookie" = 0x008943B8
+"??0FixedSlotEnvelope@th123@@QAE@ABU01@@Z" = 0x0042E1D0
+"?_Xlen@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@KAXXZ" = 0x0042BE20
+"?size@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QBEIXZ" = 0x0042A880
+"??$_Allocate@UFixedSlotEnvelope@th123@@@std@@YAPAUFixedSlotEnvelope@th123@@IPAU12@@Z" = 0x0042A8E0
+"??$_Uninit_copy@PAUFixedSlotEnvelope@th123@@PAU12@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAPAUFixedSlotEnvelope@th123@@PAU12@00AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042E320
+"?_Ufill@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEPAUFixedSlotEnvelope@th123@@PAU34@IABU34@@Z" = 0x0042E560
+"??$_Destroy_range@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAXPAUFixedSlotEnvelope@th123@@0AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z" = 0x0042D730
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Destroy@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXPAUFixedSlotEnvelope@th123@@0@Z" = 0x0042DDE0
+"__CxxThrowException@8" = 0x0081FF80
+"??$_Umove@PAUFixedSlotEnvelope@th123@@@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEPAUFixedSlotEnvelope@th123@@PAU23@00@Z" = 0x0042E5A0
+"??$fill@PAUFixedSlotEnvelope@th123@@U12@@std@@YAXPAUFixedSlotEnvelope@th123@@0ABU12@@Z" = 0x0042E2F0
+"??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th123@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th123@@PAU12@00@Z" = 0x0042E440
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"@__security_check_cookie@4" = 0x0081FB35
+[units.replay-slots-insert-count.coff_eh]
+layout = "inline-catch-unwind"
+handler_address = 0x0084DD68
+handler_size = 45
+xdata_address = 0x0087968C
+xdata_size = 148
+[units.replay-slots-insert-count.coff_eh.symbols]
+"??1FixedSlotEnvelope@th123@@QAE@XZ" = 0x0042BA30
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.replay-slots-insert-count.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
@@ -2931,10 +3010,10 @@ compare_size = 74
 
 [units.fixedslotenvelope-copy-ctor]
 artifact_kind = "coff"
-source = "src/battle/ReplayRecordingLoad.cpp"
-object = "build/battle/ReplayRecordingLoad.obj"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["src/battle/FixedSlotEnvelope.hpp","src/battle/ReplayRecordingState.hpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/ReplayHeader.hpp","src/ui/ReplayHeaderService.hpp"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
 symbol = "??0FixedSlotEnvelope@th123@@QAE@ABU01@@Z"
 target_address = 0x0042E1D0
 size = 116
@@ -2946,10 +3025,10 @@ compare_size = 116
 
 [units.fixedslotenvelope-dtor]
 artifact_kind = "coff"
-source = "src/battle/ReplayRecordingLoad.cpp"
-object = "build/battle/ReplayRecordingLoad.obj"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["src/battle/FixedSlotEnvelope.hpp","src/battle/ReplayRecordingState.hpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/ReplayHeader.hpp","src/ui/ReplayHeaderService.hpp"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
 symbol = "??1FixedSlotEnvelope@th123@@QAE@XZ"
 target_address = 0x0042BA30
 size = 31
@@ -5388,7 +5467,7 @@ artifact_kind = "coff"
 source = "src/battle/BattleInputSlotConfig.cpp"
 object = "build/battle/BattleInputSlotConfig.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
-inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+inputs = ["src/battle/ReplaySlotVector.hpp", "src/battle/FixedSlotEnvelope.hpp"]
 symbol = "?configure_session_input_slots@BattleInputSlotConfigView@th123@@QAEXCC@Z"
 target_address = 0x0042E9D0
 size = 238

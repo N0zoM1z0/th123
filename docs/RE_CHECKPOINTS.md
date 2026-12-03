@@ -5,6 +5,18 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Replay slot vector count assignment and insertion
+
+The genuine VC8 `std::vector<FixedSlotEnvelope>` growth instantiation matches
+`42E8F0/218` and `42E5D0/786` with scoped `strict_gs_check(on)`. This
+reproduces the native cookies and register allocation without changing the
+slot type or inserting padding. All 39 code relocations and all 19
+relocations in the 285 associated EH bytes are verified. Insertion includes
+two inline catches and a separate unwind funclet, so the oracle checks both
+in the same owner. No additional credit was taken for EH. The replay and
+session callers refer to the dedicated provider rather than emitting their
+own default-profile bodies. Ten targeted units and ten EH tests passed.
+
 ## Complete replay recording save
 
 `42B2D0/575` is exact, with all 21 relocations and the complete 57-byte
@@ -33,7 +45,7 @@ side bytes separately. Six exact helpers cover vector clear, erase, copy and
 destroy plus envelope copy construction and destruction. Existing assignment,
 serialization, deserialization, and session configuration were replayed with
 the shared type. All twelve defined literals across the five affected objects
-were checked. Vector `_Assign_n` and `_Insert_n` are not credited.
+were checked. The vector growth owners were verified separately above.
 
 ## Fixed replay slot deserialization
 

@@ -1,8 +1,7 @@
 #pragma once
 
-#include "battle/FixedSlotEnvelope.hpp"
+#include "battle/ReplaySlotVector.hpp"
 #include <string>
-#include <vector>
 
 namespace th123 {
 
@@ -29,7 +28,7 @@ struct ReplayRecordingState {
     unsigned char reserved_d5[0x13];
     ReplayRecordingHeader header_e8;
     unsigned short reserved_f2;
-    std::vector<FixedSlotEnvelope> slots_f4;
+    ReplaySlots slots_f4;
     unsigned reserved_104;
     std::string path_108;
     unsigned char reserved_124[0x1c];

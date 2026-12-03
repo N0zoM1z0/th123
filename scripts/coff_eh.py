@@ -12,10 +12,14 @@ DISCARDABLE = 0x02000000
 def owned_sections(sections, symbols, root, layout='inline-catch'):
     """Return the primary code, handler, and xdata section numbers.
 
-    Accept only a rooted code COMDAT with inline catches or a separate
-    unwind funclet, and exactly the two associative EH sections. No owner
+    Accept only a rooted code COMDAT with inline catches, separate unwind
+    funclets, or both, and exactly the two associative EH sections. No owner
     extent is inferred from the size requested in the match manifest.
     """
+    if layout not in ('inline-catch', 'unwind', 'inline-catch-unwind'):
+        raise ValueError(f'unsupported EH layout {layout!r}')
+    has_catches = layout != 'unwind'
+    has_unwind = layout != 'inline-catch'
     name = root['name']
     primary = root['section']
     sec = sections[primary - 1]
@@ -25,16 +29,13 @@ def owned_sections(sections, symbols, root, layout='inline-catch'):
         raise ValueError('EH owner is not a code COMDAT')
     aliases = [s for s in symbols.values()
                if s['section'] == primary and s['type'] == 0x20 and s is not root]
-    if layout == 'inline-catch':
+    if has_catches:
         if not aliases or any(s['storage'] != 3 or not 0 < s['value'] < sec['size']
                               or not s['name'].startswith('__catch$' + name + '$')
                               for s in aliases):
             raise ValueError('EH owner does not consist of one root and inline catch funclets')
-    elif layout == 'unwind':
-        if aliases:
-            raise ValueError('unwind root contains unexpected code symbols')
-    else:
-        raise ValueError(f'unsupported EH layout {layout!r}')
+    elif aliases:
+        raise ValueError('unwind root contains unexpected code symbols')
 
     associated = {}
     for s in symbols.values():
@@ -68,9 +69,9 @@ def owned_sections(sections, symbols, root, layout='inline-catch'):
             or len(info) != 1 or not 0 <= info[0]['value'] < sections[xdata - 1]['size']
             or sections[xdata - 1]['flags'] & CODE):
         raise ValueError('EH handler or FuncInfo does not belong to the selected root')
-    if layout == 'inline-catch' and len(funcs) != 1:
+    if not has_unwind and len(funcs) != 1:
         raise ValueError('inline EH handler COMDAT contains unexpected funclets')
-    if layout == 'unwind' and (len(funcs) < 2 or funcs[-1]['value'] <= 0 or any(
+    if has_unwind and (len(funcs) < 2 or funcs[-1]['value'] <= 0 or any(
             not s['name'].startswith('__unwindfunclet$' + name + '$') for s in funcs[:-1])):
         raise ValueError('unwind EH handler COMDAT lacks the root unwind funclets')
     return primary, handler, xdata

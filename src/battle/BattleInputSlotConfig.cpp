@@ -1,5 +1,4 @@
-#include "FixedSlotEnvelope.hpp"
-#include <vector>
+#include "ReplaySlotVector.hpp"
 
 namespace th123 {
 
@@ -10,7 +9,7 @@ struct BattleInputSlotConfigView {
     unsigned char unknown_000[0xec];
     signed char game_mode_0ec;
     unsigned char unknown_0ed[7];
-    std::vector<FixedSlotEnvelope> slots_0f4;
+    ReplaySlots slots_0f4;
     unsigned char unknown_104[0x3c];
     unsigned char published_140;
 

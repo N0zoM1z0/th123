@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the opt-in EH oracle after replaying the two checked short-deque EH units."""
+"""Test the opt-in EH oracle after replaying the units listed in docs/ORACLES.md."""
 from copy import deepcopy
 import struct
 import tomllib
@@ -94,6 +94,21 @@ class CoffEhTest(unittest.TestCase):
         unit['coff_eh']['handler_address'] -= 8
         with self.assertRaisesRegex(ValueError, 'binding disagrees'):
             self.associations(unit=unit)
+
+    def test_mixed_catch_and_unwind(self):
+        unit_id = 'replay-slots-insert-count'
+        unit = self.manifest[unit_id]
+        obj = self.c.ROOT / unit['object']
+        result = self.c.compare_unit(unit_id)
+        self.assertEqual('exact', result['result'])
+        self.assertEqual(786, result['matched_compared_bytes'])
+        self.assertEqual(26, result['relocation_count'])
+        self.assertEqual([45, 148], [s['size'] for s in result['coff_eh']['sections']])
+        self.assertEqual([5, 7], [s['relocations'] for s in result['coff_eh']['sections']])
+        with self.assertRaisesRegex(ValueError, 'contains unexpected funclets'):
+            self.c.object_function(obj, unit['symbol'], eh_layout='inline-catch')
+        with self.assertRaisesRegex(ValueError, 'contains unexpected code symbols'):
+            self.c.object_function(obj, unit['symbol'], eh_layout='unwind')
 
     def test_reject_literal_drop_and_mutation(self):
         unit = deepcopy(self.unit)
