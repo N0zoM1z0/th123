@@ -2756,12 +2756,27 @@ artifact_kind = "coff"
 source = "src/battle/FixedSlotEnvelopeSerialize.cpp"
 object = "build/battle/FixedSlotEnvelopeSerialize.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp", "src/assets/FileReader.hpp"]
 symbol = "?serialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAEXPAUFileWriter@2@@Z"
 target_address = 0x0042B0C0
 size = 526
 compare_size = 526
 [units.fixedslotenvelope-serialize.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fixedslotenvelope-deserialize]
+artifact_kind = "coff"
+source = "src/battle/FixedSlotEnvelopeSerialize.cpp"
+object = "build/battle/FixedSlotEnvelopeSerialize.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp", "src/assets/FileReader.hpp"]
+symbol = "?deserialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAE_NPAVCFileReader@@@Z"
+target_address = 0x0042D7F0
+size = 359
+compare_size = 359
+[units.fixedslotenvelope-deserialize.symbols]
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
 
 [units.cinfomanager-initialize-normal-runtime-46eb90]
 artifact_kind = "coff"

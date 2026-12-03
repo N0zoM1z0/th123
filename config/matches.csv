@@ -173,6 +173,7 @@ application-window-proc,0x007FB560,33,33,src/platform/ApplicationWindowMessages.
 patrecord88-destroy,0x00465770,515,515,src/battle/PatRecordLifetime.cpp,??1PatRecord88@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 515/515 B
 framedata-dtor,0x00422DA0,21,21,src/battle/PatRecordLifetime.cpp,??1FrameData@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
 fixedslotenvelope-serialize,0x0042B0C0,526,526,src/battle/FixedSlotEnvelopeSerialize.cpp,?serialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAEXPAUFileWriter@2@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 526/526 B
+fixedslotenvelope-deserialize,0x0042D7F0,359,359,src/battle/FixedSlotEnvelopeSerialize.cpp,?deserialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAE_NPAVCFileReader@@@Z,exact,replay-exact-units.py cold VC8 SP1 whole 359/359 B; all 3 external relocations verified
 cinfomanager-initialize-normal-runtime-46eb90,0x0047DEB0,228,228,src/battle/InfoManagerNormalLifetime.cpp,?initialize_normal_runtime_46eb90@CInfoManagerNormalLifecycle@th123@@QAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 228/228 B
 cinfomanager-dtor,0x0047EBA0,171,171,src/battle/InfoManagerNormalLifetime.cpp,??1CInfoManagerNormalLifecycle@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 171/171 B
 cinfomanager-ctor,0x0047EAF0,119,119,src/battle/InfoManagerNormalLifetime.cpp,??0CInfoManagerNormalLifecycle@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 119/119 B

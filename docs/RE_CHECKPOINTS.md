@@ -5,6 +5,15 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Fixed replay slot deserialization
+
+`42D7F0/359`, called by the native replay loader at `42ED62`, is exact with
+all three external relocations. The complete reader uses the virtual file
+read slot, appends both side payloads, clears the private payload and rejects
+its length above `0x40000000` before appending it. The serialized layout is
+shared with the accepted `42B0C0/526` writer; both owners and the two object
+literals were verified. The outer replay loader is not credited.
+
 ## Checked short-deque copy construction
 
 The genuine short deque copy constructor at `42DCE0/254` is exact with all
