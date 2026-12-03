@@ -159,17 +159,21 @@ These additional provider checks add no byte coverage beyond their two declared
 COFF owners. The former unaccepted 89-byte row-size note omitted the two operands
 of `RET 4`; the complete native row owner is 91 bytes.
 
-## DDS texture-file loading
+## DDS, PNG and CV2 texture-file loading
 
-`texture-file-v1` accepts only the complete DDS reader `409150/696`. It
-builds the actual bitmap fallback, reader and DDS sources with VC8 LTCG
-and links the real PNG, zlib and import providers. Neither the bitmap
-fallback nor its pixel upload is credited. The native DDS caller edge,
+`texture-file-v1` accepts three complete readers: DDS `409150/696`,
+PNG `41AA20/703` and CV2 `41ADB0/448`. It builds the actual bitmap
+fallback and readers with VC8 LTCG and links the real PNG, zlib and
+import providers. Neither the ordinary BMP reader, bitmap fallback nor
+its pixel upload is credited. The native DDS caller edge,
 public reader paths, Direct3D creation helper and D3DX import thunk are
 checked independently. The last cold block jumps back into the owner's
 common `RET 10h` epilogue; the CFG must cover all 696 bytes and all
 relocations and literals are verified. The separate cleanup funclet,
 GS handler, FuncInfo and unwind map add 88 verified supporting bytes.
+The PNG and CV2 readers verify all five bitmap vtable slots, the real
+PNG callback and its named provider, and 79 EH bytes per reader. The
+PNG library is a bound provider; it receives no new coverage here.
 
 The build uses the local source cache verified by
 `config/texture-file-inputs.json`. This can be seeded from a previously
@@ -177,7 +181,7 @@ verified upstream cache or fetched from the pinned upstream revisions:
 
 ```bash
 python3 scripts/texture_file_pe.py --prepare
-python3 scripts/replay-exact-units.py --unit dds-load-texture
+python3 scripts/replay-exact-units.py --unit dds-load-texture --unit cbitmapdata-load-png --unit cbitmapdata-load-cv2
 python3 scripts/test-texture-file-pe.py
 ```
 

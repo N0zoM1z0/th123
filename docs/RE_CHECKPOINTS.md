@@ -5,6 +5,14 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## PNG and CV2 bitmap readers
+
+`41AA20/703` and `41ADB0/448` match in the existing DDS/bitmap CIL graph,
+with 21 and nine code relocations. Both one-state EH graphs verify 79
+supporting bytes and six relocations each. The actual CBitmapData vtable
+slots and the linked PNG read callback were checked independently without
+new credit. Only the three owners in `texture-file-v1` were replayed.
+
 ## Bitmap scalar-deleting destructor
 
 `41A0B0/47`, the first slot of the native `CBitmapData` vtable at `871474`,

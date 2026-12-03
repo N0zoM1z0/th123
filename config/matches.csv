@@ -590,6 +590,8 @@ battlebaseeffect-shutdown,0x004181E0,33,33,src/battle/BattleBaseEffectLifetime.c
 battlebaseeffect-on-lost-device,0x00418210,21,21,src/battle/BattleBaseEffectLifetime.cpp,?control_a@BattleBaseEffectLifetimeView@th123@@UAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
 battlebaseeffect-on-reset-device,0x00418230,21,21,src/battle/BattleBaseEffectLifetime.cpp,?control_b@BattleBaseEffectLifetimeView@th123@@UAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
 battlebaseeffect-ctor,0x00418150,16,16,src/battle/BattleBaseEffectLifetime.cpp,??0BattleBaseEffectLifetimeView@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 16/16 B
+cbitmapdata-load-png,0x0041AA20,703,703,src/assets/TextureFileLoadingContext.cpp,?load_png@CBitmapData@th123@@UAE_NPBD@Z,exact,whole linked VC8 owner with all relocations and complete cleanup EH verified
+cbitmapdata-load-cv2,0x0041ADB0,448,448,src/assets/TextureFileLoadingContext.cpp,?load_from_file@CBitmapData@th123@@UAE_NPBD@Z,exact,whole linked VC8 owner with all relocations and complete cleanup EH verified
 dds-load-texture,0x00409150,696,696,src/assets/TextureFileLoadingContext.cpp,?load_dds_texture@th123@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z,exact,whole native owner and full cleanup EH verified by real bitmap caller CIL cold replay
 create-file-texture,0x00408C90,88,88,src/assets/DdsTextureLoading.cpp,?create_file_texture@th123@@YGJIIIIPAPAUDdsTexture9@1@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 88/88 B
 cbattle-dtor,0x0041E040,87,87,src/battle/BattleSceneLifetime.cpp,??1CBattle@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 87/87 B

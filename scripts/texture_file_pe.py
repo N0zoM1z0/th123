@@ -1,4 +1,4 @@
-"""Bounded DDS proof in the real bitmap/file-reader VC8 LTCG graph."""
+"""Bounded DDS, PNG and CV2 proofs in the real bitmap/file-reader LTCG graph."""
 import argparse
 import hashlib
 import json
@@ -21,6 +21,9 @@ IMAGE = 'build/assets/TextureFileLoadingContext.dll'
 LOCK = 'config/texture-file-inputs.json'
 LOCK_SHA = 'a42509f8185bcc6620f4260f87b2b098ee81dc2b8eef2d907d16d3167033401f'
 DDS = '?load_dds_texture@th123@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z'
+PNG = '?load_png@CBitmapData@th123@@UAE_NPBD@Z'
+CV2 = '?load_from_file@CBitmapData@th123@@UAE_NPBD@Z'
+PNG_CALLBACK = '?CBitmapData_png_read@th123@@YAXPAUPngStruct@1@PAEK@Z'
 CALLER = '?load@TextureFileLoading@th123@@SIJPAIPBDPAPAUDdsTexture9@2@0@Z'
 CREATE = '?create_file_texture@th123@@YGJIIIIPAPAUDdsTexture9@1@@Z'
 D3DX = '_D3DXCreateTexture@32'
@@ -31,6 +34,24 @@ SIZE = 696
 HANDLER = 0x8543BB
 EH_INFO = 0x880028
 EH_CLEANUP = 0x8543B0
+BITMAP_UNITS = {
+    'cbitmapdata-load-png': (PNG, 0x41AA20, 703, 0x854638),
+    'cbitmapdata-load-cv2': (CV2, 0x41ADB0, 448, 0x854608),
+}
+SPEC = {UNIT: (DDS, NATIVE, SIZE, HANDLER), **BITMAP_UNITS}
+PNG_PROVIDERS = {
+    '_png_sig_cmp': (0x8046C0, 'png.obj'),
+    '_png_create_read_struct': (0x804590, 'pngread.obj'),
+    '_png_create_info_struct': (0x805A70, 'png.obj'),
+    '_png_destroy_read_struct': (0x8045C0, 'pngread.obj'),
+    '_png_set_read_fn': (0x806090, 'pngrio.obj'),
+    '_png_set_sig_bytes': (0x804690, 'png.obj'),
+    '_png_read_info': (0x801960, 'pngread.obj'),
+    '_png_set_bgr': (0x805C70, 'pngtrans.obj'),
+    '_png_read_row': (0x802C30, 'pngread.obj'),
+    '_png_read_end': (0x803170, 'pngread.obj'),
+    '_png_get_io_ptr': (0x804D40, 'png.obj'),
+}
 DLL = b'd3dx9_33.dll'
 API = b'D3DXCreateTexture'
 NATIVE_THUNK = 0x81F6AC
@@ -90,15 +111,19 @@ def inputs():
                   set(EXTRA) | set(COFF_SOURCES) | {LOCK, file.SOURCE})
 
 
-def unit_contract():
+def unit_contract(name=UNIT):
+    symbol, target, size, _ = SPEC[name]
     return {'artifact_kind': 'linked-pe', 'linked_contract': 'texture-file-v1',
-            'source': SOURCE, 'object': IMAGE, 'profile': file.PROFILE, 'symbol': DDS,
-            'target_address': NATIVE, 'size': SIZE, 'compare_size': SIZE,
+            'source': SOURCE, 'object': IMAGE, 'profile': file.PROFILE, 'symbol': symbol,
+            'target_address': target, 'size': size, 'compare_size': size,
             'provider_source_lock': LOCK, 'inputs': inputs()}
 
 
 def validate(name):
-    require(name == UNIT and common.units()[name] == unit_contract(), 'DDS recipe or owner differs')
+    units = common.units()
+    require(name in SPEC and {n for n,u in units.items() if u['object'] == IMAGE} == set(SPEC),
+            'texture-file graph owners differ')
+    require(all(units[n] == unit_contract(n) for n in SPEC), 'texture-file recipe or owner differs')
     locked_inputs()
 
 
@@ -228,7 +253,7 @@ def build(name):
          '/OPT:NOICF','/BASE:0x10000000','/FIXED:NO', '/MAP:'+win(image.with_suffix('.map')),
          '/OUT:'+win(image), *('/EXPORT:'+s for s in EXPORTS),
          *map(win, [cil, *(o for _, o in coff + sdk), named, *libraries])], image.with_suffix('.link.log'))
-    receipt = {'schema': 'th123-texture-file-pe-v1', 'unit': UNIT, 'commands': commands,
+    receipt = {'schema': 'th123-texture-file-pe-v2', 'units': sorted(SPEC), 'commands': commands,
                'sha256': {str(p.relative_to(ROOT)): common.sha(p) for p in sorted(paths)},
                'tools': tools, 'parsers': {'capstone': capstone.__version__, 'pefile': pefile.__version__}}
     image.with_suffix('.link.json').write_text(json.dumps(receipt, indent=2) + '\n')
@@ -376,13 +401,44 @@ class DdsGraph(file.Graph):
         return {'handler_address':HANDLER,'cleanup_address':EH_CLEANUP,'info_address':EH_INFO,
                 'bytes':88,'relocations':6}
 
+    def verify_bitmap_readers(self):
+        slots = ('??_GCBitmapData@th123@@UAEPAXI@Z', '?load_bitmap@CBitmapData@th123@@UAE_NPBD@Z',
+                 PNG, CV2, '?copy_from@CBitmapData@th123@@UAEXPBUCBitmapSourceView@2@@Z')
+        native = (0x41A0B0, 0x41A100, 0x41AA20, 0x41ADB0, 0x41ACE0)
+        table = self.syms['??_7CBitmapData@th123@@6B@']['address']
+        owner = Path(IMAGE).with_suffix('.ltcg.obj').name
+        require(self.native(0x871474,20) == struct.pack('<5I',*native) and
+                self.relocations_in(table,20) == set(range(table,table+20,4)) and
+                all(self.syms[n]['function'] and self.syms[n]['owner']==owner for n in slots) and
+                self.read(table,20,True) == struct.pack('<5I',*(self.syms[n]['address'] for n in slots)),
+                'bitmap vtable slots or relocations differ')
+        self.roles.append(('CBitmapData vtable',table,0x871474,20))
+        self.code.update(zip(slots,native))
+        for symbol,(target,png_owner) in PNG_PROVIDERS.items():
+            entry = self.syms[symbol]
+            require(entry['function'] and entry['owner']==png_owner, 'wrong pinned PNG provider: '+symbol)
+            self.code[symbol] = target
+        require(self.compare(PNG_CALLBACK,0x41A9F0,33)['result']=='exact', 'PNG read callback differs')
+        self.roles.append((PNG_CALLBACK,self.syms[PNG_CALLBACK]['address'],0x41A9F0,1))
+        for symbol,_,_,handler in BITMAP_UNITS.values():
+            name = '__ehhandler$'+symbol
+            self.roles.append((name,self.syms[name]['address'],handler,1))
+            self.eh_record(symbol,handler)
 
-def compare_artifact(image, map_text, target, literal_obj):
+
+def compare_artifact(image, map_text, target, literal_obj, name=UNIT):
     g = DdsGraph(image,map_text,target)
     g.verify_literals(literal_obj)
     g.data_and_vtables()
     require(g.compare(file.OPEN,0x40D1E0,213,True)['result']=='exact', 'DDS reader open differs')
     require(g.compare(file.OWNER_DTOR,0x40D1C0,15,True)['result']=='exact', 'DDS reader cleanup differs')
+    if name in BITMAP_UNITS:
+        g.verify_bitmap_readers()
+        symbol, address, size, _ = SPEC[name]
+        result = g.compare(symbol,address,size)
+        result.update(artifact_kind='linked-pe', unit=name, symbol=symbol, associated_eh=g.eh[symbol])
+        return result
+    require(name == UNIT, 'unreviewed texture-file owner')
     g.verify_caller()
     a,b,_,_ = g.body(CREATE,88,cil=False)
     code,_=g.normalize(b,a,0x408C90)
@@ -405,13 +461,13 @@ def compare_unit(name):
     validate(name)
     image, folder, _, _, paths = recipe_layout()
     saved = json.loads(image.with_suffix('.link.json').read_text())
-    require(saved['schema']=='th123-texture-file-pe-v1' and saved['unit']==UNIT
+    require(saved['schema']=='th123-texture-file-pe-v2' and saved['units']==sorted(SPEC)
             and saved['tools']==tool_hashes()
             and saved['parsers']=={'capstone':capstone.__version__,'pefile':pefile.__version__}, 'stale DDS build tools')
     require(saved['sha256']=={str(p.relative_to(ROOT)):common.sha(p) for p in paths}, 'stale DDS source/artifact')
     require((folder/'d3dx-named.lib').read_bytes()==import_archive((folder/'d3dx.lib').read_bytes()), 'stale DDS import')
     return compare_artifact(image.read_bytes(),image.with_suffix('.map').read_text(),common.coff().verified_target(),
-                            image.with_suffix('.literals.obj'))
+                            image.with_suffix('.literals.obj'),name)
 
 
 if __name__ == '__main__':

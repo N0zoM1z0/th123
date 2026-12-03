@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,285 |
-| Exact callable bytes | 1,048,376 |
-| Exact owned bytes, including tables | 1,088,481 |
-| Exact callable / whole `.text` | 23.08% |
+| Exact functions | 1,287 |
+| Exact callable bytes | 1,049,527 |
+| Exact owned bytes, including tables | 1,089,632 |
+| Exact callable / whole `.text` | 23.10% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -147,7 +147,10 @@ caller CIL graph, including the final cold cleanup jump and 88 supporting
 EH bytes. The fallback `408CF0/1106` and upload `41AF70/954` remain
 uncredited; the latter requires both native switch destination/index tables.
 The real bitmap scalar-deleting destructor `41A0B0/47` now matches the
-first vtable slot and all three body relocations.
+first vtable slot and all three body relocations. PNG `41AA20/703` and
+CV2 `41ADB0/448` also match in the same real DDS/bitmap CIL graph, including
+both independent cleanup handlers. Ordinary BMP loading `41A100/2230`
+remains uncredited.
 
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123
@@ -185,7 +188,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 | `file-loading-v1` | Thirteen real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors, string-row `_Xlen`, list size check, and palette dispatch/raw reading. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
 | `texture-query-v1` | Two roots: `405200/148` dimension query and `415100/281` device reset. Real D3D backend storage and named Kernel32/CRT/lookup bindings; 32 code relocations and all authored literals verified. |
-| `texture-file-v1` | DDS `409150/696` only. Real bitmap/file-reader and PNG/zlib CIL graph, named D3DX import thunk, complete CFG/cleanup EH. The bitmap caller and upload are context only. |
+| `texture-file-v1` | DDS `409150/696`, PNG `41AA20/703` and CV2 `41ADB0/448`. Real bitmap/file-reader and PNG/zlib CIL graph, named D3DX import thunk, bitmap vtable and callback checks, complete CFG/cleanup EH. The bitmap caller and upload are context only. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |
 
 The file graph's normal CSV provider now uses `/GS`: actual constructor97 /
