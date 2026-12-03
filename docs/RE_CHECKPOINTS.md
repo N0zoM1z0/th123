@@ -5,6 +5,16 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Checked deque access and vector range erase
+
+Cold VC8 COFF verifies four SDK owners in `src/library/CheckedSequenceAccess.cpp`:
+short deque begin/end `42AA60/46` and `42AA90/46`, front `42AAC0/71`,
+and unsigned vector range erase `40E240/90`. The native short deque
+assignment calls both iterator providers, and the battle input paths call
+front. Score defaults calls the vector erase on the unlocked music ID
+vector. All six relocations to the checked-iterator failure and secure move
+providers match; no iterator aliases are counted as extra owners.
+
 ## Character-object list size check
 
 The `std::list<CharacterObject *>::_Incsize` specialization at `47D030` is
