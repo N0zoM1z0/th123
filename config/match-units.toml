@@ -6236,6 +6236,19 @@ target_address = 0x0040B1B0
 size = 19
 compare_size = 19
 
+[units.shutdown-d3d-backend]
+artifact_kind = "coff"
+source = "src/engine/D3DBackendShutdown.cpp"
+object = "build/engine/D3DBackendShutdown.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?shutdown_d3d_backend@th123@@YAXXZ"
+target_address = 0x00415340
+size = 82
+compare_size = 82
+inputs = ["src/engine/D3DBackend.hpp", "src/engine/CriticalSectionWrapper.hpp"]
+[units.shutdown-d3d-backend.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+
 [units.get-game-config]
 artifact_kind = "coff"
 source = "src/input/InputSelectionAccess.cpp"

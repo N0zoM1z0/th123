@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,131 |
-| Exact callable bytes | 1,013,884 |
-| Exact owned bytes, including tables | 1,053,989 |
+| Exact functions | 1,132 |
+| Exact callable bytes | 1,013,966 |
+| Exact owned bytes, including tables | 1,054,071 |
 | Exact callable / whole `.text` | 22.32% |
 | Classified origins | 0 / 5,558 |
 
@@ -74,6 +74,10 @@ The input/session accessors (`43DF40`, `43E010`–`43E0C0`, and `40A8E0`)
 are now accepted. The profile-array address is formed with the verified `7EC`
 profile type; the combined counters use the `+38` input subobject. These leaves
 bind real native globals without claiming reconstruction of their initialization.
+`shutdown_d3d_backend` (`415340/82`) is also accepted; it releases and clears
+swap chain, device, then Direct3D interface using the real global at `8A0E10`.
+The backend global lifetime (`414DD0` / `414E60`) remains a private lead for
+closing the texture-size query context.
 
 ## Accepted SDK allocation and bad_alloc
 
