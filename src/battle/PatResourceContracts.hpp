@@ -92,8 +92,8 @@ public:
     std::vector<PatRaw16> group_a_collision_boxes_68;
     std::vector<PatRaw16 *> group_a_descriptors_78;
     // Serialized separately by the fighter loader for PAT version 4 and later.
-    unsigned char followup_data_88[24];
-    unsigned char followup_tags_a0[6];
+    unsigned followup_data_88[6];
+    unsigned short followup_tags_a0[3];
 };
 
 struct PatGroup {

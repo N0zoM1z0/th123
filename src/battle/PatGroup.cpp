@@ -221,8 +221,8 @@ void __cdecl load_fighter_pat(const char *character, signed char palette_id,
             if ((frame.flags_4c & 0x01000000u) != 0)
                 frame.group_b_collision_boxes_58 = frame.group_a_collision_boxes_68;
             if (version >= 4) {
-                read_file_buffer(file.reader, frame.followup_data_88, 24);
-                read_file_buffer(file.reader, frame.followup_tags_a0, 6);
+                read_file_buffer(file.reader, frame.followup_data_88, sizeof(frame.followup_data_88));
+                read_file_buffer(file.reader, frame.followup_tags_a0, sizeof(frame.followup_tags_a0));
             }
         }
     }

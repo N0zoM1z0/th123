@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,234 |
-| Exact callable bytes | 1,038,378 |
-| Exact owned bytes, including tables | 1,078,483 |
-| Exact callable / whole `.text` | 22.86% |
+| Exact functions | 1,261 |
+| Exact callable bytes | 1,041,630 |
+| Exact owned bytes, including tables | 1,081,735 |
+| Exact callable / whole `.text` | 22.93% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -129,8 +129,11 @@ all unwind and establishes the true `0xA8` frame layout. Fighter PAT loading
 and complete unwind. Common PAT dispatch `4689E0/31` and six texture and
 collision-storage providers are also exact. Placement copy `467800/123`
 is verified with unwind; texture erase `40C580/99` and frame erase
-`4671B0/129` now match. Wave loading `46B490/163` and lower fighter
-frame-vector assignment `467880/215` remain open.
+`4671B0/129` now match. The frame tail is six DWORDs and three WORDs,
+recovering the exact implicit 419-byte assignment plus the 412-byte copy
+constructor and its unwind. The fighter frame-vector copy constructor
+`4672B0/250` includes its complete inline catch. Wave loading `46B490/163`
+and lower fighter frame-vector assignment `467880/215` remain open.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with

@@ -5,6 +5,17 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Fighter PAT frame copy and collision-vector closure
+
+Native assignment `466BF0/419` copies the 24-byte extension as six DWORDs
+and the six-byte extension as three WORDs. Using these actual element widths
+recovers the exact implicit assignment without adding explicit copy code.
+The native frame copy constructor `466A50/412` and vector copy constructor
+`4672B0/250` also match, including all EH and the latter's inline catch.
+The complete 27-owner closure adds 3,252 bytes, including collision
+vector copy, descriptor assignment, fill, and rollback helpers. Only the
+324 units affected by the shared frame header or the new owners were replayed.
+
 ## Shared PAT texture-handle type and fighter group providers
 
 Texture range erase `40C580/99` verifies the class-value copy loop rather
