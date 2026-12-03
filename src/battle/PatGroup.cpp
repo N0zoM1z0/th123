@@ -1,6 +1,7 @@
 #define TH123_FILE_READER_OWNER_CTOR_OUT_OF_LINE
 #include "assets/FileReader.hpp"
 #include "FighterPatLoading.hpp"
+#include "FrameDataLifetime.inl"
 #include "PatResourceContracts.hpp"
 #include "config/ConnectConfigIni.hpp"
 #include "ui/Title.hpp"
@@ -11,6 +12,32 @@
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th123 {
+
+// These definitions are visible to VC8 when it instantiates the fighter
+// frame vector. It can then omit unnecessary EH state changes at destruction.
+PatRecord88::PatRecord88()
+{
+    // This destructive zeroing looks unusual, but it is the current target's
+    // observed constructor body after base/member construction.
+    std::memset(this, 0, sizeof(*this));
+    primary_collision_box_54 = 0;
+    group_b_collision_boxes_58.clear();
+    group_a_collision_boxes_68.clear();
+    group_a_descriptors_78.clear();
+}
+
+PatRecord88::~PatRecord88()
+{
+    for (unsigned int index = 0; index < group_a_descriptors_78.size(); ++index) {
+        if (group_a_descriptors_78[index] != 0)
+            delete group_a_descriptors_78[index];
+    }
+    if (primary_collision_box_54 != 0)
+        delete primary_collision_box_54;
+    group_b_collision_boxes_58.clear();
+    group_a_collision_boxes_68.clear();
+    group_a_descriptors_78.clear();
+}
 
 PatGroup::PatGroup()
 {

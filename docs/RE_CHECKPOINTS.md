@@ -5,6 +5,17 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Fighter PAT frame-vector insertion and fill assignment
+
+Keeping the actual frame constructor/destructor in `src/battle/PatGroup.cpp`
+lets VC8 see the cleanup implementation and reproduce the native catch
+schedule and destructor call sites. Frame insertion `4674D0/804` matches
+with both inline catches, 24 code relocations, and 196 associated EH bytes
+with 12 further relocations. Fill assignment `467880/215` verifies 11 code
+relocations and 101 EH bytes with seven relocations. Eight copy, fill,
+move and destroy helpers also match. The 49 units in the consolidated TU
+were cold-replayed; the 4,078-byte loader remains exact.
+
 ## Fighter PAT frame copy and collision-vector closure
 
 Native assignment `466BF0/419` copies the 24-byte extension as six DWORDs
