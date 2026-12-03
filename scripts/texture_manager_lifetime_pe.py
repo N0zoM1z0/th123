@@ -14,9 +14,28 @@ from linked_pe import require
 
 SOURCE = 'src/assets/TextureManagerLifetime.cpp'
 DESTRUCTOR = 'src/assets/TextureManagerDestructor.cpp'
-LIST = 'src/library/ResourceHandleList.cpp'
-VECTOR = 'src/library/TextureGenerationVector.cpp'
-INPUTS = [DESTRUCTOR, 'src/assets/TextureManagerLifetime.hpp', 'src/engine/CriticalSectionWrapper.hpp', LIST, VECTOR]
+RELEASE_SOURCE = 'src/assets/TextureManagerRelease.cpp'
+CLEANUP_SOURCE = 'src/ui/DesignBaseCleanup.cpp'
+LOCK = 'config/texture-query-inputs.json'
+PROVIDERS = [
+    ('src/engine/D3DBackendLifetime.cpp', '.backend.ltcg.obj', True),
+    ('src/engine/CriticalSectionWrapper.cpp', '.lock.ltcg.obj', True),
+    ('src/engine/D3DBackendShutdown.cpp', '.shutdown.obj', False),
+    ('src/library/TextureHandleList.cpp', '.list-grow.obj', False),
+    ('src/library/TextureGenerationVector.cpp', '.vector.obj', False),
+    ('src/library/ResourceHandleList.cpp', '.list.obj', False),
+    (SOURCE, '.ltcg.obj', True),
+    (DESTRUCTOR, '.destructor.ltcg.obj', True),
+    (RELEASE_SOURCE, '.release.ltcg.obj', True),
+    (CLEANUP_SOURCE, '.cleanup.ltcg.obj', True),
+]
+INPUTS = sorted([LOCK, *(s for s, _, _ in PROVIDERS if s != SOURCE),
+                 'src/assets/TextureManagerLifetime.hpp', 'src/assets/ResourceHandleManager.hpp',
+                 'src/engine/CriticalSectionWrapper.hpp', 'src/engine/D3DBackend.hpp',
+                 'src/engine/D3DTextureQuery.hpp', 'src/engine/TextureHandleValue.hpp',
+                 'src/engine/Sprite.hpp', 'src/engine/ColorInterface.hpp', 'src/ui/DesignBaseLifetime.hpp',
+                 'src/ui/DesignObjects.hpp', 'src/ui/Gage.hpp', 'src/ui/CNumberRuntime.hpp',
+                 'src/ui/UiPrimitives.hpp', 'src/ui/Tile.hpp'])
 IMAGE = 'build/assets/TextureManagerLifetime.dll'
 PROFILE = ['/O2', '/GL', '/GS', '/GR', '/EHsc', '/MT']
 HANDLE = '?$CHandleManager@PAUIDirect3DTexture9@@@@'
@@ -39,8 +58,20 @@ DEALLOCATE = '??3@YAXPAX@Z'
 COOKIE_CHECK = '@__security_check_cookie@4'
 FRAME_HANDLER = '___CxxFrameHandler3'
 INFO_HANDLER = '__ehhandler$' + CTOR
+RELEASE = '?release@TextureManager@@QAEEUDesignTextureHandle@th123@@@Z'
+CLEANUP = '?virtual_cleanup@CDesignBase@th123@@UAEXXZ'
+LOOKUP = '?lookup@' + HANDLE + 'QAEPAPAUIDirect3DTexture9@@I@Z'
+RECYCLE = '?recycle@' + HANDLE + 'QAEXUResourceHandleToken@th123@@@Z'
+LIST_NODE = '?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@PAU342@0ABI@Z'
+LIST_GROW = '?_Incsize@?$list@IV?$allocator@I@std@@@std@@IAEXI@Z'
+XRAN = '?_Xran@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@KAXXZ'
+BACKEND = '?g_d3d_backend@th123@@3UD3DBackend@1@A'
+BACKEND_INIT = '??__Eg_d3d_backend@th123@@YAXXZ'
+INVALID = '__invalid_parameter_noinfo'
 LITERAL = '??_C@_0P@GHFPNOJB@bad?5allocation?$AA@'
-LITERALS = {LITERAL: {'address': 0x870F7C, 'size': 15}}
+LITERALS = {LITERAL: {'address': 0x870F7C, 'size': 15},
+            '??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@': {'address': 0x870FAC, 'size': 28},
+            '??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@': {'address': 0x870FC8, 'size': 17}}
 SPEC = {
     'texture-handle-manager-ctor': (CTOR, 0x4052A0, 193),
     'texture-handle-manager-dtor': (DTOR, 0x405370, 98),
@@ -50,16 +81,21 @@ SPEC = {
     'texture-resource-deque-dtor': (DEQUE_DTOR, 0x4021C0, 5),
     'texture-resource-deque-tidy': (DEQUE_TIDY, 0x402470, 102),
     'texture-slot-vector-dtor': (SLOTS_DTOR, 0x4021D0, 38),
+    'texture-manager-release': (RELEASE, 0x405110, 115),
+    'design-base-virtual-cleanup': (CLEANUP, 0x40BE50, 310),
 }
 # Rechecked as part of this graph, but already credited or folded elsewhere.
-CONTEXT = {GEN_DTOR: (0x40C550, 42), BUY_NODE: (0x412C80, 26), LIST_TIDY: (0x402420, 72), LOCK_DELETE: (0x40AEE0, 41)}
+CONTEXT = {GEN_DTOR: (0x40C550, 42), BUY_NODE: (0x412C80, 26), LIST_TIDY: (0x402420, 72),
+           LOCK_DELETE: (0x40AEE0, 41), RECYCLE: (0x402810, 167), LIST_NODE: (0x415530, 51)}
 CODE = {s: a for s, a, _ in SPEC.values()} | {s: a for s, (a, _) in CONTEXT.items()} | {
     '_atexit': 0x820DAF, ALLOCATE: 0x81FBDC, DEALLOCATE: 0x81F6FA,
-    COOKIE_CHECK: 0x81FB35, FRAME_HANDLER: 0x81F7F7,
+    COOKIE_CHECK: 0x81FB35, FRAME_HANDLER: 0x81F7F7, INVALID: 0x81FF70,
+    LOOKUP: 0x405400, XRAN: 0x40C660, LIST_GROW: 0x4029D0,
 }
-CRT_OWNERS = {'_atexit': 'onexit.obj', ALLOCATE: 'new.obj', DEALLOCATE: 'delete.obj',
+CRT_OWNERS = {'_atexit': 'onexit.obj', ALLOCATE: 'new.obj', DEALLOCATE: 'delete.obj', INVALID: 'invarg.obj',
               COOKIE_CHECK: 'secchk.obj', FRAME_HANDLER: 'trnsctrl.obj', '___security_cookie': 'gs_cookie.obj'}
-IMPORTS = {b'InitializeCriticalSection': 0x857114, b'DeleteCriticalSection': 0x857120}
+IMPORTS = {b'InitializeCriticalSection': 0x857114, b'DeleteCriticalSection': 0x857120,
+           b'EnterCriticalSection': 0x85711C, b'LeaveCriticalSection': 0x857118}
 TABLES = ((HANDLE, '.?AV' + HANDLE, 0x87100C, 0x878010, 0x896D04, DELETE),
           ('CCriticalSection@@', '.?AVCCriticalSection@@', 0x871078, 0x8780E8, 0x896D88, LOCK_DELETE))
 
@@ -78,8 +114,17 @@ def verify_units():
 
 def artifacts():
     image = common.local(IMAGE)
-    return (image, image.with_suffix('.map'), image.with_suffix('.ltcg.obj'),
-            image.with_suffix('.destructor.ltcg.obj'), image.with_suffix('.vector.obj'), image.with_suffix('.list.obj'))
+    return (image, image.with_suffix('.map'), *(image.with_suffix(ext) for _, ext, _ in PROVIDERS))
+
+
+def tooling():
+    contract = json.loads(common.local(LOCK).read_text())
+    runtime = contract['cpp_runtime']
+    path = common.ROOT / '.tools/msvc80-sp1/lib/libcpmt.lib'
+    require(contract['schema'] == 'th123-texture-query-inputs-v1' and runtime['path'] == 'lib/libcpmt.lib' and
+            path.stat().st_size == runtime['size'] and common.sha(path) == runtime['sha256'],
+            'texture manager C++ runtime provenance differs')
+    return {**common.tool_inputs(), str(path.relative_to(common.ROOT)): common.sha(path)}
 
 
 def fingerprints():
@@ -93,8 +138,8 @@ def fingerprints():
 def build(name):
     require(name in SPEC, 'unreviewed texture manager owner')
     verify_units()
-    tools = common.tool_inputs()
-    image, map_path, main, destructor, sdk_vector, sdk_list = artifacts()
+    tools = tooling()
+    image, map_path, *objects = artifacts()
     receipt = image.with_suffix('.link.json')
     image.parent.mkdir(parents=True, exist_ok=True)
     for p in (*artifacts(), receipt):
@@ -107,22 +152,19 @@ def build(name):
         env.pop(key, None)
     env['WINEPATH'] = win(vc / 'bin')
     libs = [vc / p for p in ('lib/libcmt.lib', 'lib/libcpmt.lib', 'lib/oldnames.lib', 'PlatformSDK/Lib/Kernel32.Lib')]
-    compile_unit = 'scripts/compile-unit.sh'
     ordinary = [p for p in PROFILE if p != '/GL']
-    commands = [[compile_unit, SOURCE, str(main), *PROFILE],
-                [compile_unit, DESTRUCTOR, str(destructor), *PROFILE],
-                [compile_unit, VECTOR, str(sdk_vector), *ordinary],
-                [compile_unit, LIST, str(sdk_list), *ordinary],
-                ['scripts/run-headless-wine.sh', 'wine', str(vc / 'bin/link.exe'), '/nologo', '/DLL', '/LTCG',
-                 '/NODEFAULTLIB', '/OPT:REF', '/OPT:NOICF', '/BASE:0x10000000', '/FIXED:NO', '/INCLUDE:' + STORAGE,
-                 '/MAP:' + win(map_path), '/OUT:' + win(image), *map(win, [main, destructor, sdk_vector, sdk_list, *libs])]]
-    logs = ('.compile.log', '.destructor.compile.log', '.vector.compile.log', '.list.compile.log', '.link.log')
-    for cmd, suffix in zip(commands, logs, strict=True):
-        path = image.with_suffix(suffix)
+    commands = [['scripts/compile-unit.sh', src, str(obj), *(PROFILE if cil else ordinary)]
+                for (src, _, cil), obj in zip(PROVIDERS, objects, strict=True)]
+    commands.append(['scripts/run-headless-wine.sh', 'wine', str(vc / 'bin/link.exe'), '/nologo', '/DLL', '/LTCG',
+                     '/NODEFAULTLIB', '/OPT:REF', '/OPT:NOICF', '/BASE:0x10000000', '/FIXED:NO',
+                     '/MAP:' + win(map_path), '/OUT:' + win(image), *map(win, [*objects[:4], *libs]),
+                     '/INCLUDE:' + STORAGE, *map(win, objects[4:]), '/EXPORT:' + CLEANUP, '/EXPORT:' + RELEASE])
+    logs = [p.with_suffix('.compile.log') for p in objects] + [image.with_suffix('.link.log')]
+    for cmd, path in zip(commands, logs, strict=True):
         with path.open('w') as log:
             result = subprocess.run(cmd, cwd=common.ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=120)
         require(result.returncode == 0, 'texture manager lifetime build failed: ' + str(path))
-    result = {'schema': 'th123-texture-manager-lifetime-v1', 'commands': commands, 'tools': tools,
+    result = {'schema': 'th123-texture-manager-lifetime-v2', 'commands': commands, 'tools': tools,
               'parsers': {'capstone': capstone.__version__, 'pefile': pefile.__version__}, 'sha256': fingerprints()}
     receipt.write_text(json.dumps(result, indent=2) + '\n')
     return result
@@ -132,10 +174,12 @@ class Graph(file.Graph):
     def __init__(self, image, map_text, target):
         self.image, self.target = image, target
         self.pe, self.native_pe = pefile.PE(data=image), pefile.PE(data=target)
-        require((self.pe.FILE_HEADER.Machine, self.pe.OPTIONAL_HEADER.Magic) == (0x14c, 0x10b) and
-                not hasattr(self.pe, 'DIRECTORY_ENTRY_EXPORT'), 'not an unexported i386 lifetime witness')
+        require((self.pe.FILE_HEADER.Machine, self.pe.OPTIONAL_HEADER.Magic) == (0x14c, 0x10b),
+                'not an i386 lifetime witness')
         base = self.pe.OPTIONAL_HEADER.ImageBase
         self.syms = common.map_symbols(map_text)
+        exports = {e.name.decode('ascii'): base + e.address for e in self.pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
+        require(exports == {n: self.va(n) for n in (RELEASE, CLEANUP)}, 'wrong release/cleanup export bindings')
         self.decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
         self.decoder.detail = True
         self.highlow = set()
@@ -150,18 +194,27 @@ class Graph(file.Graph):
         self.iats = {v: IMPORTS[k] for k, v in self.imports(self.pe).items()}
         require(len(self.iats) == len(IMPORTS) and self.imports(self.native_pe) == IMPORTS,
                 'missing or wrong native critical-section imports')
-        main, dtor, sdk_vector, sdk_list = (p.name for p in artifacts()[2:])
+        objects = {ext: Path(IMAGE).with_suffix(ext).name for _, ext, _ in PROVIDERS}
+        main, dtor, release, cleanup = (objects[s] for s in ('.ltcg.obj', '.destructor.ltcg.obj',
+                                                            '.release.ltcg.obj', '.cleanup.ltcg.obj'))
         self.owners = {s: main for s, _, _ in SPEC.values()} | {s: main for s in CONTEXT} | {
             START: 'module', EXIT: 'module', DTOR: dtor, GEN_DTOR: dtor, INFO_HANDLER: 'module',
+            RELEASE: release, LOOKUP: release, RECYCLE: release, LIST_NODE: release, LIST_GROW: release,
+            CLEANUP: cleanup, XRAN: cleanup,
         }
         for n, owner in CRT_OWNERS.items():
             require(self.syms[n]['owner'] == 'libcmt:' + owner, 'unexpected lifetime CRT owner: ' + n)
         require(self.syms[STORAGE]['owner'] == main and not self.syms[STORAGE]['function'], 'no authored texture storage')
+        require(self.syms[BACKEND]['owner'] == objects['.backend.ltcg.obj'] and not self.syms[BACKEND]['function'],
+                'no authored Direct3D backend storage')
+        for n in (LOOKUP, XRAN, LIST_GROW):
+            require(self.syms[n]['function'] and self.syms[n]['owner'] == self.owners[n],
+                    'unexpected native provider identity: ' + n)
         self.roles = [(n, self.va(n), a, size) for n, a, size in [
-            (STORAGE, 0x89FF08, 0x84), ('___security_cookie', 0x8943B8, 4),
+            (STORAGE, 0x89FF08, 0x84), (BACKEND, 0x8A0E10, 0x1AC), ('___security_cookie', 0x8943B8, 4),
             (INFO_HANDLER, 0x8549F1, 1), (EXIT, 0x8559A0, 1),
             *(('??_7' + c + '6B@', v, 4) for c, _, v, _, _, _ in TABLES)]]
-        authored = {n for n, v in self.syms.items() if v['owner'] in (main, dtor, sdk_vector, sdk_list)
+        authored = {n for n, v in self.syms.items() if v['owner'] in objects.values()
                     and n.startswith(('??_C@', '__real@', '__xmm@'))}
         require(authored == set(LITERALS), 'unexpected lifetime literal set')
         for n, literal in LITERALS.items():
@@ -169,6 +222,7 @@ class Graph(file.Graph):
             require(self.read(self.va(n), size, True) == self.native(a, size), 'lifetime linked literal differs')
         self.verify_storage()
         self.verify_tables()
+        require(self.native(0x857A44, 4) == struct.pack('<I', CODE[CLEANUP]), 'native design cleanup vtable slot differs')
         self.verify_eh()
 
     @staticmethod
@@ -195,8 +249,10 @@ class Graph(file.Graph):
             require(not any(sec.get_data()[offset:offset + 0x84]), 'texture manager has nonzero pre-initialization data')
         require(not self.relocs(a, 0x84), 'texture manager storage contains a static relocation')
         first, last = self.va('___xc_a'), self.va('___xc_z')
-        require(last - first == 8 and self.read(first, 12, True) == struct.pack('<III', 0, self.va(START), 0)
-                and self.relocs(first, 12) == {first + 4}, 'texture startup not registered in CRT initializer range')
+        require(last - first == 12 and self.read(first, 16, True) ==
+                struct.pack('<4I', 0, self.va(BACKEND_INIT), self.va(START), 0)
+                and self.relocs(first, 16) == {first + 4, first + 8},
+                'texture startup not registered in CRT initializer range')
         require(self.native(0x857394, 4) == struct.pack('<I', CODE[START]), 'native CRT initializer pointer differs')
 
     def record(self, a, native, size, fields, readonly=True):
@@ -258,14 +314,47 @@ class Graph(file.Graph):
         self.record(info - 24, native_unwind, 24, unwind)
         self.eh = {'size': 120, 'relocation_count': 10}
 
+    def cleanup_instructions(self, raw, start, throw):
+        ins = list(self.decoder.disasm(raw, start))
+        require(sum(i.size for i in ins) == 310 and ins[-1].bytes == b'\xc3', 'incomplete design cleanup owner')
+        tail = start + 0xe5
+        indexed = {i.address: i for i in ins}
+        jump = indexed.get(tail)
+        require(jump is not None and jump.bytes[0] == 0xe9 and jump.operands[0].imm == throw,
+                'wrong design cleanup range-error tail')
+        seen, pending = set(), [start]
+        while pending:
+            addr = pending.pop()
+            if addr in seen:
+                continue
+            require(addr in indexed, 'design cleanup control flow escapes its owner')
+            seen.add(addr)
+            i = indexed[addr]
+            if addr == tail or i.mnemonic == 'ret':
+                continue
+            require(not i.group(capstone.CS_GRP_INT) and i.mnemonic not in {'hlt', 'ud2'}, 'trap in cleanup owner')
+            if i.group(capstone.CS_GRP_JUMP):
+                require(i.operands[0].type == capstone.x86.X86_OP_IMM, 'indirect design cleanup jump')
+                pending.append(i.operands[0].imm)
+                if i.mnemonic == 'jmp':
+                    continue
+            pending.append(addr + i.size)
+        require(seen == set(indexed), 'unaccounted bytes in design cleanup owner')
+        return ins
+
     def verify_body(self, symbol, native, size):
         tail = {EXIT: DTOR, DEQUE_DTOR: DEQUE_TIDY}.get(symbol)
         a, raw = self.checked_body(symbol, size)
         require(symbol == CTOR or not any(n.startswith('__ehhandler$' + symbol) for n in self.syms),
                 'unexpected lifetime owner EH')
-        body, sites = self.normalize_instructions(raw, a, native, self.instructions(raw, a, self.va(tail) if tail else None))
         target = self.native(native, size)
-        self.instructions(target, native, CODE[tail] if tail else None)
+        if symbol == CLEANUP:
+            ins = self.cleanup_instructions(raw, a, self.va(XRAN))
+            self.cleanup_instructions(target, native, CODE[XRAN])
+        else:
+            ins = self.instructions(raw, a, self.va(tail) if tail else None)
+            self.instructions(target, native, CODE[tail] if tail else None)
+        body, sites = self.normalize_instructions(raw, a, native, ins)
         differences = [{'offset': i, 'compiled': x, 'target': y} for i, (x, y) in enumerate(zip(body, target)) if x != y]
         return {'artifact_kind': 'linked-pe', 'result': 'different' if differences else 'exact', 'size': size,
                 'compared_size': size, 'matched_compared_bytes': size - len(differences), 'linked_address': a,
@@ -291,18 +380,23 @@ def compare_artifact(name, image, map_text, target):
 
 def compare_unit(name):
     verify_units()
-    image, map_path, _, _, *ordinary = artifacts()
+    image, map_path, *objects = artifacts()
     receipt = json.loads(image.with_suffix('.link.json').read_text())
-    require(receipt['schema'] == 'th123-texture-manager-lifetime-v1' and receipt['tools'] == common.tool_inputs()
+    require(receipt['schema'] == 'th123-texture-manager-lifetime-v2' and receipt['tools'] == tooling()
             and receipt['parsers'] == {'capstone': capstone.__version__, 'pefile': pefile.__version__}
             and receipt['sha256'] == fingerprints(), 'stale/incomplete texture manager lifetime provenance')
     coff = common.coff()
     target = coff.verified_target()
-    for obj in ordinary:
+    for (_, ext, cil), obj in zip(PROVIDERS, objects, strict=True):
+        if cil:
+            continue
         data, sections, symbols = coff.coff_object(obj)
         defined = {s['name']: s for s in symbols.values()
                    if s['section'] > 0 and s['name'].startswith(('??_C@', '__real@', '__xmm@'))}
-        require(set(defined) == set(LITERALS), 'unexpected texture manager COFF literals')
+        expected = {LITERAL}
+        if ext == '.list-grow.obj':
+            expected = {LITERAL, '??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@'}
+        require(set(defined) == expected, 'unexpected texture manager COFF literals: ' + obj.name)
         for n, sym in defined.items():
             coff.verify_literal_symbol(target, data, sections, sym, LITERALS[n]['address'], 0)
     unit = unit_contract(name)

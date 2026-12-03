@@ -71,7 +71,7 @@ the traps, literal bytes, and ThrowInfo.
 `src/assets/TextureManagerLifetime.cpp` defines the typed, initially empty
 owner at native `89FF08`. VC8 registers its static initializer and emits
 its exit callback; neither is written as a source shim. The linked proof
-checks eight owners (535 B), both complete flat RTTI graphs and vtable
+checks ten owners (960 B), both complete flat RTTI graphs and vtable
 slots, all cache writes, and registration in the CRT initializer range.
 
 The constructor `4052A0/193` verifies all three unwind states (120 B of
@@ -80,6 +80,13 @@ both vector cleanups; its deque cleanup retains a private ESI receiver.
 The ordinary list and generation-vector inputs preserve the genuine SDK
 boundaries. The shared list, vector and lock bodies are compared again
 as supporting edges, without additional byte credit.
+
+`src/ui/DesignBaseCleanup.cpp` calls the real typed storage's release
+method from `src/assets/TextureManagerRelease.cpp`. This preserves the
+native `40BE50/310` cleanup and `405110/115` release, including the cleanup's
+out-of-range tail and the cache's Direct3D device-slot relocation. The
+recycler is rechecked without duplicate credit. The lookup and the
+specialized range-error body in this image are context, not new matches.
 
 ## VC8 exception handling COMDATs
 

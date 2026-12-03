@@ -1,6 +1,8 @@
 #pragma once
 
 #include "engine/CriticalSectionWrapper.hpp"
+#include "engine/TextureHandleValue.hpp"
+#include "assets/ResourceHandleManager.hpp"
 #include <deque>
 #include <list>
 #include <vector>
@@ -21,6 +23,8 @@ template <class T> class CHandleManager {
 public:
     CHandleManager();
     virtual ~CHandleManager();
+    T *lookup(unsigned token);
+    void recycle(th123::ResourceHandleToken token);
 
     std::deque<T> cells;
     std::vector<T *> slots;
@@ -32,6 +36,7 @@ public:
 
 struct TextureManager {
     TextureManager();
+    unsigned char release(th123::DesignTextureHandle handle);
 
     CHandleManager<IDirect3DTexture9 *> handles;
     unsigned cached_handles[8];
