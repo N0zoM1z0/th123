@@ -25027,3 +25027,110 @@ size = 4
 [units.texture-manager-bind.literals."__real@3ff0000000000000"]
 address = 0x008677C8
 size = 8
+
+[units.cnumber-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCNumber@th123@@UAEPAXI@Z"
+target_address = 0x0040B130
+size = 60
+compare_size = 60
+[units.cnumber-scalar-deleting-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CNumber@th123@@6B@" = 0x00858C2C
+"??_7IColor@@6B@" = 0x00857658
+
+[units.cdesignnumber-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCDesignNumber@@UAEPAXI@Z"
+target_address = 0x0040BE10
+size = 61
+compare_size = 61
+[units.cdesignnumber-scalar-deleting-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CNumber@th123@@6B@" = 0x00858C2C
+"??_7IColor@@6B@" = 0x00857658
+
+[units.cnumber-set-color]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_color@CNumber@th123@@UAEXI@Z"
+target_address = 0x0040B100
+size = 11
+compare_size = 11
+
+[units.cnumber-set-vertex-colors]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_vertex_colors@CNumber@th123@@UAEXPBI@Z"
+target_address = 0x0040B110
+size = 11
+compare_size = 11
+
+[units.cnumber-multiply-color]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?multiply_color@CNumber@th123@@UAEXI@Z"
+target_address = 0x0040B120
+size = 11
+compare_size = 11
+
+[units.design-object-base-render]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CDesignObjectBase@@UAEXXZ"
+target_address = 0x0040B170
+size = 1
+compare_size = 1
+
+[units.design-object-base-render-offset]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_offset@CDesignObjectBase@@UAEXMM@Z"
+target_address = 0x0040B180
+size = 3
+compare_size = 3
+
+[units.design-object-base-render-parameters]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_render_parameters@CDesignObjectBase@@UAEXIIM@Z"
+target_address = 0x0040B190
+size = 3
+compare_size = 3
+
+[units.design-object-base-set-color]
+artifact_kind = "coff"
+source = "src/ui/CNumberLifetime.cpp"
+object = "build/ui/CNumberLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_color@CDesignObjectBase@@UAEXI@Z"
+target_address = 0x0040B1A0
+size = 3
+compare_size = 3

@@ -189,8 +189,11 @@ The two number render virtuals, bound-value dispatch, and 581-byte fractional
 renderer now match in a true graphics graph with typed texture storage. The
 orientation-table initializer also matches, including its CRT registration
 and exact pi literal. The texture binder `405190/107` matches with the real
-Direct3D vtable slot. Tile rendering and float-angle lookup remain uncredited
-providers in this graph.
+Direct3D vtable slot. The existing lifetime TU also emits both exact number
+scalar deleting destructors (`40B130/60`, `40BE10/61`), three CNumber color
+forwards and the four distinct design-base defaults. Folded default color
+slots receive one match. Tile rendering and float-angle lookup remain
+uncredited providers in this graph.
 The character-name key vector at select `+98` is a distinct element-wise VC8 specialization:
 `422990/130` push, `422230/137` insert and `421FE0/592` fill insertion are
 exact as a four-byte character-key enum. Both inline catches and all 167
