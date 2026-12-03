@@ -47,7 +47,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00402200,193,0x004022C0,FUN_00402200,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004022D0,131,0x00402352,FUN_004022d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x00402360,188,0x0040241B,FUN_00402360,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x00402420,60,0x0040245B,FUN_00402420,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x00402420,72,0x00402467,FUN_00402420,,,unclassified,0.00,,,false,,Full VC8 SDK COMDAT including final head clear and RET,,
 0x00402470,102,0x004024D5,FUN_00402470,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004024E0,122,0x00402559,FUN_004024e0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0040255A,34,0x0040257B,Catch_All@0040255a,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

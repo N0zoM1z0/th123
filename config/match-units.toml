@@ -20219,6 +20219,43 @@ inputs = ["src/assets/String28.hpp", "src/characters/CpuActionPolicies.hpp"]
 [units.fighter-sequence-checked-subscript.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
 
+[units.resource-handle-list-tidy]
+artifact_kind = "coff"
+source = "src/library/ResourceHandleList.cpp"
+object = "build/library/ResourceHandleList.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?_Tidy@?$list@IV?$allocator@I@std@@@std@@IAEXXZ"
+target_address = 0x00402420
+size = 72
+compare_size = 72
+[units.resource-handle-list-tidy.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.char-traits-compare]
+artifact_kind = "coff"
+source = "src/assets/String28Operations.cpp"
+object = "build/assets/String28Operations.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?compare@?$char_traits@D@std@@SAHPBD0I@Z"
+target_address = 0x00405560
+size = 142
+compare_size = 142
+inputs = ["src/assets/String28.hpp"]
+
+[units.string28-compare-bytes]
+artifact_kind = "coff"
+source = "src/assets/String28Operations.cpp"
+object = "build/assets/String28Operations.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z"
+target_address = 0x00405C70
+size = 110
+compare_size = 110
+inputs = ["src/assets/String28.hpp"]
+[units.string28-compare-bytes.symbols]
+"?_Xran@_String_base@std@@SAXXZ" = 0x007FB93A
+"?compare@?$char_traits@D@std@@SAHPBD0I@Z" = 0x00405560
+
 [units.resource-handle-list-buy-node]
 artifact_kind = "coff"
 source = "src/library/ResourceHandleList.cpp"

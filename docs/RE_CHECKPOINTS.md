@@ -5,6 +5,18 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Resource-list and string SDK providers
+
+Six normal COFF owners over two checkpoints: list node factory `415530/51`,
+list teardown `402420/72`, SDK character allocation `4028F0/84`, secure
+character move `4028C0/33`, character traits compare `405560/142`, and
+std::string byte comparison `405C70/110`. These add 492 complete callable
+bytes and 11 relocation sites. The full teardown includes the sentinel
+release and final null head store beyond its earlier 60-byte boundary;
+character allocation includes the terminal throw trap. Only the new and
+translation-unit-affected owners were replayed. The handle recycle and
+list size-check owners remain unaccepted.
+
 ## Startup error dialog and integer throw
 
 The file-check helper `409550` calls the User32 `MessageBoxA` import with a

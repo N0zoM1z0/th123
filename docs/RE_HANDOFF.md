@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,112 |
-| Exact callable bytes | 1,012,804 |
-| Exact owned bytes, including tables | 1,052,909 |
+| Exact functions | 1,115 |
+| Exact callable bytes | 1,013,128 |
+| Exact owned bytes, including tables | 1,053,233 |
 | Exact callable / whole `.text` | 22.30% |
 | Classified origins | 0 / 5,558 |
 
@@ -49,10 +49,14 @@ Four more SDK container owners are exact: the resource-handle list head factory
 algorithm occurs at two distinct native addresses. These are SDK bodies, not
 additional wrappers for the existing consumer declarations. The value-node
 factory `415530/51`, character allocator `4028F0/84` (including terminal trap)
-and checked character move `4028C0/33` are also exact. The list size check
-`4029D0/165` and the handle recycle entry `402810/167` remain unaccepted:
-respectively the ordinary SDK build lacks the native aligned EH frame, and
-the recycle entry receives its manager in EAX.
+and checked character move `4028C0/33` are also exact. List teardown `402420/72`
+includes freeing the sentinel and clearing the head; the old 60-byte analysis
+boundary split the last deallocation/cell-clear sequence. Checked byte comparison
+`405C70/110` and the SDK character traits comparison `405560/142` also match.
+The list size check `4029D0/165` and handle recycle `402810/167` remain
+unaccepted: the ordinary SDK size-check build lacks the native aligned EH
+frame, and the recycle entry receives its manager in EAX. Current diagnostics:
+`.analysis/resource-handle-providers-next/CURRENT.md`.
 
 Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
 `410670/97`, plus full 88-byte construction EH context verified without credit.
