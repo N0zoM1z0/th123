@@ -66,6 +66,10 @@ texture storage at `89FF08` or renderer/device state just to close a graph.
   promising body candidates; named bindings, whole destructor cleanup and
   cold replay still need review. `clear_commands` `4056C0/170` differs in four
   stack-store operand bytes. None of these three owners is registered.
+  Unverified comparator wiring for the dtor, `_Inc` and the tree tidy/erase owners
+  (plus a `ScriptCommandTree.cpp` explicit instantiation) is parked, not committed,
+  in `.analysis/select-constructor-next/script-lifecycle-wip-20261203/` (see its
+  README for how to restore it). It uses the `extern template` spelling noted above.
 
 ## Large authored candidates, all still open
 
