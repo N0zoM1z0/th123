@@ -26,6 +26,14 @@ LOAD = "?load@CsvReader@th123@@QAE_NPBD@Z"
 OWNER_DTOR = "??1FileReaderOwner@th123@@QAE@XZ"
 BUFFER_DTOR = "??1FileBuffer@th123@@QAE@XZ"
 PACKAGE = "?open_package_file_entry@th123@@YGPAXPBDPAK1@Z"
+PALETTE_MODE = "?g_bootstrap_mode@th123@@3UPaletteDecodeMode@1@A"
+PALETTE_DISPATCH = "?load_palette@PaletteDecodeMode@th123@@QAE_NPBDPAVPaletteDataView@2@E@Z"
+PALETTE_RAW = "?load_raw_palette@PaletteDataView@th123@@QAE_NPBD@Z"
+PALETTE_BMP = "?load_bmp_palette@PaletteDataView@th123@@QAE_NPBDE@Z"
+PALETTE_UNITS = {
+    "palette-load-dispatch": (PALETTE_DISPATCH, 0x408BE0, 163, True),
+    "palette-load-raw": (PALETTE_RAW, 0x419F90, 243, False),
+}
 LOGIC_STRING = "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z"
 LOGIC_COPY = "??0logic_error@std@@QAE@ABV01@@Z"
 LENGTH_COPY = "??0length_error@std@@QAE@ABV01@@Z"
@@ -49,12 +57,16 @@ SPEC = {
     "filebuffer-destructor": (BUFFER_DTOR, 0x4055F0, 14, False),
     "csvreader-load": (LOAD, 0x40F370, 170, True),
     **EXCEPTION_UNITS,
+    **PALETTE_UNITS,
 }
-EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE, LIST_GROWTH]
+# Export the independently callable BMP path to retain its normal ECX/stack
+# ABI. The raw reader must stay private so LTCG places its receiver in EDI.
+EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE, LIST_GROWTH, PALETTE_DISPATCH, PALETTE_BMP]
 CODE = {
     PLAIN: 0x419970, ENCODED: 0x419A60, CSV: 0x408AB0, OPEN: 0x40D1E0,
     RESET: 0x40F950, LOAD: 0x40F370, BUFFER_DTOR: 0x4055F0,
     OWNER_DTOR: 0x40D1C0, PACKAGE: 0x41C080,
+    PALETTE_DISPATCH: 0x408BE0, PALETTE_RAW: 0x419F90, PALETTE_BMP: 0x419B70,
     "?parse@CsvReader@th123@@QAEXPBD@Z": 0x40F420,
     "??_U@YAPAXI@Z": 0x7FB991, "??_V@YAXPAX@Z": 0x820846,
     "??2@YAPAXI@Z": 0x81FBDC, "??3@YAXPAX@Z": 0x81F6FA,
@@ -63,7 +75,7 @@ CODE = {
 }
 DATA = {
     "___security_cookie": (0x8943B8, 4),
-    "?g_bootstrap_mode@th123@@3_NA": (0x8A0048, 1),
+    PALETTE_MODE: (0x8A0048, 1),
     "?g_package_archive_store@th123@@3UPackageArchiveStore@1@A": (0x8A004C, 60),
     "??_7CFileReader@@6B@": (0x85823C, 20),
     "??_7CPackageFileReader@@6B@": (0x87148C, 20),
@@ -73,13 +85,14 @@ SOURCES = [
     "src/assets/FileReader.cpp", "src/assets/FileBufferLoading.cpp", "src/assets/CsvFileLoading.cpp",
     "src/assets/PackageArchiveStore.cpp", "src/platform/BootstrapMode.cpp",
     "src/assets/PackageFileIndexNode.cpp", "src/engine/CriticalSectionWrapper.cpp",
-    "src/assets/CsvStringOperations.cpp", LIST_GROWTH_SOURCE,
+    "src/assets/CsvStringOperations.cpp", LIST_GROWTH_SOURCE, "src/assets/PaletteDataRuntime.cpp",
 ]
 HEADERS = [
     "src/assets/FileBuffer.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp",
     "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp",
     "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileIndexNode.hpp",
     "src/engine/CriticalSectionWrapper.hpp", "src/assets/CsvStringOperations.hpp",
+    "src/assets/PaletteDataRuntime.hpp", "src/platform/BootstrapMode.hpp",
 ]
 
 
@@ -224,7 +237,8 @@ class Graph:
             require(not entry["function"], "data symbol is code")
             self.roles.append((n, entry["address"], native, size))
         for n, native in (("__ehhandler$" + PLAIN, 0x8546F8), ("__ehhandler$" + ENCODED, 0x8546F8),
-                          ("__ehhandler$" + LOAD, 0x854E18)):
+                          ("__ehhandler$" + LOAD, 0x854E18),
+                          ("__ehhandler$" + PALETTE_RAW, 0x854698)):
             require(self.syms[n]["function"], "handler is not code")
             self.roles.append((n, self.syms[n]["address"], native, 1))
         self.exports = {e.name.decode(): self.pe.OPTIONAL_HEADER.ImageBase + e.address
@@ -549,6 +563,17 @@ class Graph:
         require(self.compare(BUFFER_DTOR, 0x4055F0, 14)["result"] == "exact", "actual private buffer destructor differs")
 
 
+    def verify_palette(self):
+        require(PALETTE_RAW not in self.exports, "raw palette entry must stay private")
+        self.eh_record(PALETTE_RAW, 0x854698)
+        require(self.compare(PALETTE_DISPATCH, 0x408BE0, 163, True)["result"] == "exact",
+                "complete palette dispatch differs")
+        _, _, ins, _ = self.body(PALETTE_DISPATCH, 163, True)
+        for name in (PALETTE_RAW, PALETTE_BMP):
+            require(sum(i.bytes[0] == 0xE8 and i.operands[0].imm == self.syms[name]["address"] for i in ins) == 1,
+                    "palette entry lacks its unique native dispatch edge")
+
+
 def verify_literals(graph, contract):
     image = common.local(IMAGE)
     objects = [image.with_suffix(".literals.obj"), image.with_suffix(".list-growth.literals.obj"),
@@ -581,6 +606,8 @@ def compare_artifact(unit, image, map_text, target):
     verify_literals(graph, contract["literals"])
     graph.data_and_vtables()
     graph.verify_callers()
+    if name in PALETTE_UNITS:
+        graph.verify_palette()
     metadata = graph.exception_graph() if name in EXCEPTION_UNITS else None
     symbol, va, size, exported = SPEC[name]
     result = graph.compare(symbol, va, size, exported)

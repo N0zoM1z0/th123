@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,281 |
-| Exact callable bytes | 1,047,227 |
-| Exact owned bytes, including tables | 1,087,332 |
-| Exact callable / whole `.text` | 23.05% |
+| Exact functions | 1,283 |
+| Exact callable bytes | 1,047,633 |
+| Exact owned bytes, including tables | 1,087,738 |
+| Exact callable / whole `.text` | 23.06% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -139,6 +139,10 @@ fill assignment `4669D0/122` and insertion `465510/600` also match after
 verifying the four-DWORD element type. Group deque teardown
 `467960/125` and its `4689D0/5` destructor also match. Wave loading
 `46B490/163` and typed texture-vector insertion `40CB60/628` remain open.
+The real palette dispatch `408BE0/163` and private raw reader `419F90/243`
+are exact in the file CIL context, including raw-reader EH. The PAT caller
+now uses the typed mode and palette objects. The BMP reader `419B70/1047`
+remains uncredited.
 
 Collision debug rendering `46A780/3049` is exact, with 20 native line calls,
 one filled rectangle call, and 106 verified relocations. It uses the TH123
@@ -173,7 +177,7 @@ relaxing a comparator or adding synthetic ABI wrappers.
 
 | Contract | Accepted roots and important limits |
 | --- | --- |
-| `file-loading-v1` | Eleven real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors, string-row `_Xlen`, and the list size check. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
+| `file-loading-v1` | Thirteen real CIL roots: plain/encoded/CSV buffers, reader open, CSV reset/load, buffer destruction, both `logic_error` constructors, string-row `_Xlen`, list size check, and palette dispatch/raw reading. Actual `/GL /GS` graph; complete EH regions, no partial-handler witness mode. |
 | `string-iterators-v1` | Three real CIL SDK roots: end `40FE10/90`, range erase `40FD00/257`, iterator insert `40FC00/244`. Four normal providers total 561 bytes /11 relocations; actual linked provider code also verified. |
 | `texture-query-v1` | Two roots: `405200/148` dimension query and `415100/281` device reset. Real D3D backend storage and named Kernel32/CRT/lookup bindings; 32 code relocations and all authored literals verified. |
 | Memory codecs | Two real CIL codec owners remain accepted. Their bounded backend does not admit general ScoreData or file-parser graphs. |

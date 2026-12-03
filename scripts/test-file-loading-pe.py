@@ -71,7 +71,23 @@ class FileLoadingOracleTests(unittest.TestCase):
             self.assertTrue(r['associated_eh'][f.PLAIN]['handler_exact'])
             self.assertTrue(r['associated_eh'][f.LOAD]['handler_exact'])
             total += r['size']; relocs += r['relocation_count']
-        self.assertEqual((total, relocs), (1698, 64))
+        self.assertEqual((total, relocs), (2104, 76))
+
+    def test_palette_raw_private_caller_and_unwind(self):
+        unit = self.units['palette-load-raw']
+        r = self.compare(unit)
+        self.assertTrue(r['associated_eh'][f.PALETTE_RAW]['table_and_cleanup_exact'])
+        self.assertNotIn(f.PALETTE_RAW, self.graph.exports)
+        self.assertIn(f.PALETTE_BMP, self.graph.exports)
+        _, _, ins, _ = self.graph.body(f.PALETTE_DISPATCH, 163, True)
+        raw_call = next(i for i in ins if i.bytes[0] == 0xE8 and
+                        i.operands[0].imm == self.syms[f.PALETTE_RAW]['address'])
+        bad_delta = (self.syms[f.PALETTE_BMP]['address'] - raw_call.address - 5) & 0xffffffff
+        with self.assertRaisesRegex(ValueError, 'palette dispatch differs'):
+            self.compare(unit, image=self.word(raw_call.address + 1, bad_delta))
+        handler = self.syms['__ehhandler$' + f.PALETTE_RAW]['address']
+        with self.assertRaisesRegex(ValueError, 'handler pointer coverage'):
+            self.compare(unit, image=self.remove_reloc(handler + 18))
 
     def test_exception_graph_and_handler(self):
         unit = self.units['string-row-length-error']
@@ -185,7 +201,7 @@ class FileLoadingOracleTests(unittest.TestCase):
             self.compare(map_text=self.map_text.replace('FileLoadingContext.ltcg.obj', 'wrong.obj'))
 
     def test_changed_mutable_initializer_rejected(self):
-        for n in ('___security_cookie', '?g_bootstrap_mode@th123@@3_NA',
+        for n in ('___security_cookie', f.PALETTE_MODE,
                   '?g_package_archive_store@th123@@3UPackageArchiveStore@1@A'):
             a = self.syms[n]['address']
             # BSS may have no raw bytes. Override only the zero-fill reader, not the target.
@@ -200,7 +216,7 @@ class FileLoadingOracleTests(unittest.TestCase):
                 self.compare()
 
     def test_mutable_role_section_rejected(self):
-        a = self.syms['?g_bootstrap_mode@th123@@3_NA']['address']
+        a = self.syms[f.PALETTE_MODE]['address']
         section = self.pe.get_section_by_rva(a - self.base)
         image = bytearray(self.image)
         struct.pack_into('<I', image, section.get_file_offset() + 36, section.Characteristics & ~0x80000000)

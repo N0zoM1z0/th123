@@ -91,7 +91,7 @@ the test script reports a skip; public metadata CI still needs only Python/Git.
 ## Real file-loading CIL graph
 
 The separate `file-loading-v1` contract in `scripts/file_loading_pe.py` accepts
-eleven fixed complete owners: ten authored by `src/assets/FileLoadingContext.cpp`
+thirteen fixed complete owners: twelve emitted from `src/assets/FileLoadingContext.cpp`
 and the real SDK list `_Incsize` instantiation in
 `src/library/ResourceHandleListGrowth.cpp`. The shared linked dispatcher selects
 this contract explicitly; codec restrictions remain
@@ -100,8 +100,8 @@ container/global owners, critical-section code, upstream CRC tables, ordinary
 SDK template providers and the pinned static C/C++ runtimes. No DLL is executed
 and no context provider gains coverage merely by being linked.
 
-Public entries have real exports. Private encoded loading, CSV dispatch/reset
-and buffer destruction retain their natural CIL conventions, qualified by actual
+Public entries have real exports. Private encoded loading, CSV dispatch/reset, buffer destruction and raw palette
+loading retain their natural CIL conventions, qualified by actual
 whole exact callers/cleanup. They have ordinary C++ declarations. Every source
 and native owner byte must match, with actual named callees, all HIGHLOW fields,
 writable global initial bytes, both five-slot virtual tables and their complete
@@ -111,7 +111,10 @@ literal in the normal COFF objects are verified using the existing COFF verifier
 Plain loading, encoded loading and `CsvReader::load` each compare the full
 27-byte GS handler, eight-byte cleanup and 44-byte FuncInfo/unwind data, including
 all pointers/provider bindings. Native ICF shares the two loaders' EH region;
-associated bytes add no coverage. There is no optional nonexact handler mode.
+associated bytes add no coverage. The same full EH verification covers raw
+palette loading. Its actual 163-byte dispatch caller also compares exactly,
+and the BMP reader stays a named export to preserve its public ABI. The BMP
+body is not credited. There is no optional nonexact handler mode.
 Returning roots close through their complete RET. Indirect jumps and switch
 payloads remain unsupported; real virtual calls retain their actual instructions.
 The one fixed non-returning root, string-row `_Xlen` at `410430`, must have

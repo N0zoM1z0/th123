@@ -1,9 +1,11 @@
 #define TH123_FILE_READER_OWNER_CTOR_OUT_OF_LINE
 #include "assets/FileReader.hpp"
+#include "assets/PaletteDataRuntime.hpp"
 #include "FighterPatLoading.hpp"
 #include "FrameDataLifetime.inl"
 #include "PatResourceContracts.hpp"
 #include "config/ConnectConfigIni.hpp"
+#include "platform/BootstrapMode.hpp"
 #include "ui/Title.hpp"
 
 #include <cstring>
@@ -51,11 +53,7 @@ PatGroup::~PatGroup()
     records_00.clear();
 }
 
-struct PatPaletteService {
-    void load_palette(const char *path, const unsigned char *config, int format);
-};
-extern PatPaletteService g_pat_palette_service;
-extern const unsigned char fighter_palette_config[];
+extern PaletteDataView g_fighter_palette;
 const char *__cdecl character_key_to_name(int key);
 
 namespace {
@@ -93,7 +91,7 @@ void __cdecl load_fighter_pat(const char *character, signed char palette_id,
         wsprintfA(filename, "data/character/%s/palette%03db.bmp", character,
                   static_cast<int>(palette_id));
     }
-    g_pat_palette_service.load_palette(filename, fighter_palette_config, 16);
+    g_bootstrap_mode.load_palette(filename, &g_fighter_palette, 16);
     for (int index = 0; index < texture_count; ++index) {
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);

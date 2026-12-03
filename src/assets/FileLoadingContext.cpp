@@ -5,3 +5,4 @@
 #include "FileBufferLoading.cpp"
 #include "CsvStringOperations.hpp"
 #include "CsvFileLoading.cpp"
+#include "PaletteDataRuntime.cpp"

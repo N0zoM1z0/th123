@@ -1,10 +1,9 @@
 #include "FileBuffer.hpp"
 #include "FileReader.hpp"
+#include "platform/BootstrapMode.hpp"
 #include <cstring>
 
 namespace th123 {
-
-extern bool g_bootstrap_mode;
 
 inline bool read_file_buffer(CFileReader *file, void *destination, FileSize size)
 {
@@ -53,7 +52,7 @@ bool FileBuffer::load_encoded(const char *path)
 
 bool FileBuffer::load_csv(const char *path)
 {
-    if (g_bootstrap_mode) {
+    if (g_bootstrap_mode.encoded) {
         char encoded[260];
         unsigned length = std::strlen(path);
         strcpy_s(encoded, sizeof(encoded), path);

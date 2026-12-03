@@ -1,6 +1,7 @@
 // Complete caller/private-helper island; keep these definitions in one TU.
 // Target ABI and nonexact residuals: docs/APPLICATION_BOOTSTRAP_2026_10_16.md.
 #include "platform/ApplicationStartupOptions.hpp"
+#include "platform/BootstrapMode.hpp"
 #include "platform/SystemUtilities.hpp"
 #include "engine/D3DBackend.hpp"
 #include "engine/SceneBase.hpp"
@@ -22,7 +23,6 @@ extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const Guid &, v
 
 extern void *g_bootstrap_window;
 extern void *g_bootstrap_instance;
-extern bool g_bootstrap_mode;
 extern const char graphics_error_title[], graphics_create_error[];
 extern const char graphics_display_error[], graphics_device_error[];
 extern const char sound_error_title[], sound_create_error[], sound_initialize_error[];
@@ -125,7 +125,7 @@ bool ApplicationBootstrapView::initialize(const ApplicationStartupOptions *optio
     options_08 = *options;
     window_00 = options_08.window_00;
     instance_04 = options_08.instance_04;
-    g_bootstrap_mode = options_08.flag_27 != 0;
+    g_bootstrap_mode.encoded = options_08.flag_27 != 0;
     manager_074 = static_cast<BootstrapSceneManager *>(options_08.application_callbacks_14);
     fade_078 = static_cast<BootstrapFade *>(options_08.secondary_callbacks_1c);
     timeBeginPeriod(1);
