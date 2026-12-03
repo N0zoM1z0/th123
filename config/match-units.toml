@@ -15278,6 +15278,7 @@ compare_size = 2139
 [units.youmu-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/YoumuFighterActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/YoumuFighterActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@YoumuFighterActionEntryView@th123@@QAEXXZ"
@@ -15310,6 +15311,7 @@ compare_size = 2330
 [units.komachi-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/KomachiActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/KomachiActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@KomachiActionEntryView@th123@@QAEXXZ"
@@ -15335,6 +15337,7 @@ compare_size = 2656
 [units.remilia-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/RemiliaActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/RemiliaActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@RemiliaActionEntryView@th123@@QAEXXZ"
@@ -15363,6 +15366,7 @@ compare_size = 2836
 [units.aya-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/AyaActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/AyaActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@AyaActionEntryView@th123@@QAEXXZ"
@@ -15394,6 +15398,7 @@ compare_size = 2843
 [units.sakuya-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/SakuyaActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/SakuyaActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@SakuyaActionEntryView@th123@@QAEXXZ"
@@ -15423,6 +15428,7 @@ compare_size = 3096
 [units.yuyuko-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/YuyukoActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/YuyukoActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@YuyukoActionEntryView@th123@@QAEXXZ"
@@ -15453,6 +15459,7 @@ compare_size = 3102
 [units.iku-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/IkuActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/IkuActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@IkuActionEntryView@th123@@QAEXXZ"
@@ -15486,6 +15493,7 @@ compare_size = 3360
 [units.marisa-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/MarisaActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/MarisaActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@MarisaActionEntryView@th123@@QAEXXZ"
@@ -15519,6 +15527,7 @@ compare_size = 3590
 [units.suika-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/SuikaActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/SuikaActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@SuikaActionEntryView@th123@@QAEXXZ"
@@ -15561,6 +15570,7 @@ compare_size = 3439
 [units.patchouli-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/PatchouliActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/PatchouliActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@PatchouliActionEntryView@th123@@QAEXXZ"
@@ -15600,6 +15610,7 @@ compare_size = 3530
 [units.tenshi-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/TenshiActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/TenshiActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@TenshiActionEntryView@th123@@QAEXXZ"
@@ -15639,6 +15650,7 @@ compare_size = 3899
 [units.yukari-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/YukariActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/YukariActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@YukariActionEntryView@th123@@QAEXXZ"
@@ -15687,6 +15699,7 @@ compare_size = 4737
 [units.reimu-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/ReimuActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/ReimuActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@ReimuActionEntryView@th123@@QAEXXZ"
@@ -15737,6 +15750,7 @@ compare_size = 5154
 [units.alice-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/AliceActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/AliceActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@AliceActionEntryView@th123@@QAEXXZ"
@@ -15768,6 +15782,7 @@ compare_size = 2392
 [units.udonge-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/UdongeActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/UdongeActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@UdongeActionEntryView@th123@@QAEXXZ"
@@ -15818,6 +15833,7 @@ compare_size = 5314
 [units.meiling-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/MeilingActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/MeilingActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@MeilingActionEntryView@th123@@QAEXXZ"
@@ -15845,6 +15861,7 @@ compare_size = 2590
 [units.sanae-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/SanaeActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/SanaeActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@SanaeActionEntryView@th123@@QAEXXZ"
@@ -15878,6 +15895,7 @@ compare_size = 2862
 [units.cirno-action-initialization]
 artifact_kind = "coff"
 source = "src/characters/CirnoActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/characters/CirnoActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_action_entry@CirnoActionEntryView@th123@@QAEXXZ"
@@ -16485,9 +16503,34 @@ compare_size = 9560
 "__real@4f800000" = 0x00871554
 "__real@c1200000" = 0x0085B908
 
+[units.common-action-dispatch-event]
+artifact_kind = "coff"
+source = "src/battle/CommonFighterActionLeaves.cpp"
+object = "build/battle/CommonFighterActionLeaves.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_event@CommonActionEntryView@th123@@QAEXI@Z"
+target_address = 0x00439490
+size = 14
+compare_size = 14
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
+[units.common-action-dispatch-event.symbols]
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+
+[units.common-action-copy-word]
+artifact_kind = "coff"
+source = "src/battle/CommonFighterActionLeaves.cpp"
+object = "build/battle/CommonFighterActionLeaves.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?copy_action_word_176_to_174@CommonActionEntryView@th123@@QAEXXZ"
+target_address = 0x004639F0
+size = 15
+compare_size = 15
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
+
 [units.common-fighter-action-initialization]
 artifact_kind = "coff"
 source = "src/battle/CommonFighterActionInitialization.cpp"
+inputs = ["src/battle/CommonFighterActionInitialization.hpp"]
 object = "build/battle/CommonFighterActionInitialization.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?initialize_common_action_entry@CommonActionEntryView@th123@@QAEXXZ"

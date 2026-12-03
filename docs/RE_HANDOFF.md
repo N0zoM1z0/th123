@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,133 |
-| Exact callable bytes | 1,014,114 |
-| Exact owned bytes, including tables | 1,054,219 |
-| Exact callable / whole `.text` | 22.32% |
+| Exact functions | 1,135 |
+| Exact callable bytes | 1,014,143 |
+| Exact owned bytes, including tables | 1,054,248 |
+| Exact callable / whole `.text` | 22.33% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -80,6 +80,11 @@ The texture-size query (`405200/148`) is exact with the real `D3DBackend`
 global linked from `src/engine/D3DBackendLifetime.cpp`. The native global-specific
 lifetime bodies (`414DD0` / `414E60`), token lookup and texture binding are
 source context only, not exact units.
+
+Common action dispatch `439490/14` and word copy `4639F0/15` now replay
+exactly. The latter's historical symbol name is retained for existing users;
+its TH123 layout copies the word at `+186` to `+184`. The 21 other exact
+units including the changed fighter header were replayed as well.
 
 ## Accepted SDK allocation and bad_alloc
 

@@ -33,6 +33,7 @@ public:
     unsigned char advance_frame_and_dispatch();
     void dispatch_character_wave_handle(unsigned int);
     float stage_surface_height_at_x();
+    // Historical name retained for callers; the verified TH123 offsets are 186/184.
     void copy_action_word_176_to_174();
     void finalize_sequence_entry(int);
     void publish_texture_state(int, int);
@@ -72,7 +73,9 @@ public:
     ActionFrameMeta158 *frame_158;
     unsigned char unknown_15c[0x14];
     CommonActionEntryView *other_fighter_170;
-    unsigned char unknown_174[0x14];
+    unsigned char unknown_174[0x10];
+    unsigned short field_184;
+    unsigned short field_186;
     int field_188;
     signed char field_18c;
     unsigned char unknown_18d[0x3];
@@ -173,6 +176,8 @@ OFFCHECK(field_108, 0x108);
 OFFCHECK(field_10c, 0x10c);
 OFFCHECK(field_12c, 0x12c);
 OFFCHECK(action_id_13c, 0x13c);
+OFFCHECK(field_184, 0x184);
+OFFCHECK(field_186, 0x186);
 OFFCHECK(phase_state_190, 0x190);
 OFFCHECK(phase_index_194, 0x194);
 OFFCHECK(field_196, 0x196);
