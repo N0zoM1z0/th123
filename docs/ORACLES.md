@@ -31,16 +31,17 @@ local results; a fresh local replay establishes the current selected build.
 Exact units do not by themselves establish a linked runnable game. Whole-product
 linking, data/resources, runtime behavior, and portability remain separate work.
 
-## Inline VC8 catch funclets
+## VC8 exception handling COMDATs
 
-The opt-in `coff_eh` unit requires a root function and its own inline catch
-symbols in the same compiler COMDAT, plus the exact associative handler and
-xdata COMDATs declared by VC8. It compares the full root section rather than
-treating catch entry points as owner boundaries. Associated bytes, bindings and
-object literals are verified, but do not earn separate function or byte credit.
+The opt-in `coff_eh` unit verifies a complete root code COMDAT and the
+associative handler and xdata sections declared by VC8. Supported layouts
+are `inline-catch` (catch funclets inside the root section) and `unwind`
+(unwind funclets preceding the handler in its own section). Associated bytes,
+bindings and object literals are verified without separate function or byte
+credit. Discardable `.debug$F` frame records are not runtime EH sections.
 
 ```bash
-python3 scripts/replay-exact-units.py --unit checked-short-deque-insert-bidirectional
+python3 scripts/replay-exact-units.py --unit checked-short-deque-insert-bidirectional --unit checked-short-deque-length-error
 python3 scripts/test-coff-eh.py
 ```
 

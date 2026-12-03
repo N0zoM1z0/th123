@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the opt-in inline EH oracle after replaying checked-short-deque-insert-bidirectional."""
+"""Test the opt-in EH oracle after replaying the two checked short-deque EH units."""
 from copy import deepcopy
 import struct
 import tomllib
@@ -15,7 +15,8 @@ class CoffEhTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.c = coff()
-        cls.unit = tomllib.loads(cls.c.UNITS_MANIFEST.read_text())['units'][cls.name]
+        cls.manifest = tomllib.loads(cls.c.UNITS_MANIFEST.read_text())['units']
+        cls.unit = cls.manifest[cls.name]
         cls.target = cls.c.verified_target()
         cls.obj = cls.c.ROOT / cls.unit['object']
         cls.data, cls.sections, cls.symbols = cls.c.coff_object(cls.obj)
@@ -79,6 +80,20 @@ class CoffEhTest(unittest.TestCase):
         data[sec['raw_offset'] + first['rva']] ^= 1
         with self.assertRaisesRegex(ValueError, 'EH byte mismatch'):
             self.associations(data=data)
+
+    def test_unwind_owner(self):
+        result = self.c.compare_unit('checked-short-deque-length-error')
+        self.assertEqual('exact', result['result'])
+        self.assertEqual(118, result['matched_compared_bytes'])
+        self.assertEqual(8, result['relocation_count'])
+        self.assertEqual([35, 44], [s['size'] for s in result['coff_eh']['sections']])
+        self.assertEqual([4, 2], [s['relocations'] for s in result['coff_eh']['sections']])
+
+    def test_reject_unwind_funclet_mislabeled_as_handler(self):
+        unit = deepcopy(self.manifest['checked-short-deque-length-error'])
+        unit['coff_eh']['handler_address'] -= 8
+        with self.assertRaisesRegex(ValueError, 'binding disagrees'):
+            self.associations(unit=unit)
 
     def test_reject_literal_drop_and_mutation(self):
         unit = deepcopy(self.unit)

@@ -1,4 +1,4 @@
-"""Opt-in whole-COMDAT comparison for VC8 inline C++ catch funclets."""
+"""Opt-in whole-COMDAT comparison for VC8 C++ exception handling."""
 from __future__ import annotations
 
 import struct
@@ -6,13 +6,14 @@ import struct
 ASSOCIATIVE = 5
 COMDAT = 0x1000
 CODE = 0x20
+DISCARDABLE = 0x02000000
 
 
-def owned_sections(sections, symbols, root):
+def owned_sections(sections, symbols, root, layout='inline-catch'):
     """Return the primary code, handler, and xdata section numbers.
 
-    Accept only a rooted code COMDAT containing compiler catch symbols, and
-    exactly the two associative sections of this VC8 EH layout. No owner
+    Accept only a rooted code COMDAT with inline catches or a separate
+    unwind funclet, and exactly the two associative EH sections. No owner
     extent is inferred from the size requested in the match manifest.
     """
     name = root['name']
@@ -24,10 +25,16 @@ def owned_sections(sections, symbols, root):
         raise ValueError('EH owner is not a code COMDAT')
     aliases = [s for s in symbols.values()
                if s['section'] == primary and s['type'] == 0x20 and s is not root]
-    if not aliases or any(s['storage'] != 3 or not 0 < s['value'] < sec['size']
-                          or not s['name'].startswith('__catch$' + name + '$')
-                          for s in aliases):
-        raise ValueError('EH owner does not consist of one root and inline catch funclets')
+    if layout == 'inline-catch':
+        if not aliases or any(s['storage'] != 3 or not 0 < s['value'] < sec['size']
+                              or not s['name'].startswith('__catch$' + name + '$')
+                              for s in aliases):
+            raise ValueError('EH owner does not consist of one root and inline catch funclets')
+    elif layout == 'unwind':
+        if aliases:
+            raise ValueError('unwind root contains unexpected code symbols')
+    else:
+        raise ValueError(f'unsupported EH layout {layout!r}')
 
     associated = {}
     for s in symbols.values():
@@ -40,20 +47,32 @@ def owned_sections(sections, symbols, root):
         parent, selection = struct.unpack_from('<HB', s['aux'], 12)
         if selection != ASSOCIATIVE or parent != primary:
             continue
+        # The linker discards this VC8 debug-only frame record. It isn't
+        # part of the PE's runtime exception table.
+        if s['name'] == '.debug$F' and section['flags'] & DISCARDABLE:
+            continue
         if s['name'] in associated:
             raise ValueError('duplicate associative EH COMDAT')
         associated[s['name']] = s['section']
     if set(associated) != {'.text$x', '.xdata$x'}:
         raise ValueError('expected exactly one associated EH handler and xdata COMDAT')
     handler, xdata = associated['.text$x'], associated['.xdata$x']
-    funcs = [s for s in symbols.values() if s['section'] == handler and s['type'] == 0x20]
+    funcs = sorted((s for s in symbols.values() if s['section'] == handler and s['type'] == 0x20),
+                   key=lambda s: s['value'])
     info = [s for s in symbols.values()
             if s['section'] == xdata and s['name'] == '__ehfuncinfo$' + name]
-    if (len(funcs) != 1 or funcs[0]['name'] != '__ehhandler$' + name
+    if (not funcs or funcs[-1]['name'] != '__ehhandler$' + name
             or funcs[0]['value'] != 0 or not sections[handler - 1]['flags'] & CODE
+            or any(s['storage'] != 3 or not 0 <= s['value'] < sections[handler - 1]['size']
+                   for s in funcs)
             or len(info) != 1 or not 0 <= info[0]['value'] < sections[xdata - 1]['size']
             or sections[xdata - 1]['flags'] & CODE):
         raise ValueError('EH handler or FuncInfo does not belong to the selected root')
+    if layout == 'inline-catch' and len(funcs) != 1:
+        raise ValueError('inline EH handler COMDAT contains unexpected funclets')
+    if layout == 'unwind' and (len(funcs) < 2 or funcs[-1]['value'] <= 0 or any(
+            not s['name'].startswith('__unwindfunclet$' + name + '$') for s in funcs[:-1])):
+        raise ValueError('unwind EH handler COMDAT lacks the root unwind funclets')
     return primary, handler, xdata
 
 
@@ -62,11 +81,14 @@ def compare_associations(data, sections, symbols, unit, pe_data, *,
     """Verify associated bytes and every relocation without crediting them as owners."""
     name = unit['symbol']
     [root] = [s for s in symbols.values() if s['name'] == name and s['section'] > 0]
-    primary, handler, xdata = owned_sections(sections, symbols, root)
     spec = unit['coff_eh']
-    bases = {primary: unit['target_address'], handler: spec['handler_address'],
+    primary, handler, xdata = owned_sections(sections, symbols, root,
+                                             spec.get('layout', 'inline-catch'))
+    [entry] = [s for s in symbols.values() if s['section'] == handler
+               and s['name'] == '__ehhandler$' + name]
+    bases = {primary: unit['target_address'], handler: spec['handler_address'] - entry['value'],
              xdata: spec['xdata_address']}
-    if unit.get('symbols', {}).get('__ehhandler$' + name) != bases[handler]:
+    if unit.get('symbols', {}).get(entry['name']) != spec['handler_address']:
         raise ValueError('primary EH handler binding disagrees with the associated handler')
     externals = spec.get('symbols', {})
     used = set()
@@ -90,9 +112,11 @@ def compare_associations(data, sections, symbols, unit, pe_data, *,
                 if not 0 <= target['value'] < sections[target_sn - 1]['size']:
                     raise ValueError('EH relocation leaves its owning COMDAT')
                 addr = bases[target_sn] + target['value']
-            elif target['name'] in externals and target_sn == 0:
+            elif target['name'] in externals:
                 addr = externals[target['name']]
                 used.add(target['name'])
+                verify_literal_symbol(pe_data, data, sections, target, addr,
+                                      struct.unpack_from('<I', code, offset)[0])
             else:
                 raise ValueError(f'undeclared EH relocation to {target["name"]}')
             addr += struct.unpack_from('<I', code, offset)[0]

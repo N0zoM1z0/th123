@@ -5,6 +5,19 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Checked short-deque mutation and growth
+
+The SDK insertion callees are now exact: pop back/front `42A5C0/23` and
+`42AB10/52`, checked iterator subscript `42AB50/96`, push front/back
+`42CA80/122` and `42CF90/119`, and map growth `42C920/344`. Map growth
+calls the checked pointer-array allocator `44DC00/91` and deque length
+throw `479090/118`; both are exact through the compiler's terminal INT3.
+These eight bodies total 965 B with 27 relocations. The length throw also
+verifies 35 B of associative cleanup/handler code at `851CC0` and 44 B
+of xdata at `87CED8` (six relocations); these earn no additional credit.
+Its handler entry is eight bytes into the handler section, after the
+string unwind funclet. Both EH modes pass the same targeted test suite.
+
 ## Checked short-deque assignment and range helpers
 
 The VC8 `std::deque<short>` assignment instantiation at `42DBB0/297`

@@ -20790,6 +20790,129 @@ compare_size = 203
 [units.checked-short-deque-copy-backward-unchecked-iterators.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
 
+[units.checked-short-deque-pop-front]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?pop_front@?$deque@FV?$allocator@F@std@@@std@@QAEXXZ"
+target_address = 0x0042AB10
+size = 52
+compare_size = 52
+
+[units.checked-short-deque-pop-back]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?pop_back@?$deque@FV?$allocator@F@std@@@std@@QAEXXZ"
+target_address = 0x0042A5C0
+size = 23
+compare_size = 23
+
+[units.checked-short-deque-iterator-subscript]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??A?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@QBEAAFH@Z"
+target_address = 0x0042AB50
+size = 96
+compare_size = 96
+[units.checked-short-deque-iterator-subscript.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.checked-short-deque-push-front]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z"
+target_address = 0x0042CA80
+size = 122
+compare_size = 122
+[units.checked-short-deque-push-front.symbols]
+"?_Growmap@?$deque@FV?$allocator@F@std@@@std@@IAEXI@Z" = 0x0042C920
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.checked-short-deque-push-back]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z"
+target_address = 0x0042CF90
+size = 119
+compare_size = 119
+[units.checked-short-deque-push-back.symbols]
+"?_Growmap@?$deque@FV?$allocator@F@std@@@std@@IAEXI@Z" = 0x0042C920
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.checked-short-deque-grow-map]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Growmap@?$deque@FV?$allocator@F@std@@@std@@IAEXI@Z"
+target_address = 0x0042C920
+size = 344
+compare_size = 344
+[units.checked-short-deque-grow-map.symbols]
+"?_Xlen@?$deque@FV?$allocator@F@std@@@std@@KAXXZ" = 0x00479090
+"??$_Allocate@PAF@std@@YAPAPAFIPAPAF@Z" = 0x0044DC00
+"_memmove_s" = 0x0081FCC1
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.checked-short-deque-allocate-map]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Allocate@PAF@std@@YAPAPAFIPAPAF@Z"
+target_address = 0x0044DC00
+size = 91
+compare_size = 91
+[units.checked-short-deque-allocate-map.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??0exception@std@@QAE@ABQBD@Z" = 0x0081FD2D
+"__TI2?AVbad_alloc@std@@" = 0x0087FC38
+"??_7bad_alloc@std@@6B@" = 0x008575D0
+"__CxxThrowException@8" = 0x0081FF80
+
+[units.checked-short-deque-length-error]
+artifact_kind = "coff"
+source = "src/library/ShortDequeAssignment.cpp"
+object = "build/library/ShortDequeAssignment.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["scripts/coff_eh.py"]
+symbol = "?_Xlen@?$deque@FV?$allocator@F@std@@@std@@KAXXZ"
+target_address = 0x00479090
+size = 118
+compare_size = 118
+[units.checked-short-deque-length-error.symbols]
+"__ehhandler$?_Xlen@?$deque@FV?$allocator@F@std@@@std@@KAXXZ" = 0x00851CC8
+"___security_cookie" = 0x008943B8
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"__TI3?AVlength_error@std@@" = 0x0087FC00
+"??_7length_error@std@@6B@" = 0x00857A00
+"__CxxThrowException@8" = 0x0081FF80
+[units.checked-short-deque-length-error.coff_eh]
+layout = "unwind"
+handler_address = 0x00851CC8
+handler_size = 35
+xdata_address = 0x0087CED8
+xdata_size = 44
+[units.checked-short-deque-length-error.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+[units.checked-short-deque-length-error.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
+
 [units.checked-short-deque-tidy]
 artifact_kind = "coff"
 source = "src/library/DequeCleanup.cpp"
