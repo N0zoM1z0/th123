@@ -6262,6 +6262,22 @@ target_address = 0x00415100
 size = 281
 compare_size = 281
 
+[units.toggle-application-window-mode]
+artifact_kind = "coff"
+source = "src/platform/ApplicationWindowMode.cpp"
+object = "build/platform/ApplicationWindowMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?toggle_application_window_mode@th123@@YAXXZ"
+target_address = 0x00415220
+size = 286
+compare_size = 286
+inputs = ["src/engine/D3DBackend.hpp", "src/engine/CriticalSectionWrapper.hpp"]
+[units.toggle-application-window-mode.symbols]
+"?g_d3d_backend@th123@@3UD3DBackend@1@A" = 0x008A0E10
+"?reset_application_d3d_device@th123@@YA_NXZ" = 0x00415100
+"__imp__GetSystemMetrics@4" = 0x00857244
+"__imp__SetWindowPos@28" = 0x008571F4
+
 [units.shutdown-d3d-backend]
 artifact_kind = "coff"
 source = "src/engine/D3DBackendShutdown.cpp"

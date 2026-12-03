@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,136 |
-| Exact callable bytes | 1,014,424 |
-| Exact owned bytes, including tables | 1,054,529 |
-| Exact callable / whole `.text` | 22.33% |
+| Exact functions | 1,137 |
+| Exact callable bytes | 1,014,710 |
+| Exact owned bytes, including tables | 1,054,815 |
+| Exact callable / whole `.text` | 22.34% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -80,7 +80,9 @@ The texture-size query (`405200/148`) is exact with the real `D3DBackend`
 global linked from `src/engine/D3DBackendLifetime.cpp`. The device reset
 (`415100/281`) is also exact in that context with all 27 relocations. Native
 global-specific lifetime (`414DD0` / `414E60`), token lookup, and texture binding
-remain source context only, not exact units.
+remain source context only, not exact units. The window-mode toggle at
+`415220/286` is exact in ordinary COFF: it calls the reset owner, rolls back
+on failure, and preserves the native User32 metric reads and window placement.
 
 Common action dispatch `439490/14` and word copy `4639F0/15` now replay
 exactly. The latter's historical symbol name is retained for existing users;
