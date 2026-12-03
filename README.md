@@ -45,8 +45,9 @@ measures include library code and unreviewed candidate boundaries; they do not
 establish authored-only coverage or a runnable reconstructed product.
 
 Accepted units live in `src/`; headers can be partial views for particular
-functions, so check their ledger scope before reusing a layout. Incomplete
-candidates stay in ignored analysis state and receive no exact credit.
+functions, so check their ledger scope before reusing a layout. `src/` also
+contains real caller/provider code used as comparison context. Only ledger
+entries are exact; other candidates and analysis evidence remain private.
 See [ORACLES.md](docs/ORACLES.md) for the acceptance boundary and
 [RE_WORKFLOW.md](docs/RE_WORKFLOW.md) for the exact loop.
 

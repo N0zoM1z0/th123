@@ -324,8 +324,9 @@ private EAX receiver and packed stack token, while ordinary SDK list members
 preserve the checked node-allocation and growth call boundaries. The verifier
 checks the caller edge and both named Win32 lock slots. The actual texture
 allocator calls deque `back()` after inserting into that deque, preserving
-its private ESI receiver. Binding, release and allocation are context only,
-and the DLL is never run.
+its private ESI receiver. This query graph credits neither binding nor release;
+those owners are verified separately in the typed number-render and manager
+lifetime graphs. Allocation remains uncredited. No witness DLL is run.
 
 The verifier checks writable backend storage, exact backend member addends,
 Kernel32 IAT identity, the named lookup and CRT checked-iterator calls, and

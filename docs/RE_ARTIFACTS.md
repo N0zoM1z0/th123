@@ -13,12 +13,13 @@ game data, downloaded tools, Wine prefixes, databases, and native build artifact
 | `.analysis/wip/` | Older parked sources; use the handoff for the active revision |
 | `.analysis/*-object-next/` | Active large candidates, `CURRENT` indexes and complete comparison evidence |
 | `.analysis/characterobject-destructor-next/` | Accepted 145-byte normal destructor and associated EH proof |
-| `.analysis/string-row-allocation-next/` | Five privately matched SDK owners, pending registration/cold replay; no ledger credit |
+| `.analysis/string-row-allocation-next/` | Evidence for five **accepted** SDK allocation / `bad_alloc` owners (`accepted-closure.json`) |
 | `.analysis/tenshi-817-register-next/` | Completed compiler-field observations and unchanged-output evidence |
 | `.analysis/title-capture/` | Retained image provenance, scripts and final screenshot evidence |
 | `.analysis/handoff-20261202/` | Earlier cleanup manifest and historical input digests |
-| `.analysis/handoff-20261203/` | Current cleanup plan/manifest and retained-input digests |
-| `build/probes/` | Current private candidate objects, including pending allocation SDK source |
+| `.analysis/handoff-20261203/` | Earlier cleanup manifest and historical input digests |
+| `.analysis/handoff-20261203-agent-transfer/` | Latest reviewed deletion plan, protected hashes and Git packing audit |
+| `build/probes/` | Retained private candidate objects and linked witnesses; source recipes live under `.analysis/` |
 | `build/assets/` and other subsystem directories | Current accepted objects, linked artifacts and receipts |
 
 Retain the current WIP source/header, compiler recipe, unresolved byte/instruction
@@ -67,11 +68,10 @@ nor the incomplete candidates; transfer the workspace separately when needed.
 
 ## Handoff cleanup, 2026-12-03
 
-Reconstruction stopped for transfer. No accepted source, shared header, recipe,
-ledger or comparator changed. The unfinished allocation source was parked in
-`.analysis/string-row-allocation-next/work/`, with its recipe, complete strict
-comparisons, associated metadata proof and canonical probe object. It adds no
-exact coverage until registration and selected cold replay.
+At that historical transfer point, no accepted source, shared header, recipe,
+ledger or comparator changed. The allocation source parked in
+`.analysis/string-row-allocation-next/work/` was later promoted and replayed;
+see `src/assets/StringRowAllocation.cpp` and the current ledger.
 
 The cleanup reclaimed **45,047,808 allocated bytes (42.96 MiB)** from individual
 items. `.analysis/` plus `build/` decreased by 44,896,256 bytes at measurement;
@@ -113,3 +113,30 @@ results are in `.analysis/handoff-20261203/verification.json`. Current
 comparison artifacts remain available for inspection; a future
 code change still requires only its new/affected cold replay. The largest local
 state is the retained compiler Wine prefix, not disposable experiment output.
+
+## Agent transfer cleanup after `fe7de71`
+
+Removed 108 rebuildable artifacts from explicitly rejected or superseded
+`build/probes/select/` experiments and 16 Python bytecode files: **12.65 MiB**
+of allocated files. The gauge, rectangle, palette and script comparison logs
+and their source/build recipes were retained. All 9,286 protected files
+checked against before/after digests were unchanged, including the original
+target, authored source, current probes, accepted build outputs and receipts.
+The compiler prefix/toolchain and Ghidra projects/exports were left in place.
+
+Packed the local Git object store without pruning (`git repack -a -d -k`),
+reclaiming another **45.30 MiB** at measurement. All 3,258 pre-cleanup object IDs
+and refs compared equal; `git fsck --full --no-progress` passed. Combined
+savings were about **57.95 MiB** before writing the handoff manifests/commit.
+
+The latest private manifest is
+`.analysis/handoff-20261203-agent-transfer/storage-cleanup.json`. Its
+`retained-inputs.json` is a pre-documentation snapshot, not a verifier receipt.
+Do not rerun the one-shot cleanup against a later checkout. Future cleanups
+should keep the best witness, the recipe and rejected-control logs; do not
+use a blanket `git clean -xfd` on this repository.
+
+Target and toolchain verification, ledger/progress checks, and basic CI passed.
+Five retained artifact units were re-compared read-only (lock guard, release,
+binder, design cleanup and rectangle constructor); all were exact. No full
+or scoped cold rebuild was needed for the handoff-only documentation edits.

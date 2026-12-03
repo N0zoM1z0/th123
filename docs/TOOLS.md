@@ -17,9 +17,12 @@ python3 scripts/verify-toolchain.py
 python3 scripts/ghidra.py decompile .analysis/selected-function.c 0x004D5200
 ```
 
-Verify the target and tools on bootstrap or tool changes. Do not reuse another
-game's compiler Wine prefix or analyzer project. Run game captures in independent
-ignored runtime state, never in the compiler prefix.
+Verify the target and tools on bootstrap or tool changes. This workspace's
+`.tools/msvc80-sp1` and `.tools/ghidra` are symlinks to pinned tool binaries;
+when transferring to a different machine, provision the targets or bootstrap
+local copies rather than copying dangling links. The Wine prefix and analyzer
+project must still be TH123's own. Run captures in separate ignored runtime
+state, never in the compiler prefix.
 
 `compile-unit.sh SOURCE OUTPUT.obj [MSVC_FLAG...]` takes positional paths.
 Passing any flags replaces the entire default profile. For a private WIP include
@@ -63,5 +66,7 @@ refusal rules; no COFF oracle or compiler-profile change is needed.
 
 `StringRowOperations.cpp` uses `/GS` for the actual 97-byte placement-construction
 frame. The normal CSV provider within the file-loading graph also uses `/GS`
-for that same native constructor/cleanup evidence. Other profiles are unchanged;
-replay only the two row units and seven file roots when changing this recipe.
+for that same native constructor/cleanup evidence. When changing this recipe,
+select the affected row and file-graph owners from the current manifest. The
+file-loading witness now includes script owners and is built once per image
+when replaying a selected batch.
