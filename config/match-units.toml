@@ -24202,3 +24202,36 @@ symbol = "?_Ufill@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAIIABI@Z"
 target_address = 0x0040E2A0
 size = 46
 compare_size = 46
+
+[units.texture-slots-range-error]
+artifact_kind = "coff"
+source = "src/library/TextureStableSlots.cpp"
+object = "build/library/TextureStableSlots.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["scripts/coff_eh.py"]
+symbol = "?_Xran@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@KAXXZ"
+target_address = 0x00404850
+size = 118
+compare_size = 118
+[units.texture-slots-range-error.symbols]
+"__ehhandler$?_Xran@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@KAXXZ" = 0x00851CC8
+"___security_cookie" = 0x008943B8
+"??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@" = 0x00870FAC
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"__TI3?AVout_of_range@std@@" = 0x0087FBC4
+"??_7out_of_range@std@@6B@" = 0x00857610
+"__CxxThrowException@8" = 0x0081FF80
+[units.texture-slots-range-error.coff_eh]
+layout = "unwind"
+handler_address = 0x00851CC8
+handler_size = 35
+xdata_address = 0x0087CED8
+xdata_size = 44
+[units.texture-slots-range-error.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.texture-slots-range-error.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@" = 0x00870FAC
