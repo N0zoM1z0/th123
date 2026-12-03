@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,092 |
-| Exact callable bytes | 1,011,445 |
-| Exact owned bytes, including tables | 1,051,550 |
+| Exact functions | 1,093 |
+| Exact callable bytes | 1,011,484 |
+| Exact owned bytes, including tables | 1,051,589 |
 | Exact callable / whole `.text` | 22.26% |
 | Classified origins | 0 / 5,558 |
 
@@ -35,7 +35,12 @@ The resumed work through `f699e90` added 119 functions, 28,282 callable /
 boundaries; authored-only coverage and a linked runnable product are unproven.
 Private matches, associated metadata and matching size alone add no coverage.
 
-Latest accepted work: genuine SDK row push `40FB10/91` and placement construct
+Two small engine/asset helpers also replayed exactly: the integer square
+`4097C0/8` and the NUL-terminated path hash `409C80/39` (one relocation to the
+existing CRC32 provider). The existing six `AngleMath.cpp` units were replayed
+with the new square helper; the path wrapper was replayed alone.
+
+Prior accepted work: genuine SDK row push `40FB10/91` and placement construct
 `410670/97`, plus full 88-byte construction EH context verified without credit.
 The earlier unaccepted 89-byte row note missed two `RET 4` operand bytes.
 Its full end is `40FB6B`, then five CC bytes. No accepted owner was shortened.

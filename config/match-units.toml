@@ -3104,6 +3104,18 @@ compare_size = 293
 [units.case-insensitive-crc32.symbols]
 "_get_crc_table" = 0x007FD3D0
 
+[units.case-insensitive-path-hash]
+artifact_kind = "coff"
+source = "src/assets/PathStringHash.cpp"
+object = "build/assets/PathStringHash.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?case_insensitive_path_hash@th123@@YAIPBD@Z"
+target_address = 0x00409C80
+size = 39
+compare_size = 39
+[units.case-insensitive-path-hash.symbols]
+"?case_insensitive_crc32@th123@@YAIPBEH@Z" = 0x00409B50
+
 [units.scoremusiclookupview-contains-bgm-path]
 artifact_kind = "coff"
 source = "src/config/ScoreMusicLookup.cpp"

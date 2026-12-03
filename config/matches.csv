@@ -192,6 +192,7 @@ cmenuselect-ctor,0x0044D180,275,275,src/ui/MenuSelect.cpp,??0CMenuSelect@th123@@
 cmenuselect-dtor,0x0044D0F0,140,140,src/ui/MenuSelect.cpp,??1CMenuSelect@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 140/140 B
 cmenuselect-update,0x0044D0A0,76,76,src/ui/MenuSelect.cpp,?update@CMenuSelect@th123@@UAE_NXZ,exact,replay-exact-units.py cold VC8 SP1 exact 76/76 B
 case-insensitive-crc32,0x00409B50,293,293,src/config/ScoreMusicLookup.cpp,?case_insensitive_crc32@th123@@YAIPBEH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 293/293 B
+case-insensitive-path-hash,0x00409C80,39,39,src/assets/PathStringHash.cpp,?case_insensitive_path_hash@th123@@YAIPBD@Z,exact,replay-exact-units.py cold VC8 SP1 complete 39/39 B; CRC32 provider relocation verified
 scoremusiclookupview-contains-bgm-path,0x0042FEF0,99,99,src/config/ScoreMusicLookup.cpp,?contains_bgm_path@ScoreMusicLookupView@th123@@QAE_NPBD@Z,exact,replay-exact-units.py cold VC8 SP1 exact 99/99 B
 scoremusiclookup-publish-bgm-path,0x00430CA0,86,86,src/config/ScoreMusicLookup.cpp,?publish_bgm_path@ScoreMusicLookupView@th123@@QAEXPBD@Z,exact,replay-exact-units.py cold VC8 SP1 exact 86/86 B
 menu-select-profile,0x004449E0,224,224,src/ui/ProfileMenuShared.cpp,?select_profile@Menu@th123@@IAEHPAUMenuString28@2@0@Z,exact,replay-exact-units.py cold VC8 SP1 exact 224/224 B
