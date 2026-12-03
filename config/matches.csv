@@ -1369,3 +1369,6 @@ design-object-base-render,0x0040B170,1,1,src/ui/CNumberLifetime.cpp,?render@CDes
 design-object-base-render-offset,0x0040B180,3,3,src/ui/CNumberLifetime.cpp,?render_offset@CDesignObjectBase@@UAEXMM@Z,exact,whole compiler owner and native number or design base vtable slot verified
 design-object-base-render-parameters,0x0040B190,3,3,src/ui/CNumberLifetime.cpp,?set_render_parameters@CDesignObjectBase@@UAEXIIM@Z,exact,whole compiler owner and native number or design base vtable slot verified
 design-object-base-set-color,0x0040B1A0,3,3,src/ui/CNumberLifetime.cpp,?set_color@CDesignObjectBase@@UAEXI@Z,exact,whole compiler owner and native number or design base vtable slot verified
+csprite-ctor,0x0040B0C0,16,16,src/ui/DesignGageLifetime.cpp,??0CSprite@@QAE@XZ,exact,complete compiler lifetime owner with native RTTI and vtable bindings
+cgage-scalar-deleting-dtor,0x0040B080,56,56,src/ui/DesignGageLifetime.cpp,??_GCGage@@UAEPAXI@Z,exact,complete compiler lifetime owner with native RTTI and vtable bindings
+cdesigngage-scalar-deleting-dtor,0x0040BDD0,64,64,src/ui/DesignGageLifetime.cpp,??_GCDesignGage@@UAEPAXI@Z,exact,complete compiler lifetime owner with native RTTI and vtable bindings
