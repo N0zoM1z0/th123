@@ -1,8 +1,7 @@
 # TH123 reconstruction handoff
 
-Updated 2026-12-03 for transfer to another agent. Reconstruction is stopped;
-this cleanup does not add exact units. Last reconstruction checkpoint:
-`f699e90` (`gpt-6.1-sol: reconstruct full string-row insertion and GS construction`).
+Work resumed from the 2026-12-03 handoff with the exact SDK string-row allocation
+and `bad_alloc` checkpoint. See [RE_CHECKPOINTS.md](RE_CHECKPOINTS.md) for proof.
 Public repository: https://github.com/N0zoM1z0/th123.
 
 ## Read first
@@ -25,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,086 |
-| Exact callable bytes | 1,011,177 |
-| Exact owned bytes, including tables | 1,051,282 |
+| Exact functions | 1,091 |
+| Exact callable bytes | 1,011,437 |
+| Exact owned bytes, including tables | 1,051,542 |
 | Exact callable / whole `.text` | 22.26% |
 | Classified origins | 0 / 5,558 |
 
@@ -44,25 +43,16 @@ Only two new plus seven affected file units were cold-replayed: 1,377 bytes /
 44 relocation sites; 25 file mutation tests passed. Current proof:
 `.analysis/csv-deque-next/accepted.json` and `CURRENT.md`.
 
-## Latest private lead: SDK allocation and bad_alloc
+## Accepted SDK allocation and bad_alloc
 
-`.analysis/string-row-allocation-next/CURRENT.md` is the next small checkpoint
-ready for review. Source is parked privately in `work/StringRowAllocation.cpp`;
-no unfinished allocation source remains in `src/`.
-
-Five whole functions compare exactly through the unchanged COFF oracle:
-`410600/97`, `4106E0/91`, `401630/11`, `401640/36`, `402950/25`: 260 bytes /
-17 relocations. The associated 274-byte vtable/RTTI/throw graph, all 24 fields
-and the sole 15-byte defined literal also match. `candidate.toml`, `check.py`,
-`audit-closure.py` and `pending-proof.json` preserve recipes and current digests.
-They are **not registered or cold-replayed and receive no ledger credit**.
-
-The old allocation 96/90-byte inventory bounds omit the compiler's terminal
-`INT3` after `CxxThrowException`. Full 97/91-byte source owners include that
-matching byte, followed by 15/5 alignment CC bytes. This is a boundary-review
-lead, not a remaining one-byte mismatch. Review both inventory bounds during
-promotion. Then replay only the five new units; no existing header or recipe
-was changed. Runtime dependencies are bound, not newly reconstructed.
+`src/assets/StringRowAllocation.cpp` instantiates the actual SDK templates.
+Five whole functions are now accepted after selected cold replay: `410600/97`,
+`4106E0/91`, `401630/11`, `401640/36`, `402950/25` (260 B, 17 relocations).
+The allocation bounds now include the compiler's terminal `INT3` after
+`CxxThrowException`; 15/5 alignment CC bytes remain outside the owners.
+The associated data/literal audit is in
+`.analysis/string-row-allocation-next/accepted-closure.json`; no additional
+metadata or CRT dependency coverage was claimed.
 
 ## File and checked-string contracts
 
@@ -168,9 +158,7 @@ python3 scripts/ci.py
 python3 scripts/replay-exact-units.py --unit UNIT_NAME
 ```
 
-This handoff changes no accepted code, header, recipe, ledger or comparator;
-no cold replay is required for documentation/private artifact cleanup. Preserve
-current comparison artifacts and receipts. The private
+Preserve current comparison artifacts and receipts. The private
 `.analysis/handoff-20261203/` index records retained digests, compressed history
 and removed reproducible output. Restore an archived diagnostic with `gzip -dk`
 before running an older script that names its uncompressed path. No TH123

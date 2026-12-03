@@ -19983,3 +19983,80 @@ inputs = ["src/assets/String28.hpp"]
 "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z" = 4259920
 "??2@YAPAXI@Z" = 8518620
 "??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@@Z" = 4261488
+
+[units.string-row-allocate-elements]
+artifact_kind = "coff"
+source = "src/assets/StringRowAllocation.cpp"
+object = "build/assets/StringRowAllocation.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+symbol = "??$_Allocate@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@IPAV10@@Z"
+target_address = 4261376
+size = 97
+compare_size = 97
+[units.string-row-allocate-elements.symbols]
+"??2@YAPAXI@Z" = 8518620
+"??0exception@std@@QAE@ABQBD@Z" = 8518957
+"__TI2?AVbad_alloc@std@@" = 8911928
+"??_7bad_alloc@std@@6B@" = 8746448
+"__CxxThrowException@8" = 8519552
+
+[units.string-row-allocate-map]
+artifact_kind = "coff"
+source = "src/assets/StringRowAllocation.cpp"
+object = "build/assets/StringRowAllocation.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+symbol = "??$_Allocate@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@YAPAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@IPAPAV10@@Z"
+target_address = 4261600
+size = 91
+compare_size = 91
+[units.string-row-allocate-map.symbols]
+"??2@YAPAXI@Z" = 8518620
+"??0exception@std@@QAE@ABQBD@Z" = 8518957
+"__TI2?AVbad_alloc@std@@" = 8911928
+"??_7bad_alloc@std@@6B@" = 8746448
+"__CxxThrowException@8" = 8519552
+
+[units.bad-alloc-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/assets/StringRowAllocation.cpp"
+object = "build/assets/StringRowAllocation.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+symbol = "??_Gbad_alloc@std@@UAEPAXI@Z"
+target_address = 4200000
+size = 36
+compare_size = 36
+[units.bad-alloc-scalar-deleting-dtor.symbols]
+"??_7bad_alloc@std@@6B@" = 8746448
+"??1exception@std@@UAE@XZ" = 8519147
+"??3@YAXPAX@Z" = 8517370
+
+[units.bad-alloc-copy-ctor]
+artifact_kind = "coff"
+source = "src/assets/StringRowAllocation.cpp"
+object = "build/assets/StringRowAllocation.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+symbol = "??0bad_alloc@std@@QAE@ABV01@@Z"
+target_address = 4204880
+size = 25
+compare_size = 25
+[units.bad-alloc-copy-ctor.symbols]
+"??0exception@std@@QAE@ABV01@@Z" = 8519059
+"??_7bad_alloc@std@@6B@" = 8746448
+
+[units.bad-alloc-dtor]
+artifact_kind = "coff"
+source = "src/assets/StringRowAllocation.cpp"
+object = "build/assets/StringRowAllocation.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+symbol = "??1bad_alloc@std@@UAE@XZ"
+target_address = 4199984
+size = 11
+compare_size = 11
+[units.bad-alloc-dtor.symbols]
+"??_7bad_alloc@std@@6B@" = 8746448
+"??1exception@std@@UAE@XZ" = 8519147

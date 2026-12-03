@@ -1,10 +1,26 @@
 # TH123 accepted checkpoint notes
 
-These historical notes cover accepted work through complete string-row insertion
-and GS placement construction (`f699e90`, 2026-12-03). Counts and context-specific
-provider status in older entries describe their checkpoint, not the current tree.
+Counts and context-specific provider status in older entries describe their
+checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
+
+## String-row allocation and SDK exception providers
+
+The genuine VC8 SDK `_Allocate` instantiations for deque elements (`410600`,
+97 B) and the block map (`4106E0`, 91 B) also emit the exact `bad_alloc`
+destructor (`401630`, 11 B), scalar deleting destructor (`401640`, 36 B),
+and copy constructor (`402950`, 25 B). The first terminal `INT3` after
+`CxxThrowException` belongs to each full allocation COMDAT; the remaining CC
+runs are alignment. Both allocation inventory bounds were extended by one.
+The two small exception entries omitted by Ghidra are tracked in the exact
+ledgers, not counted as additional Ghidra candidates.
+
+Only these five units were cold-replayed (260 B, 17 relocations). The associated
+274 B of vtable/RTTI/throw data, all 24 metadata relocations, and the complete
+15 B `bad allocation` literal independently match; no data or CRT dependency
+is credited as an additional function. Private data audit:
+`.analysis/string-row-allocation-next/accepted-closure.json`.
 
 ## Complete profile/score defaults and owning-string primitives
 
