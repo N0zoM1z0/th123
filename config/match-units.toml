@@ -24639,3 +24639,21 @@ symbol = "??0TextFontConfig128@th123@@QAE@XZ"
 target_address = 0x00411680
 size = 67
 compare_size = 67
+
+[units.font-color-list-incsize]
+artifact_kind = "linked-pe"
+linked_contract = "font-markup-v1"
+source = "src/assets/TextFontMarkup.cpp"
+inputs = ["config/texture-query-inputs.json", "src/assets/TextFontOwner.hpp", "src/assets/TextFontRuntime.hpp"]
+object = "build/assets/TextFontMarkup.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Incsize@?$list@PAIV?$allocator@PAI@std@@@std@@IAEXI@Z"
+target_address = 0x00408710
+size = 154
+compare_size = 154
+[units.font-color-list-incsize.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.font-color-list-incsize.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15

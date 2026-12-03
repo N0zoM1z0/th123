@@ -1349,3 +1349,4 @@ texture-slot-vector-dtor,0x004021D0,38,38,src/assets/TextureManagerLifetime.cpp,
 texture-manager-release,0x00405110,115,115,src/assets/TextureManagerLifetime.cpp,?release@TextureManager@@QAEEUDesignTextureHandle@th123@@@Z,exact,complete release in real design cleanup graph with verified Direct3D device and recycler bindings
 design-base-virtual-cleanup,0x0040BE50,310,310,src/assets/TextureManagerLifetime.cpp,?virtual_cleanup@CDesignBase@th123@@UAEXXZ,exact,complete virtual cleanup with actual manager storage and checked vector range-error tail
 textfont-config-ctor,0x00411680,67,67,src/assets/TextFontRender.cpp,??0TextFontConfig128@th123@@QAE@XZ,exact,complete font configuration initialization called by the ruby markup renderer
+font-color-list-incsize,0x00408710,154,154,src/assets/TextFontMarkup.cpp,?_Incsize@?$list@PAIV?$allocator@PAI@std@@@std@@IAEXI@Z,exact,constant-one SDK growth emitted by the real text markup insertion with complete EH and exception data

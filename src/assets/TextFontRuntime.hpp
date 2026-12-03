@@ -7,6 +7,9 @@ namespace th123 {
 // class as construction, destruction and configuration. No separate prefix.
 typedef TextFontOwner194 TextTextureFontView;
 
+void __stdcall set_markup_color(TextFontOwner194 *font,
+    unsigned char red, unsigned char green, unsigned char blue);
+
 typedef char TextFontHeightOffset[
     offsetof(TextFontOwner194, config_00c) + offsetof(TextFontConfig128, height_108) == 0x114 ? 1 : -1];
 typedef char TextFontAccentOffset[

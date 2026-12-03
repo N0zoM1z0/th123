@@ -88,6 +88,16 @@ out-of-range tail and the cache's Direct3D device-slot relocation. The
 recycler is rechecked without duplicate credit. The lookup and the
 specialized range-error body in this image are context, not new matches.
 
+## Constant-count pointer-list growth (`font-markup-v1`)
+
+`src/assets/TextFontMarkup.cpp` retains the real font-color insertion at
+`411A30` as caller context. Its VC8 pointer-list growth helper `408710/154`
+keeps ECX for the list and specializes the increment to one, so it has no
+stack count. The native design loader also calls this folded owner. The
+proof includes eight body relocations, 79 EH bytes and 213 bytes of
+exception metadata. The 51-byte node allocation provider is checked again
+without claiming the font-color caller or a folded alias.
+
 ## VC8 exception handling COMDATs
 
 The opt-in `coff_eh` unit verifies a complete root code COMDAT and the
