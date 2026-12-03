@@ -12,10 +12,14 @@ game data, downloaded tools, Wine prefixes, databases, and native build artifact
 | `.analysis/exact/` | Local cold-replay results, digests, and compile logs |
 | `.analysis/wip/` | Older parked sources; use the handoff for the active revision |
 | `.analysis/*-object-next/` | Active large candidates, `CURRENT` indexes and complete comparison evidence |
-| `.analysis/characterobject-destructor-next/` | Privately matched normal destructor, pending promotion and cold replay |
+| `.analysis/characterobject-destructor-next/` | Accepted 145-byte normal destructor and associated EH proof |
+| `.analysis/string-row-allocation-next/` | Five privately matched SDK owners, pending registration/cold replay; no ledger credit |
+| `.analysis/tenshi-817-register-next/` | Completed compiler-field observations and unchanged-output evidence |
 | `.analysis/title-capture/` | Retained image provenance, scripts and final screenshot evidence |
-| `.analysis/handoff-20261202/` | Storage cleanup manifest and retained-input digests |
-| `build/probes/` | Retained private candidate objects; other build output is reproducible |
+| `.analysis/handoff-20261202/` | Earlier cleanup manifest and historical input digests |
+| `.analysis/handoff-20261203/` | Current cleanup plan/manifest and retained-input digests |
+| `build/probes/` | Current private candidate objects, including pending allocation SDK source |
+| `build/assets/` and other subsystem directories | Current accepted objects, linked artifacts and receipts |
 
 Retain the current WIP source/header, compiler recipe, unresolved byte/instruction
 locations, and target evidence needed to continue. Record useful conclusions in
@@ -60,3 +64,52 @@ The private `storage-cleanup.json` records every removed path and compressed
 report, original byte sizes and SHA-256 hashes. `retained-inputs.json` records
 the retained inputs. A fresh GitHub clone contains neither this private state
 nor the incomplete candidates; transfer the workspace separately when needed.
+
+## Handoff cleanup, 2026-12-03
+
+Reconstruction stopped for transfer. No accepted source, shared header, recipe,
+ledger or comparator changed. The unfinished allocation source was parked in
+`.analysis/string-row-allocation-next/work/`, with its recipe, complete strict
+comparisons, associated metadata proof and canonical probe object. It adds no
+exact coverage until registration and selected cold replay.
+
+The cleanup reclaimed **45,047,808 allocated bytes (42.96 MiB)** from individual
+items. `.analysis/` plus `build/` decreased by 44,896,256 bytes at measurement;
+the directory measure excludes `scripts/` caches and precedes the final
+manifest write.
+
+- Removed 147 reproducible scratch native outputs and five Python cache
+  directories. No receipt/JSON-referenced output was selected for deletion.
+  The 147 include two explicitly identified duplicate allocation/observation
+  objects removed after retaining canonical objects and comparison evidence.
+- Losslessly compressed 52 completed compiler captures and historical candidate
+  disassemblies. Each archive was decompressed and compared before removing its
+  original path. Current/frozen owner audits, native evidence, source/header
+  pairs, recipes, strict results and directly readable summary indexes remain.
+- Verified 3,093 retained inputs by size/SHA-256 both before and after cleanup,
+  including the pinned target, accepted sources and candidate objects. Tools,
+  compiler Wine prefix, game data, Ghidra database/exports and current accepted
+  COFF/DLL/MAP/receipts were preserved.
+
+Private records: `.analysis/handoff-20261203/storage-cleanup.json` lists each
+removed/compressed path and original/archive hashes; `retained-inputs.json`
+records the protected inputs. `cleanup-plan.json` is the reviewed selection,
+not a reusable blanket deletion command. Do not rerun the one-shot cleanup
+script against a later tree. The previous handoff is retained in Git and as a
+private compressed snapshot.
+
+Historical compiler readers may still name the old uncompressed trace or
+disassembly. Restore only the needed file, preserving its archive:
+
+```bash
+gzip -dk .analysis/patchouli-tail-observe-next/allnodes.json.gz
+# .asm.gz and .jsonl.gz use the same command.
+```
+
+No new cold replay was run for this documentation/artifact cleanup. Target,
+toolchain, ledger, generated progress and basic CI checks pass. The latest nine
+accepted owners recompare exactly in their retained artifacts; the read-only
+results are in `.analysis/handoff-20261203/verification.json`. Current
+comparison artifacts remain available for inspection; a future
+code change still requires only its new/affected cold replay. The largest local
+state is the retained compiler Wine prefix, not disposable experiment output.

@@ -102,8 +102,9 @@ The 170-byte CSV load caller is now wholly exact, including all seven relocation
 and all 79 associated EH bytes. Earlier nonexact caller/handler hash witnesses
 have been removed. `CsvStringOperations.hpp/.cpp` instantiate genuine SDK
 members at observed public call boundaries; natural CIL lowering produces the
-private entries. The stream parser, package opener and three normal string/row
-providers still differ and receive no byte credit. The two existing tidy owners
+private entries. The stream parser, package opener and normal end/insert
+providers remain nonexact. The normal row push and placement constructor are now
+independently exact, as recorded below. The two existing tidy owners
 are verified in the new provider object without duplicate credit.
 
 The receipt hashes the complete source/include/provider closure, all compiler

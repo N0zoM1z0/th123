@@ -2,8 +2,9 @@
 
 Read [RE_HANDOFF.md](RE_HANDOFF.md) for active candidates and pending work.
 This reference keeps the roster map, independently reviewed offsets and source
-observations out of the resume checklist. Exact rows refer to the ledgers at
-`9b89d17`; consult [PROGRESS.md](PROGRESS.md) before choosing new work.
+observations out of the resume checklist. The roster matrix is a scoped reference;
+use the current exact ledgers and [PROGRESS.md](PROGRESS.md) for acceptance and
+counts. Candidate inventory sizes are unreviewed unless separately established.
 
 A header is a checked view for its registered functions, not a recovered universal
 class definition. In particular, legacy `battle/AttackObject.hpp` models a 0x330

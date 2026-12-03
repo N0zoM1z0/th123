@@ -1,7 +1,8 @@
 # TH123 accepted checkpoint notes
 
-These notes describe the accepted work through complete default data and owning-string providers
-checkpoint (2026-12-02).
+These historical notes cover accepted work through complete string-row insertion
+and GS placement construction (`f699e90`, 2026-12-03). Counts and context-specific
+provider status in older entries describe their checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
