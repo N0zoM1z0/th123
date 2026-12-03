@@ -180,8 +180,12 @@ allocation `40CA90/56` and checked decrement `40CDE0/119`, including two
 terminal CRT tails. The scenario-result ctor calls the canonical lookup
 and verifies both unwind states. Cleanup `40BE50/310` now matches in the
 real texture lifetime graph with `405110/115` release at `89FF08`. The
-loader `40B310` and texture-file wrapper `405030` remain open. The
-character-name key vector at select `+98` is a distinct element-wise VC8 specialization:
+loader `40B310` and texture-file wrapper `405030` remain open. The loader's
+constant-count pointer-list growth `408710/154` now verifies via the actual
+font-color caller, with full unwind and exception metadata. The three shared
+color forwarders `40B1D0`, `40B300`, `40B1E0` (11 B each) serve all three
+sprite/gauge/number design vtables; aliases are not counted twice.
+The character-name key vector at select `+98` is a distinct element-wise VC8 specialization:
 `422990/130` push, `422230/137` insert and `421FE0/592` fill insertion are
 exact as a four-byte character-key enum. Both inline catches and all 167
 supporting EH bytes verify. The separate scalar vector push `40DFC0/110`

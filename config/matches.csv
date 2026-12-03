@@ -1350,3 +1350,6 @@ texture-manager-release,0x00405110,115,115,src/assets/TextureManagerLifetime.cpp
 design-base-virtual-cleanup,0x0040BE50,310,310,src/assets/TextureManagerLifetime.cpp,?virtual_cleanup@CDesignBase@th123@@UAEXXZ,exact,complete virtual cleanup with actual manager storage and checked vector range-error tail
 textfont-config-ctor,0x00411680,67,67,src/assets/TextFontRender.cpp,??0TextFontConfig128@th123@@QAE@XZ,exact,complete font configuration initialization called by the ruby markup renderer
 font-color-list-incsize,0x00408710,154,154,src/assets/TextFontMarkup.cpp,?_Incsize@?$list@PAIV?$allocator@PAI@std@@@std@@IAEXI@Z,exact,constant-one SDK growth emitted by the real text markup insertion with complete EH and exception data
+design-object-set-color,0x0040B1D0,11,11,src/ui/DesignObjectColors.cpp,?set_color@CDesignSprite@@UAEXI@Z,exact,complete shared color dispatch through the design object member at +0x18
+design-object-set-vertex-colors,0x0040B300,11,11,src/ui/DesignObjectColors.cpp,?set_vertex_colors@CDesignSprite@@UAEXPBI@Z,exact,complete shared color dispatch through the design object member at +0x18
+design-object-multiply-color,0x0040B1E0,11,11,src/ui/DesignObjectColors.cpp,?multiply_color@CDesignSprite@@UAEXI@Z,exact,complete shared color dispatch through the design object member at +0x18

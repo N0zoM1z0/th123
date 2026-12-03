@@ -24657,3 +24657,36 @@ size = 17
 [units.font-color-list-incsize.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
+
+[units.design-object-set-color]
+artifact_kind = "coff"
+source = "src/ui/DesignObjectColors.cpp"
+object = "build/ui/DesignObjectColors.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?set_color@CDesignSprite@@UAEXI@Z"
+target_address = 0x0040B1D0
+size = 11
+compare_size = 11
+
+[units.design-object-set-vertex-colors]
+artifact_kind = "coff"
+source = "src/ui/DesignObjectColors.cpp"
+object = "build/ui/DesignObjectColors.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?set_vertex_colors@CDesignSprite@@UAEXPBI@Z"
+target_address = 0x0040B300
+size = 11
+compare_size = 11
+
+[units.design-object-multiply-color]
+artifact_kind = "coff"
+source = "src/ui/DesignObjectColors.cpp"
+object = "build/ui/DesignObjectColors.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?multiply_color@CDesignSprite@@UAEXI@Z"
+target_address = 0x0040B1E0
+size = 11
+compare_size = 11
