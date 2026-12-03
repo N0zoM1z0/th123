@@ -19438,6 +19438,17 @@ compare_size = 205
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??_7IColor@@6B@" = 0x00857658
 
+[units.guideoverlay-update]
+artifact_kind = "coff"
+object = "build/ui/GuideOverlay.obj"
+symbol = "?update@GuideOverlay@th123@@QAEXXZ"
+target_address = 0x00443220
+size = 55
+compare_size = 55
+source = "src/ui/GuideOverlay.cpp"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/input/InputManager.hpp", "src/ui/GuideOverlay.hpp", "src/engine/Sprite.hpp", "src/engine/ColorInterface.hpp"]
+
 [units.guideoverlay-render]
 artifact_kind = "coff"
 object = "build/ui/GuideOverlay.obj"

@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,146 |
-| Exact callable bytes | 1,015,356 |
-| Exact owned bytes, including tables | 1,055,461 |
+| Exact functions | 1,147 |
+| Exact callable bytes | 1,015,411 |
+| Exact owned bytes, including tables | 1,055,516 |
 | Exact callable / whole `.text` | 22.35% |
 | Classified origins | 0 / 5,558 |
 
@@ -87,8 +87,13 @@ remain source context only, not exact units. The window-mode toggle at
 `415220/286` is exact in ordinary COFF: it calls the reset owner, rolls back
 on failure, and preserves the native User32 metric reads and window placement.
 Listener removal `415440/140` and private erase `4154D0/96` are not yet exact.
-The single-caller CIL probe uses an EBX receiver where native erase uses the
-stack; the second native caller is event cleanup at `419510/193`.
+The CIL probe uses an EBX receiver where native erase uses the stack, even
+with the event cleanup caller (`419510/193`) in the same linked graph. Neither
+caller nor erase has been promoted.
+
+Checked short-deque begin/end/front and unsigned-vector range erase are exact
+SDK owners. `GuideOverlay::update` is verified at `443220/55` with its native
+8-bit fade steps and virtual color call.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate
 window setup `40E9A0/111` differs only in the two frame size operands with

@@ -36,6 +36,19 @@ void GuideOverlay::load(int guide_id)
     visible = false;
 }
 
+void GuideOverlay::update()
+{
+    if (visible) {
+        if (alpha_a4 >= 255)
+            return;
+        sprite_08.set_color((static_cast<unsigned>(alpha_a4 += 15) << 24) | 0x00ffffff);
+    } else {
+        if (alpha_a4 == 0)
+            return;
+        sprite_08.set_color((static_cast<unsigned>(alpha_a4 -= 15) << 24) | 0x00ffffff);
+    }
+}
+
 void GuideOverlay::render()
 {
     if (alpha_a4 == 0)
