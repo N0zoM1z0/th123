@@ -916,7 +916,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0042DA40,262,0x0042DB45,FUN_0042da40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042DB50,88,0x0042DBA7,FUN_0042db50,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042DBB0,297,0x0042DCD8,FUN_0042dbb0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0042DCE0,236,0x0042DDCB,FUN_0042dce0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0042DCE0,254,0x0042DDDD,FUN_0042dce0,,,unclassified,0.00,,,false,,Full VC8 SDK COMDAT includes inline catch and terminal INT3,,
+
 0x0042DDCC,17,0x0042DDDC,Catch_All@0042ddcc,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042DDE0,27,0x0042DDFA,FUN_0042dde0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0042DE00,162,0x0042DEA1,FUN_0042de00,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

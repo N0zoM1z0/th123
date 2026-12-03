@@ -5,6 +5,15 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Checked short-deque copy construction
+
+The genuine short deque copy constructor at `42DCE0/254` is exact with all
+8 relocations. Its root COMDAT includes the normal return, inline catch at
+`42DDCC`, and compiler terminal INT3 at `42DDDD`. The catch rolls back with
+`_Tidy` and rethrows. Associative handler `84DCE0/27` and xdata `879574/88`
+match with seven relocations; both defined literals also match. Only the new
+constructor was cold-replayed, with no separate credit for the catch or EH.
+
 ## Checked short-deque mutation and growth
 
 The SDK insertion callees are now exact: pop back/front `42A5C0/23` and

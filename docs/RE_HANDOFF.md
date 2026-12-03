@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,166 |
-| Exact callable bytes | 1,020,111 |
-| Exact owned bytes, including tables | 1,060,216 |
+| Exact functions | 1,167 |
+| Exact callable bytes | 1,020,365 |
+| Exact owned bytes, including tables | 1,060,470 |
 | Exact callable / whole `.text` | 22.46% |
 | Classified origins | 0 / 5,558 |
 
@@ -98,7 +98,9 @@ as one further owner. Its two inline catches, associative handler and xdata
 are verified without separate credit. Eight mutation, subscript, growth and
 allocation/throw providers now replay exactly, closing the insertion's direct
 SDK container callees. The separate `_Xlen` unwind funclet and metadata also
-match. `GuideOverlay::update` is verified at
+match. The checked copy constructor at `42DCE0/254` is exact through its
+inline cleanup/rethrow and terminal INT3; its associative EH also matches.
+`GuideOverlay::update` is verified at
 `443220/55` with its native 8-bit fade steps and virtual color call.
 
 The existing profile primary-text take is verified at `40ED80/11`. Candidate

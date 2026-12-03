@@ -20913,6 +20913,35 @@ xdata_size = 44
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 
 
+[units.checked-short-deque-copy-ctor]
+artifact_kind = "coff"
+source = "src/library/ShortDequeCopy.cpp"
+object = "build/library/ShortDequeCopy.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["scripts/coff_eh.py"]
+symbol = "??0?$deque@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z"
+target_address = 0x0042DCE0
+size = 254
+compare_size = 254
+[units.checked-short-deque-copy-ctor.symbols]
+"__ehhandler$??0?$deque@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z" = 0x0084DCE0
+"___security_cookie" = 0x008943B8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$insert@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@std@@@?$deque@FV?$allocator@F@std@@@std@@QAEXV?$_Deque_iterator@FV?$allocator@F@std@@$00@1@V?$_Deque_const_iterator@FV?$allocator@F@std@@$00@1@1@Z" = 0x0042DB50
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"__CxxThrowException@8" = 0x0081FF80
+[units.checked-short-deque-copy-ctor.coff_eh]
+handler_address = 0x0084DCE0
+handler_size = 27
+xdata_address = 0x00879574
+xdata_size = 88
+[units.checked-short-deque-copy-ctor.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.checked-short-deque-copy-ctor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
 [units.checked-short-deque-tidy]
 artifact_kind = "coff"
 source = "src/library/DequeCleanup.cpp"
