@@ -25177,3 +25177,17 @@ compare_size = 64
 "??_7CGage@@6B@" = 0x0087109C
 "??_7IColor@@6B@" = 0x00857658
 "??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.icolor-scalar-deleting-dtor]
+artifact_kind = "coff"
+source = "src/ui/DesignGageLifetime.cpp"
+object = "build/ui/DesignGageLifetime.obj"
+inputs = ["src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??_GIColor@@UAEPAXI@Z"
+target_address = 0x0040B060
+size = 31
+compare_size = 31
+[units.icolor-scalar-deleting-dtor.symbols]
+"??_7IColor@@6B@" = 0x00857658
+"??3@YAXPAX@Z" = 0x0081F6FA
