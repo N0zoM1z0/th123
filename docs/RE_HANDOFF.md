@@ -24,9 +24,9 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,141 |
-| Exact callable bytes | 1,015,092 |
-| Exact owned bytes, including tables | 1,055,197 |
+| Exact functions | 1,142 |
+| Exact callable bytes | 1,015,103 |
+| Exact owned bytes, including tables | 1,055,208 |
 | Exact callable / whole `.text` | 22.35% |
 | Classified origins | 0 / 5,558 |
 
@@ -86,6 +86,13 @@ global-specific lifetime (`414DD0` / `414E60`), token lookup, and texture bindin
 remain source context only, not exact units. The window-mode toggle at
 `415220/286` is exact in ordinary COFF: it calls the reset owner, rolls back
 on failure, and preserves the native User32 metric reads and window placement.
+Listener removal `415440/140` and private erase `4154D0/96` are not yet exact.
+The single-caller CIL probe uses an EBX receiver where native erase uses the
+stack; the second native caller is event cleanup at `419510/193`.
+
+The existing profile primary-text take is verified at `40ED80/11`. Candidate
+window setup `40E9A0/111` differs only in the two frame size operands with
+all seven relocations resolved; see the private provider notes.
 
 Common action dispatch `439490/14` and word copy `4639F0/15` now replay
 exactly. The latter's historical symbol name is retained for existing users;

@@ -1541,6 +1541,17 @@ compare_size = 39
 [units.profilemenucontroller-select-profile.symbols]
 "_strcpy_s" = 0x00820C26
 
+[units.profilemenucontroller-take-primary-text]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuControllerRuntime.cpp"
+object = "build/ui/ProfileMenuControllerRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/ui/ProfileMenuControllerRuntime.hpp"]
+symbol = "?take_primary_text@ProfileMenuControllerRuntime@th123@@QAEPADXZ"
+target_address = 0x0040ED80
+size = 11
+compare_size = 11
+
 [units.profilemenucontroller-take-secondary-text]
 artifact_kind = "coff"
 source = "src/ui/ProfileMenuControllerRuntime.cpp"

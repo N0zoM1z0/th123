@@ -96,6 +96,7 @@ profilemenucontroller-initialize,0x0040E940,91,91,src/ui/ProfileMenuControllerRu
 profilemenucontroller-set-mode,0x0040EA10,77,77,src/ui/ProfileMenuControllerRuntime.cpp,?set_mode@ProfileMenuControllerRuntime@th123@@QAEXE@Z,exact,replay-exact-units.py cold VC8 SP1 exact 77/77 B
 request-profile-input-reset,0x0040EFB0,46,46,src/ui/ProfileMenuControllerRuntime.cpp,?request_profile_input_reset@th123@@YAXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 46/46 B
 profilemenucontroller-select-profile,0x0040EDB0,39,39,src/ui/ProfileMenuControllerRuntime.cpp,?select_profile@ProfileMenuControllerRuntime@th123@@QAEXPBD@Z,exact,replay-exact-units.py cold VC8 SP1 exact 39/39 B
+profilemenucontroller-take-primary-text,0x0040ED80,11,11,src/ui/ProfileMenuControllerRuntime.cpp,?take_primary_text@ProfileMenuControllerRuntime@th123@@QAEPADXZ,exact,replay-exact-units.py cold VC8 SP1 full 11/11 B
 profilemenucontroller-take-secondary-text,0x0040ED90,26,26,src/ui/ProfileMenuControllerRuntime.cpp,?take_secondary_text@ProfileMenuControllerRuntime@th123@@QAEPADXZ,exact,replay-exact-units.py cold VC8 SP1 exact 26/26 B
 profilemenucontroller-consume-reset,0x0040EFE0,22,22,src/ui/ProfileMenuControllerRuntime.cpp,?consume_reset@ProfileMenuControllerRuntime@th123@@QAEEXZ,exact,replay-exact-units.py cold VC8 SP1 exact 22/22 B
 texttexturefontview-draw-text-glyph,0x00411E20,624,624,src/assets/TextFontRender.cpp,?draw_font_glyph@th123@@YGXPAUTextFontOwner194@1@IPAI1@Z,exact,replay-exact-units.py cold VC8 SP1 exact 624/624 B
