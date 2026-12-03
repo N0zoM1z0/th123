@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,116 |
-| Exact callable bytes | 1,013,293 |
-| Exact owned bytes, including tables | 1,053,398 |
-| Exact callable / whole `.text` | 22.30% |
+| Exact functions | 1,118 |
+| Exact callable bytes | 1,013,762 |
+| Exact owned bytes, including tables | 1,053,867 |
+| Exact callable / whole `.text` | 22.32% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -53,6 +53,9 @@ and checked character move `4028C0/33` are also exact. List teardown `402420/72`
 includes freeing the sentinel and clearing the head; the old 60-byte analysis
 boundary split the last deallocation/cell-clear sequence. Checked byte comparison
 `405C70/110` and the SDK character traits comparison `405560/142` also match.
+Real substring assign `4020D0/218` and append `4087B0/251` are exact; the
+normal SDK C-string constructor differs at the native `RET 4` vs. COFF
+`RET 8` (unused allocator parameter removed).
 The list size check `4029D0/165` is exact in the real linked SDK context;
 normal COFF lacks its aligned EH frame. The handle recycle `402810/167` is
 unaccepted and receives its manager in EAX. Current diagnostics:

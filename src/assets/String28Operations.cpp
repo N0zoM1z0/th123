@@ -10,3 +10,7 @@ template std::basic_string<char>::~basic_string();
 template int std::basic_string<char>::compare(
     std::basic_string<char>::size_type, std::basic_string<char>::size_type,
     const char *, std::basic_string<char>::size_type) const;
+template std::string &std::string::assign(
+    const std::string &, std::string::size_type, std::string::size_type);
+template std::string &std::string::append(
+    const std::string &, std::string::size_type, std::string::size_type);

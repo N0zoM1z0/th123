@@ -20255,6 +20255,39 @@ size = 142
 compare_size = 142
 inputs = ["src/assets/String28.hpp"]
 
+[units.string28-assign-substring]
+artifact_kind = "coff"
+source = "src/assets/String28Operations.cpp"
+object = "build/assets/String28Operations.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z"
+target_address = 0x004020D0
+size = 218
+compare_size = 218
+inputs = ["src/assets/String28.hpp"]
+[units.string28-assign-substring.symbols]
+"?_Xran@_String_base@std@@SAXXZ" = 0x007FB93A
+"?_Xlen@_String_base@std@@SAXXZ" = 0x007FB8FB
+"?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
+"?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z" = 0x004022D0
+"_memcpy_s" = 0x0081FC46
+
+[units.string28-append-substring]
+artifact_kind = "coff"
+source = "src/assets/String28Operations.cpp"
+object = "build/assets/String28Operations.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z"
+target_address = 0x004087B0
+size = 251
+compare_size = 251
+inputs = ["src/assets/String28.hpp"]
+[units.string28-append-substring.symbols]
+"?_Xran@_String_base@std@@SAXXZ" = 0x007FB93A
+"?_Xlen@_String_base@std@@SAXXZ" = 0x007FB8FB
+"?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
+"_memcpy_s" = 0x0081FC46
+
 [units.string28-compare-bytes]
 artifact_kind = "coff"
 source = "src/assets/String28Operations.cpp"
