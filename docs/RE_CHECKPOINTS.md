@@ -5,6 +5,19 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Complete replay recording save
+
+`42B2D0/575` is exact, with all 21 relocations and the complete 57-byte
+unwind/handler and 44-byte xdata sections (seven more relocations). It
+normalizes the directory separators, checks the directory, writes the version
+and timestamped header, and serializes each selected slot. The save and load
+owners share the native header/slot layout. The serializer now uses the real
+`CFileWriter` type. Both observed callers of `40D350` pass the module path
+object in ECX; the path splitter is now a member with the same verified body.
+Only the 31 affected/new owners were replayed; all 23 defined object literals
+across their translation units were also checked. No EH or ABI aliases earn
+separate coverage.
+
 ## Complete replay recording loader and slot storage
 
 `42EAC0/872` is exact through the final seven bytes omitted by the native

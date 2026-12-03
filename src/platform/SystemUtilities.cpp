@@ -8,8 +8,8 @@
 
 namespace th123 {
 
-int __stdcall split_path_components(
-    char *full_path,
+int ModulePathTextView::split_path_components(
+    const char *full_path,
     char *directory,
     char *filename)
 {

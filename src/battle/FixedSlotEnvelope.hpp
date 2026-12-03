@@ -4,10 +4,9 @@
 #include <stddef.h>
 
 class CFileReader;
+class CFileWriter;
 
 namespace th123 {
-
-struct FileWriter;
 typedef std::deque<short> SidePayload;
 
 struct FixedSlotEnvelope {
@@ -24,7 +23,7 @@ struct FixedSlotEnvelope {
     SidePayload private_payload_3c;
 
     FixedSlotEnvelope &operator=(const FixedSlotEnvelope &source);
-    void serialize_fixed_slot_envelope(FileWriter *writer);
+    void serialize_fixed_slot_envelope(::CFileWriter *writer);
     bool deserialize_fixed_slot_envelope(::CFileReader *reader);
 };
 

@@ -24,10 +24,10 @@ owner, replay only new/affected units, update ledgers, and commit.
 | Measure | Value |
 | --- | ---: |
 | Ghidra candidate inventory | 5,558 |
-| Exact functions | 1,175 |
-| Exact callable bytes | 1,022,034 |
-| Exact owned bytes, including tables | 1,062,139 |
-| Exact callable / whole `.text` | 22.50% |
+| Exact functions | 1,176 |
+| Exact callable bytes | 1,022,609 |
+| Exact owned bytes, including tables | 1,062,714 |
+| Exact callable / whole `.text` | 22.51% |
 | Classified origins | 0 / 5,558 |
 
 The resumed work through `f699e90` added 119 functions, 28,282 callable /
@@ -100,7 +100,10 @@ allocation/throw providers now replay exactly, closing the insertion's direct
 SDK container callees. The separate `_Xlen` unwind funclet and metadata also
 match. The checked copy constructor at `42DCE0/254` is exact through its
 inline cleanup/rethrow and terminal INT3; its associative EH also matches.
-Replay loading `42EAC0/872` now matches through the final failure cleanup
+Replay saving `42B2D0/575` matches with its unwind sections. Save and load
+share the native replay state layout; the save caller uses the module path
+splitter as a real member and the real `CFileWriter`. Replay loading
+`42EAC0/872` now matches through the final failure cleanup
 and shared epilogue, with all unwind sections and literals verified. The
 per-slot reader `42D7F0/359`, vector clear/erase/copy/destroy, and slot copy
 constructor/destructor are also exact. The next substantial dependencies

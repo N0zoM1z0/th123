@@ -151,7 +151,7 @@ fighterphaserenderstate-pop-front-if-any,0x00463330,30,30,src/battle/FighterPhas
 infolongrecord154-render,0x00435F80,323,323,src/battle/InfoLongRecordRuntime.cpp,?render_4325c0@InfoLongRecord154Runtime@th123@@QAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 323/323 B
 infolongrecord154-update,0x00436180,310,310,src/battle/InfoLongRecordRuntime.cpp,?update_4327c0@InfoLongRecord154Runtime@th123@@QAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 310/310 B
 initialize-keyboard-device,0x0040D830,188,188,src/platform/SystemUtilities.cpp,?initialize_keyboard_device@th123@@YAEXZ,exact,replay-exact-units.py cold VC8 SP1 exact 188/188 B
-split-path-components,0x0040D350,168,168,src/platform/SystemUtilities.cpp,?split_path_components@th123@@YGHPAD00@Z,exact,replay-exact-units.py cold VC8 SP1 exact 168/168 B
+split-path-components,0x0040D350,168,168,src/platform/SystemUtilities.cpp,?split_path_components@ModulePathTextView@th123@@QAEHPBDPAD1@Z,exact,replay-exact-units.py cold VC8 SP1 exact 168/168 B
 initialize-direct-input,0x0040D630,138,138,src/platform/SystemUtilities.cpp,?initialize_direct_input@th123@@YGEPAX0@Z,exact,replay-exact-units.py cold VC8 SP1 exact 138/138 B
 read-clipboard-ansi,0x0040D400,97,97,src/platform/SystemUtilities.cpp,?read_clipboard_ansi@th123@@YGXPADI@Z,exact,replay-exact-units.py cold VC8 SP1 exact 97/97 B
 modulepathtextview-extra-bytes,0x0040D470,34,34,src/platform/SystemUtilities.cpp,?extra_bytes@ModulePathTextView@th123@@QAEEE@Z,exact,replay-exact-units.py cold VC8 SP1 exact 34/34 B
@@ -172,8 +172,9 @@ application-change-window-mode,0x00408350,126,126,src/platform/ApplicationWindow
 application-window-proc,0x007FB560,33,33,src/platform/ApplicationWindowMessages.cpp,_application_window_proc@16,exact,replay-exact-units.py cold VC8 SP1 exact 33/33 B
 patrecord88-destroy,0x00465770,515,515,src/battle/PatRecordLifetime.cpp,??1PatRecord88@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 515/515 B
 framedata-dtor,0x00422DA0,21,21,src/battle/PatRecordLifetime.cpp,??1FrameData@th123@@UAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
-fixedslotenvelope-serialize,0x0042B0C0,526,526,src/battle/FixedSlotEnvelopeSerialize.cpp,?serialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAEXPAUFileWriter@2@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 526/526 B
+fixedslotenvelope-serialize,0x0042B0C0,526,526,src/battle/FixedSlotEnvelopeSerialize.cpp,?serialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAEXPAVCFileWriter@@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 526/526 B
 fixedslotenvelope-deserialize,0x0042D7F0,359,359,src/battle/FixedSlotEnvelopeSerialize.cpp,?deserialize_fixed_slot_envelope@FixedSlotEnvelope@th123@@QAE_NPAVCFileReader@@@Z,exact,replay-exact-units.py cold VC8 SP1 whole 359/359 B; all 3 external relocations verified
+replayheader-save-recording,0x0042B2D0,575,575,src/battle/ReplayRecordingSave.cpp,?save_recording@ReplayHeaderServiceView@th123@@QAEXPBD@Z,exact,replay-exact-units.py cold VC8 SP1 whole 575/575 B; associated EH verified
 replayheader-load-recording,0x0042EAC0,872,872,src/battle/ReplayRecordingLoad.cpp,?load_recording@ReplayHeaderServiceView@th123@@QAE_NPBD@Z,exact,replay-exact-units.py cold VC8 SP1 whole 872/872 B; failure cleanup and associated EH verified
 replay-slots-clear,0x0042E520,57,57,src/battle/ReplaySlotStorage.cpp,?clear@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QAEXXZ,exact,replay-exact-units.py cold VC8 SP1 whole 57/57 B
 replay-slots-erase,0x0042E3D0,108,108,src/battle/ReplaySlotStorage.cpp,?erase@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@2@V32@0@Z,exact,replay-exact-units.py cold VC8 SP1 whole 108/108 B

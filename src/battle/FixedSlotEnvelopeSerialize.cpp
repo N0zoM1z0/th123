@@ -3,14 +3,7 @@
 
 namespace th123 {
 
-// The binary writer is consumed only through vtable slot +0x04 here.  The
-// concrete file owner and its handle lifetime stay in the replay save path.
-struct FileWriter {
-    virtual ~FileWriter();
-    virtual bool write(const void *source, unsigned long size) = 0;
-};
-
-void FixedSlotEnvelope::serialize_fixed_slot_envelope(FileWriter *writer)
+void FixedSlotEnvelope::serialize_fixed_slot_envelope(CFileWriter *writer)
 {
     unsigned payload_count;
 
