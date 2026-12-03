@@ -2951,6 +2951,184 @@ xdata_size = 148
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
 
+[units.replay-slots-size]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "?size@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@QBEIXZ"
+target_address = 0x0042A880
+size = 31
+compare_size = 31
+
+[units.replay-slots-allocate]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "??$_Allocate@UFixedSlotEnvelope@th123@@@std@@YAPAUFixedSlotEnvelope@th123@@IPAU12@@Z"
+target_address = 0x0042A8E0
+size = 90
+compare_size = 90
+[units.replay-slots-allocate.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??0exception@std@@QAE@ABQBD@Z" = 0x0081FD2D
+"__TI2?AVbad_alloc@std@@" = 0x0087FC38
+"??_7bad_alloc@std@@6B@" = 0x008575D0
+"__CxxThrowException@8" = 0x0081FF80
+
+[units.replay-slots-length-error]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp", "scripts/coff_eh.py"]
+symbol = "?_Xlen@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@KAXXZ"
+target_address = 0x0042BE20
+size = 118
+compare_size = 118
+[units.replay-slots-length-error.symbols]
+"__ehhandler$?_Xlen@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@KAXXZ" = 0x00851CC8
+"___security_cookie" = 0x008943B8
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"__TI3?AVlength_error@std@@" = 0x0087FC00
+"??_7length_error@std@@6B@" = 0x00857A00
+"__CxxThrowException@8" = 0x0081FF80
+[units.replay-slots-length-error.coff_eh]
+layout = "unwind"
+handler_address = 0x00851CC8
+handler_size = 35
+xdata_address = 0x0087CED8
+xdata_size = 44
+[units.replay-slots-length-error.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.replay-slots-length-error.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.replay-slots-destroy]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "?_Destroy@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEXPAUFixedSlotEnvelope@th123@@0@Z"
+target_address = 0x0042DDE0
+size = 27
+compare_size = 27
+[units.replay-slots-destroy.symbols]
+"??$_Destroy_range@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAXPAUFixedSlotEnvelope@th123@@0AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z" = 0x0042D730
+
+[units.replay-slots-uninitialized-copy]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp", "scripts/coff_eh.py"]
+symbol = "??$_Uninit_copy@PAUFixedSlotEnvelope@th123@@PAU12@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAPAUFixedSlotEnvelope@th123@@PAU12@00AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0042E320
+size = 162
+compare_size = 162
+[units.replay-slots-uninitialized-copy.symbols]
+"__ehhandler$??$_Uninit_copy@PAUFixedSlotEnvelope@th123@@PAU12@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAPAUFixedSlotEnvelope@th123@@PAU12@00AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0084DD11
+"___security_cookie" = 0x008943B8
+"??0FixedSlotEnvelope@th123@@QAE@ABU01@@Z" = 0x0042E1D0
+"?destroy@?$allocator@UFixedSlotEnvelope@th123@@@std@@QAEXPAUFixedSlotEnvelope@th123@@@Z" = 0x0042CB00
+"__CxxThrowException@8" = 0x0081FF80
+[units.replay-slots-uninitialized-copy.coff_eh]
+layout = "inline-catch-unwind"
+handler_address = 0x0084DD11
+handler_size = 44
+xdata_address = 0x008795CC
+xdata_size = 96
+[units.replay-slots-uninitialized-copy.coff_eh.symbols]
+"??3@YAXPAX0@Z" = 0x0040B170
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.replay-slots-uninitialized-copy.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.replay-slots-uninitialized-fill]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp", "scripts/coff_eh.py"]
+symbol = "??$_Uninit_fill_n@PAUFixedSlotEnvelope@th123@@IU12@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAXPAUFixedSlotEnvelope@th123@@IABU12@AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0042E470
+size = 162
+compare_size = 162
+[units.replay-slots-uninitialized-fill.symbols]
+"__ehhandler$??$_Uninit_fill_n@PAUFixedSlotEnvelope@th123@@IU12@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAXPAUFixedSlotEnvelope@th123@@IABU12@AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0084DD41
+"___security_cookie" = 0x008943B8
+"??0FixedSlotEnvelope@th123@@QAE@ABU01@@Z" = 0x0042E1D0
+"?destroy@?$allocator@UFixedSlotEnvelope@th123@@@std@@QAEXPAUFixedSlotEnvelope@th123@@@Z" = 0x0042CB00
+"__CxxThrowException@8" = 0x0081FF80
+[units.replay-slots-uninitialized-fill.coff_eh]
+layout = "inline-catch-unwind"
+handler_address = 0x0084DD41
+handler_size = 44
+xdata_address = 0x0087962C
+xdata_size = 96
+[units.replay-slots-uninitialized-fill.coff_eh.symbols]
+"??3@YAXPAX0@Z" = 0x0040B170
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.replay-slots-uninitialized-fill.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.replay-slots-ufill]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "?_Ufill@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEPAUFixedSlotEnvelope@th123@@PAU34@IABU34@@Z"
+target_address = 0x0042E560
+size = 56
+compare_size = 56
+[units.replay-slots-ufill.symbols]
+"??$_Uninit_fill_n@PAUFixedSlotEnvelope@th123@@IU12@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAXPAUFixedSlotEnvelope@th123@@IABU12@AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042E470
+
+[units.replay-slots-umove]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "??$_Umove@PAUFixedSlotEnvelope@th123@@@?$vector@UFixedSlotEnvelope@th123@@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@IAEPAUFixedSlotEnvelope@th123@@PAU23@00@Z"
+target_address = 0x0042E5A0
+size = 41
+compare_size = 41
+[units.replay-slots-umove.symbols]
+"??$_Uninit_copy@PAUFixedSlotEnvelope@th123@@PAU12@V?$allocator@UFixedSlotEnvelope@th123@@@std@@@std@@YAPAUFixedSlotEnvelope@th123@@PAU12@00AAV?$allocator@UFixedSlotEnvelope@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0042E320
+
+[units.replay-slot-allocator-destroy]
+artifact_kind = "coff"
+source = "src/battle/ReplaySlotGrowth.cpp"
+object = "build/battle/ReplaySlotGrowth.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+inputs = ["src/battle/FixedSlotEnvelope.hpp"]
+symbol = "?destroy@?$allocator@UFixedSlotEnvelope@th123@@@std@@QAEXPAUFixedSlotEnvelope@th123@@@Z"
+target_address = 0x0042CB00
+size = 35
+compare_size = 35
+[units.replay-slot-allocator-destroy.symbols]
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+
 [units.replay-slots-clear]
 artifact_kind = "coff"
 source = "src/battle/ReplaySlotStorage.cpp"

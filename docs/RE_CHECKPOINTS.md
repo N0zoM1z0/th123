@@ -5,6 +5,17 @@ checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);
 [PROGRESS.md](PROGRESS.md) and the exact ledgers remain the count authority.
 
+## Replay slot allocation and uninitialized construction
+
+The strict-GS vector translation unit also supplies nine verified callees
+(722 B and 29 relocations): size, allocation and length throw, range destroy,
+allocator destroy, the uninitialized move/fill adapters, and the actual
+uninitialized copy and fill. Both construction loops (`42E320` and `42E470`,
+162 B each) retain their inline rollback and external unwind paths. These
+and the vector length throw have 359 associated EH bytes and 24 relocations,
+verified without separate credit. Ordinary fill `42E2F0` and backward move
+`42E440` remain unaccepted.
+
 ## Replay slot vector count assignment and insertion
 
 The genuine VC8 `std::vector<FixedSlotEnvelope>` growth instantiation matches
