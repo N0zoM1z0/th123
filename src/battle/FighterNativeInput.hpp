@@ -30,6 +30,7 @@ struct NativeScriptedInputView {
     void sample_input();
     void update_cpu_input();
     void update_scripted_input();
+    void reset_history();
 };
 typedef char NativeInputLinkOffset[offsetof(NativeScriptedInputView,link_750)==0x750?1:-1];
 typedef char NativeInputSnapshotOffset[offsetof(NativeScriptedInputView,snapshot_774)==0x774?1:-1];

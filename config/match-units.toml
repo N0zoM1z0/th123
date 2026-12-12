@@ -33664,3 +33664,29 @@ xdata_size = 140
 [units.input-history-deque-insert-count.coff_eh.literals]
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.fighter-native-reset-input-history]
+artifact_kind = "coff"
+source = "src/battle/FighterInputHistory.cpp"
+object = "build/battle/FighterInputHistory.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_history@NativeScriptedInputView@th123@@QAEXXZ"
+target_address = 0x0046D950
+size = 136
+compare_size = 136
+inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp", "src/input/InputManager.hpp"]
+[units.fighter-native-reset-input-history.symbols]
+"?_Assign_n@?$deque@FV?$allocator@F@std@@@std@@IAEXIABF@Z" = 0x0046D890
+
+[units.input-history-deque-unchecked-fill]
+artifact_kind = "coff"
+source = "src/library/InputHistoryDeque.cpp"
+object = "build/library/InputHistoryDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Fill@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@std@@F@std@@YAXV?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@0ABF@Z"
+target_address = 0x0046CC30
+size = 92
+compare_size = 92
+inputs = []
+[units.input-history-deque-unchecked-fill.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
