@@ -34152,3 +34152,51 @@ inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseCon
 "?released_worker_loop@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E650
 "__imp__CoInitialize@4" = 0x008572C4
 "__imp__CoUninitialize@0" = 0x008572C8
+
+[units.battle-native-shared-runtime-initialize]
+artifact_kind = "coff"
+source = "src/battle/SharedBattleRuntime.cpp"
+object = "build/battle/SharedBattleRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_shared_battle_runtime@th123@@YAXXZ"
+target_address = 0x0043C230
+size = 643
+compare_size = 643
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/BattleObjectManagerRuntime.hpp", "src/battle/EventEffectStateData.hpp", "src/battle/EffectManager.hpp", "src/battle/PracticeInputState.hpp", "src/battle/Collision.hpp", "src/ui/MenuPractice.hpp", "scripts/coff_eh.py"]
+[units.battle-native-shared-runtime-initialize.symbols]
+"??0?$CEffectManager@VEffectObject@@@@QAE@XZ" = 0x0043ADC0
+"??0BattleObjectManager@th123@@QAE@XZ" = 0x004715B0
+"??0EventEffectStateData@th123@@QAE@XZ" = 0x0043C0D0
+"??0NativeFighterSlotContext@th123@@QAE@XZ" = 0x0046E830
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
+"??_C@_0BH@JBCJGMGH@data?1effect?1effect?4pat?$AA@" = 0x00858B08
+"?case_insensitive_crc32@th123@@YAIPBEH@Z" = 0x00409B50
+"?g_battle_object_manager@th123@@3PAUBattleObjectManager@1@A" = 0x008985E0
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?g_info_effect_lookup_map@th123@@3V?$map@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@@std@@A" = 0x0089866C
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"?initialize_effect_runtime@EventEffectStateData@th123@@QAEXXZ" = 0x00478880
+"?insert@?$_Tree@V?$_Tmap_traits@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IGU?$less@I@std@@V?$allocator@U?$pair@$$CBIG@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBIG@2@@Z" = 0x0043A0C0
+"?load_common_fighter_pat@th123@@YAXXZ" = 0x004689E0
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_shared_battle_runtime@th123@@YAXXZ" = 0x0084E968
+"__imp__wsprintfA" = 0x008571D8
+[units.battle-native-shared-runtime-initialize.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E968
+handler_size = 102
+xdata_address = 0x0087A178
+xdata_size = 68
+[units.battle-native-shared-runtime-initialize.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battle-native-shared-runtime-initialize.coff_eh.literals]
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
+"??_C@_0BH@JBCJGMGH@data?1effect?1effect?4pat?$AA@" = 0x00858B08
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C

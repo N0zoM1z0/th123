@@ -1785,3 +1785,4 @@ fighter-slot-native-destructor,0x0046E420,413,413,src/battle/NativeFighterSlotLi
 fighter-slot-native-released-worker,0x0046E650,126,126,src/battle/NativeFighterSlotWorkers.cpp,?released_worker_loop@NativeFighterSlotContext@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-slot-native-pending-worker-entry,0x0046E6D0,32,32,src/battle/NativeFighterSlotWorkerEntry.cpp,?native_pending_worker_entry@th123@@YGKPAX@Z,exact,selected cold VC8 SP1 complete function replay
 fighter-slot-native-released-worker-entry,0x0046E6F0,32,32,src/battle/NativeFighterSlotWorkerEntry.cpp,?native_released_worker_entry@th123@@YGKPAX@Z,exact,selected cold VC8 SP1 complete function replay
+battle-native-shared-runtime-initialize,0x0043C230,643,643,src/battle/SharedBattleRuntime.cpp,?initialize_shared_battle_runtime@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
