@@ -33457,3 +33457,33 @@ xdata_size = 44
 [units.battlemanager-native-phase-transition.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "__real@43c30000" = 0x0085B754
+
+[units.fighter-native-weather-timer-reduction]
+artifact_kind = "coff"
+source = "src/characters/FighterWeatherCycle.cpp"
+object = "build/characters/FighterWeatherCycle.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ"
+target_address = 0x00483CE0
+size = 126
+compare_size = 126
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/battle/CommonFighterActionInitialization.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/EventSubobject130.hpp"]
+[units.fighter-native-weather-timer-reduction.symbols]
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"__ftol2_sse" = 0x00820230
+"__real@3fecccccc0000000" = 0x0085B818
+
+[units.fighter-native-cycle-pending-weather]
+artifact_kind = "coff"
+source = "src/characters/FighterWeatherCycle.cpp"
+object = "build/characters/FighterWeatherCycle.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?call_483db0@CommonActionEntryView@th123@@QAEXXZ"
+target_address = 0x00483DB0
+size = 314
+compare_size = 396
+inputs = ["src/characters/FighterInputPolicy.hpp", "src/battle/CommonFighterActionInitialization.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/EventSubobject130.hpp"]
+[units.fighter-native-cycle-pending-weather.symbols]
+"?g_current_weather_id@th123@@3HA" = 0x008971C0
+"?g_secondary_event_effect_id@th123@@3HA" = 0x008971C4
+"?trigger_secondary_event_effect@EventSubobject130@th123@@QAEXH@Z" = 0x004388E0

@@ -1749,3 +1749,5 @@ battlemanager-native-phase-object-update,0x00481960,17,17,src/battle/BattleManag
 fighter-native-reset-round-counters,0x0046B420,43,43,src/battle/FighterRoundCounters.cpp,?reset_round_counters@NativeTransitionFighter@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 battlemanager-native-win-scenario,0x00481AF0,959,959,src/battle/BattleWinScenario.cpp,?run_transition_phase_5_4724e0@CBattleManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 battlemanager-native-phase-transition,0x00481EB0,648,692,src/battle/BattleManagerTransition.cpp,?transition_slot_34@CBattleManager@th123@@UAEXH@Z,exact,selected cold VC8 SP1 complete function replay
+fighter-native-weather-timer-reduction,0x00483CE0,126,126,src/characters/FighterWeatherCycle.cpp,?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-cycle-pending-weather,0x00483DB0,314,396,src/characters/FighterWeatherCycle.cpp,?call_483db0@CommonActionEntryView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
