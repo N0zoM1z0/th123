@@ -33613,3 +33613,54 @@ inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.
 "?sample_input@NativeScriptedInputView@th123@@QAEXXZ" = 0x0046C8E0
 "?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
 "?update_cpu_input@NativeScriptedInputView@th123@@QAEXXZ" = 0x0046CB00
+
+[units.input-history-deque-assign-count]
+artifact_kind = "coff"
+source = "src/library/InputHistoryDeque.cpp"
+object = "build/library/InputHistoryDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Assign_n@?$deque@FV?$allocator@F@std@@@std@@IAEXIABF@Z"
+target_address = 0x0046D890
+size = 183
+compare_size = 183
+inputs = []
+[units.input-history-deque-assign-count.symbols]
+"?_Insert_n@?$deque@FV?$allocator@F@std@@@std@@IAEXV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@IABF@Z" = 0x0046D050
+"?erase@?$deque@FV?$allocator@F@std@@@std@@QAE?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@V32@0@Z" = 0x0042BC40
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.input-history-deque-insert-count]
+artifact_kind = "coff"
+source = "src/library/InputHistoryDeque.cpp"
+object = "build/library/InputHistoryDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Insert_n@?$deque@FV?$allocator@F@std@@@std@@IAEXV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@IABF@Z"
+target_address = 0x0046D050
+size = 1404
+compare_size = 1404
+inputs = ["scripts/coff_eh.py"]
+[units.input-history-deque-insert-count.symbols]
+"??$_Fill@V?$_Deque_iterator@FV?$allocator@F@std@@$0A@@std@@F@std@@YAXV?$_Deque_iterator@FV?$allocator@F@std@@$0A@@0@0ABF@Z" = 0x0046CC30
+"??$copy@V?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V10@00@Z" = 0x0042B930
+"??$copy_backward@V?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@FV?$allocator@F@std@@$00@0@V10@00@Z" = 0x0042B9B0
+"??A?$_Deque_iterator@FV?$allocator@F@std@@$00@std@@QBEAAFH@Z" = 0x0042AB50
+"?pop_back@?$deque@FV?$allocator@F@std@@@std@@QAEXXZ" = 0x0042A5C0
+"?pop_front@?$deque@FV?$allocator@F@std@@@std@@QAEXXZ" = 0x0042AB10
+"?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
+"?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CA80
+"__CxxThrowException@8" = 0x0081FF80
+"___security_cookie" = 0x008943B8
+"__ehhandler$?_Insert_n@?$deque@FV?$allocator@F@std@@@std@@IAEXV?$_Deque_iterator@FV?$allocator@F@std@@$00@2@IABF@Z" = 0x00851670
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.input-history-deque-insert-count.coff_eh]
+layout = "inline-catch"
+handler_address = 0x00851670
+handler_size = 27
+xdata_address = 0x0087C8C8
+xdata_size = 140
+[units.input-history-deque-insert-count.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.input-history-deque-insert-count.coff_eh.literals]
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
