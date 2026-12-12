@@ -1243,3 +1243,78 @@ payload B, +14 functions/+2594 callable B/+2668 payload B.
 Selected affected-unit cold replays and tracking checks passed.
 No full cold replay, whole-product link/runtime validation, or
 central Factory acceptance was attempted.
+
+## Win scenario, native phase transition and practice controls checkpoint
+
+Base 3ff7dfe (1748 exact functions, 1171579 callable B, 1212516
+payload B). Five implementation commits from the preceding session
+were saved before the Factory connection failed:
+
+- a70a219: complete weighted win scenario 481AF0/959. Native scene
+  owner, win/lose strings, four label groups and weights 1,6,3,10;
+  full EH and literals verified.
+- 846db3d: complete base phase transition 481EB0/648 (692 payload).
+  The actual mode-3 path rewards BOTH decks, explaining the missing
+  branch in the old candidate; both switch tables and EH exact.
+- 92d547f: weather reduction 483CE0/126 and 20-state weather cycle
+  483DB0/314 (396 payload).
+- 8f26288: practice input controls 42A5E0/662, all 44 relocations;
+  native recording/playback, weather and hand operation paths.
+- 94565f7: battle presentation 479640/105, idle predicate
+  469EE0/14, recovery predicate 469F10/28. Shared query declaration.
+End: 1756 functions, 1174435 callable B, 1215498 payload B.
+
+## Native fighter input and practice integration checkpoint
+
+Base 94565f7; local baseline 1756 exact functions, 1174435 callable
+B and 1215498 payload B. Six implementation commits:
+
+- 3746ea9: native fighter input sampler 46C8E0/480 and snapshot
+  reset 46CAC0/57. Real input link direct flag at +4; checked
+  fighter link +750, directional/button counters +754/+75C,
+  snapshot +774, release edges +794, timer +7AC, history +7B0,
+  control mode +7CC. Reuses the real CInputManagerEx owner.
+- 42d4605: native practice CPU input 46CB00/282 (300 payload).
+  Mode 3 returns without modifying direction; otherwise target
+  position and boundary checks use the verified native +34/+38
+  settings and an 8.0 double tolerance. Ordered x87 comparison
+  x_ec+8.0 < target closes the previous 22 comparable-byte residual.
+- 7ea1c31: complete scripted fighter input dispatch 46D5D0/696.
+  Native button and direction packing, capture/reset timing,
+  90-entry-history update, bound/CPU/alternate policy dispatch,
+  difficulty gates 90/50/25. The genuine packed-word scope ends
+  before the virtual policy call, yielding the original tail jump.
+- 0387882: real VC8 short-deque _Assign_n 46D890/183 and _Insert_n
+  46D050/1404, including both native inline catches at +1B4/+438.
+  Associated handler 851670/27 and xdata 87C908/140 verified;
+  no duplicated credit for existing deque helpers.
+- 5337d49: native eight-bit history initialization 46D950/136
+  (assign 90 entries) and SDK unchecked fill 46CC30/92.
+  Legacy pack_input declarations still use a different nominal
+  signature; the actual recovered history reset is void.
+- afdb004: integrated full natural candidates PracticeStateUpdate.cpp
+  and BattleManagerPreReset.cpp, sharing PracticeSceneView and
+  NativeScriptedInputView. Practice state 42A310/664 (684 payload)
+  emits 684 B; remaining register allocation and instruction order
+  mismatches are not exact. Pre-reset 482170/585 emits 586 B with
+  input-local form; the first actual mismatches after the aligned
+  playback/menus/updates are tail branch distances +1B8 etc and
+  record-word packing at +1E7 onward. Both compile but receive zero
+  ledger credit. The existing practice/manager/character input units
+  affected by the shared headers passed selected cold replay.
+
+The unresolved 468D10/198 card advance candidate from the prior
+session emits 190 B; 483200/1366 arcade setup still has its two
+checked-deque temporary return-slot differences, and 482E50/331
+arcade phase dispatch still differs. The latest reorder/default/if
+forms did not solve the arcade prologue. Scratch sources and exact
+comparison logs are retained in .analysis/gpt-web-practice-next
+and .analysis/gpt-web-round-next. Do not count these candidates as
+matched until all native code/relocations/literals/EH pass.
+Nominal legacy views and provider linkage still require whole-product
+reconciliation.
+
+End: 1764 functions, 1177765 callable B, 1218846 payload B;
++8 exact functions, +3330 callable B, +3348 payload B.
+All new/affected local cold replays passed; no full cold replay,
+whole-product link/runtime test, or central Factory acceptance.
