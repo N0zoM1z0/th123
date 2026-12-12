@@ -32665,3 +32665,79 @@ inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtual
 "?load_character_deck@PlayerSlotDeckLoader@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z" = 0x004356F0
 "?start_async_engine_scene_load@th123@@YAEH@Z" = 0x0043E8F0
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-character-deque-erase]
+artifact_kind = "coff"
+source = "src/battle/ArcadeCharacterDeque.cpp"
+object = "build/battle/ArcadeCharacterDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$deque@HV?$allocator@H@std@@@std@@QAE?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@2@V32@0@Z"
+target_address = 0x00483020
+size = 472
+compare_size = 472
+[units.arcade-character-deque-erase.symbols]
+"??$copy@V?$_Deque_iterator@HV?$allocator@H@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@0@V10@00@Z" = 0x00457270
+"??$copy_backward@V?$_Deque_iterator@HV?$allocator@H@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@0@V10@00@Z" = 0x00482FA0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-character-deque-copy-backward]
+artifact_kind = "coff"
+source = "src/battle/ArcadeCharacterDeque.cpp"
+object = "build/battle/ArcadeCharacterDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$copy_backward@V?$_Deque_iterator@HV?$allocator@H@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@0@V10@00@Z"
+target_address = 0x00482FA0
+size = 115
+compare_size = 115
+[units.arcade-character-deque-copy-backward.symbols]
+"??$_Copy_backward_opt@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@std@@V?$_Deque_iterator@HV?$allocator@H@std@@$00@2@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@0@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00482C50
+
+[units.arcade-character-deque-copy-backward-dispatch]
+artifact_kind = "coff"
+source = "src/battle/ArcadeCharacterDeque.cpp"
+object = "build/battle/ArcadeCharacterDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_backward_opt@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@std@@V?$_Deque_iterator@HV?$allocator@H@std@@$00@2@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@0@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00482C50
+size = 187
+compare_size = 187
+[units.arcade-character-deque-copy-backward-dispatch.symbols]
+"??$_Copy_backward_opt@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00482AA0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-character-deque-copy-backward-range]
+artifact_kind = "coff"
+source = "src/battle/ArcadeCharacterDeque.cpp"
+object = "build/battle/ArcadeCharacterDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_backward_opt@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00482AA0
+size = 201
+compare_size = 201
+[units.arcade-character-deque-copy-backward-range.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-character-deque-copy-forward-dispatch]
+artifact_kind = "coff"
+source = "src/battle/ArcadeCharacterDeque.cpp"
+object = "build/battle/ArcadeCharacterDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_opt@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@std@@V?$_Deque_iterator@HV?$allocator@H@std@@$00@2@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@0@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00456E00
+size = 183
+compare_size = 183
+[units.arcade-character-deque-copy-forward-dispatch.symbols]
+"??$_Copy_opt@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00456840
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-character-deque-copy-forward-range]
+artifact_kind = "coff"
+source = "src/battle/ArcadeCharacterDeque.cpp"
+object = "build/battle/ArcadeCharacterDeque.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_opt@V?$_Deque_iterator@HV?$allocator@H@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@HV?$allocator@H@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00456840
+size = 190
+compare_size = 190
+[units.arcade-character-deque-copy-forward-range.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
