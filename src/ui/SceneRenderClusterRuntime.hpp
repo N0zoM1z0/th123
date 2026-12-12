@@ -8,7 +8,8 @@ struct SceneTimeline40Update {
     unsigned int reserved_00;
     unsigned int start_tick_04;
     unsigned int elapsed_08;
-    unsigned char reserved_0c[0x34];
+    unsigned int end_time_0c;
+    unsigned char reserved_10[0x30];
 };
 typedef char SceneTimeline40Update_size[sizeof(SceneTimeline40Update)==0x40?1:-1];
 

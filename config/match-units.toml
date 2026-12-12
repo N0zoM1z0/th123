@@ -28587,3 +28587,25 @@ inputs = ["src/battle/ScriptCommandRegistry.hpp","src/battle/ScriptCommandRuntim
 "??_C@_06LIGDCBBN@notify?$AA@" = 0x00859DAC
 "??_C@_08CBFCMNKF@interval?$AA@" = 0x00859DB4
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+
+[units.scene-timeline-update]
+artifact_kind = "coff"
+source = "src/ui/SceneRenderClusterRuntime.cpp"
+object = "build/ui/SceneRenderClusterRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_451400@SceneRenderClusterUpdateView@th123@@QAE_NXZ"
+target_address = 0x00457890
+size = 794
+compare_size = 840
+inputs = ["src/ui/SceneRenderClusterRuntime.hpp","src/ui/SceneTimelineEntries.hpp"]
+[units.scene-timeline-update.symbols]
+"??Dconst_iterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QBEABUSceneInterpolationEntry24@th123@@XZ" = 0x004565E0
+"?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QAEXXZ" = 0x0041EBC0
+"?erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x0041EE40
+"?find@?$_Tree@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?interpolate_scene_byte_4501b0@SceneRenderClusterUpdateView@th123@@QAEXPAE0PBUSceneInterpolationEntry24@2@I@Z" = 0x00456180
+"?interpolate_scene_float_450290@SceneRenderClusterUpdateView@th123@@QAEXPAM0PBUSceneInterpolationEntry24@2@I@Z" = 0x00456260
+"__imp__timeGetTime@0" = 0x0085725C
+"__invalid_parameter_noinfo" = 0x0081FF70
+"_load_bgm_source" = 0x0043FE10
+"_play_bgm" = 0x0043FF10
