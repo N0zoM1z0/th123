@@ -1080,3 +1080,74 @@ Checkpoint total: 1713 exact functions, 1164248 callable B,
 1205091 payload B; +15 functions, +5966 callable B, +6025 payload B.
 All selected cold replays passed. No full replay, whole-product link,
 or central Factory acceptance.
+
+## Native arcade progression and card rewards checkpoint
+
+Base: 5d09143 (1713 exact functions, 1164248 callable B,
+1205091 payload B). Five implementation commits:
+
+- b0cea70: native arcade post-round resolution 4829D0/198 and
+  next-opponent setup 482DD0/121. New pointer/lifetime view
+  BattleManagerArcade.hpp establishes the native 0x920 extent and
+  state 904, checked opponent list 908, phase counter 914, fade flag
+  918, win counter 91C. Native fighter result/delay/finalize fields
+  are 574/573/576, not the older 4E9/4E8/4EB view. Base and legacy
+  scenario owners still need whole-product type unification.
+- 0304d45: six genuine VC8 checked deque range erase/copy owners
+  483020/472, 482FA0/115, 482C50/187, 482AA0/201, 456E00/183,
+  456840/190. Actual std::deque<int>::erase(iterator, iterator)
+  template instantiation in ArcadeCharacterDeque.cpp. Already
+  credited folded 457270 not counted twice.
+- 70a82d2: native arcade transition preparation 482D10/189,
+  info-phase fade/wait state machine 483770/220, checked character
+  stage and BGM lookup 43F520/72 and 43F570/72. Real
+  std::map<int,unsigned char> globals 8998B4 and 8998CC. Transition
+  releases slot 1, swaps slots 1/2, resets terminal state,
+  initializes the fighter pair and consumes the next opponent.
+- bc5960f: card reward probability 42EEB0/100 callable (120 with
+  switch table), common-character card unlock 432470/260 and deck
+  card unlock 432580/671. Uses actual checked map/deque/set and
+  ProfileDeckResourceGroupNative20 lifetime. Reward keys go into
+  ScoreData::record_keys_198, not available_items_50. Native
+  probability thresholds by rarity 1..5: 33,20,16,13,10 percent.
+  Both unlock functions include verified EH 35 B + xdata 44 B:
+  84E058/8799F8 and 84E088/879A24.
+- 0dad35c: complete weighted random card reward 432130/826,
+  35 relocations, EH handler 84E030/43, xdata 8799C4/52. Native
+  rarity thresholds descending 50/20/6/2, unsigned byte comparison,
+  one map iterator shared across common and character traversals.
+  Select the deque entry after random index generation. Both
+  explicit index local and direct subscript reproduce the original;
+  public source uses direct subscript. Replayed all four reward
+  functions in the updated TU, including the additional genuine
+  deque length-error literal.
+
+Private full natural-C++ candidates in .analysis/gpt-web-arcade/:
+- Setup-direct.cpp and Setup-do-countdown.cpp: complete arcade
+  initialization 483200/1366, 1176/1178 comparable bytes equal.
+  Remaining bytes at +1E7 and +3C7 encode the stack return storage
+  of the native checked range erase: LEA displacement 38 instead
+  of 44. Both roster branches and their seven random removals,
+  final opponents, first-round setup, and score reset implemented.
+  Do not count as exact. Countdown, shared helper, iterator
+  temporaries and native subscript variants do not resolve it.
+- Stage-loop-while.cpp: compatible stage helper 482B70/212,
+  211-byte candidate, still nonexact. Native deck scan checks
+  character 6, stage IDs 14/16/34; do not substitute a new rule.
+- ArcadeTransitions.cpp / Transition-fighter.cpp: phase dispatch
+  482E50/331 with natural candidate 352 B, still nonexact.
+  Native phase 5 publishes reward and advances win count; phase 7
+  awards deck/random cards, installs actual end menu; other phases
+  call base. The completed score reward implementations now provide
+  all three actual reward callees. Nominal receiver integration
+  remains to be completed rather than treating target bindings
+  as linked implementation.
+- Music and CTile residual experiments retained under
+  .analysis/gpt-web-tile-pause/. No new accepted renderer or pause
+  menu constructor/update. Large scenario loader/balloon and
+  prior character candidates not resolved in this checkpoint.
+
+Checkpoint total: 1729 exact functions, 1168325 callable B,
+1209188 payload B; +16 functions, +4077 callable B, +4097 payload B.
+All selected cold replays passed. No full replay, whole-product
+link or central Factory acceptance.
