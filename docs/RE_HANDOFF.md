@@ -1738,3 +1738,24 @@ at `87D1C8`, six associated relocations, and both defined strings also
 verify. The new unit and the two existing same-source stage and next-round
 owners passed cold replay. This supersedes the earlier setup residual;
 the arcade phase dispatcher `482E50` is still open.
+
+## Aya object-update full-owner audit (still open)
+
+`6800F0` has 22,930 callable and 23,456 owned bytes. The private
+`AyaObjectActionState.cpp` candidate was rebuilt and compared with every
+relocation resolved. All nine jump tables, the byte-index array, and the
+inter-table alignment match (526 B total). The audit resolved 627
+relocations and verified bytes at all 367 defined-literal sites; the
+strict result is **141 differing bytes**, all at offsets `+630..+6C0`.
+The old 129 count excluded relocated fields. There is no exact credit.
+
+Case 810 is the remaining gap: the candidate materializes the common
+constant `5` in EDI and uses it in five comparisons / call arguments,
+where the target uses immediates. Four direct calls in this region
+were independently paired by decoded instruction and callee, including
+three whose instruction addresses moved. Numeric case order, real inline
+counter helpers, and compiling with the related exact action-entry owner
+did not remove the immediate/register substitution. See
+`.analysis/aya-constant-next/CURRENT.md`, `audit.py`, `probe-unit.toml`
+and `strict-result.json` before choosing the next source experiment.
+Do not promote the private unit or accept the function in pieces.
