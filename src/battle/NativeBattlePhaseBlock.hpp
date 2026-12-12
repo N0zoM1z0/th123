@@ -22,7 +22,19 @@ struct NativeBattlePhaseBlock {
     NativeBattlePhaseBlock();
     ~NativeBattlePhaseBlock();
     void finish_story();
+    inline void reset_round_runtime();
 };
+
+inline void NativeBattlePhaseBlock::reset_round_runtime()
+{
+    std::list<int> &source = source_values_8ec;
+    if (&destination_values_8f8 != &source) {
+        std::list<int>::iterator first = source.begin();
+        std::list<int>::iterator last = source.end();
+        destination_values_8f8.assign(first,last);
+    }
+    scenario_068.reset_runtime();
+}
 
 typedef char NativeBlockReaderOffset[offsetof(NativeBattlePhaseBlock,reader_038)==0x38?1:-1];
 typedef char NativeBlockScenarioOffset[offsetof(NativeBattlePhaseBlock,scenario_068)==0x68?1:-1];

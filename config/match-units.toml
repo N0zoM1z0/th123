@@ -35646,3 +35646,33 @@ xdata_size = 44
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.story-native-battle-dispatch.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.story-native-round-reset]
+artifact_kind = "coff"
+source = "src/battle/StoryRoundReset.cpp"
+object = "build/battle/StoryRoundReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_battle_round_471180@ContinueOwnerRuntimeView@th123@@QAEXXZ"
+target_address = 0x00480730
+size = 294
+compare_size = 294
+inputs = ["src/ui/ContinueOwnerRuntime.hpp", "src/battle/BattleController.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/GlobalBattlePairState.hpp", "src/battle/SharedEventState.hpp", "src/battle/Collision.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreData.hpp"]
+[units.story-native-round-reset.symbols]
+"??$_Assign@V?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@@?$list@HV?$allocator@H@std@@@std@@QAEXV?$_Iterator@$00@01@0Uinput_iterator_tag@1@@Z" = 0x00462E40
+"??_C@_08LJHDLOLO@Continue?$AA@" = 0x0085B5D4
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?clear_record_keys@ScoreData@th123@@QAEXXZ" = 0x0042F740
+"?dispatch_owned_string_458e80@ScenarioTransitionView@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00462B50
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"?g_frame_counter@th123@@3IA" = 0x008985D8
+"?g_global_battle_setup_state@th123@@3UGlobalBattlePairState@1@A" = 0x00898600
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?reset_collision_extents@CollisionContext@th123@@QAEXXZ" = 0x00479D20
+"?reset_runtime@ScenarioNativeLifetime@th123@@QAEXXZ" = 0x0045FFB0
+"?run_scenario_step@BattlePhaseBlock@th123@@QAECXZ" = 0x004629C0
+"?set_session_setup_option@th123@@YAXI@Z" = 0x0043E0B0
+"?stage_surface_heights@@3PAMA" = 0x008971D8
+"?synchronize_targets@SharedEventState@th123@@QAEHXZ" = 0x00429530
+"?update_second@GlobalBattlePairState@th123@@QAEXXZ" = 0x00429040
+"_memset" = 0x008201B0
