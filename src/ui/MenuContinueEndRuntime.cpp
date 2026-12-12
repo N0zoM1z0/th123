@@ -1,6 +1,8 @@
 #include "ContinueOwnerRuntime.hpp"
 #include "DesignBaseLifetime.hpp"
 #include "Menu.hpp"
+#include "MenuEnd.hpp"
+#include "battle/GameMode.hpp"
 #include "../input/InputSelection.hpp"
 
 #include <new>
@@ -18,16 +20,16 @@ extern "C" const char continue_count_prompt_format[];
 
 namespace th123 {
 
-struct ContinueGameConfigView {
-    unsigned char unknown_000[0x71];
-    unsigned char continue_flag_71;
+struct EndReplayConfigView {
+    unsigned char unknown_000[0x73];
+    unsigned char replay_save_mode_73;
 };
 
 struct ProfileFooterMemberView {
     void render_profile_menu_footer();
 };
 
-ContinueGameConfigView *get_game_config_for_continue();
+EndReplayConfigView *get_game_config_for_end_replay();
 void refresh_continue_network_state();
 void start_scene_fade_in(unsigned int color, int duration);
 void start_scene_fade_out(unsigned int color, int duration);
@@ -35,14 +37,6 @@ void start_scene_fade_out(unsigned int color, int duration);
 // independently exact int return contract in SceneTransitionState.cpp.
 bool is_scene_fade_in_progress();
 void __cdecl install_menu_object(void *object);
-
-// Current call sites allocate 0x44 physical bytes before invoking the exact
-// CMenuEnd constructor at 0x00445100. This is an allocation-extent view only;
-// the named CMenuEnd prefix below remains the independently proved 0x40 bytes.
-struct CMenuEndDispatchView {
-    unsigned char observed_extent_00[0x44];
-    explicit CMenuEndDispatchView(void *owner);
-};
 
 class CMenuContinue : public Menu {
 public:
@@ -58,29 +52,10 @@ private:
     void *owner_3c;
 };
 
-class CMenuEnd : public Menu {
-public:
-    explicit CMenuEnd(void *owner);
-    virtual ~CMenuEnd();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
 
-private:
-    void initialize_runtime_4404f0();
-    void hide_profile_message_43f8d0();
-
-    unsigned char state_04;
-    CDesignBase design_08;
-    void *owner_3c;
-};
 
 typedef char CMenuContinue_size_must_be_0x40[
     sizeof(CMenuContinue) == 0x40 ? 1 : -1];
-typedef char CMenuEnd_size_must_be_0x40[
-    sizeof(CMenuEnd) == 0x40 ? 1 : -1];
-typedef char CMenuEndDispatchView_size_must_be_0x44[
-    sizeof(CMenuEndDispatchView) == 0x44 ? 1 : -1];
 
 bool CMenuContinue::update()
 {
@@ -128,7 +103,7 @@ bool CMenuContinue::update()
         case 2:
         case 4:
             set_session_setup_option(0);
-            install_menu_object(new CMenuEndDispatchView(owner));
+            install_menu_object(new CMenuEnd(owner));
             break;
         case 3:
             --owner->remaining_continues_a0;
@@ -158,6 +133,8 @@ void CMenuContinue::render()
         ->render_profile_menu_footer();
 }
 
+// Restored target replay-save policy and terminal state dispatch.
+// The 340-byte candidate still differs from the complete 342-byte target payload.
 bool CMenuEnd::update()
 {
     ContinueOwnerRuntimeView *owner =
@@ -167,23 +144,30 @@ bool CMenuEnd::update()
 
     switch (static_cast<signed char>(state_04)) {
     case 0:
-        if (reinterpret_cast<int *>(get_combined_menu_input_counters())[2] != 1 &&
-            reinterpret_cast<int *>(get_combined_menu_input_counters())[3] != 1 &&
-            !is_menu_initial_press(1, 0, 0, 0))
-            return true;
-        dispatch_indexed_event(0x28);
-        if (get_session_setup_option() != 1)
-            goto complete;
-        if (get_game_config_for_continue()->continue_flag_71 != 0) {
-            refresh_continue_network_state();
-            goto complete;
+        if (reinterpret_cast<int *>(get_combined_menu_input_counters())[2] == 1 ||
+            reinterpret_cast<int *>(get_combined_menu_input_counters())[3] == 1 ||
+            is_menu_initial_press(1, 0, 0, 0)) {
+            dispatch_indexed_event(0x28);
+            if (get_session_setup_option() == 1) {
+                if (get_game_config_for_end_replay()->replay_save_mode_73 == 0 ||
+                    get_game_config_for_end_replay()->replay_save_mode_73 == 1) {
+                    refresh_continue_network_state();
+                } else if (get_game_config_for_end_replay()->replay_save_mode_73 != 2 &&
+                           get_game_config_for_end_replay()->replay_save_mode_73 != 3) {
+                    state_04 = 1;
+                    return true;
+                }
+            }
+            if (owner != 0)
+                owner->end_pending_84 = 1;
+            else
+                g_scene_mode = 2;
         }
-        state_04 = 1;
-        return true;
+        break;
     case 1:
         show_profile_message(continue_save_prompt, false);
         state_04 = 2;
-        return true;
+        break;
     case 2:
         switch (update_profile_message()) {
         case 2:
@@ -193,27 +177,22 @@ bool CMenuEnd::update()
             show_profile_result(continue_save_success);
             refresh_continue_network_state();
             state_04 = 3;
-            return true;
-        default:
-            return true;
+            break;
         }
+        break;
     case 3:
         switch (update_profile_confirmation()) {
         case 1:
         case 2:
             goto complete;
-        default:
-            break;
         }
-        break;
-    default:
         break;
     }
     return true;
 
 complete:
     if (owner != 0)
-        owner->end_pending_84 = 1;
+        owner->end_pending_84 = (get_game_mode() == 7 ? 2 : 1);
     else
         g_scene_mode = 2;
     return true;

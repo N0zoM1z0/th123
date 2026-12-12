@@ -1,5 +1,6 @@
 #include "DesignBaseLifetime.hpp"
 #include "Menu.hpp"
+#include "MenuEnd.hpp"
 #include "battle/GameMode.hpp"
 #include "config/ScoreData.hpp"
 
@@ -59,24 +60,7 @@ CMenuContinue::~CMenuContinue()
     design_08.virtual_cleanup();
 }
 
-class CMenuEnd : public Menu {
-public:
-    explicit CMenuEnd(void *owner);
-    virtual ~CMenuEnd();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
 
-private:
-    // Both callees ignore ECX, but current menu call sites preserve a Menu
-    // receiver.  Member views retain that caller-proved source ABI.
-    void initialize_runtime_4404f0();
-    void hide_profile_message_43f8d0();
-
-    unsigned char state_04;
-    CDesignBase design_08;
-    void *owner_3c;
-};
 
 CMenuEnd::CMenuEnd(void *owner) : owner_3c(owner)
 {
@@ -102,7 +86,5 @@ CMenuEnd::~CMenuEnd()
 
 typedef char CMenuContinue_size_must_be_0x40[
     sizeof(CMenuContinue) == 0x40 ? 1 : -1];
-typedef char CMenuEnd_size_must_be_0x40[
-    sizeof(CMenuEnd) == 0x40 ? 1 : -1];
 
 } // namespace th123

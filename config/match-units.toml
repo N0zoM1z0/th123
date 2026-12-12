@@ -3529,8 +3529,9 @@ symbol = "?update@CMenuContinue@th123@@UAE_NXZ"
 target_address = 0x00449240
 size = 440
 compare_size = 486
+inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
 [units.cmenucontinue-update.symbols]
-"??0CMenuEndDispatchView@th123@@QAE@PAX@Z" = 0x00449740
+"??0CMenuEnd@th123@@QAE@PAX@Z" = 0x00449740
 "??2@YAPAXI@Z" = 0x0081FBDC
 "?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
 "?is_scene_fade_in_progress@th123@@YA_NXZ" = 0x0043E300
@@ -3560,6 +3561,7 @@ symbol = "?render@CMenuEnd@th123@@UAEXXZ"
 target_address = 0x00449720
 size = 29
 compare_size = 29
+inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
 [units.cmenuend-render.symbols]
 "?render_profile_menu_footer@ProfileFooterMemberView@th123@@QAEXXZ" = 0x004439F0
 "?render_profile_tiles@Menu@th123@@IAEXXZ" = 0x00443C80
@@ -3573,6 +3575,7 @@ symbol = "?render@CMenuContinue@th123@@UAEXXZ"
 target_address = 0x00449430
 size = 22
 compare_size = 22
+inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
 [units.cmenucontinue-render.symbols]
 "?render_profile_menu_footer@ProfileFooterMemberView@th123@@QAEXXZ" = 0x004439F0
 [units.cmenuselect-ctor]
@@ -6443,6 +6446,7 @@ symbol = "??1CMenuEnd@th123@@UAE@XZ"
 target_address = 0x00449810
 size = 120
 compare_size = 120
+inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
 [units.cmenuend-dtor.symbols]
 "??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
 "??_7CMenuEnd@th123@@6B@" = 0x00859528
@@ -6461,6 +6465,7 @@ symbol = "??1CMenuContinue@th123@@UAE@XZ"
 target_address = 0x00449520
 size = 114
 compare_size = 114
+inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
 [units.cmenucontinue-dtor.symbols]
 "??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
 "??_7CMenuContinue@th123@@6B@" = 0x008594D8
@@ -32961,7 +32966,7 @@ symbol = "??0CMenuEnd@th123@@QAE@PAX@Z"
 target_address = 0x00449740
 size = 195
 compare_size = 195
-inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
 [units.cmenuend-native-constructor.symbols]
 "??0CDesignBase@th123@@QAE@XZ" = 0x00422B20
 "??_7CMenuEnd@th123@@6B@" = 0x00859528
@@ -33003,7 +33008,7 @@ symbol = "??_GCMenuEnd@th123@@UAEPAXI@Z"
 target_address = 0x00449890
 size = 30
 compare_size = 30
-inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
 [units.cmenuend-native-deleting-dtor.symbols]
 "??1CMenuEnd@th123@@UAE@XZ" = 0x00449810
 "??3@YAXPAX@Z" = 0x0081F6FA
