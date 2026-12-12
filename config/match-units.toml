@@ -27974,3 +27974,34 @@ target_address = 0x0046DA00
 size = 49
 compare_size = 49
 inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
+
+[units.scenario-balloon-update]
+artifact_kind = "coff"
+source = "src/battle/ScenarioBalloonUpdate.cpp"
+object = "build/battle/ScenarioBalloonUpdate.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update@ScenarioSpriteLayerOwner@th123@@QAEXXZ"
+target_address = 0x0045B740
+size = 371
+compare_size = 371
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp", "src/engine/Sprite.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.scenario-balloon-update.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.scenario-result-update]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultUpdate.cpp"
+object = "build/battle/ScenarioResultUpdate.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update@ScenarioResultResource@th123@@QAE_NXZ"
+target_address = 0x0045C0A0
+size = 403
+compare_size = 403
+inputs = ["src/battle/ScenarioData.hpp", "src/ui/Tile.hpp"]
+[units.scenario-result-update.symbols]
+"?lookup_orientation_cosine@th123@@YAMH@Z" = 0x004096D0
+"?lookup_orientation_sine@th123@@YAMH@Z" = 0x004096A0
+"?reset@ScenarioResultResource@th123@@QAEXXZ" = 0x0045C030
+"?set_entry_level@ScenarioResultResource@th123@@QAEXHH@Z" = 0x0045BFA0
+"__real@4084000000000000" = 0x008579A0
+"__real@c084000000000000" = 0x00859F30

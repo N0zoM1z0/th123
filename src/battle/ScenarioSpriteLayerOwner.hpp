@@ -7,7 +7,14 @@ namespace th123 {
 struct ScenarioBalloonEntry {
     DesignTextureHandle texture_000;
     CSprite sprite_004;
-    unsigned char unknown_098[0x2c];
+    int type_098;
+    int age_09c, resize_timer_0a0;
+    int slot_0a4;
+    unsigned char unknown_0a8[8];
+    float x_0b0, y_0b4;
+    unsigned char alpha_0b8;
+    unsigned char unknown_0b9[3];
+    int target_width_0bc, width_0c0;
     ~ScenarioBalloonEntry();
 };
 struct ScenarioSpriteLayerOwner {
@@ -21,6 +28,7 @@ struct ScenarioSpriteLayerOwner {
     ~ScenarioSpriteLayerOwner();
     void initialize();
     void render();
+    void update();
     void render_entry(ScenarioBalloonEntry *entry);
     void release_all();
     void clear_entries();
