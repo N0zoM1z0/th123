@@ -117,12 +117,13 @@ Uncredited experiments retained for continuation:
 - `.analysis/gpt-web-skill/SystemCard.cpp`: full system-card dispatch
   `48A700/2290` candidate emits 2,295 B, but register assignment and
   branches still differ. The separate weather adjustment is now credited;
-  the dispatch candidate itself is not. `gate.c` preserves decompiler
-  evidence for this owner and its `469C70/518` consumer dependency.
+  the dispatch candidate itself was not exact at that checkpoint. Both
+  `48A700` and `469C70` were subsequently closed below. `gate.c` preserves
+  the original decompiler evidence.
 - `.analysis/gpt-web-body-collision/BodyCollision.cpp`: TH123 field-adjusted
   candidate for `47B840/1862` emits 1,808 B; arithmetic and field-load
-  scheduling remain unresolved. Do not reuse TH105 addresses or treat the
-  port as exact.
+  scheduling remained unresolved at that checkpoint. The native-context
+  revision and complete proof are now accepted locally below.
 - `.analysis/gpt-web-background-finish/`: typed-handle alternatives
   for BG33/BG36/BG37/BG38 and new BG34 constructor candidates. BG34
   unsigned/typed variants emit 2,038/1,998 B against 2,020 native B.
@@ -134,6 +135,49 @@ Uncredited experiments retained for continuation:
 
 Only newly registered or directly affected units were cold-replayed.
 No complete product build or central Factory acceptance was requested.
+
+### Follow-up: close system-card runtime and body collision
+
+At `f3e55a0`, six more implementation/verification commits since
+`573508a` add **22 exact owners and 7,908 callable/payload B**. The local
+ledger contains 1,472 functions, 1,093,584 callable B and 1,133,959 payload B.
+
+- `cb69bcf`: card consumption `469C70/518` exact, 14 relocations;
+  native signed-byte index and count, checked queue iterator, history
+  deque at +5FC and effect publication. Existing entry-ready and front
+  selection methods replayed exact.
+- `98d08c3`: ten genuine SDK/implicit member providers (1,805 B),
+  including range erase `469530/515`, single erase `469920/108`,
+  checked iterator arrow, copy and backward-copy paths, and CSprite assignment.
+  These are compiler-emitted providers of the actual card-consume source.
+- `2c86dcf`: complete system-card dispatch `48A700/2290` with 81
+  relocations. Key correction is direct card ID assignment before angle
+  clearing, not a separate saved value. Use the actual checked deque and
+  canonical signed-byte consumption interface. Both previous skill-card
+  upgrades and weather adjustment also passed.
+- `3ed5922`: draw `469990/259` and rotate `469B60/265`, each with
+  44-byte handler and 44-byte xdata; native embedded spell data at +57C,
+  resource charge/limit and four copy/growth/append/destruction owners.
+  1,103 B total; all 20 affected units passed.
+- `7672942`: reshuffle `469AA0/179`, return spell ID `435D40/16`,
+  checked deque tidy `468C80/135`. All 89 previously registered units
+  affected by the shared card/spell declarations replayed exact.
+- `f3e55a0`: complete body collision `47B840/1862` and 34 named
+  relocations. Native receiver +0C fighter pointer array and +564/+744/
+  +74C fighter fields replace the stale TH105 aliasing view. Both edge
+  owner bytes start at FF, independently verified in the emitted COFF
+  and target. All five existing collision/geometry providers replay exact.
+
+Private sources and failed controls remain under
+`.analysis/gpt-web-card-chain/` and `.analysis/gpt-web-body-collision/`.
+The previous 2,295-byte system-card and 1,808-byte collision candidates
+are superseded by `SystemCard-reviewed.cpp` and `BodyCollision-canonical.cpp`.
+The older skill-card caller views still carry int-argument aliases; the
+native consumption implementation uses signed byte arguments and the new
+system-card caller uses it directly. These aliases do not establish a
+whole-product link. Background constructor and transition residuals were
+not resolved in this checkpoint. No full-product build or global cold replay
+was run; no central Factory acceptance requested.
 
 ## First workstream: select/design resources
 
