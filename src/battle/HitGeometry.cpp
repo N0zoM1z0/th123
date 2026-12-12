@@ -54,38 +54,37 @@ int CollisionContext::test_descriptor_point_inside(
     return (q0 >> 31) & (q1 >> 31) & (q2 >> 31) & (q3 >> 31);
 }
 
+// Native 479E10 candidate: corrected four edge cross products,
+// but instruction scheduling is not yet exact.
 int CollisionContext::test_aabb_against_descriptor_shape(
     const CollisionAabb *first,
     const ShapeWords *descriptor,
     const CollisionAabb *second)
 {
-    // The native broad phase ANDs four 32-bit wrapped endpoint differences.
-    // Unsigned arithmetic makes that wrapping explicit in C++.
-    unsigned overlap = static_cast<unsigned>(descriptor->y0) -
-                       second->bottom + first->top;
-    overlap &= static_cast<unsigned>(second->top) - descriptor->y1 - first->top;
-    overlap &= static_cast<unsigned>(first->left) - second->right;
-    overlap &= static_cast<unsigned>(second->left) - first->right;
-    if ((overlap & 0x80000000u) == 0) {
+    const int second_bottom = second->bottom;
+    const int first_y1 = descriptor->y1;
+    const int first_y0 = descriptor->y0;
+    const int first_left = first->left;
+    const int second_right = second->right;
+    const int second_top = second->top;
+    const int second_left_delta = second->left - first->right;
+    unsigned overlap = static_cast<unsigned>(first_y0) - second_bottom + first->top;
+    overlap &= static_cast<unsigned>(second_top) - first_y1 - first->top;
+    overlap &= static_cast<unsigned>(first_left) - second_right;
+    overlap &= static_cast<unsigned>(second_left_delta);
+    if ((overlap & 0x80000000u) == 0)
         return 0;
-    }
 
-    if ((second->bottom - first->top) * descriptor->y1 +
-            descriptor->x1 * (second->right - first->left) < 0) {
+    const int right_delta = second_right - first_left;
+    if ((second_bottom - first->top) * descriptor->x0 - right_delta * first_y0 < 0)
         return 0;
-    }
-    if ((second->top - first->top) * descriptor->y0 +
-            descriptor->x0 * (second->right - first->left) < 0) {
+    if (right_delta * descriptor->y1 - (second_top - first->top) * descriptor->x1 < 0)
         return 0;
-    }
-    if ((second->bottom - first->bottom) * descriptor->y0 +
-            descriptor->x0 * (second->left - first->right) > 0) {
+    const int first_bottom = first->bottom;
+    if (second_left_delta * descriptor->y1 - (second_bottom - first_bottom) * descriptor->x1 > 0)
         return 0;
-    }
-    if ((second->top - first->bottom) * descriptor->y1 +
-            descriptor->x1 * (second->left - first->right) > 0) {
+    if ((second_top - first_bottom) * descriptor->x0 - second_left_delta * first_y0 > 0)
         return 0;
-    }
 
     accumulate_descriptor_extents(first, descriptor, second);
     return 1;
