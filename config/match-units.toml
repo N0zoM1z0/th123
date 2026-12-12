@@ -33554,3 +33554,27 @@ size = 28
 compare_size = 28
 inputs = ["src/battle/FighterObjectQueries.hpp"]
 [units.fighter-native-recovery-action-range.symbols]
+
+[units.fighter-native-input-sample]
+artifact_kind = "coff"
+source = "src/battle/FighterInputSample.cpp"
+object = "build/battle/FighterInputSample.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?sample_input@NativeScriptedInputView@th123@@QAEXXZ"
+target_address = 0x0046C8E0
+size = 480
+compare_size = 480
+inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp", "src/input/InputManager.hpp"]
+[units.fighter-native-input-sample.symbols]
+
+[units.fighter-native-reset-input-snapshot]
+artifact_kind = "coff"
+source = "src/battle/FighterInputSnapshotReset.cpp"
+object = "build/battle/FighterInputSnapshotReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ"
+target_address = 0x0046CAC0
+size = 57
+compare_size = 57
+inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp", "src/input/InputManager.hpp", "src/characters/FighterInputPolicy.hpp"]
+[units.fighter-native-reset-input-snapshot.symbols]

@@ -1755,3 +1755,5 @@ practice-native-input-controls,0x0042A5E0,662,662,src/battle/PracticeInputContro
 battlemanager-native-presentation,0x00479640,105,105,src/battle/BattlePresentation.cpp,?update_presentation@BattlePresentationView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-idle-or-moving,0x00469EE0,14,14,src/battle/FighterObjectQueries.cpp,?is_idle_or_moving@FighterObjectQueryView@th123@@QAEHXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-recovery-action-range,0x00469F10,28,28,src/battle/FighterObjectQueries.cpp,?is_in_recovery_action@FighterObjectQueryView@th123@@QAEHXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-input-sample,0x0046C8E0,480,480,src/battle/FighterInputSample.cpp,?sample_input@NativeScriptedInputView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-reset-input-snapshot,0x0046CAC0,57,57,src/battle/FighterInputSnapshotReset.cpp,?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

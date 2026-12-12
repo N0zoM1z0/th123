@@ -8,6 +8,7 @@ namespace th123 {
 
 struct PracticeInputLink {
     CInputManagerEx *input_00;
+    unsigned char direct_04;
 };
 struct PreResetFighterView {
     unsigned char prefix_000[0x750];
