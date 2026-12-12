@@ -1419,3 +1419,4 @@ bg36-slot-04,0x00476260,85,85,src/battle/BackgroundStageMotion.cpp,?slot_04@BG36
 bg38-slot-04,0x00476C90,81,81,src/battle/BackgroundStageMotion.cpp,?slot_04@BG38@th123@@UAEXXZ,exact,cold VC8 SP1 complete 81 B verified native vtable owner and relocations
 bgcommon-empty-phase,0x00475790,1,1,src/battle/BackgroundDerivedRuntime.cpp,?slot_04@BGCommon@th123@@UAEXXZ,exact,cold VC8 SP1 complete 1 B verified native vtable owner and relocations
 bgcommon-render-forwarder,0x004775F0,5,5,src/battle/BackgroundDerivedRuntime.cpp,?slot_10@BGCommon@th123@@UAEXXZ,exact,cold VC8 SP1 complete 5 B verified native vtable owner and relocations
+bg33-slot-10,0x00473620,1218,1218,src/battle/BG33Render.cpp,?slot_10@BG33@th123@@UAEXXZ,exact,cold VC8 SP1 complete scrolling tiled background and reflected overlay render
