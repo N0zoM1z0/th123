@@ -26548,3 +26548,62 @@ xdata_size = 148
 [units.bg-sprite-vector-insert.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.globalbattlepairstate-update-first]
+artifact_kind = "coff"
+source = "src/battle/BattleSetupStateHelpers.cpp"
+object = "build/battle/BattleSetupStateHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_first@GlobalBattlePairState@th123@@QAEXXZ"
+target_address = 0x00428E20
+size = 542
+compare_size = 542
+inputs = ["src/battle/Collision.hpp","src/battle/GlobalBattlePairState.hpp"]
+[units.globalbattlepairstate-update-first.symbols]
+"__CIsqrt" = 0x008200F0
+"__real@3f000000" = 0x008677A8
+"__real@3fc99999a0000000" = 0x00857F78
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3ff8000000000000" = 0x008581B8
+"__real@4054000000000000" = 0x00857938
+"__real@4084000000000000" = 0x008579A0
+"__real@408e000000000000" = 0x008581B0
+"__real@43870000" = 0x00858198
+"__real@44200000" = 0x008575A4
+"__real@44700000" = 0x008581A8
+"__real@c07a400000000000" = 0x008581A0
+
+[units.globalbattlepairstate-update-second]
+artifact_kind = "coff"
+source = "src/battle/BattleSetupStateHelpers.cpp"
+object = "build/battle/BattleSetupStateHelpers.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_second@GlobalBattlePairState@th123@@QAEXXZ"
+target_address = 0x00429040
+size = 931
+compare_size = 931
+inputs = ["src/battle/Collision.hpp","src/battle/GlobalBattlePairState.hpp"]
+[units.globalbattlepairstate-update-second.symbols]
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+"__real@3f000000" = 0x008677A8
+"__real@3f60624de0000000" = 0x00858208
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3fee666660000000" = 0x008581D8
+"__real@3ff0000000000000" = 0x008677C8
+"__real@4014000000000000" = 0x00858210
+"__real@4024000000000000" = 0x00871520
+"__real@4034000000000000" = 0x008581F8
+"__real@403e000000000000" = 0x00867830
+"__real@4054000000000000" = 0x00857938
+"__real@4054c00000000000" = 0x008581F0
+"__real@405ac00000000000" = 0x008581E0
+"__real@4074000000000000" = 0x008581D0
+"__real@4076800000000000" = 0x008581E8
+"__real@407a400000000000" = 0x008581C8
+"__real@407e000000000000" = 0x008581C0
+"__real@4084000000000000" = 0x008579A0
+"__real@4094000000000000" = 0x00858200
+"__real@43870000" = 0x00858198
+"__real@43b40000" = 0x00857D98
+"__real@c07a400000000000" = 0x008581A0

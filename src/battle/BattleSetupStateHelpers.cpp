@@ -1,5 +1,5 @@
-#include "Collision.hpp"
-#include "GlobalBattlePairState.hpp"
+#include "battle/Collision.hpp"
+#include "battle/GlobalBattlePairState.hpp"
 
 #include <math.h>
 
@@ -7,8 +7,8 @@ namespace th123 {
 
 
 
-double __cdecl battle_camera_wave_y(float phase);
-double __cdecl battle_camera_wave_x(float phase);
+float __cdecl lookup_orientation_sine_quantized_abs(float phase);
+float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 void GlobalBattlePairState::update_first()
 {
@@ -27,15 +27,13 @@ void GlobalBattlePairState::update_first()
         vertical_span * vertical_span * 1.5 * 1.5
         + horizontal_span * horizontal_span);
     float diagonal = static_cast<float>(sqrt(diagonal_squared));
-    if (diagonal <= 0.0f)
+    if (diagonal <= 0.0)
         source_08 = 1.0f;
     source_08 = static_cast<float>(640.0 / diagonal);
     if (enabled_2e)
         source_08 = target_28;
     if (source_08 < 0.5f)
         source_08 = 0.5f;
-    else if (source_08 > 1.0f)
-        source_08 = 1.0f;
 
     if (enabled_2c)
         source_00 = scale_20;
@@ -85,9 +83,7 @@ void GlobalBattlePairState::update_second()
         if (source_08 < mirrored_14)
             mirrored_14 = source_08;
     }
-    if (mirrored_14 > 1.0f)
-        mirrored_14 = 1.0f;
-    else if (mirrored_14 < 0.5f)
+    if (mirrored_14 < 0.5f)
         mirrored_14 = 0.5f;
 
     if (mirrored_18 < source_00) {
@@ -149,8 +145,8 @@ void GlobalBattlePairState::update_second()
         mirrored_1c = 0.0f;
 
     if (target_40 >= 1.0f) {
-        target_30 = static_cast<float>(battle_camera_wave_x(target_38) * target_40);
-        target_34 = static_cast<float>(battle_camera_wave_y(target_3c) * target_40);
+        target_30 = static_cast<float>(lookup_orientation_cosine_quantized_abs(target_38) * target_40);
+        target_34 = static_cast<float>(lookup_orientation_sine_quantized_abs(target_3c) * target_40);
         target_38 = static_cast<float>(target_38 + 83.0);
         if (target_38 >= 360.0f)
             target_38 = static_cast<float>(target_38 - 360.0);
