@@ -1858,3 +1858,5 @@ story-native-bind-fighter-hud,0x00481610,215,215,src/battle/InfoManagerStoryBind
 story-native-info-refresh-card,0x00481400,11,11,src/battle/InfoManagerRuntime.cpp,?bind_story_values_471d00@InfoManagerResourceView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-battle-dispatch,0x00480E00,513,548,src/battle/StoryBattleDispatch.cpp,?slot_0c@CBattleManagerStory@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-round-reset,0x00480730,294,294,src/battle/StoryRoundReset.cpp,?reset_battle_round_471180@ContinueOwnerRuntimeView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+battleinfo-native-bind-normal-roster,0x0047E260,214,214,src/battle/InfoManagerBaseBinding.cpp,?bind_fighters_46ef40@CInfoManagerBaseBindView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+battleinfo-native-emit-group-effect,0x0047ED40,85,85,src/battle/BattleInfoRecordEffect.cpp,?emit_group_effect_46f9f0@BattleInfoRecordEffectRuntimeView@th123@@QAEXHH@Z,exact,selected cold VC8 SP1 complete function replay

@@ -35676,3 +35676,32 @@ inputs = ["src/ui/ContinueOwnerRuntime.hpp", "src/battle/BattleController.hpp", 
 "?synchronize_targets@SharedEventState@th123@@QAEHXZ" = 0x00429530
 "?update_second@GlobalBattlePairState@th123@@QAEXXZ" = 0x00429040
 "_memset" = 0x008201B0
+
+[units.battleinfo-native-bind-normal-roster]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerBaseBinding.cpp"
+object = "build/battle/InfoManagerBaseBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_fighters_46ef40@CInfoManagerBaseBindView@th123@@QAEXXZ"
+target_address = 0x0047E260
+size = 214
+compare_size = 214
+inputs = ["src/battle/EffectManager.hpp", "src/battle/InfoLongRecordBinding.hpp", "src/battle/BattleInfoRecordEffectRuntime.hpp", "src/battle/InfoManagerResources.hpp"]
+[units.battleinfo-native-bind-normal-roster.symbols]
+"?bind_432550@InfoLongRecordBindView@th123@@QAEXPAXE@Z" = 0x00435F10
+"?bind_46a620@InfoShortRecordBindView@th123@@QAEXPAXPAUFighter@2@@Z" = 0x00478C50
+"?bind_fighter_46fa90@BattleInfoRecordBindView@th123@@QAEXPAUFighter@2@@Z" = 0x0047EDE0
+"?g_scene_renderer@th123@@3PAUSceneRendererFighterPairView@1@A" = 0x008985E4
+"?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.battleinfo-native-emit-group-effect]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoRecordEffect.cpp"
+object = "build/battle/BattleInfoRecordEffect.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?emit_group_effect_46f9f0@BattleInfoRecordEffectRuntimeView@th123@@QAEXHH@Z"
+target_address = 0x0047ED40
+size = 85
+compare_size = 85
+inputs = ["src/battle/BattleInfoRecordEffectRuntime.hpp", "src/battle/InfoManagerResources.hpp", "src/battle/EffectManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.battleinfo-native-emit-group-effect.symbols]
