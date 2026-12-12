@@ -18,8 +18,7 @@ void install_menu_object(void *);
 #define ROUND reinterpret_cast<NativeTransitionState *>(this)->round_904
 #define INFO reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
 
-// Full native phase transition candidate. The second switch still differs
-// in VC8 tail merging, so this function is not in the exact ledger.
+// Native phase transition, including the distinct two-player reward paths.
 void CBattleManager::transition_slot_34(int phase)
 {
     phase_88 = phase;
@@ -71,6 +70,11 @@ void CBattleManager::transition_slot_34(int phase)
         case 3:
             {
                 NativeTransitionFighter *f = FIRST;
+                reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_deck_cards(
+                    f->character_key_34c, &f->cards_5fc);
+            }
+            {
+                NativeTransitionFighter *f = SECOND;
                 reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_deck_cards(
                     f->character_key_34c, &f->cards_5fc);
             }

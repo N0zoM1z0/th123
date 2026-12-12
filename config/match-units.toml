@@ -33416,3 +33416,44 @@ xdata_size = 52
 "??_C@_09HDKLPPMH@common?$CF?$CFd?$AA@" = 0x0085B708
 "??_C@_0BJ@EADOIOLG@data?1scenario?1?$CFs?1win?4txt?$AA@" = 0x0085B738
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battlemanager-native-phase-transition]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerTransition.cpp"
+object = "build/battle/BattleManagerTransition.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?transition_slot_34@CBattleManager@th123@@UAEXH@Z"
+target_address = 0x00481EB0
+size = 648
+compare_size = 692
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/PostSequenceTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "scripts/coff_eh.py"]
+[units.battlemanager-native-phase-transition.symbols]
+"??0CMenuEnd@th123@@QAE@PAX@Z" = 0x00449740
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?publish_transition_effect_46e040@PostSequenceTransitionView@th123@@QAEHH@Z" = 0x0047DD30
+"?publish_transition_effect_at_46e130@PostSequenceTransitionView@th123@@QAEXM@Z" = 0x0047DE20
+"?reset_round_counters@NativeTransitionFighter@th123@@QAEXXZ" = 0x0046B420
+"?run_transition_phase_5_4724e0@CBattleManager@th123@@QAEXXZ" = 0x00481AF0
+"?unlock_common_character_card@ScoreArcadeView@th123@@QAE_NI@Z" = 0x00432470
+"?unlock_deck_cards@ScoreArcadeView@th123@@QAE_NHPAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x00432580
+"?unlock_secondary_deck_cards@ScoreArcadeView@th123@@QAE_NHPAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x00432820
+"___security_cookie" = 0x008943B8
+"__ehhandler$?transition_slot_34@CBattleManager@th123@@UAEXH@Z" = 0x0085201B
+"__real@43c30000" = 0x0085B754
+[units.battlemanager-native-phase-transition.coff_eh]
+layout = "unwind"
+handler_address = 0x0085201B
+handler_size = 38
+xdata_address = 0x0087D168
+xdata_size = 44
+[units.battlemanager-native-phase-transition.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battlemanager-native-phase-transition.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@43c30000" = 0x0085B754
