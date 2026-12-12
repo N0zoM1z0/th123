@@ -1376,3 +1376,55 @@ common update chain instead. Legacy nominal receiver/global views
 are not all reconciled for whole-product linking. No full cold
 replay, whole-product link/runtime test or central Factory
 acceptance was attempted. No ASM or artificial padding used.
+
+## Native battle runtime teardown, background update and render closure
+
+Base 9cfda35: 1804 exact functions, 1186158 callable B,
+1227239 payload B; starting worktree clean.
+
+- a4ed4c6: shared runtime destruction 43C6C0/160 and common fighter
+  PAT resource release 468A00/245. Real native owners, reverse
+  teardown and final common texture/group/map release; regular
+  vector subscript lets VC8 eliminate the redundant loop check.
+- 1a1294d: partial and complete pair input reset 479710/130 and
+  4797A0/222. Native snapshot/button/release-edge fields and
+  pointer reload order, using the shared NativeScriptedInputView.
+- 0d1219b: complete background runtime update 4709E0/1108.
+  Previously 1106 B with numerous shifted offsets. Calculate the
+  integer brightness once, then clear delta and dispatch weather
+  outside the clamp branches. Complete x87 interpolation, checked
+  list traversal and ownership transfer now exact; 34 relocations.
+  Existing six units in the same TU cold-replayed.
+- f928717: shared render order 47A8D0/209 and pre-render wrapper
+  47A9B0/39. Correct native background phase placement and final
+  layer 3; actual RenderModeManager and NativeFighterSlotContext
+  methods, not legacy three-slot calls. Also bind background update
+  to the existing exact update_weather_emission provider 6DCF60.
+  Ten affected units passed replay.
+- 4caf3f8: asynchronous stage publication 471500/140, stage
+  availability record 430C60/58. Native score update excludes
+  replay/network sessions; signed stage argument converts to
+  unsigned set key. Real list enqueue, notification and synchronous
+  dispatch. Existing stage/BGM wrapper cold-replayed.
+- 9140892: diagnostic number overlay 43E320/109, background render
+  and manager worker entries 471590/32 and 470870/32. Diagnostic
+  globals and network virtual slot 38 have verified uses but
+  their original field names/precise diagnostic meanings remain
+  unresolved. Worker bodies preexisted, newly verified whole
+  callable extents and relocations.
+
+The 4715B0 background manager constructor candidate still emits
+279 B with 202/215 comparable B matching; differences concentrate
+at +9D..+B4 on literal argument setup and zero texture handles.
+Six variants (explicit member initialization, body assignment,
+implicit member initialization, effect alias/pointer and handle
+value assignment) in .analysis/gpt-web-runtime-next did not close
+it. No ledger credit. Existing 42A310, 482170, 468D10, 483200 and
+482E50 candidates also remain nonexact. New focus this checkpoint
+was runtime shutdown, complete background update, and actual
+render/scene-stage provider chain. All newly registered and
+affected local replay units passed; no full cold replay, whole
+product link/runtime test, or central Factory acceptance.
+
+End: 1816 exact functions, 1188642 callable B, 1229723 payload B;
++12 functions/+2484 B in both metrics. No ASM or artificial padding.
