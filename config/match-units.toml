@@ -25408,3 +25408,65 @@ xdata_size = 60
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 "??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+
+[units.profile-normalize-name]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuData.cpp"
+object = "build/ui/ProfileMenuData.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?normalize_profile_name@ProfileMenuBaseData@th123@@AAEXXZ"
+target_address = 0x00434E90
+size = 145
+compare_size = 145
+inputs = ["src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/assets/FileReader.hpp", "src/platform/SystemUtilities.hpp", "src/input/InputManager.hpp", "src/ui/MenuSelect.hpp", "scripts/coff_eh.py"]
+[units.profile-normalize-name.symbols]
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z" = 0x004022D0
+"?extra_bytes@ModulePathTextView@th123@@QAEEE@Z" = 0x0040D470
+"?g_module_path_text@th123@@3UModulePathTextView@1@A" = 0x008A0088
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.profile-save-four-slot]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuData.cpp"
+object = "build/ui/ProfileMenuData.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?save_to_profile@ProfileMenuBaseData@th123@@QAE_NPBD@Z"
+target_address = 0x00434FB0
+size = 841
+compare_size = 842
+inputs = ["src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/assets/FileReader.hpp", "src/platform/SystemUtilities.hpp", "src/input/InputManager.hpp", "src/ui/MenuSelect.hpp", "scripts/coff_eh.py"]
+[units.profile-save-four-slot.symbols]
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CFileWriter@@6B@" = 0x00858254
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"?_Xran@?$deque@GV?$allocator@G@std@@@std@@KAXXZ" = 0x0046B920
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z" = 0x00405C70
+"?normalize_profile_name@ProfileMenuBaseData@th123@@AAEXXZ" = 0x00434E90
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?save_to_profile@ProfileMenuBaseData@th123@@QAE_NPBD@Z" = 0x0084E218
+"__imp__CloseHandle@4" = 0x008570A4
+"__imp__CreateFileA@28" = 0x0085709C
+"__imp__WriteFile@20" = 0x00857070
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.profile-save-four-slot.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E218
+handler_size = 64
+xdata_address = 0x00879B64
+xdata_size = 60
+[units.profile-save-four-slot.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1CFileWriter@@UAE@XZ" = 0x004077D0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.profile-save-four-slot.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@IIOPPBAA@invalid?5deque?5?$DMT?$DO?5subscript?$AA@" = 0x00858774
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
