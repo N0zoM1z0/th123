@@ -1,9 +1,7 @@
+#include "FighterRoundReset.hpp"
+
 // Common derived-fighter reset tail; the receiver is never allocated.
 namespace th123 {
-struct FighterRoundResetView {
-    void reset_base_round();
-    void reset_common_character_state();
-};
 #define FIELD(T,off) (*reinterpret_cast<T *>(reinterpret_cast<unsigned char *>(this)+(off)))
 #define F(off) FIELD(float,off)
 #define W(off) FIELD(short,off)

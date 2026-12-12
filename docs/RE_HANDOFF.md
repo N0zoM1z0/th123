@@ -1710,3 +1710,17 @@ bytes; all 11 direct call targets match. The remaining case deltas are
 shared function epilogue. This case diagnostic does not constitute exact
 credit. The full owner emits 10,816 B against the required 10,936 B and
 retains the 18h frame. See `MeirinThreshold-heading.shape`.
+
+## Complete base fighter round reset
+
+`46B9A0/1525` is now exact in `src/battle/FighterRoundReset.cpp`.
+Reuse the actual checked deque const_iterator and signed-to-int record
+ID across the opening-card reloads; separate temporaries had reversed
+the last dereference's head/count loads at `46BEF8`. This retains all
+three validation paths, the typed spell record lookups, and the native
+reset call order. The typed receiver prefix is shared with the already
+exact derived reset `48B000/528`. The base binds the existing input
+history and action scratch implementations, not duplicate providers.
+Both scoped cold replays passed; all 23 base relocations (including the
+two double literals) are verified. This supersedes the older two-byte
+residual notes above.

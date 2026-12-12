@@ -29299,6 +29299,7 @@ inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActio
 [units.fighter-common-round-reset]
 artifact_kind = "coff"
 source = "src/battle/FighterCommonRoundReset.cpp"
+inputs = ["src/assets/String28.hpp", "src/battle/FighterRoundReset.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
 object = "build/battle/FighterCommonRoundReset.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?reset_common_character_state@FighterRoundResetView@th123@@QAEXXZ"
@@ -35960,3 +35961,28 @@ compare_size = 154
 [units.attackobject-reset-sequence.symbols]
 "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighter-base-round-reset]
+artifact_kind = "coff"
+source = "src/battle/FighterRoundReset.cpp"
+object = "build/battle/FighterRoundReset.obj"
+inputs = ["src/assets/String28.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/FighterRoundReset.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/PracticeInputState.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/characters/FighterInputPolicy.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp"]
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_base_round@FighterRoundResetView@th123@@QAEXXZ"
+target_address = 0x0046B9A0
+size = 1525
+compare_size = 1525
+
+[units.fighter-base-round-reset.symbols]
+"?_Tidy@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@IAEXXZ" = 0x00468C80
+"?draw_card@FighterCardRuntimeView@th123@@QAEXXZ" = 0x00469990
+"?find_local_then_common_spell_record@SpellDataOwner@th123@@QAEPAUSpellRecordView@2@H@Z" = 0x00436620
+"?g_current_weather_id@th123@@3HA" = 0x008971C0
+"?reset_counters@CInputManager@@QAEXXZ" = 0x0040A340
+"?reset_fighter_action_scratch@FighterActionScratch@th123@@QAEXXZ" = 0x00438BB0
+"?reset_history@NativeScriptedInputView@th123@@QAEXXZ" = 0x0046D950
+"?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ" = 0x0046CAC0
+"?set_sequence_mode@SpellDataOwner@th123@@QAEXE@Z" = 0x00435D80
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@4074000000000000" = 0x008581D0
+"__real@407e000000000000" = 0x008581C0
