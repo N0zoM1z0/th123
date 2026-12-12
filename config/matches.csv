@@ -1768,3 +1768,9 @@ fighter-native-roster-bind-opponent,0x0046B450,58,58,src/battle/FighterRosterBin
 battlemanager-native-pair-initialization,0x00479520,279,279,src/battle/BattlePairInitialization.cpp,?initialize_battle_fighter_pair_46a490@ArcadePairSetupView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 weather-native-reset-runtime,0x00478560,94,94,src/battle/EventEffectStateRuntime.cpp,?reset_runtime_state_469f40@EventEffectStateData@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 weather-native-resource-initialize,0x00478880,949,949,src/battle/EventEffectRuntimeInitialize.cpp,?initialize_effect_runtime@EventEffectStateData@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+weather-row-vector-copy,0x004782E0,132,132,src/library/WeatherRowVector.cpp,??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z,exact,selected cold VC8 SP1 complete function replay
+weather-row-vector-insert-count,0x00477E00,421,421,src/library/WeatherRowVector.cpp,?_Insert_n@?$vector@EV?$allocator@E@std@@@std@@IAEXV?$_Vector_iterator@EV?$allocator@E@std@@@2@IABE@Z,exact,selected cold VC8 SP1 complete function replay
+weather-row-vector-uninitialized-move,0x00477B40,38,38,src/library/WeatherRowVector.cpp,??$_Umove@PAE@?$vector@EV?$allocator@E@std@@@std@@IAEPAEPAE00@Z,exact,selected cold VC8 SP1 complete function replay
+weather-row-vector-move-backward,0x004777D0,37,37,src/library/WeatherRowVector.cpp,??$_Unchecked_move_backward@PAEPAE@stdext@@YAPAEPAE00@Z,exact,selected cold VC8 SP1 complete function replay
+weather-row-vector-fill,0x004777B0,30,30,src/library/WeatherRowVector.cpp,??$fill@PAEE@std@@YAXPAE0ABE@Z,exact,selected cold VC8 SP1 complete function replay
+weather-row-vector-uninitialized-fill,0x00477BF0,46,46,src/library/WeatherRowVector.cpp,?_Ufill@?$vector@EV?$allocator@E@std@@@std@@IAEPAEPAEIABE@Z,exact,selected cold VC8 SP1 complete function replay

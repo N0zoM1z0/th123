@@ -33825,3 +33825,89 @@ xdata_size = 76
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "__real@00000000" = 0x0086D730
 "__real@3f800000" = 0x00867828
+
+[units.weather-row-vector-copy]
+artifact_kind = "coff"
+source = "src/library/WeatherRowVector.cpp"
+object = "build/library/WeatherRowVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z"
+target_address = 0x004782E0
+size = 132
+compare_size = 132
+inputs = []
+[units.weather-row-vector-copy.symbols]
+"??$_Allocate@E@std@@YAPAEIPAE@Z" = 0x004028F0
+"?_Xlen@?$vector@EV?$allocator@E@std@@@std@@KAXXZ" = 0x0042BE20
+"__invalid_parameter_noinfo" = 0x0081FF70
+"_memmove_s" = 0x0081FCC1
+
+[units.weather-row-vector-insert-count]
+artifact_kind = "coff"
+source = "src/library/WeatherRowVector.cpp"
+object = "build/library/WeatherRowVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Insert_n@?$vector@EV?$allocator@E@std@@@std@@IAEXV?$_Vector_iterator@EV?$allocator@E@std@@@2@IABE@Z"
+target_address = 0x00477E00
+size = 421
+compare_size = 421
+inputs = []
+[units.weather-row-vector-insert-count.symbols]
+"??$_Allocate@E@std@@YAPAEIPAE@Z" = 0x004028F0
+"??$_Umove@PAE@?$vector@EV?$allocator@E@std@@@std@@IAEPAEPAE00@Z" = 0x00477B40
+"??$_Unchecked_move_backward@PAEPAE@stdext@@YAPAEPAE00@Z" = 0x004777D0
+"??$fill@PAEE@std@@YAXPAE0ABE@Z" = 0x004777B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Ufill@?$vector@EV?$allocator@E@std@@@std@@IAEPAEPAEIABE@Z" = 0x00477BF0
+"?_Xlen@?$vector@EV?$allocator@E@std@@@std@@KAXXZ" = 0x0042BE20
+"_memmove_s" = 0x0081FCC1
+
+[units.weather-row-vector-uninitialized-move]
+artifact_kind = "coff"
+source = "src/library/WeatherRowVector.cpp"
+object = "build/library/WeatherRowVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Umove@PAE@?$vector@EV?$allocator@E@std@@@std@@IAEPAEPAE00@Z"
+target_address = 0x00477B40
+size = 38
+compare_size = 38
+inputs = []
+[units.weather-row-vector-uninitialized-move.symbols]
+"_memmove_s" = 0x0081FCC1
+
+[units.weather-row-vector-move-backward]
+artifact_kind = "coff"
+source = "src/library/WeatherRowVector.cpp"
+object = "build/library/WeatherRowVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Unchecked_move_backward@PAEPAE@stdext@@YAPAEPAE00@Z"
+target_address = 0x004777D0
+size = 37
+compare_size = 37
+inputs = []
+[units.weather-row-vector-move-backward.symbols]
+"_memmove_s" = 0x0081FCC1
+
+[units.weather-row-vector-fill]
+artifact_kind = "coff"
+source = "src/library/WeatherRowVector.cpp"
+object = "build/library/WeatherRowVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$fill@PAEE@std@@YAXPAE0ABE@Z"
+target_address = 0x004777B0
+size = 30
+compare_size = 30
+inputs = []
+[units.weather-row-vector-fill.symbols]
+
+[units.weather-row-vector-uninitialized-fill]
+artifact_kind = "coff"
+source = "src/library/WeatherRowVector.cpp"
+object = "build/library/WeatherRowVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Ufill@?$vector@EV?$allocator@E@std@@@std@@IAEPAEPAEIABE@Z"
+target_address = 0x00477BF0
+size = 46
+compare_size = 46
+inputs = []
+[units.weather-row-vector-uninitialized-fill.symbols]
