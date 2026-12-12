@@ -27100,7 +27100,7 @@ symbol = "??0ScenarioNativeLifetime@th123@@QAE@XZ"
 target_address = 0x00462330
 size = 1670
 compare_size = 1670
-inputs = ["src/battle/ScenarioData.hpp","src/battle/ScriptCommandRegistry.hpp","src/assets/TextFontOwner.hpp","src/battle/SystemEffectManager.hpp","scripts/coff_eh.py"]
+inputs = ["src/battle/ScenarioData.hpp","src/battle/ScriptCommandRegistry.hpp","src/assets/TextFontOwner.hpp","src/battle/SystemEffectManager.hpp","src/battle/ScenarioSpriteLayerOwner.hpp","scripts/coff_eh.py"]
 [units.scenario-native-constructor.symbols]
 "??$register_command@V?$TCommand1@H@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00459740
 "??$register_command@V?$TCommand1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x004595B0
@@ -27203,3 +27203,170 @@ xdata_size = 140
 "??_C@_0O@LAEHDGPN@?$ICl?$ICr?5?$IDS?$IDV?$IDb?$IDN?$AA@" = 0x00858764
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+
+[units.scenario-layer-initialize]
+artifact_kind = "coff"
+source = "src/battle/ScenarioSpriteLayerOwner.cpp"
+object = "build/battle/ScenarioSpriteLayerOwner.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize@ScenarioSpriteLayerOwner@th123@@QAEXXZ"
+target_address = 0x0045AF80
+size = 333
+compare_size = 333
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.scenario-layer-initialize.symbols]
+"??_C@_0CE@HPNELLKJ@data?1scenario?1effect?1windowLeft?4@" = 0x00859ED4
+"??_C@_0CE@OABNKAKE@data?1scenario?1effect?1windowLoop?4@" = 0x00859E88
+"??_C@_0CF@EPEGLMMG@data?1scenario?1effect?1windowRight@" = 0x00859EAC
+"??_C@_0CG@MEPPPLLO@data?1scenario?1effect?1windowCente@" = 0x00859E60
+"??_C@_0CH@KNIKECJK@data?1scenario?1effect?1windowCente@" = 0x00859E38
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?load_texture@TextureManager@@QAE?AUDesignTextureHandle@th123@@PBDPAI1@Z" = 0x00405030
+
+[units.scenario-balloon-list-sentinel]
+artifact_kind = "coff"
+source = "src/battle/ScenarioSpriteLayerOwner.cpp"
+object = "build/battle/ScenarioSpriteLayerOwner.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$list@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@2@XZ"
+target_address = 0x0045C990
+size = 29
+compare_size = 29
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.scenario-balloon-list-sentinel.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.scenario-balloon-list-clear]
+artifact_kind = "coff"
+source = "src/battle/ScenarioSpriteLayerOwner.cpp"
+object = "build/battle/ScenarioSpriteLayerOwner.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?clear@?$list@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@std@@QAEXXZ"
+target_address = 0x0045B910
+size = 150
+compare_size = 150
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.scenario-balloon-list-clear.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7IColor@@6B@" = 0x00857658
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?release@TextureManager@@QAEEUDesignTextureHandle@th123@@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$?clear@?$list@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@std@@QAEXXZ" = 0x0085096B
+[units.scenario-balloon-list-clear.coff_eh]
+layout = "unwind"
+handler_address = 0x0085096B
+handler_size = 38
+xdata_address = 0x0087BB58
+xdata_size = 44
+[units.scenario-balloon-list-clear.coff_eh.symbols]
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenario-balloon-list-clear.coff_eh.literals]
+"??_C@_0CE@HPNELLKJ@data?1scenario?1effect?1windowLeft?4@" = 0x00859ED4
+"??_C@_0CE@OABNKAKE@data?1scenario?1effect?1windowLoop?4@" = 0x00859E88
+"??_C@_0CF@EPEGLMMG@data?1scenario?1effect?1windowRight@" = 0x00859EAC
+"??_C@_0CG@MEPPPLLO@data?1scenario?1effect?1windowCente@" = 0x00859E60
+"??_C@_0CH@KNIKECJK@data?1scenario?1effect?1windowCente@" = 0x00859E38
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.scenario-layer-release]
+artifact_kind = "coff"
+source = "src/battle/ScenarioSpriteLayerOwner.cpp"
+object = "build/battle/ScenarioSpriteLayerOwner.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?release_all@ScenarioSpriteLayerOwner@th123@@QAEXXZ"
+target_address = 0x0045BA20
+size = 50
+compare_size = 50
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.scenario-layer-release.symbols]
+"?clear@?$list@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@std@@QAEXXZ" = 0x0045B910
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?release@TextureManager@@QAEEUDesignTextureHandle@th123@@@Z" = 0x00405110
+
+[units.scenario-layer-clear-entries]
+artifact_kind = "coff"
+source = "src/battle/ScenarioSpriteLayerOwner.cpp"
+object = "build/battle/ScenarioSpriteLayerOwner.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?clear_entries@ScenarioSpriteLayerOwner@th123@@QAEXXZ"
+target_address = 0x0045BA60
+size = 11
+compare_size = 11
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.scenario-layer-clear-entries.symbols]
+"?clear@?$list@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@std@@QAEXXZ" = 0x0045B910
+
+[units.scenario-layer-ctor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioSpriteLayerOwner.cpp"
+object = "build/battle/ScenarioSpriteLayerOwner.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0ScenarioSpriteLayerOwner@th123@@QAE@XZ"
+target_address = 0x0045DB40
+size = 128
+compare_size = 128
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.scenario-layer-ctor.symbols]
+"??0CSprite@@QAE@XZ" = 0x0040B0C0
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"??_L@YGXPAXIHP6EX0@Z1@Z" = 0x0082008B
+"?_Buynode@?$list@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@2@XZ" = 0x0045C990
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0ScenarioSpriteLayerOwner@th123@@QAE@XZ" = 0x00850C09
+[units.scenario-layer-ctor.coff_eh]
+layout = "unwind"
+handler_address = 0x00850C09
+handler_size = 52
+xdata_address = 0x0087BD80
+xdata_size = 44
+[units.scenario-layer-ctor.coff_eh.symbols]
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+[units.scenario-layer-ctor.coff_eh.literals]
+"??_C@_0CE@HPNELLKJ@data?1scenario?1effect?1windowLeft?4@" = 0x00859ED4
+"??_C@_0CE@OABNKAKE@data?1scenario?1effect?1windowLoop?4@" = 0x00859E88
+"??_C@_0CF@EPEGLMMG@data?1scenario?1effect?1windowRight@" = 0x00859EAC
+"??_C@_0CG@MEPPPLLO@data?1scenario?1effect?1windowCente@" = 0x00859E60
+"??_C@_0CH@KNIKECJK@data?1scenario?1effect?1windowCente@" = 0x00859E38
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.scenario-layer-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioSpriteLayerOwner.cpp"
+object = "build/battle/ScenarioSpriteLayerOwner.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScenarioSpriteLayerOwner@th123@@QAE@XZ"
+target_address = 0x0045DBC0
+size = 128
+compare_size = 128
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.scenario-layer-dtor.symbols]
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"?clear@?$list@UScenarioBalloonEntry@th123@@V?$allocator@UScenarioBalloonEntry@th123@@@std@@@std@@QAEXXZ" = 0x0045B910
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1ScenarioSpriteLayerOwner@th123@@QAE@XZ" = 0x00850C49
+[units.scenario-layer-dtor.coff_eh]
+layout = "unwind"
+handler_address = 0x00850C49
+handler_size = 52
+xdata_address = 0x0087BDAC
+xdata_size = 44
+[units.scenario-layer-dtor.coff_eh.symbols]
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+[units.scenario-layer-dtor.coff_eh.literals]
+"??_C@_0CE@HPNELLKJ@data?1scenario?1effect?1windowLeft?4@" = 0x00859ED4
+"??_C@_0CE@OABNKAKE@data?1scenario?1effect?1windowLoop?4@" = 0x00859E88
+"??_C@_0CF@EPEGLMMG@data?1scenario?1effect?1windowRight@" = 0x00859EAC
+"??_C@_0CG@MEPPPLLO@data?1scenario?1effect?1windowCente@" = 0x00859E60
+"??_C@_0CH@KNIKECJK@data?1scenario?1effect?1windowCente@" = 0x00859E38
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C

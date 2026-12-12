@@ -1,17 +1,11 @@
 #include "battle/ScenarioData.hpp"
 #include "assets/TextFontOwner.hpp"
+#include "ScenarioSpriteLayerOwner.hpp"
 
 namespace th123 {
 
 // The TH123 native scene has an additional 0x320-byte sprite/list owner
 // before its three strings, and its command registry starts at 0x36c.
-struct ScenarioSpriteLayerOwner {
-    unsigned char storage_000[0x320];
-    ScenarioSpriteLayerOwner();
-    ~ScenarioSpriteLayerOwner();
-    void initialize();
-};
-
 struct ScenarioPendingOwner {
     unsigned char unknown_00[8];
     std::deque<short> pending_08;
