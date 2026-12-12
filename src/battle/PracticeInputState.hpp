@@ -25,7 +25,10 @@ struct PracticeInputState {
     int control_mode_2c;
     int unknown_30;
     int practice_mode_34;
+    int unknown_38;
+    int recovery_mode_3c;
     void update_local_practice_battle_controls_427190();
+    void update_practice_state();
 };
 typedef char PracticeInputLinkOffset[offsetof(PreResetFighterView,link_750)==0x750?1:-1];
 typedef char PracticeRecordModeOffset[offsetof(PracticeInputState,record_mode_10)==0x10?1:-1];

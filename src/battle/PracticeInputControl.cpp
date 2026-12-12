@@ -1,5 +1,6 @@
 #include "battle/GameMode.hpp"
 #include "battle/PracticeInputState.hpp"
+#include "battle/FighterObjectQueries.hpp"
 #include "ui/MenuPractice.hpp"
 #include "input/InputManager.hpp"
 #include "battle/FighterCardRuntime.hpp"
@@ -21,9 +22,6 @@ struct PracticeSceneView {
     PreResetFighterView *fighters_0c[2];
 };
 extern PracticeSceneView *g_scene_renderer;
-struct FighterObjectQueryView {
-    int is_in_hitstun();
-};
 
 #define PRESS(k) is_menu_initial_press(static_cast<unsigned char>(k),false,false,false)
 #define SECOND g_scene_renderer->fighters_0c[1]

@@ -20764,7 +20764,7 @@ compare_size = 77
 artifact_kind = "coff"
 source = "src/battle/FighterObjectQueries.cpp"
 object = "build/battle/FighterObjectQueries.obj"
-inputs = []
+inputs = ["src/battle/FighterObjectQueries.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?is_in_hitstun@FighterObjectQueryView@th123@@QAEHXZ"
 target_address = 0x00469EF0
@@ -20775,7 +20775,7 @@ compare_size = 28
 artifact_kind = "coff"
 source = "src/battle/FighterObjectQueries.cpp"
 object = "build/battle/FighterObjectQueries.obj"
-inputs = []
+inputs = ["src/battle/FighterObjectQueries.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?is_grounded_input@FighterObjectQueryView@th123@@QAEHXZ"
 target_address = 0x00463530
@@ -20813,7 +20813,7 @@ compare_size = 21
 artifact_kind = "coff"
 source = "src/battle/FighterObjectQueries.cpp"
 object = "build/battle/FighterObjectQueries.obj"
-inputs = []
+inputs = ["src/battle/FighterObjectQueries.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?is_in_action_range_95_99@FighterObjectQueryView@th123@@QAEHXZ"
 target_address = 0x00469F50
@@ -33216,7 +33216,7 @@ symbol = "?update_event_effect_timer_472a70@CBattleManager@th123@@UAEXXZ"
 target_address = 0x004823C0
 size = 329
 compare_size = 368
-inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/EventSubobject130.hpp"]
+inputs = ["src/battle/BattlePresentation.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/EventSubobject130.hpp"]
 [units.battlemanager-native-weather-timer.symbols]
 "?g_current_weather_id@th123@@3HA" = 0x008971C0
 "?g_frame_counter@th123@@3IA" = 0x008985D8
@@ -33497,7 +33497,7 @@ symbol = "?update_local_practice_battle_controls_427190@PracticeInputState@th123
 target_address = 0x0042A5E0
 size = 662
 compare_size = 662
-inputs = ["src/battle/PracticeInputState.hpp", "src/battle/GameMode.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/ui/MenuPractice.hpp", "src/input/InputManager.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp"]
+inputs = ["src/battle/FighterObjectQueries.hpp", "src/battle/PracticeInputState.hpp", "src/battle/GameMode.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/ui/MenuPractice.hpp", "src/input/InputManager.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp"]
 [units.practice-native-input-controls.symbols]
 "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
 "?advance_resource_sequence@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468D10
@@ -33511,3 +33511,46 @@ inputs = ["src/battle/PracticeInputState.hpp", "src/battle/GameMode.hpp", "src/b
 "?is_menu_initial_press@th123@@YA_NE_N00@Z" = 0x0043DE30
 "?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z" = 0x00439770
 "?set_sequence_mode@SpellDataOwner@th123@@QAEXE@Z" = 0x00435D80
+
+[units.battlemanager-native-presentation]
+artifact_kind = "coff"
+source = "src/battle/BattlePresentation.cpp"
+object = "build/battle/BattlePresentation.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_presentation@BattlePresentationView@th123@@QAEXXZ"
+target_address = 0x00479640
+size = 105
+compare_size = 105
+inputs = ["src/battle/BattlePresentation.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/PracticeInputState.hpp", "src/battle/Collision.hpp", "src/battle/BattleObjectManagerRuntime.hpp", "src/ui/MenuPractice.hpp"]
+[units.battlemanager-native-presentation.symbols]
+"?g_battle_object_manager@th123@@3PAUBattleObjectManager@1@A" = 0x008985E0
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"?g_frame_counter@th123@@3IA" = 0x008985D8
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?update_background_runtime_466f40@BattleObjectManager@th123@@QAEXXZ" = 0x004709E0
+"?update_practice_state@PracticeInputState@th123@@QAEXXZ" = 0x0042A310
+
+[units.fighter-native-idle-or-moving]
+artifact_kind = "coff"
+source = "src/battle/FighterObjectQueries.cpp"
+object = "build/battle/FighterObjectQueries.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_idle_or_moving@FighterObjectQueryView@th123@@QAEHXZ"
+target_address = 0x00469EE0
+size = 14
+compare_size = 14
+inputs = ["src/battle/FighterObjectQueries.hpp"]
+[units.fighter-native-idle-or-moving.symbols]
+
+[units.fighter-native-recovery-action-range]
+artifact_kind = "coff"
+source = "src/battle/FighterObjectQueries.cpp"
+object = "build/battle/FighterObjectQueries.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?is_in_recovery_action@FighterObjectQueryView@th123@@QAEHXZ"
+target_address = 0x00469F10
+size = 28
+compare_size = 28
+inputs = ["src/battle/FighterObjectQueries.hpp"]
+[units.fighter-native-recovery-action-range.symbols]

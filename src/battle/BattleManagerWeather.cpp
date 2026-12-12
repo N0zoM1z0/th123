@@ -1,5 +1,6 @@
 #include "battle/BattleManagerVirtuals.hpp"
 #include "battle/EventSubobject130.hpp"
+#include "battle/BattlePresentation.hpp"
 
 namespace th123 {
 extern int g_current_weather_id;
@@ -9,9 +10,6 @@ extern unsigned g_frame_counter;
 int selector_random_roll(int limit);
 struct PairEmbeddedModeView {
     void select_pair_mode(int mode,int flag);
-};
-struct BattlePresentationView {
-    void update_presentation();
 };
 
 void CBattleManager::update_event_effect_timer_472a70()

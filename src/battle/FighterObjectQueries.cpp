@@ -1,26 +1,19 @@
-#include <stddef.h>
+#include "FighterObjectQueries.hpp"
 
 namespace th123 {
 
 struct Fighter;
 int __fastcall is_y_at_or_below_stage_surface(Fighter *fighter);
 
-class FighterObjectQueryView {
-public:
-    int is_in_hitstun();
-    int is_in_action_range_95_99();
-    int is_grounded_input();
+int FighterObjectQueryView::is_idle_or_moving()
+{
+    return action_id_13c < 50;
+}
 
-    unsigned char unknown_000[0x13c];
-    short action_id_13c;
-    unsigned char unknown_13e[0x4c4 - 0x13e];
-    unsigned char surface_gate_4c4;
-};
-
-typedef char FighterObjectQuery_action_offset[
-    offsetof(FighterObjectQueryView, action_id_13c) == 0x13c ? 1 : -1];
-typedef char FighterObjectQuery_surface_gate_offset[
-    offsetof(FighterObjectQueryView, surface_gate_4c4) == 0x4c4 ? 1 : -1];
+int FighterObjectQueryView::is_in_recovery_action()
+{
+    return action_id_13c >= 150 && action_id_13c < 168;
+}
 
 int FighterObjectQueryView::is_in_hitstun()
 {
