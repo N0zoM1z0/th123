@@ -1,8 +1,11 @@
 #include <stddef.h>
 
 #include "battle/Collision.hpp"
+#include "BattleBackgroundLayout.hpp"
 
 namespace th123 {
+
+void dispatch_indexed_event(unsigned index);
 
 // Verified pointer-only landing-state view; not an allocation type.
 class FighterLandingTransitionView {
@@ -12,6 +15,9 @@ public:
     virtual int set_action(short action_id);
 
     unsigned char resolve_stage_surface_landing_transition();
+    int has_crossed_stage_surface_while_descending();
+    void publish_battle_layout_scalar(float value);
+    void dispatch_indexed_event_member(unsigned index);
 
     unsigned char unknown_004[0xe8];
     float x_ec;
@@ -107,4 +113,22 @@ unsigned char FighterLandingTransitionView::resolve_stage_surface_landing_transi
     return 1;
 }
 
+int FighterLandingTransitionView::has_crossed_stage_surface_while_descending()
+{
+    Fighter *const fighter = reinterpret_cast<Fighter *>(this);
+    return static_cast<double>(y_f0) <= stage_surface_height_at_x(fighter)
+        && velocity_y_f8 < 0.0f;
 }
+
+
+void FighterLandingTransitionView::publish_battle_layout_scalar(float value)
+{
+    g_battle_background_layout.set_runtime_scalar(value);
+}
+
+void FighterLandingTransitionView::dispatch_indexed_event_member(unsigned index)
+{
+    dispatch_indexed_event(index);
+}
+
+} // namespace th123
