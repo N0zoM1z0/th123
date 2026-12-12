@@ -25638,3 +25638,131 @@ xdata_size = 44
 "__real@00000000" = 0x0086D730
 "__real@3e99999a" = 0x0085AAE8
 "__real@3f800000" = 0x00867828
+
+[units.bg04-constructor]
+artifact_kind = "coff"
+source = "src/battle/BG04Constructor.cpp"
+object = "build/battle/BG04Constructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0BG04@th123@@QAE@XZ"
+target_address = 0x00472230
+size = 336
+compare_size = 336
+inputs = ["src/battle/BackgroundDerived.hpp","src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/ui/Title.hpp","scripts/coff_eh.py"]
+[units.bg04-constructor.symbols]
+"??0BackgroundBase@th123@@QAE@XZ" = 0x0046F9C0
+"??_7BG04@th123@@6B@" = 0x0085AC14
+"??_7CEffectSprite@@6B@" = 0x00857770
+"??_C@_0CA@PAMHMKJD@data?1background?1BG04?1cloud2?4bmp?$AA@" = 0x0085ABF0
+"?_Assign_n@?$vector@IV?$allocator@I@std@@@std@@IAEXIABI@Z" = 0x0040C5F0
+"?_Assign_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXIABVCEffectSprite@@@Z" = 0x0046FD80
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?initialize_common_4664a0@BackgroundBase@th123@@QAEXHHH@Z" = 0x0046FE40
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0BG04@th123@@QAE@XZ" = 0x00851BC6
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.bg04-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x00851BC6
+handler_size = 55
+xdata_address = 0x0087CDCC
+xdata_size = 52
+[units.bg04-constructor.coff_eh.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??1CEffectSprite@@UAE@XZ" = 0x0041F8B0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.bg04-constructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0CA@PAMHMKJD@data?1background?1BG04?1cloud2?4bmp?$AA@" = 0x0085ABF0
+
+[units.bg12-constructor]
+artifact_kind = "coff"
+source = "src/battle/BG12Constructor.cpp"
+object = "build/battle/BG12Constructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0BG12@th123@@QAE@XZ"
+target_address = 0x00472640
+size = 514
+compare_size = 514
+inputs = ["src/battle/BackgroundDerived.hpp","src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/ui/Title.hpp","scripts/coff_eh.py"]
+[units.bg12-constructor.symbols]
+"??0BackgroundBase@th123@@QAE@XZ" = 0x0046F9C0
+"??_7BG12@th123@@6B@" = 0x0085AC9C
+"??_7CEffectSprite@@6B@" = 0x00857770
+"??_C@_0BP@ELPNPDBA@data?1background?1BG12?1tori2?4bmp?$AA@" = 0x0085AC58
+"??_C@_0BP@MNGJIBLO@data?1background?1BG12?1tori1?4bmp?$AA@" = 0x0085AC78
+"?_Assign_n@?$vector@IV?$allocator@I@std@@@std@@IAEXIABI@Z" = 0x0040C5F0
+"?_Assign_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXIABVCEffectSprite@@@Z" = 0x0046FD80
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?initialize_common_4664a0@BackgroundBase@th123@@QAEXHHH@Z" = 0x0046FE40
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0BG12@th123@@QAE@XZ" = 0x00851BC6
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.bg12-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x00851BC6
+handler_size = 55
+xdata_address = 0x0087CDCC
+xdata_size = 52
+[units.bg12-constructor.coff_eh.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??1CEffectSprite@@UAE@XZ" = 0x0041F8B0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.bg12-constructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BP@ELPNPDBA@data?1background?1BG12?1tori2?4bmp?$AA@" = 0x0085AC58
+"??_C@_0BP@MNGJIBLO@data?1background?1BG12?1tori1?4bmp?$AA@" = 0x0085AC78
+
+[units.bg16-constructor]
+artifact_kind = "coff"
+source = "src/battle/BG16Constructor.cpp"
+object = "build/battle/BG16Constructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0BG16@th123@@QAE@XZ"
+target_address = 0x00473270
+size = 869
+compare_size = 869
+inputs = ["src/battle/BackgroundDerived.hpp","src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/ui/Title.hpp","scripts/coff_eh.py"]
+[units.bg16-constructor.symbols]
+"??0BackgroundBase@th123@@QAE@XZ" = 0x0046F9C0
+"??_7BG16@th123@@6B@" = 0x0085AD9C
+"??_7CEffectSprite@@6B@" = 0x00857770
+"??_C@_0BO@CDLMMMLJ@data?1background?1BG16?10002?4bmp?$AA@" = 0x0085AD58
+"??_C@_0BO@KFCILOBH@data?1background?1BG16?10001?4bmp?$AA@" = 0x0085AD78
+"??_C@_0BO@OIOABPBM@data?1background?1BG16?10003?4bmp?$AA@" = 0x0085AD38
+"??_C@_0BO@PFOFCPKE@data?1background?1BG16?10004?4bmp?$AA@" = 0x0085AD18
+"?_Assign_n@?$vector@IV?$allocator@I@std@@@std@@IAEXIABI@Z" = 0x0040C5F0
+"?_Assign_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXIABVCEffectSprite@@@Z" = 0x0046FD80
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?initialize_common_4664a0@BackgroundBase@th123@@QAEXHHH@Z" = 0x0046FE40
+"?load_texture@TitleResourceManager@th123@@QAEPAIPAIPBD00@Z" = 0x00405030
+"?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0BG16@th123@@QAE@XZ" = 0x00851BC6
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.bg16-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x00851BC6
+handler_size = 55
+xdata_address = 0x0087CDCC
+xdata_size = 52
+[units.bg16-constructor.coff_eh.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??1CEffectSprite@@UAE@XZ" = 0x0041F8B0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.bg16-constructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BO@CDLMMMLJ@data?1background?1BG16?10002?4bmp?$AA@" = 0x0085AD58
+"??_C@_0BO@KFCILOBH@data?1background?1BG16?10001?4bmp?$AA@" = 0x0085AD78
+"??_C@_0BO@OIOABPBM@data?1background?1BG16?10003?4bmp?$AA@" = 0x0085AD38
+"??_C@_0BO@PFOFCPKE@data?1background?1BG16?10004?4bmp?$AA@" = 0x0085AD18

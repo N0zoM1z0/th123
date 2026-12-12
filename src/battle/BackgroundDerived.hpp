@@ -40,7 +40,7 @@ struct BG16 : BackgroundBase {
 
 
 struct BG12 : BackgroundBase {
-    unsigned char unknown_64[4];
+    int state_64;
     BG12();
     virtual ~BG12();
     TH123_BG_OVERRIDES();
