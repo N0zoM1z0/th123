@@ -26141,3 +26141,65 @@ inputs = ["src/battle/BackgroundDerived.hpp","src/battle/BackgroundBase.hpp","sr
 "__real@c06fe00000000000" = 0x0085AFF8
 "__real@c3a00000" = 0x0085AFF0
 "__real@c43b8000" = 0x0085AFF4
+
+[units.bg36-slot-10]
+artifact_kind = "coff"
+source = "src/battle/BG36Render.cpp"
+object = "build/battle/BG36Render.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_10@BG36@th123@@UAEXXZ"
+target_address = 0x004757A0
+size = 1795
+compare_size = 1795
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+[units.bg36-slot-10.symbols]
+"?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z" = 0x00429440
+"?render_base_sprites_4659e0@BackgroundBase@th123@@QAEXXZ" = 0x0046F380
+"?render_rgb@SpriteRenderEffectView@th123@@QAEXMMM@Z" = 0x007FB080
+"?reset_transform@CSpriteEx@@QAEXXZ" = 0x00406EA0
+"?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z" = 0x00407180
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__ftol2_sse" = 0x00820230
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@43f60000" = 0x0085AC4C
+"__real@44200000" = 0x008575A4
+"__real@c06fe00000000000" = 0x0085AFF8
+"__real@c1000000" = 0x0085AC54
+"__real@c3a00000" = 0x0085AFF0
+"__real@c3c88000" = 0x0085AC50
+"__real@c43b8000" = 0x0085AFF4
+
+[units.bg37-slot-10]
+artifact_kind = "coff"
+source = "src/battle/BG37Render.cpp"
+object = "build/battle/BG37Render.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_10@BG37@th123@@UAEXXZ"
+target_address = 0x004762C0
+size = 1738
+compare_size = 1738
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+[units.bg37-slot-10.symbols]
+"?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z" = 0x00429440
+"?render_base_sprites_4659e0@BackgroundBase@th123@@QAEXXZ" = 0x0046F380
+"?render_rgb@SpriteRenderEffectView@th123@@QAEXMMM@Z" = 0x007FB080
+"?reset_transform@CSpriteEx@@QAEXXZ" = 0x00406EA0
+"?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z" = 0x00407180
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__ftol2_sse" = 0x00820230
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@43f60000" = 0x0085AC4C
+"__real@44200000" = 0x008575A4
+"__real@c06fe00000000000" = 0x0085AFF8
+"__real@c1000000" = 0x0085AC54
+"__real@c3a00000" = 0x0085AFF0
+"__real@c3c88000" = 0x0085AC50
+"__real@c43b8000" = 0x0085AFF4
