@@ -2114,7 +2114,7 @@ inputs = ["src/config/ConnectConfigIni.hpp", "src/engine/CriticalSectionWrapper.
 artifact_kind = "coff"
 source = "src/ui/MenuConnectConstructorRuntime.cpp"
 object = "build/ui/MenuConnectConstructorRuntime.obj"
-inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??0CMenuConnect@th123@@QAE@XZ"
 target_address = 0x00448760
@@ -3340,7 +3340,7 @@ compare_size = 119
 artifact_kind = "coff"
 source = "src/ui/MenuOverlayWave.cpp"
 object = "build/ui/MenuOverlayWave.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update@CMenuConnect@th123@@UAE_NXZ"
 target_address = 0x00449160
@@ -3357,7 +3357,7 @@ compare_size = 224
 artifact_kind = "coff"
 source = "src/ui/MenuOverlayWave.cpp"
 object = "build/ui/MenuOverlayWave.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1CMenuConfig@th123@@UAE@XZ"
 target_address = 0x00445960
@@ -3380,7 +3380,7 @@ compare_size = 179
 artifact_kind = "coff"
 source = "src/ui/MenuOverlayWave.cpp"
 object = "build/ui/MenuOverlayWave.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1CMenuBattle@th123@@UAE@XZ"
 target_address = 0x00445260
@@ -30581,7 +30581,7 @@ symbol = "?update_state_zero@CMenuConnect@th123@@AAE_NXZ"
 target_address = 0x00448E00
 size = 827
 compare_size = 856
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.cmenuconnect-main-state.symbols]
 "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
 "??$regex_search@U?$char_traits@D@std@@V?$allocator@D@2@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@@Z" = 0x00448D60
@@ -30641,7 +30641,7 @@ symbol = "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string
 target_address = 0x004088B0
 size = 186
 compare_size = 186
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.string-append-cstr-operator-plus.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00408620
@@ -30675,7 +30675,7 @@ symbol = "??$regex_search@U?$char_traits@D@std@@V?$allocator@D@2@V?$allocator@U?
 target_address = 0x00448D60
 size = 160
 compare_size = 160
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-regex-search-string.symbols]
 "??$regex_search@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@0@Z" = 0x00448670
 "__invalid_parameter_noinfo" = 0x0081FF70
@@ -30690,7 +30690,7 @@ symbol = "??0?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost
 target_address = 0x00446CE0
 size = 120
 compare_size = 120
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-regex-constructor.symbols]
 "?do_assign@?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@AAEAAV12@PBD0I@Z" = 0x0084A120
 "___security_cookie" = 0x008943B8
@@ -30722,7 +30722,7 @@ symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PB
 target_address = 0x00401DC0
 size = 59
 compare_size = 59
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.string-cstr-constructor.symbols]
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
 
@@ -30736,7 +30736,7 @@ symbol = "??0?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?
 target_address = 0x00447D50
 size = 46
 compare_size = 46
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 
 [units.boost-regex-destructor]
 artifact_kind = "coff"
@@ -30748,7 +30748,7 @@ symbol = "??1?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost
 target_address = 0x008388B0
 size = 53
 compare_size = 53
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 
 [units.boost-match-results-destructor]
 artifact_kind = "coff"
@@ -30760,7 +30760,7 @@ symbol = "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?
 target_address = 0x00447510
 size = 141
 compare_size = 141
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-match-results-destructor.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "___security_cookie" = 0x008943B8
@@ -30792,7 +30792,7 @@ symbol = "?str@?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@
 target_address = 0x004471D0
 size = 210
 compare_size = 210
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-match-results-str.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??A?$vector@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@std@@QBEABU?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@I@Z" = 0x008366D0
@@ -30827,7 +30827,7 @@ symbol = "??$regex_search@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$al
 target_address = 0x00448670
 size = 235
 compare_size = 235
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-regex-search-iterators.symbols]
 "??0?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@2@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@2@W4_match_flags@regex_constants@2@0@Z" = 0x00448100
 "??1?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ" = 0x00448070
@@ -30861,7 +30861,7 @@ symbol = "??A?$vector@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@s
 target_address = 0x008366D0
 size = 60
 compare_size = 60
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-submatch-vector-index.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
 
@@ -30875,7 +30875,7 @@ symbol = "?str@?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$a
 target_address = 0x00447080
 size = 326
 compare_size = 326
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-submatch-str.symbols]
 "?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAE_NI_N@Z" = 0x00402360
 "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z" = 0x00446FD0
@@ -30909,7 +30909,7 @@ symbol = "??0?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$
 target_address = 0x00448100
 size = 243
 compare_size = 243
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-perl-matcher-constructor.symbols]
 "??0?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ" = 0x00447FD0
 "??1?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ" = 0x004475F0
@@ -30947,7 +30947,7 @@ symbol = "??1?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$
 target_address = 0x00448070
 size = 129
 compare_size = 129
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-perl-matcher-destructor.symbols]
 "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ" = 0x00447510
 "??1?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ" = 0x004475F0
@@ -30983,7 +30983,7 @@ symbol = "?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IA
 target_address = 0x00402360
 size = 188
 compare_size = 188
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.string-grow.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
@@ -31000,7 +31000,7 @@ symbol = "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q
 target_address = 0x00446FD0
 size = 166
 compare_size = 166
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.string-append-repeated-char.symbols]
 "?_Chassign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXIID@Z" = 0x004104B0
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
@@ -31016,7 +31016,7 @@ symbol = "??0?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$cha
 target_address = 0x00447FD0
 size = 44
 compare_size = 44
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 
 [units.boost-recursion-info-destructor]
 artifact_kind = "coff"
@@ -31028,7 +31028,7 @@ symbol = "??1?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$cha
 target_address = 0x004475F0
 size = 8
 compare_size = 8
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.boost-recursion-info-destructor.symbols]
 "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ" = 0x00447510
 
@@ -31041,7 +31041,7 @@ symbol = "?update_state_middle@CMenuConnect@th123@@AAE_NXZ"
 target_address = 0x00448A60
 size = 699
 compare_size = 760
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/config/ConnectConfigIni.hpp"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/config/ConnectConfigIni.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.cmenuconnect-middle-state.symbols]
 "??_C@_06OEBIBNPI@?$JA?Z?$JB?$LB?$JC?$IG?$AA@" = 0x008593F0
 "??_C@_0BB@BNHHCFHF@?$JB?N?$JA?m?$IC?p?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x008593F8
@@ -31077,7 +31077,7 @@ symbol = "?load_address_list@CMenuConnect@th123@@AAE_NXZ"
 target_address = 0x00447700
 size = 881
 compare_size = 881
-inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/FileReaderInline.hpp", "src/assets/FileReader.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/Title.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/FileReaderInline.hpp", "src/assets/FileReader.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/Title.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuSelect.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
 [units.cmenuconnect-load-address-list.symbols]
 "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z" = 0x00401DC0
 "??3@YAXPAX@Z" = 0x0081F6FA
@@ -31095,7 +31095,7 @@ inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/FileR
 "?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
 "?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ" = 0x0043E050
 "?push_back@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z" = 0x0040FB10
-"?release_title_resource_handle@TitleResourceManager@th123@@QAEEI@Z" = 0x00405110
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
 "?set_texture@CTile@@QAEXIHHHH@Z" = 0x00409CB0
 "@__security_check_cookie@4" = 0x0081FB35
 "___security_cookie" = 0x008943B8
@@ -31123,3 +31123,61 @@ xdata_size = 68
 "??_C@_02PCIJFNDE@?$AN?6?$AA@" = 0x00871010
 "??_C@_04NKJDMFKO@?$DMbr?$DO?$AA@" = 0x00858704
 "??_C@_0M@JCKJILKG@address?4txt?$AA@" = 0x008592F0
+
+[units.cmenuconnect-native-render]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectRender.cpp"
+object = "build/ui/MenuConnectRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CMenuConnect@th123@@UAEXXZ"
+target_address = 0x00445E20
+size = 752
+compare_size = 768
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
+[units.cmenuconnect-native-render.symbols]
+"?g_profile_message_main@th123@@3PAUUiDesignObject@1@A" = 0x0089A390
+"?render@CNumber@th123@@QAEXHMMHD@Z" = 0x00414940
+"?render@CTile@@QAEXMMHH@Z" = 0x00409DF0
+"?render@GuideOverlay@th123@@QAEXXZ" = 0x00443260
+"?render_footer@CMenuConnect@th123@@AAEXXZ" = 0x004439F0
+"?render_menu_cursor@th123@@YAXMMM@Z" = 0x00443A50
+"__real@4014000000000000" = 0x00858210
+"__real@401c000000000000" = 0x00858EC0
+"__real@402c000000000000" = 0x00858EB0
+"__real@4040000000000000" = 0x00857DC0
+"__real@4044000000000000" = 0x00858990
+"__real@4045000000000000" = 0x00859210
+"__real@4048800000000000" = 0x00859208
+"__real@4068000000000000" = 0x00857998
+"__real@4070000000000000" = 0x008579C0
+"__real@4070a00000000000" = 0x00859200
+"__real@4072c00000000000" = 0x008591F8
+"__real@43800000" = 0x00858EE0
+"_render_menu_list@4" = 0x00443B40
+
+[units.cmenuconnect-host-state]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectStateOne.cpp"
+object = "build/ui/MenuConnectStateOne.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_state_one@CMenuConnect@th123@@AAE_NXZ"
+target_address = 0x00446D60
+size = 322
+compare_size = 322
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
+[units.cmenuconnect-host-state.symbols]
+"??_C@_0BH@NIAKKHA@?$IK?O?$JA?m?$IC?p?$JHL?$IM?x?$IC?I?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x008592A8
+"??_C@_0L@OHDEBGGD@?$JA?Z?$JB?$LB?$IO?s?$JFt?$JC?$IG?$AA@" = 0x008592C0
+"?finalize_state_442530@CMenuConnect@th123@@AAEHXZ" = 0x00446A40
+"?hide_profile_message_43f8d0@CMenuConnect@th123@@AAEXXZ" = 0x004439C0
+"?reset_state_4422f0@CMenuConnect@th123@@AAEIXZ" = 0x00446840
+"?show_profile_message@Menu@th123@@IAEXPBD_N@Z" = 0x00443730
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"?update_address_441bd0@CMenuConnect@th123@@AAEHXZ" = 0x00446120
+"_clear_network_session" = 0x0043E0D0
+"_dispatch_indexed_event" = 0x0043E1E0
+"_g_active_menu_input" = 0x0089A394
+"_g_next_scene_mode" = 0x00882A98
+"_g_scene_mode" = 0x00882A94
+"_is_menu_initial_press" = 0x0043DE30
+"_update_profile_message" = 0x004437D0

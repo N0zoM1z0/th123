@@ -1,3 +1,4 @@
+#include "MenuConnectDispatch.hpp"
 #include "CNumberRuntime.hpp"
 #include "MenuConnectStateRuntime.hpp"
 #include "Title.hpp"
@@ -14,45 +15,7 @@ extern "C" const char connect_ctor_design_path[];
 
 namespace th123 {
 
-class CMenuConnect : public Menu {
-public:
-    CMenuConnect();
-    virtual ~CMenuConnect();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
 
-private:
-    void hide_profile_message_43f8d0();
-
-    CNetworkBase *network_004;
-    unsigned char state_008;
-    unsigned char substate_009;
-    unsigned char reserved_00a[2];
-    TitleDesignResource design_00c;
-    UiDesignObject *items_040[7];
-    unsigned char reserved_05c[4];
-    DesignTextureHandle texture_060;
-    CTile tile_064;
-    CNumber number_108;
-    CSprite sprite_1d4;
-    CSprite sprite_268;
-    DesignTextureHandle texture_2fc;
-    CTile tile_300;
-    std::deque<std::string> rows_3a4;
-    unsigned int reserved_3b8;
-    MenuCursorState cursor_3bc;
-    unsigned char reserved_3d0[0x28];
-    MenuCursorState cursor_3f8;
-    MenuCursorState cursor_40c;
-    unsigned short address_parts_420[4];
-    unsigned int port_428;
-    MenuString28 endpoint_42c;
-    wchar_t endpoint_wide_448[260];
-    unsigned char reserved_650[0x5F8];
-    GameConfig *config_c48;
-    GuideOverlay guides_c4c[8];
-};
 
 typedef char ConnectDequeString_size_must_be_0x14[
     sizeof(std::deque<std::string>) == 0x14 ? 1 : -1];
