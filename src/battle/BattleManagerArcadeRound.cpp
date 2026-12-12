@@ -53,8 +53,7 @@ void CBattleManagerArcade::finalize_arcade_round()
         reinterpret_cast<std::deque<unsigned short> *>(setup->sides_08[1].input_payload_08),character);
     start_async_engine_scene_load(4);
 }
-// Complete native opponent-selection path. The remaining two codegen
-// differences concern the checked deque erase return temporary; not exact yet.
+// Build the arcade opponent order without drawing the same eligible character twice.
 void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
 {
     std::deque<int> available;
@@ -81,10 +80,11 @@ void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
             opponents_908.push_back(*(available.begin() + index));
             available.erase(available.begin() + index);
         }
-        const int last_characters[]={18,13,8,19,14,9};
-        int index = selector_random_roll(3);
-        opponents_908.push_back(last_characters[index]);
-        opponents_908.push_back(last_characters[index+3]);
+        const int semifinalists[] = {18, 13, 8};
+        const int finalists[] = {19, 14, 9};
+        const int index = selector_random_roll(3);
+        opponents_908.push_back(semifinalists[index]);
+        opponents_908.push_back(finalists[index]);
     }
     setup->sides_08[1].character_key_00=opponents_908.front();
     setup->sides_08[1].fighter_option_05=setup->sides_08[0].character_key_00==setup->sides_08[1].character_key_00;

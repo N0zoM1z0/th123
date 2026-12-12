@@ -1724,3 +1724,17 @@ history and action scratch implementations, not duplicate providers.
 Both scoped cold replays passed; all 23 base relocations (including the
 two double literals) are verified. This supersedes the older two-byte
 residual notes above.
+
+## Complete arcade opponent setup
+
+`483200/1366` is exact in `src/battle/BattleManagerArcadeRound.cpp`.
+Two independent three-entry final-opponent arrays, selected by the same
+random index, recover the native hidden checked deque erase return slot
+in both selection loops. A single six-entry array, a two-dimensional
+array, and a struct containing both arrays do not recover that slot.
+The full body has 47 verified relocations. Handler entry `852088`, its
+38-byte unwind section starting at `852080`, 44-byte exception metadata
+at `87D1C8`, six associated relocations, and both defined strings also
+verify. The new unit and the two existing same-source stage and next-round
+owners passed cold replay. This supersedes the earlier setup residual;
+the arcade phase dispatcher `482E50` is still open.

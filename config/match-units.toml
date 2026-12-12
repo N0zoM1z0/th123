@@ -35962,6 +35962,54 @@ compare_size = 154
 "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
 "__invalid_parameter_noinfo" = 0x0081FF70
 
+[units.arcade-native-round-setup]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerArcadeRound.cpp"
+object = "build/battle/BattleManagerArcadeRound.obj"
+inputs = ["scripts/coff_eh.py", "src/assets/ReplayHeader.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/config/ScoreData.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?prepare_battle_setup_472110@CBattleManagerArcade@th123@@UAEXPAUMatchSetup@2@@Z"
+target_address = 0x00483200
+size = 1366
+compare_size = 1366
+
+[units.arcade-native-round-setup.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z" = 0x006FB680
+"?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z" = 0x0047D030
+"?_Tidy@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ" = 0x00433A50
+"?choose_compatible_stage@CBattleManagerArcade@th123@@QAEXPAUMatchSetup@2@@Z" = 0x00482B70
+"?clear_record_keys@ScoreData@th123@@QAEXXZ" = 0x0042F740
+"?erase@?$deque@HV?$allocator@H@std@@@std@@QAE?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@2@V32@0@Z" = 0x00483020
+"?get_bgm_for_character@th123@@YAEH@Z" = 0x0043F570
+"?get_player_slot_record@th123@@YAPAUPlayerSlotRecord@1@I@Z" = 0x0043E010
+"?get_replay_header_variant@th123@@YAEXZ" = 0x0043DC10
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?get_stage_for_character@th123@@YAEH@Z" = 0x0043F520
+"?load_character_deck@PlayerSlotDeckLoader@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z" = 0x004356F0
+"?prepare_battle_setup_472110@CBattleManager@th123@@UAEXPAUMatchSetup@2@@Z" = 0x00481810
+"?push_back@?$deque@HV?$allocator@H@std@@@std@@QAEXABH@Z" = 0x0044BFE0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?prepare_battle_setup_472110@CBattleManagerArcade@th123@@UAEXPAUMatchSetup@2@@Z" = 0x00852088
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-native-round-setup.coff_eh]
+layout = "unwind"
+handler_address = 0x00852088
+handler_size = 38
+xdata_address = 0x0087D1C8
+xdata_size = 44
+
+[units.arcade-native-round-setup.coff_eh.symbols]
+"??1?$deque@HV?$allocator@H@std@@@std@@QAE@XZ" = 0x0043CBE0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+
+[units.arcade-native-round-setup.coff_eh.literals]
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
 [units.fighter-base-round-reset]
 artifact_kind = "coff"
 source = "src/battle/FighterRoundReset.cpp"
