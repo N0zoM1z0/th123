@@ -28865,3 +28865,108 @@ xdata_size = 88
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 "??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
 "??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+
+[units.timeline-handle-deque-insert-range]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Insert@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@1Ubidirectional_iterator_tag@1@@Z"
+target_address = 0x00458380
+size = 1818
+compare_size = 1818
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-handle-deque-insert-range.symbols]
+"__ehhandler$??$_Insert@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@1Ubidirectional_iterator_tag@1@@Z" = 0x00850840
+"___security_cookie" = 0x008943B8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?push_front@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXABUDesignTextureHandle@th123@@@Z" = 0x00458040
+"??A?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@QBEAAUDesignTextureHandle@th123@@H@Z" = 0x004567E0
+"?pop_front@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXXZ" = 0x004174D0
+"__CxxThrowException@8" = 0x0081FF80
+"??$copy@V?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@0@V10@00@Z" = 0x00417B50
+"?push_back@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXABUDesignTextureHandle@th123@@@Z" = 0x00417510
+"?pop_back@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXXZ" = 0x00414040
+"??$copy_backward@V?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@0@V10@00@Z" = 0x00417AD0
+"??$copy@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@V?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@2@@std@@YA?AV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@0@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@0@0V10@@Z" = 0x00457270
+[units.timeline-handle-deque-insert-range.coff_eh]
+layout = "inline-catch"
+handler_address = 0x00850840
+handler_size = 27
+xdata_address = 0x0087B8C8
+xdata_size = 140
+[units.timeline-handle-deque-insert-range.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.timeline-handle-deque-insert-range.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+
+[units.timeline-sprite-deque-insert-range]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Insert@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@1Ubidirectional_iterator_tag@1@@Z"
+target_address = 0x00458AA0
+size = 1819
+compare_size = 1819
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-sprite-deque-insert-range.symbols]
+"__ehhandler$??$_Insert@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@1Ubidirectional_iterator_tag@1@@Z" = 0x00850860
+"___security_cookie" = 0x008943B8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?push_front@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXABVCSpriteEx@@@Z" = 0x004580C0
+"?_Growmap@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@IAEXI@Z" = 0x00457DD0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??0CSpriteEx@@QAE@ABV0@@Z" = 0x00456670
+"??A?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@QBEAAVCSpriteEx@@H@Z" = 0x00456AC0
+"?pop_front@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXXZ" = 0x004565A0
+"__CxxThrowException@8" = 0x0081FF80
+"??$copy@V?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@0@V10@00@Z" = 0x004572F0
+"?push_back@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXABVCSpriteEx@@@Z" = 0x00458120
+"?pop_back@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXXZ" = 0x0041EC50
+"??$copy_backward@V?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@0@V10@00@Z" = 0x00457370
+"??$copy@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@V?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@2@@std@@YA?AV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@0@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@0@0V10@@Z" = 0x004572F0
+[units.timeline-sprite-deque-insert-range.coff_eh]
+layout = "inline-catch"
+handler_address = 0x00850860
+handler_size = 27
+xdata_address = 0x0087B954
+xdata_size = 140
+[units.timeline-sprite-deque-insert-range.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.timeline-sprite-deque-insert-range.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+
+[units.timeline-handle-deque-insert]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$insert@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@1@Z"
+target_address = 0x004592F0
+size = 88
+compare_size = 88
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-handle-deque-insert.symbols]
+"??$_Insert@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@1Ubidirectional_iterator_tag@1@@Z" = 0x00458380
+
+[units.timeline-sprite-deque-insert]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$insert@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@1@Z"
+target_address = 0x00459350
+size = 88
+compare_size = 88
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-sprite-deque-insert.symbols]
+"??$_Insert@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@1Ubidirectional_iterator_tag@1@@Z" = 0x00458AA0
