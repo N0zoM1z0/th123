@@ -29303,3 +29303,37 @@ inputs = ["src/battle/Collision.hpp"]
 "__real@4014000000000000" = 0x00858210
 "__real@41200000" = 0x0086782C
 "__real@c1200000" = 0x0085B908
+
+[units.scenario-event-list-insert-range]
+artifact_kind = "coff"
+source = "src/battle/ScenarioEventParser.cpp"
+object = "build/battle/ScenarioEventParser.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Insert@V?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@@?$list@HV?$allocator@H@std@@@std@@QAEXV?$_Iterator@$00@01@00Uforward_iterator_tag@1@@Z"
+target_address = 0x00462D20
+size = 280
+compare_size = 280
+inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.scenario-event-list-insert-range.symbols]
+"__ehhandler$??$_Insert@V?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@@?$list@HV?$allocator@H@std@@@std@@QAEXV?$_Iterator@$00@01@00Uforward_iterator_tag@1@@Z" = 0x00851090
+"___security_cookie" = 0x008943B8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z" = 0x006FB680
+"?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z" = 0x0047D030
+"??9?$_Const_iterator@$00@?$list@HV?$allocator@H@std@@@std@@QBE_NABV012@@Z" = 0x0044DAE0
+"??F?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@QAEAAV012@XZ" = 0x00423040
+"?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0057A500
+"??E?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@QAEAAV012@XZ" = 0x00422EA0
+"__CxxThrowException@8" = 0x0081FF80
+[units.scenario-event-list-insert-range.coff_eh]
+layout = "inline-catch"
+handler_address = 0x00851090
+handler_size = 27
+xdata_address = 0x0087C140
+xdata_size = 88
+[units.scenario-event-list-insert-range.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenario-event-list-insert-range.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
