@@ -1736,3 +1736,6 @@ cmenucontinue-native-deleting-dtor,0x004495A0,30,30,src/ui/MenuContinueEndLifeti
 cbattlemanager-native-120-frame,0x00482860,133,133,src/battle/BattleManagerVirtuals.cpp,?run_120_frame_pipeline_472e10@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
 cbattlemanager-native-180-frame,0x004828F0,111,111,src/battle/BattleManagerVirtuals.cpp,?run_180_frame_pipeline_472ea0@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
 cbattlemanager-native-info-phase,0x00482960,102,102,src/battle/BattleManagerVirtuals.cpp,?run_info_phase_pipeline_472f10@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
+cbattlemanager-native-post-round,0x00481980,277,277,src/battle/BattleManagerVirtuals.cpp,?post_pipeline_slot_30@CBattleManager@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
+cbattlemanager-native-phase-object-tail,0x00481AC0,44,44,src/battle/BattleManagerVirtuals.cpp,?update_phase_object_if_needed_4724b0@CBattleManager@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
+cbattlemanager-native-constant-one,0x00483760,6,6,src/battle/BattleManagerVirtuals.cpp,?constant_one_471920@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay

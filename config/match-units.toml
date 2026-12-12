@@ -33133,3 +33133,40 @@ inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp"]
 "?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796B0
 "?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796C0
 "?run_post_update_callbacks_and_global_state@th123@@YIXPAX@Z" = 0x004796D0
+
+[units.cbattlemanager-native-post-round]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerVirtuals.cpp"
+object = "build/battle/BattleManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?post_pipeline_slot_30@CBattleManager@th123@@UAEXXZ"
+target_address = 0x00481980
+size = 277
+compare_size = 277
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp"]
+[units.cbattlemanager-native-post-round.symbols]
+
+[units.cbattlemanager-native-phase-object-tail]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerVirtuals.cpp"
+object = "build/battle/BattleManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_phase_object_if_needed_4724b0@CBattleManager@th123@@UAEXXZ"
+target_address = 0x00481AC0
+size = 44
+compare_size = 44
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp"]
+[units.cbattlemanager-native-phase-object-tail.symbols]
+"?run_shared_pre_phase_46bf00@CBattleManager@th123@@QAEXXZ" = 0x0047A9B0
+
+[units.cbattlemanager-native-constant-one]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerVirtuals.cpp"
+object = "build/battle/BattleManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?constant_one_471920@CBattleManager@th123@@UAEHXZ"
+target_address = 0x00483760
+size = 6
+compare_size = 6
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp"]
+[units.cbattlemanager-native-constant-one.symbols]

@@ -12,7 +12,9 @@ extern InfoManager *g_info_manager;
 namespace {
 
 struct NativeTerminalFighterView {
-    unsigned char prefix_000[0x577];
+    unsigned char prefix_000[0x573];
+    signed char terminal_delay_573;
+    unsigned char terminal_pending_574, terminal_secondary_575, terminal_finalize_576;
     unsigned char round_complete_577;
 };
 
@@ -25,51 +27,51 @@ struct InfoManagerPhaseCounter494View {
 
 void CBattleManager::post_pipeline_slot_30()
 {
-    Fighter *first = fighter_0c;
-    if (first->terminal_pending_4e9 != 0) {
-        Fighter *second = fighter_10;
-        if (second->terminal_pending_4e9 != 0) {
-            ++first->terminal_delay_4e8;
-            ++fighter_10->terminal_delay_4e8;
-            transition_state_5b0() = 2;
+    NativeTerminalFighterView *first = reinterpret_cast<NativeTerminalFighterView *>(fighter_0c);
+    if (first->terminal_pending_574 != 0) {
+        NativeTerminalFighterView *second = reinterpret_cast<NativeTerminalFighterView *>(fighter_10);
+        if (second->terminal_pending_574 != 0) {
+            ++first->terminal_delay_573;
+            ++reinterpret_cast<NativeTerminalFighterView *>(fighter_10)->terminal_delay_573;
+            *reinterpret_cast<unsigned char *>(reinterpret_cast<unsigned char *>(this) + 0x904) = 2;
 
-            second = fighter_10;
-            first = fighter_0c;
-            if (first->terminal_delay_4e8 == second->terminal_delay_4e8) {
-                second->terminal_delay_4e8 = 1;
-                fighter_0c->terminal_delay_4e8 = 1;
+            second = reinterpret_cast<NativeTerminalFighterView *>(fighter_10);
+            first = reinterpret_cast<NativeTerminalFighterView *>(fighter_0c);
+            if (first->terminal_delay_573 == second->terminal_delay_573) {
+                second->terminal_delay_573 = 1;
+                reinterpret_cast<NativeTerminalFighterView *>(fighter_0c)->terminal_delay_573 = 1;
                 transition_slot_34(3);
                 return;
             }
-            if (first->terminal_delay_4e8 == 2)
-                second->terminal_finalize_4eb = 1;
+            if (first->terminal_delay_573 == 2)
+                second->terminal_finalize_576 = 1;
             else
-                first->terminal_finalize_4eb = 1;
-            transition_slot_34(4);
+                first->terminal_finalize_576 = 1;
+            transition_slot_34(5);
             return;
         }
 
-        ++second->terminal_delay_4e8;
-        if (fighter_10->terminal_delay_4e8 == 2) {
-            fighter_0c->terminal_finalize_4eb = 1;
-            transition_state_5b0() = 2;
-            transition_slot_34(4);
+        ++second->terminal_delay_573;
+        if (reinterpret_cast<NativeTerminalFighterView *>(fighter_10)->terminal_delay_573 == 2) {
+            reinterpret_cast<NativeTerminalFighterView *>(fighter_0c)->terminal_finalize_576 = 1;
+            *reinterpret_cast<unsigned char *>(reinterpret_cast<unsigned char *>(this) + 0x904) = 2;
+            transition_slot_34(5);
             return;
         }
-        ++transition_state_5b0();
+        ++*reinterpret_cast<unsigned char *>(reinterpret_cast<unsigned char *>(this) + 0x904);
         transition_slot_34(3);
         return;
     }
 
-    if (fighter_10->terminal_pending_4e9 != 0) {
-        ++first->terminal_delay_4e8;
-        if (fighter_0c->terminal_delay_4e8 == 2) {
-            fighter_10->terminal_finalize_4eb = 1;
-            transition_state_5b0() = 2;
-            transition_slot_34(4);
+    if (reinterpret_cast<NativeTerminalFighterView *>(fighter_10)->terminal_pending_574 != 0) {
+        ++first->terminal_delay_573;
+        if (reinterpret_cast<NativeTerminalFighterView *>(fighter_0c)->terminal_delay_573 == 2) {
+            reinterpret_cast<NativeTerminalFighterView *>(fighter_10)->terminal_finalize_576 = 1;
+            *reinterpret_cast<unsigned char *>(reinterpret_cast<unsigned char *>(this) + 0x904) = 2;
+            transition_slot_34(5);
             return;
         }
-        ++transition_state_5b0();
+        ++*reinterpret_cast<unsigned char *>(reinterpret_cast<unsigned char *>(this) + 0x904);
         transition_slot_34(3);
     }
 }
@@ -88,7 +90,7 @@ void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Fighter *fighte
 void CBattleManager::update_phase_object_if_needed_4724b0()
 {
     run_shared_pre_phase_46bf00();
-    if (phase_88 == 5 || phase_88 == 6)
+    if (phase_88 == 6 || phase_88 == 7)
         phase_object_8c.run_phase_tail_0c();
 }
 
