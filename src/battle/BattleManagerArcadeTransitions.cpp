@@ -2,6 +2,9 @@
 #include "battle/NativeFighterSlotContext.hpp"
 #include "ui/SceneTransitionState.hpp"
 #include "audio/BgmTransition.hpp"
+#include "battle/PostSequenceTransition.hpp"
+#include "config/ScoreArcadeRewards.hpp"
+#include "ui/MenuEnd.hpp"
 #include <deque>
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
@@ -23,6 +26,7 @@ struct BattleObjectManager;
 extern BattleObjectManager *g_battle_object_manager;
 struct BattleAudioSetupView { void set_stage_music_433860(int,int); };
 struct ArcadePairSetupView { void initialize_battle_fighter_pair_46a490(); };
+void install_menu_object(void *);
 struct ArcadeInfoView { unsigned char prefix_000[0x494]; int counter_494; };
 struct ArcadeSharedPhaseView {
     void reset_fighter_fields_6b4_728_view();
@@ -75,5 +79,41 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
     run_global_position_status_timer_phase_view();
     reinterpret_cast<ArcadeSharedPhaseView *>(this)->run_post_update_callbacks_view();
     return 0;
+}
+// Full phase dispatch, including the now recovered card-reward providers
+// and native result-menu constructor. Exact instruction scheduling is open.
+void CBattleManagerArcade::transition_slot_34(int phase)
+{
+    phase_88 = phase;
+    switch (phase) {
+    case 5:
+        reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_46e040(17);
+        if (SECOND->terminal_finalize_576 != 0) {
+            reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_common_character_card(SECOND->character_key_34c);
+            if (SECOND->terminal_delay_573 != 0) {
+                wins_91c += 1;
+                finalize_arcade_round();
+            } else {
+                wins_91c += 2;
+                finalize_arcade_round();
+            }
+        } else {
+            reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_common_character_card(FIRST->character_key_34c);
+        }
+        break;
+    case 7: {
+        ArcadeFighterView *fighter = FIRST;
+        reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_deck_cards(
+            fighter->character_key_34c, &fighter->cards_5fc);
+        for (int i = 0; i < wins_91c; ++i)
+            reinterpret_cast<ScoreArcadeView *>(get_score_data())->award_random_card();
+        install_menu_object(new CMenuEnd(this));
+        break;
+    }
+    default:
+        CBattleManager::transition_slot_34(phase);
+        break;
+    }
+    frame_counter_04 = 0;
 }
 }

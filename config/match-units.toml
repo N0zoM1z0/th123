@@ -32660,7 +32660,7 @@ symbol = "?finalize_arcade_round@CBattleManagerArcade@th123@@QAEXXZ"
 target_address = 0x00482DD0
 size = 121
 compare_size = 121
-inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/config/ScoreData.hpp", "src/assets/ReplayHeader.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp"]
 [units.arcade-native-next-round.symbols]
 "?choose_compatible_stage@CBattleManagerArcade@th123@@QAEXPAUMatchSetup@2@@Z" = 0x00482B70
 "?get_bgm_for_character@th123@@YAEH@Z" = 0x0043F570
@@ -32756,7 +32756,7 @@ symbol = "?prepare_arcade_transition@CBattleManagerArcade@th123@@QAEXXZ"
 target_address = 0x00482D10
 size = 189
 compare_size = 189
-inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
+inputs = ["src/battle/PostSequenceTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
 [units.arcade-native-prepare-transition.symbols]
 "??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
 "?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0057A500
@@ -32782,7 +32782,7 @@ symbol = "?run_info_phase_pipeline_472f10@CBattleManagerArcade@th123@@UAEHXZ"
 target_address = 0x00483770
 size = 220
 compare_size = 220
-inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
+inputs = ["src/battle/PostSequenceTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
 [units.arcade-native-info-phase.symbols]
 "?fade_bgm@th123@@YAXHH@Z" = 0x0043E180
 "?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
@@ -33022,7 +33022,7 @@ symbol = "?choose_compatible_stage@CBattleManagerArcade@th123@@QAEXPAUMatchSetup
 target_address = 0x00482B70
 size = 212
 compare_size = 212
-inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/config/ScoreData.hpp", "src/assets/ReplayHeader.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp"]
 [units.arcade-native-compatible-stage.symbols]
 "?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
 "__invalid_parameter_noinfo" = 0x0081FF70
