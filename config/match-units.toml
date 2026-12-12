@@ -32951,3 +32951,59 @@ xdata_size = 52
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
+[units.cmenuend-native-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuContinueEndLifetime.cpp"
+object = "build/ui/MenuContinueEndLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0CMenuEnd@th123@@QAE@PAX@Z"
+target_address = 0x00449740
+size = 195
+compare_size = 195
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+[units.cmenuend-native-constructor.symbols]
+"??0CDesignBase@th123@@QAE@XZ" = 0x00422B20
+"??_7CMenuEnd@th123@@6B@" = 0x00859528
+"??_C@_0BM@BIICCKND@data?1menu?1result?1result?4dat?$AA@" = 0x00859508
+"?clear_record_keys@ScoreData@th123@@QAEXXZ" = 0x0042F740
+"?g_menu_end_flag@th123@@3EA" = 0x0089A455
+"?g_result_menu_counter@th123@@3HA" = 0x0089A44C
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_network_session_for_menu_end@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?hide_profile_message_43f8d0@CMenuEnd@th123@@AAEXXZ" = 0x004439C0
+"?initialize_runtime_4404f0@CMenuEnd@th123@@AAEXXZ" = 0x00443EF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0CMenuEnd@th123@@QAE@PAX@Z" = 0x0084F753
+"_g_scene_mode" = 0x00882A94
+[units.cmenuend-native-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F753
+handler_size = 46
+xdata_address = 0x0087ACD4
+xdata_size = 52
+[units.cmenuend-native-constructor.coff_eh.symbols]
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cmenuend-native-constructor.coff_eh.literals]
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BM@BIICCKND@data?1menu?1result?1result?4dat?$AA@" = 0x00859508
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.cmenuend-native-deleting-dtor]
+artifact_kind = "coff"
+source = "src/ui/MenuContinueEndLifetime.cpp"
+object = "build/ui/MenuContinueEndLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCMenuEnd@th123@@UAEPAXI@Z"
+target_address = 0x00449890
+size = 30
+compare_size = 30
+inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+[units.cmenuend-native-deleting-dtor.symbols]
+"??1CMenuEnd@th123@@UAE@XZ" = 0x00449810
+"??3@YAXPAX@Z" = 0x0081F6FA

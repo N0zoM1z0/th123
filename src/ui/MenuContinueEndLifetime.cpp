@@ -1,5 +1,7 @@
 #include "DesignBaseLifetime.hpp"
 #include "Menu.hpp"
+#include "battle/GameMode.hpp"
+#include "config/ScoreData.hpp"
 
 extern "C" const char menu_continue_design_path[];
 extern "C" const char menu_end_design_path[];
@@ -21,6 +23,7 @@ void refresh_continue_network_state();
 struct CNetworkBase;
 CNetworkBase *get_network_session_for_menu_end();
 extern unsigned char g_menu_end_flag;
+extern int g_result_menu_counter;
 
 class CMenuContinue : public Menu {
 public:
@@ -77,9 +80,15 @@ private:
 
 CMenuEnd::CMenuEnd(void *owner) : owner_3c(owner)
 {
-    design_08.load(menu_end_design_path);
-    state_04 = 0;
-    initialize_runtime_4404f0();
+    design_08.load("data/menu/result/result.dat");
+    if (get_game_mode() == 7) {
+        state_04 = 1;
+        g_result_menu_counter = 0;
+        get_score_data()->clear_record_keys();
+    } else {
+        state_04 = 0;
+        initialize_runtime_4404f0();
+    }
     hide_profile_message_43f8d0();
     if (get_network_session_for_menu_end() != 0)
         g_menu_end_flag = 1;
