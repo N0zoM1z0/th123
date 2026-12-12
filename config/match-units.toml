@@ -35119,3 +35119,19 @@ xdata_size = 44
 [units.fighter-trail-native-list-size-growth.coff_eh.literals]
 "??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battleinfo-native-render-card-hand]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoRecordRender.cpp"
+object = "build/battle/BattleInfoRecordRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_470710@BattleInfoRecordF8@th123@@QAEXM@Z"
+target_address = 0x0047FA60
+size = 353
+compare_size = 353
+inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/SpellRuntime.hpp", "src/battle/EffectManager.hpp", "src/engine/RenderModeManager.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp"]
+[units.battleinfo-native-render-card-hand.symbols]
+"??A?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAEAAUFighterSequenceSlot@th123@@I@Z" = 0x00456C80
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"__invalid_parameter_noinfo" = 0x0081FF70
