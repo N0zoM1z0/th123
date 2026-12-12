@@ -31,7 +31,8 @@ public:
     virtual void slot00();
     virtual void slot04();
     virtual void slot08();
-    virtual int select_sequence(int sequence);
+    // The native slot uses only the low word of its stack argument.
+    virtual int select_sequence(short sequence);
     virtual void slot10();
     virtual void slot14();
     virtual void slot18();

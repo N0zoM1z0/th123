@@ -279,8 +279,8 @@ void MeirinObjectEntryView::initialize_action_entry()
                 payload[1] = 15.0f;
                 payload[2] = 6.0f;
                 const float sine = lookup_orientation_sine_quantized_abs(-payload[0]);
-                const unsigned char layer = 1.0 - (sine + sine) >= 0.0 ? 1 : 0;
-                spawn_unparented(820, x_ec, y_f0, facing_104, layer, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented(820, x_ec, y_f0, facing_104, 1.0 - (sine + sine) >= 0.0,
+                    reinterpret_cast<const unsigned *>(payload), 3);
                 scalar = scalar + 1.0;
             } while (scalar < 7.0);
             phase_index_194 = 1;
@@ -293,8 +293,8 @@ void MeirinObjectEntryView::initialize_action_entry()
                 payload[1] = 22.5f;
                 payload[2] = 6.0f;
                 const float sine = lookup_orientation_sine_quantized_abs(-payload[0]);
-                const unsigned char layer = 1.0 - (sine + sine) >= 0.0 ? 1 : 0;
-                spawn_unparented(820, x_ec, y_f0, facing_104, layer, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented(820, x_ec, y_f0, facing_104, 1.0 - (sine + sine) >= 0.0,
+                    reinterpret_cast<const unsigned *>(payload), 3);
                 scalar = scalar + 1.0;
             } while (scalar < 7.0);
             phase_index_194 = 1;
@@ -908,8 +908,8 @@ void MeirinObjectEntryView::initialize_action_entry()
                 payload[1] = 22.5f;
                 payload[2] = 6.0f;
                 const float sine = lookup_orientation_sine_quantized_abs(-payload[0]);
-                const unsigned char layer = 1.0 - (sine + sine) >= 0.0 ? 1 : 0;
-                spawn_unparented(820, x_ec, y_f0, facing_104, layer, reinterpret_cast<const unsigned *>(payload), 3);
+                spawn_unparented(820, x_ec, y_f0, facing_104, 1.0 - (sine + sine) >= 0.0,
+                    reinterpret_cast<const unsigned *>(payload), 3);
                 scalar = scalar + 1.0;
             } while (scalar < 7.0);
             phase_index_194 = 1;

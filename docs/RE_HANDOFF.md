@@ -1681,3 +1681,20 @@ Factory acceptance. No ASM or artificial padding.
   counter-store order and explicit case-to-case tail controls. The
   former are neutral; the latter alter register lifetime and other case
   scheduling. The original 4,200-byte candidate remains the best there.
+
+Follow-up: the real native sequence callee `4652A0/202` and the related
+reset, next/previous block, and frame-application owners are now exact
+(717 B total). Their existing typed bodies were checked at their full
+boundaries, with all eight direct relocations resolved. Only these five
+new units were cold-replayed. The Meirin vtable at `85ECAC` points to
+`4652A0` at slot +0C; the callee uses AX but not the upper argument word.
+Narrowing the Meirin-only declaration to `short` restores the native
+instruction order in the previously swapped sequence calls (e.g. 805
+and 822). In the three spark loops, passing the layer predicate directly
+also eliminates the separate byte spill. The candidate now emits a
+`18h` rather than `1Ch` frame; the target's frame is `14h`. The packet
+addresses themselves agree relative to entry SP. The remaining extra
+home at entry SP minus `18h` carries x87 single-precision temporaries,
+including conversions in case 815, rather than an extra packet word.
+See `MeirinWordSequence.{shape,stack}` in the ignored work directory.
+The final 10,848-byte emitted owner remains nonexact and uncredited.

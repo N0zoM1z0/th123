@@ -35893,3 +35893,70 @@ inputs = ["src/characters/CharacterObjectConstruction.hpp", "src/battle/Animatio
 [units.attackobject-adopt-parent.symbols]
 "?_Buynode@?$list@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@2@PAU342@0ABQAVAttackObject@construction@th123@@@Z" = 0x006FB680
 "?_Incsize@?$list@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
+
+[units.attackobject-apply-sequence-frame]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+inputs = ["src/characters/AnimationSequenceVirtuals.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?apply_sequence_frame@AnimationSequenceObjectView@th123@@QAEHXZ"
+target_address = 0x00464AE0
+size = 111
+compare_size = 111
+
+[units.attackobject-apply-sequence-frame.symbols]
+"?apply_current_frame@AnimationSequenceObjectView@th123@@QAEHXZ" = 0x0043A250
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.attackobject-next-sequence-block]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+inputs = ["src/characters/AnimationSequenceVirtuals.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?next_sequence_block@AnimationSequenceObjectView@th123@@UAEEXZ"
+target_address = 0x00464BF0
+size = 138
+compare_size = 138
+
+[units.attackobject-previous-sequence-block]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+inputs = ["src/characters/AnimationSequenceVirtuals.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?previous_sequence_block@AnimationSequenceObjectView@th123@@UAEHXZ"
+target_address = 0x00464C80
+size = 112
+compare_size = 112
+
+[units.attackobject-select-sequence]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+inputs = ["src/characters/AnimationSequenceVirtuals.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?select_sequence@AnimationSequenceObjectView@th123@@UAEHH@Z"
+target_address = 0x004652A0
+size = 202
+compare_size = 202
+
+[units.attackobject-select-sequence.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.attackobject-reset-sequence]
+artifact_kind = "coff"
+source = "src/characters/AnimationSequenceVirtuals.cpp"
+object = "build/characters/AnimationSequenceVirtuals.obj"
+inputs = ["src/characters/AnimationSequenceVirtuals.hpp", "src/battle/PatResourceContracts.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_sequence@AnimationSequenceObjectView@th123@@UAEHXZ"
+target_address = 0x00465370
+size = 154
+compare_size = 154
+
+[units.attackobject-reset-sequence.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"__invalid_parameter_noinfo" = 0x0081FF70
