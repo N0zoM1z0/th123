@@ -1,5 +1,4 @@
 #include "battle/FighterCardRuntime.hpp"
-#include "battle/NativeTransitionFighter.hpp"
 #include "battle/FighterNativeInput.hpp"
 #include "battle/CollisionPhaseRuntime.hpp"
 #include "config/ScoreData.hpp"
@@ -28,7 +27,7 @@ bool FighterCardRuntimeView::advance_story_card()
     }
     reinterpret_cast<collision_phase::PhaseFighter *>(this)->advance_resource_sequence();
     if (resource_level_5e6 > 0) {
-        reinterpret_cast<NativeTransitionFighter *>(this)->max_health_186 =
+        max_health_186 =
             spell_data_57c.find_local_then_common_spell_record(cards_5e8[0].record_id_00)->value_1e.value;
         if (cards_5e8[0].record_id_00 < 200) {
             post_advance_value_6f0 = spell_data_57c.find_local_then_common_spell_record(cards_5e8[0].record_id_00)->value_3c.value;

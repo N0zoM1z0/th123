@@ -10,7 +10,9 @@ namespace th123 {
 struct FighterCardRuntimeView {
     unsigned char unknown_000[0x170];
     FighterCardRuntimeView *other_170;
-    unsigned char unknown_174[0x1d8];
+    unsigned char unknown_174[0x10];
+    short health_184, max_health_186;
+    unsigned char unknown_188[0x1c4];
     int record_key_34c;
     signed char player_350;
     unsigned char unknown_351[0x9b];
@@ -40,6 +42,7 @@ struct FighterCardRuntimeView {
 };
 
 typedef char CheckCardOther[offsetof(FighterCardRuntimeView, other_170) == 0x170 ? 1 : -1];
+typedef char CheckCardHealth[offsetof(FighterCardRuntimeView, max_health_186) == 0x186 ? 1 : -1];
 typedef char CheckCardKey[offsetof(FighterCardRuntimeView, record_key_34c) == 0x34c ? 1 : -1];
 typedef char CheckCardPlayer[offsetof(FighterCardRuntimeView, player_350) == 0x350 ? 1 : -1];
 typedef char CheckCardEffect[offsetof(FighterCardRuntimeView, sequence_effect_3ec) == 0x3ec ? 1 : -1];
