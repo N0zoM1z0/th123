@@ -27855,3 +27855,42 @@ inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp",
 "__invalid_parameter_noinfo" = 0x0081FF70
 "__real@41000000" = 0x00867810
 "__real@43c40000" = 0x00858ED0
+
+[units.scenario-native-render]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeRender.cpp"
+object = "build/battle/ScenarioNativeRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@ScenarioNativeLifetime@th123@@UAEXXZ"
+target_address = 0x00460140
+size = 1052
+compare_size = 1052
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/engine/RenderModeManager.hpp"]
+[units.scenario-native-render.symbols]
+"??_9SystemEffectObjectBase@@$BM@AE" = 0x0045C630
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0045C870
+"?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?render@ScenarioResultResource@th123@@QAEXXZ" = 0x0045BE90
+"?render@ScenarioSpriteLayerOwner@th123@@QAEXXZ" = 0x0045B8C0
+"?render_dynamic@ScenarioTextEntryDC@th123@@QAEXXZ" = 0x0045C450
+"?render_each@?$SystemEffectManager@VSystemEffectObject@@@th123@@QAEXP8SystemEffectObjectBase@@AEXXZ@Z" = 0x0045EE90
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@4000000000000000" = 0x00859910
+"__real@4020000000000000" = 0x00858EB8
+"__real@4044000000000000" = 0x00858990
+
+[units.scenario-layer-render]
+artifact_kind = "coff"
+source = "src/battle/ScenarioLayerRender.cpp"
+object = "build/battle/ScenarioLayerRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@ScenarioSpriteLayerOwner@th123@@QAEXXZ"
+target_address = 0x0045B8C0
+size = 76
+compare_size = 76
+inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp", "src/engine/Sprite.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.scenario-layer-render.symbols]
+"?render_entry@ScenarioSpriteLayerOwner@th123@@QAEXPAUScenarioBalloonEntry@2@@Z" = 0x0045B0D0
+"__invalid_parameter_noinfo" = 0x0081FF70

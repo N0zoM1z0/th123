@@ -20,6 +20,8 @@ struct ScenarioSpriteLayerOwner {
     ScenarioSpriteLayerOwner();
     ~ScenarioSpriteLayerOwner();
     void initialize();
+    void render();
+    void render_entry(ScenarioBalloonEntry *entry);
     void release_all();
     void clear_entries();
 };
