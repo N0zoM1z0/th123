@@ -35340,7 +35340,7 @@ inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp"
 "?consume_transition_code_458d90@ScenarioTransitionView@th123@@QAEHXZ" = 0x00462A60
 "?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
 "?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
-"?refresh_story_card@StoryCardInfoView@th123@@QAEXXZ" = 0x00481400
+"?bind_story_values_471d00@InfoManagerResourceView@th123@@QAEXXZ" = 0x00481400
 "?select_front_card@FighterCardRuntimeView@th123@@QAEXH@Z" = 0x00468DE0
 "?unlock_common_character_card@ScoreArcadeView@th123@@QAE_NI@Z" = 0x00432470
 
@@ -35578,3 +35578,34 @@ compare_size = 323
 inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/NativeTransitionFighter.hpp", "src/ui/UiPrimitives.hpp", "src/battle/SpellRuntime.hpp"]
 [units.story-native-update-hud-record.symbols]
 "__real@404e000000000000" = 0x00858EF0
+
+[units.story-native-bind-fighter-hud]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerStoryBinding.cpp"
+object = "build/battle/InfoManagerStoryBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_fighters_471f10@CInfoManagerStoryBindingView@th123@@QAEXXZ"
+target_address = 0x00481610
+size = 215
+compare_size = 215
+inputs = ["src/battle/EffectManager.hpp", "src/battle/InfoLongRecordBinding.hpp", "src/battle/BattleInfoRecordEffectRuntime.hpp", "src/battle/InfoManagerResources.hpp"]
+[units.story-native-bind-fighter-hud.symbols]
+"?attach_story_fighter_471be0@BattleInfoStoryRecordView@th123@@QAEXPAUFighter@2@@Z" = 0x004812E0
+"?bind_432550@InfoLongRecordBindView@th123@@QAEXPAXE@Z" = 0x00435F10
+"?bind_46a620@InfoShortRecordBindView@th123@@QAEXPAXPAUFighter@2@@Z" = 0x00478C50
+"?bind_fighter_46fa90@BattleInfoRecordBindView@th123@@QAEXPAUFighter@2@@Z" = 0x0047EDE0
+"?g_scene_renderer@th123@@3PAUSceneRendererFighterPairView@1@A" = 0x008985E4
+"?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.story-native-info-refresh-card]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerRuntime.cpp"
+object = "build/battle/InfoManagerRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_story_values_471d00@InfoManagerResourceView@th123@@QAEXXZ"
+target_address = 0x00481400
+size = 11
+compare_size = 11
+inputs = ["src/battle/InfoManagerResources.hpp", "src/engine/RenderModeManager.hpp"]
+[units.story-native-info-refresh-card.symbols]
+"?bind_story_values_471a80@BattleInfoRecordF8@th123@@QAEXXZ" = 0x00481180

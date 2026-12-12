@@ -1854,3 +1854,5 @@ story-native-battle-render,0x00480340,46,46,src/battle/StoryBattleCallbacks.cpp,
 battleinfo-native-bind-fighter,0x0047EDE0,648,648,src/battle/BattleInfoGaugeRuntime.cpp,?bind_fighter_46fa90@BattleInfoRecordF8@th123@@QAEXPAUFighter@2@@Z,exact,selected cold VC8 SP1 complete function replay
 story-native-bind-hud-values,0x00481180,351,351,src/battle/BattleInfoGaugeRuntime.cpp,?bind_story_values_471a80@BattleInfoRecordF8@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-update-hud-record,0x00481030,323,323,src/battle/StoryInfoRecordUpdate.cpp,?update_story_471930@BattleInfoRecordF8@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-bind-fighter-hud,0x00481610,215,215,src/battle/InfoManagerStoryBinding.cpp,?bind_fighters_471f10@CInfoManagerStoryBindingView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-info-refresh-card,0x00481400,11,11,src/battle/InfoManagerRuntime.cpp,?bind_story_values_471d00@InfoManagerResourceView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

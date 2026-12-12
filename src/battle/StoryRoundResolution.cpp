@@ -4,13 +4,12 @@
 #include "battle/NativeTransitionFighter.hpp"
 #include "battle/FighterCardRuntime.hpp"
 #include "battle/CollisionPhaseRuntime.hpp"
+#include "battle/InfoManagerResources.hpp"
 #include "battle/ScenarioTransition.hpp"
 #include "config/ScoreArcadeRewards.hpp"
 
 namespace th123 {
-struct StoryCardInfoView {
-    void refresh_story_card();
-};
+
 #define FIRST reinterpret_cast<NativeTransitionFighter *>(fighter_0c)
 #define SECOND reinterpret_cast<NativeTransitionFighter *>(fighter_10)
 #define CARD reinterpret_cast<FighterCardRuntimeView *>(fighter_10)
@@ -65,10 +64,10 @@ void CBattleManagerStory::slot_30()
             mode_90 = static_cast<signed char>(reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)->consume_transition_code_458d90());
             if (mode_90 >= 10) {
                 transition_slot_34(4);
-                reinterpret_cast<StoryCardInfoView *>(info_8c)->refresh_story_card();
+                reinterpret_cast<InfoManagerResourceView *>(info_8c)->bind_story_values_471d00();
                 return;
             }
-            reinterpret_cast<StoryCardInfoView *>(info_8c)->refresh_story_card();
+            reinterpret_cast<InfoManagerResourceView *>(info_8c)->bind_story_values_471d00();
             delay = true;
             goto transition_if_delayed;
         }

@@ -32,12 +32,12 @@ void CInfoManagerStoryBindingView::bind_fighters_471f10()
     for (int i = 0; i < 2; ++i) {
         fighters[i] = g_scene_renderer->fighters_0c[i];
         reinterpret_cast<InfoShortRecordBindView *>(self + 0x16c + i * 0x34)->bind_46a620(self + 0x100, fighters[i]);
-        *reinterpret_cast<void **>(self + 0x47c + i * 4) = reinterpret_cast<unsigned char *>(fighters[i]) + 0x33c;
+        *reinterpret_cast<void **>(self + 0x47c + i * 4) = reinterpret_cast<unsigned char *>(fighters[i]) + 0x358;
     }
     reinterpret_cast<BattleInfoRecordBindView *>(self + 0x498)->bind_fighter_46fa90(fighters[0]);
-    reinterpret_cast<InfoLongRecordBindView *>(self + 0x1d4)->bind_432550(reinterpret_cast<unsigned char *>(fighters[0]) + 0x4f0, 0);
+    reinterpret_cast<InfoLongRecordBindView *>(self + 0x1d4)->bind_432550(reinterpret_cast<unsigned char *>(fighters[0]) + 0x57c, 0);
     reinterpret_cast<BattleInfoStoryRecordView *>(self + 0x590)->attach_story_fighter_471be0(fighters[1]);
-    reinterpret_cast<InfoLongRecordBindView *>(self + 0x328)->bind_432550(reinterpret_cast<unsigned char *>(fighters[1]) + 0x4f0, 1);
+    reinterpret_cast<InfoLongRecordBindView *>(self + 0x328)->bind_432550(reinterpret_cast<unsigned char *>(fighters[1]) + 0x57c, 1);
     *reinterpret_cast<int *>(self + 0x494) = 30;
 }
 void CInfoManagerStoryBindingView::emit_effect_472060(int effect_id, int side, int index)
