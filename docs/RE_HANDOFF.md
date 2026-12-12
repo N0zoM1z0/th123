@@ -67,9 +67,9 @@ callable bytes to the background workstream (1,437 total exact owners;
 - `0a338f4`: real VC8 checked sprite vector assign, erase, forward and
   backward copy, checked wrappers, uninitialized copy and fill (nine owners,
   772 B). Assignment includes the complete unwind handler and table.
-  The explicit SDK insert instantiation also emits real code, but
-  `46FA40` is **not credited**: catch owners need independent extent/EH
-  review. The scalar/texture-handle assignment `40C5F0` is still open.
+  The explicit SDK insert instantiation also emits real code. Its
+  `46FA40` owner and both inline catches were verified in the subsequent
+  checkpoint below. Scalar/texture-handle assignment `40C5F0` is still open.
 
 Remaining constructor and transition candidates are NOT exact. Private
 sources and controls are in `.analysis/gpt-web-background-next/` and
@@ -87,6 +87,53 @@ container clear/insert and stack homes need further review. Do not
 count any of these as exact, and do not repeat rejected controls without
 new evidence. All accepted source checkpoints used bounded cold replay,
 not a full-product build.
+
+### Follow-up: sprite insertion, battle camera and skill-card dispatch
+
+Four exact-source/verification checkpoints since `52e5529` add 13 complete
+owners, 5,057 callable B and 5,182 payload B. At `80484e4` the local ledger
+contains 1,450 exact owners, 1,085,676 callable B and 1,126,051 payload B
+(23.90% callable coverage of target .text).
+
+- `f35f371`: native sprite vector insertion `46FA40/824` including both
+  inline catches, associated handler and xdata, plus seven previously emitted
+  complete SDK/implicit-member owners (including CSpriteEx copy construction
+  and assignment). 1,553 B total. These were emitted by existing natural C++
+  instantiation; the checkpoint adds full-owner proof, not new handwritten
+  implementations.
+- `307f6d2`: both battle camera updates `428E20/542` and `429040/931`.
+  Remove the inherited upper zoom clamp absent in TH123; the native float
+  angle lookup ABI replaces the inaccurate double-return declarations.
+  Both existing same-TU camera units also passed replay.
+- `f3953ef`: both complete skill-card upgrade dispatchers
+  `489660/1044/1108`, `489AC0/911/972` (callable/payload). Signed levels,
+  exclusive alternatives, checked sequence access, effect and refresh calls;
+  49 relocations including both owned switch tables verified.
+- `80484e4`: card-weather resource adjustment `483D60/76` with native
+  short conversion and all six relocations.
+
+Uncredited experiments retained for continuation:
+
+- `.analysis/gpt-web-skill/SystemCard.cpp`: full system-card dispatch
+  `48A700/2290` candidate emits 2,295 B, but register assignment and
+  branches still differ. The separate weather adjustment is now credited;
+  the dispatch candidate itself is not. `gate.c` preserves decompiler
+  evidence for this owner and its `469C70/518` consumer dependency.
+- `.analysis/gpt-web-body-collision/BodyCollision.cpp`: TH123 field-adjusted
+  candidate for `47B840/1862` emits 1,808 B; arithmetic and field-load
+  scheduling remain unresolved. Do not reuse TH105 addresses or treat the
+  port as exact.
+- `.analysis/gpt-web-background-finish/`: typed-handle alternatives
+  for BG33/BG36/BG37/BG38 and new BG34 constructor candidates. BG34
+  unsigned/typed variants emit 2,038/1,998 B against 2,020 native B.
+  No shared header/layout change accepted. The previous BG38 best
+  remains eight instruction-byte differences.
+- `.analysis/gpt-web-transition/`: additional natural alpha/temporary
+  expression controls do not resolve the 12 stack-home differences
+  of `46EE90`. Do not repeat the same controls without new evidence.
+
+Only newly registered or directly affected units were cold-replayed.
+No complete product build or central Factory acceptance was requested.
 
 ## First workstream: select/design resources
 
