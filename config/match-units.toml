@@ -29178,3 +29178,98 @@ inputs = ["src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/Bat
 [units.scenario-event-list-assign.symbols]
 "??$_Insert@V?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@@?$list@HV?$allocator@H@std@@@std@@QAEXV?$_Iterator@$00@01@00Uforward_iterator_tag@1@@Z" = 0x00462D20
 "??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.fighter-directional-jump-gate]
+artifact_kind = "coff"
+source = "src/characters/FighterMovementGates.cpp"
+object = "build/characters/FighterMovementGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?gate_489e90@FighterInputPolicyView@th123@@QAEEHH@Z"
+target_address = 0x00489E90
+size = 528
+compare_size = 528
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/Collision.hpp"]
+[units.fighter-directional-jump-gate.symbols]
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+
+[units.fighter-ground-dash-boundary-gate]
+artifact_kind = "coff"
+source = "src/characters/FighterMovementGates.cpp"
+object = "build/characters/FighterMovementGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?gate_48a0a0@FighterInputPolicyView@th123@@QAEEHH@Z"
+target_address = 0x0048A0A0
+size = 383
+compare_size = 383
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/Collision.hpp"]
+[units.fighter-ground-dash-boundary-gate.symbols]
+"?classify_fighter_x_boundary@Fighter@th123@@QAECXZ" = 0x004393B0
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+
+[units.fighter-ground-dash-gate]
+artifact_kind = "coff"
+source = "src/characters/FighterMovementGates.cpp"
+object = "build/characters/FighterMovementGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?gate_48a220@FighterInputPolicyView@th123@@QAEEHH@Z"
+target_address = 0x0048A220
+size = 349
+compare_size = 349
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/Collision.hpp"]
+[units.fighter-ground-dash-gate.symbols]
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+
+[units.fighter-air-forward-dash-gate]
+artifact_kind = "coff"
+source = "src/characters/FighterMovementGates.cpp"
+object = "build/characters/FighterMovementGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?gate_48a380@FighterInputPolicyView@th123@@QAEEHHHH@Z"
+target_address = 0x0048A380
+size = 234
+compare_size = 234
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/Collision.hpp"]
+[units.fighter-air-forward-dash-gate.symbols]
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+"__real@4059000000000000" = 0x00857B20
+
+[units.fighter-air-backward-dash-gate]
+artifact_kind = "coff"
+source = "src/characters/FighterMovementGates.cpp"
+object = "build/characters/FighterMovementGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?gate_48a470@FighterInputPolicyView@th123@@QAEEHHHH@Z"
+target_address = 0x0048A470
+size = 234
+compare_size = 234
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/Collision.hpp"]
+[units.fighter-air-backward-dash-gate.symbols]
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+"__real@4059000000000000" = 0x00857B20
+
+[units.fighter-air-flight-gate]
+artifact_kind = "coff"
+source = "src/characters/FighterMovementGates.cpp"
+object = "build/characters/FighterMovementGates.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?gate_48a560@FighterInputPolicyView@th123@@QAEEHHH@Z"
+target_address = 0x0048A560
+size = 401
+compare_size = 401
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/Collision.hpp"]
+[units.fighter-air-flight-gate.symbols]
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+"__real@4059000000000000" = 0x00857B20
+"__real@42340000" = 0x0085B98C
+"__real@42b40000" = 0x0085B984
+"__real@43070000" = 0x0085B988
+"__real@43340000" = 0x0087153C
+"__real@c2340000" = 0x0085B998
+"__real@c2b40000" = 0x0085B990
+"__real@c3070000" = 0x0085B994
