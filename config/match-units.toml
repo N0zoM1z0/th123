@@ -35175,3 +35175,151 @@ xdata_size = 44
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.story-native-input-pre-reset.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.story-native-reset-info-mode-and-present-471580]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_info_mode_and_present_471580@CBattleManagerStory@th123@@UAEXXZ"
+target_address = 0x004808F0
+size = 14
+compare_size = 14
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/MenuEnd.hpp", "src/config/ScoreData.hpp", "src/config/GameConfig.hpp"]
+[units.story-native-reset-info-mode-and-present-471580.symbols]
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"?update_presentation_46b160_view@CBattleManagerStory@th123@@QAEXXZ" = 0x00479640
+
+[units.story-native-slot-18]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_18@CBattleManagerStory@th123@@UAEHXZ"
+target_address = 0x004809A0
+size = 80
+compare_size = 80
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/MenuEnd.hpp", "src/config/ScoreData.hpp", "src/config/GameConfig.hpp"]
+[units.story-native-slot-18.symbols]
+"?resolve_fighter_body_collision@CBattleManagerStory@th123@@QAEXXZ" = 0x0047B840
+"?run_attack_projectile_collision_phase@CBattleManagerStory@th123@@QAEXXZ" = 0x0047D0D0
+"?run_global_action_owned_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796D0
+
+[units.story-native-run-threshold-pipeline-471670]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_threshold_pipeline_471670@CBattleManagerStory@th123@@UAEHXZ"
+target_address = 0x004809F0
+size = 194
+compare_size = 220
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/MenuEnd.hpp", "src/config/ScoreData.hpp", "src/config/GameConfig.hpp"]
+[units.story-native-run-threshold-pipeline-471670.symbols]
+"?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004797A0
+"?resolve_fighter_body_collision@CBattleManagerStory@th123@@QAEXXZ" = 0x0047B840
+"?run_attack_projectile_collision_phase@CBattleManagerStory@th123@@QAEXXZ" = 0x0047D0D0
+"?run_global_action_owned_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796D0
+
+[units.story-native-run-interlude-pipeline]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_interlude_pipeline@CBattleManagerStory@th123@@QAEHXZ"
+target_address = 0x00480AD0
+size = 88
+compare_size = 88
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/MenuEnd.hpp", "src/config/ScoreData.hpp", "src/config/GameConfig.hpp"]
+[units.story-native-run-interlude-pipeline.symbols]
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004797A0
+"?resolve_fighter_body_collision@CBattleManagerStory@th123@@QAEXXZ" = 0x0047B840
+"?run_global_action_owned_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796D0
+"?run_scenario_step@BattlePhaseBlock@th123@@QAECXZ" = 0x004629C0
+
+[units.story-native-run-180-300-pipeline-471740]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_180_300_pipeline_471740@CBattleManagerStory@th123@@UAEHXZ"
+target_address = 0x00480B30
+size = 380
+compare_size = 380
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/MenuEnd.hpp", "src/config/ScoreData.hpp", "src/config/GameConfig.hpp", "scripts/coff_eh.py"]
+[units.story-native-run-180-300-pipeline-471740.symbols]
+"??0CMenuEnd@th123@@QAE@PAX@Z" = 0x00449740
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?clear_record_keys@ScoreData@th123@@QAEXXZ" = 0x0042F740
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?get_game_config@th123@@YAPAUGameConfig@1@XZ" = 0x0043DF40
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?refresh_continue_network_state@th123@@YAXXZ" = 0x0043EBE0
+"?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004797A0
+"?resolve_fighter_body_collision@CBattleManagerStory@th123@@QAEXXZ" = 0x0047B840
+"?run_attack_projectile_collision_phase@CBattleManagerStory@th123@@QAEXXZ" = 0x0047D0D0
+"?run_global_action_owned_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796D0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?run_180_300_pipeline_471740@CBattleManagerStory@th123@@UAEHXZ" = 0x0084D59B
+[units.story-native-run-180-300-pipeline-471740.coff_eh]
+layout = "unwind"
+handler_address = 0x0084D59B
+handler_size = 38
+xdata_address = 0x00879008
+xdata_size = 44
+[units.story-native-run-180-300-pipeline-471740.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.story-native-run-180-300-pipeline-471740.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.story-native-run-story-pipeline-4717e0]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerStory.cpp"
+object = "build/battle/BattleManagerStory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_story_pipeline_4717e0@CBattleManagerStory@th123@@UAEHXZ"
+target_address = 0x00480CB0
+size = 325
+compare_size = 325
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/SceneTransitionState.hpp", "src/ui/MenuEnd.hpp", "src/config/ScoreData.hpp", "src/config/GameConfig.hpp", "scripts/coff_eh.py"]
+[units.story-native-run-story-pipeline-4717e0.symbols]
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?get_async_scene_load_request@th123@@YAHXZ" = 0x0043DDC0
+"?prepare_match_roster_470060@CBattleManagerStory@th123@@QAEXXZ" = 0x0047FDE0
+"?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004797A0
+"?resolve_fighter_body_collision@CBattleManagerStory@th123@@QAEXXZ" = 0x0047B840
+"?run_global_action_owned_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@CBattleManagerStory@th123@@QAEXXZ" = 0x004796D0
+"?run_scenario_step@BattlePhaseBlock@th123@@QAECXZ" = 0x004629C0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?run_story_pipeline_4717e0@CBattleManagerStory@th123@@UAEHXZ" = 0x0084EB88
+"__imp__CloseHandle@4" = 0x008570A4
+"__imp__CreateEventA@16" = 0x008570A8
+"__imp__WaitForSingleObject@8" = 0x008570A0
+[units.story-native-run-story-pipeline-4717e0.coff_eh]
+layout = "unwind"
+handler_address = 0x0084EB88
+handler_size = 35
+xdata_address = 0x0087A344
+xdata_size = 44
+[units.story-native-run-story-pipeline-4717e0.coff_eh.symbols]
+"??1StoryEventWait@th123@@QAE@XZ" = 0x004281F0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.story-native-run-story-pipeline-4717e0.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C

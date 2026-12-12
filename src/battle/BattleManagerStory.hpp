@@ -21,11 +21,11 @@ struct CBattleManagerStory {
     virtual void slot_0c();
     virtual int run_scenario_gate_471590();
     virtual int run_countdown_pipeline_4715d0();
-    virtual void slot_18();
+    virtual int slot_18();
     virtual int run_threshold_pipeline_471670();
     virtual int run_180_300_pipeline_471740();
     virtual int run_story_pipeline_4717e0();
-    virtual void slot_28();
+    virtual int slot_28();
     virtual void slot_2c();
     virtual void slot_30();
     virtual void transition_slot_34(int phase);
@@ -41,11 +41,14 @@ struct CBattleManagerStory {
     int phase_88;
     StoryInfoPhaseCounterView *info_8c;
     signed char mode_90;
+    unsigned char outcome_latched_91;
+    int outcome_band_94, tally_second_98, tally_third_9c;
 
     // Caller-backed member views of independently recovered target bodies.
     void reset_fighter_fields_6b4_728_view();
     void reset_fighter_fields_6bc_728_view();
     void prepare_match_roster_470060();
+    int run_interlude_pipeline();
     void run_global_action_owned_phase_view();
     void run_attack_projectile_collision_phase();
     void resolve_fighter_body_collision();
