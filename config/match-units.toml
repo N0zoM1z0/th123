@@ -26813,3 +26813,27 @@ inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/b
 [units.card-deque-erase-one.symbols]
 "?erase@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAE?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@V32@0@Z" = 0x00469530
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighter-system-card-dispatch]
+artifact_kind = "coff"
+source = "src/characters/FighterSystemCard.cpp"
+object = "build/characters/FighterSystemCard.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?gate_48a700@FighterInputPolicyView@th123@@QAEEH@Z"
+target_address = 0x0048A700
+size = 2290
+compare_size = 2290
+inputs = ["src/characters/FighterInputPolicy.hpp","src/characters/CommandGates.hpp","src/battle/FighterCardRuntime.hpp","src/battle/FighterSequenceEffect.hpp","src/battle/SpellRuntime.hpp","src/battle/SpellData.hpp","src/battle/CollisionPhaseRuntime.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/PatResourceContracts.hpp","src/engine/Sprite.hpp"]
+[units.fighter-system-card-dispatch.symbols]
+"??A?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAEAAUFighterSequenceSlot@th123@@I@Z" = 0x00456C80
+"?call_483d60@CommonActionEntryView@th123@@QAEXXZ" = 0x00483D60
+"?command_window@FighterInputPolicyView@th123@@QAEFF@Z" = 0x00489610
+"?consume_card@FighterCardRuntimeView@th123@@QAEXCCH@Z" = 0x00469C70
+"?emit_effect@CommonActionEntryView@th123@@QAEXFMMEH@Z" = 0x00438CE0
+"?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?pack_input@FighterInputPolicyView@th123@@QAEHXZ" = 0x0046D950
+"?spend_response_resource@PhaseFighter@collision_phase@th123@@QAEXHH@Z" = 0x0047A9E0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@4049000000000000" = 0x00857990
+"__real@4059000000000000" = 0x00857B20
+"__real@41700000" = 0x0085B3B0
