@@ -12,7 +12,7 @@ namespace th123 {
     virtual void render_sprite(CSpriteEx *sprite)
 
 struct BGCommon : BackgroundBase {
-    BGCommon(int background_id, int variant);
+    BGCommon(int background_id, int variant, int alternate);
     virtual ~BGCommon();
     TH123_BG_OVERRIDES();
 };
@@ -37,6 +37,55 @@ struct BG16 : BackgroundBase {
     virtual ~BG16();
     TH123_BG_OVERRIDES();
 };
+
+
+struct BG12 : BackgroundBase {
+    unsigned char unknown_64[4];
+    BG12();
+    virtual ~BG12();
+    TH123_BG_OVERRIDES();
+};
+typedef char bg12_size_must_be_0x68[(sizeof(BG12) == 0x68) ? 1 : -1];
+
+struct BG33 : BackgroundBase {
+    unsigned char unknown_64[4];
+    BG33();
+    virtual ~BG33();
+    TH123_BG_OVERRIDES();
+};
+typedef char bg33_size_must_be_0x68[(sizeof(BG33) == 0x68) ? 1 : -1];
+
+struct BG34 : BackgroundBase {
+    unsigned char unknown_64[12];
+    BG34();
+    virtual ~BG34();
+    TH123_BG_OVERRIDES();
+};
+typedef char bg34_size_must_be_0x70[(sizeof(BG34) == 0x70) ? 1 : -1];
+
+struct BG36 : BackgroundBase {
+    unsigned char unknown_64[12];
+    BG36();
+    virtual ~BG36();
+    TH123_BG_OVERRIDES();
+};
+typedef char bg36_size_must_be_0x70[(sizeof(BG36) == 0x70) ? 1 : -1];
+
+struct BG37 : BackgroundBase {
+    unsigned char unknown_64[12];
+    BG37();
+    virtual ~BG37();
+    TH123_BG_OVERRIDES();
+};
+typedef char bg37_size_must_be_0x70[(sizeof(BG37) == 0x70) ? 1 : -1];
+
+struct BG38 : BackgroundBase {
+    unsigned char unknown_64[12];
+    BG38();
+    virtual ~BG38();
+    TH123_BG_OVERRIDES();
+};
+typedef char bg38_size_must_be_0x70[(sizeof(BG38) == 0x70) ? 1 : -1];
 
 #undef TH123_BG_OVERRIDES
 

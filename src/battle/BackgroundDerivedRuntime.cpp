@@ -2,10 +2,10 @@
 
 namespace th123 {
 
-BGCommon::BGCommon(int background_id, int variant)
+BGCommon::BGCommon(int background_id, int variant, int alternate)
     : BackgroundBase()
 {
-    initialize_common_4664a0(background_id, variant);
+    initialize_common_4664a0(background_id, variant, alternate);
 }
 
 BG02::~BG02() {}

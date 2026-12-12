@@ -25560,3 +25560,81 @@ target_address = 0x0047F280
 size = 2005
 compare_size = 2005
 inputs = ["src/assets/String28.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectManager.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/InfoManagerResources.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.battle-background-dispatch]
+artifact_kind = "coff"
+source = "src/battle/BattleObjectDispatch.cpp"
+object = "build/battle/BattleObjectDispatch.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_request_467380@BattleObjectManager@th123@@QAEXIM@Z"
+target_address = 0x00470E40
+size = 1415
+compare_size = 1559
+inputs = ["src/battle/BattleObjectManagerRuntime.hpp", "src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/BattleRenderHelpers.hpp", "src/battle/EffectSprite.hpp", "scripts/coff_eh.py"]
+[units.battle-background-dispatch.symbols]
+"??0BG02@th123@@QAE@XZ" = 0x00471C50
+"??0BG04@th123@@QAE@XZ" = 0x00472230
+"??0BG12@th123@@QAE@XZ" = 0x00472640
+"??0BG16@th123@@QAE@XZ" = 0x00473270
+"??0BG33@th123@@QAE@XZ" = 0x00473AF0
+"??0BG34@th123@@QAE@XZ" = 0x00474F70
+"??0BG36@th123@@QAE@XZ" = 0x00475EB0
+"??0BG37@th123@@QAE@XZ" = 0x00476990
+"??0BG38@th123@@QAE@XZ" = 0x00477310
+"??0BGCommon@th123@@QAE@HHH@Z" = 0x00477550
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?_Buynode@?$list@PAUBackgroundBase@th123@@V?$allocator@PAUBackgroundBase@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUBackgroundBase@th123@@V?$allocator@PAUBackgroundBase@th123@@@std@@@2@PAU342@0ABQAUBackgroundBase@th123@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAUBackgroundBase@th123@@V?$allocator@PAUBackgroundBase@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?set_transition_4654f0@BackgroundBase@th123@@QAEXHM@Z" = 0x0046EE90
+"___security_cookie" = 0x008943B8
+"__ehhandler$?dispatch_request_467380@BattleObjectManager@th123@@QAEXIM@Z" = 0x00851A3E
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@bc23d70a" = 0x0085AB00
+[units.battle-background-dispatch.coff_eh]
+layout = "unwind"
+handler_address = 0x00851A3E
+handler_size = 313
+xdata_address = 0x0087CBD8
+xdata_size = 244
+[units.battle-background-dispatch.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battle-background-dispatch.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"__real@bc23d70a" = 0x0085AB00
+"__real@00000000" = 0x0086D730
+
+[units.bgcommon-constructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0BGCommon@th123@@QAE@HHH@Z"
+target_address = 0x00477550
+size = 102
+compare_size = 102
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "scripts/coff_eh.py"]
+[units.bgcommon-constructor.symbols]
+"??0BackgroundBase@th123@@QAE@XZ" = 0x0046F9C0
+"??_7BGCommon@th123@@6B@" = 0x0085B1F8
+"?initialize_common_4664a0@BackgroundBase@th123@@QAEXHHH@Z" = 0x0046FE40
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0BGCommon@th123@@QAE@HHH@Z" = 0x00851BF8
+[units.bgcommon-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x00851BF8
+handler_size = 35
+xdata_address = 0x0087CE00
+xdata_size = 44
+[units.bgcommon-constructor.coff_eh.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.bgcommon-constructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@43200000" = 0x00857DC8
+"__real@00000000" = 0x0086D730
+"__real@3e99999a" = 0x0085AAE8
+"__real@3f800000" = 0x00867828
