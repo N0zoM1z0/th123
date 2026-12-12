@@ -29677,3 +29677,84 @@ compare_size = 65
 inputs = ["src/ui/PlayerSlotDeckAccess.hpp"]
 [units.player-slot-get-deck.symbols]
 "??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z" = 0x0042DBB0
+
+[units.profile-deck-count-cards]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckCounts.cpp"
+object = "build/ui/ProfileDeckCounts.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?count_cards@CProfileDeckEdit@th123@@QAEHPAV?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@@Z"
+target_address = 0x0044E230
+size = 114
+compare_size = 114
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-count-cards.symbols]
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0042EF50
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.profile-deck-import-counts]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckCounts.cpp"
+object = "build/ui/ProfileDeckCounts.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?import_deck_counts@CProfileDeckEdit@th123@@QAEXABV?$deque@FV?$allocator@F@std@@@std@@PAV?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@4@@Z"
+target_address = 0x0044F630
+size = 360
+compare_size = 360
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-import-counts.symbols]
+"?_Erase@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@@Z" = 0x0042F340
+"?find@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z" = 0x0044E050
+"?insert@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBFC@2@@Z" = 0x0044F3E0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.profile-deck-count-map-find]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckCounts.cpp"
+object = "build/ui/ProfileDeckCounts.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?find@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z"
+target_address = 0x0044E050
+size = 109
+compare_size = 109
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+
+[units.profile-deck-count-map-insert]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckCounts.cpp"
+object = "build/ui/ProfileDeckCounts.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?insert@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBFC@2@@Z"
+target_address = 0x0044F3E0
+size = 189
+compare_size = 189
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-count-map-insert.symbols]
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0044DB50
+"?_Insert@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@ABU?$pair@$$CBFC@2@@Z" = 0x0042FF90
+
+[units.profile-deck-count-map-increment]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckCounts.cpp"
+object = "build/ui/ProfileDeckCounts.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ"
+target_address = 0x0042EF50
+size = 99
+compare_size = 99
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-count-map-increment.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.profile-deck-count-map-decrement]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckCounts.cpp"
+object = "build/ui/ProfileDeckCounts.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ"
+target_address = 0x0044DB50
+size = 137
+compare_size = 137
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-count-map-decrement.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
