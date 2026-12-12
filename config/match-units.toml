@@ -30446,3 +30446,54 @@ xdata_size = 44
 "__real@3f800000" = 0x00867828
 "__real@3ff0000000000000" = 0x008677C8
 "__real@00000000" = 0x0086D730
+
+[units.cprofilecharacterselect-native-update]
+artifact_kind = "coff"
+source = "src/ui/ProfileCharacterSelectUpdate.cpp"
+object = "build/ui/ProfileCharacterSelectUpdate.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update@CProfileCharacterSelect@th123@@UAE_NXZ"
+target_address = 0x0044D4A0
+size = 488
+compare_size = 488
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "src/input/InputManager.hpp", "src/input/Input.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+[units.cprofilecharacterselect-native-update.symbols]
+"??0CProfileDeckEdit@th123@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z" = 0x00450880
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??A?$vector@HV?$allocator@H@std@@@std@@QAEAAHI@Z" = 0x00420380
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ" = 0x0043E050
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?is_menu_initial_press@th123@@YA_NE_N00@Z" = 0x0043DE30
+"?refresh_character_preview@CProfileCharacterSelect@th123@@AAEXXZ" = 0x0044D3E0
+"?update@GuideOverlay@th123@@QAEXXZ" = 0x00443220
+"?update@MenuCursorState@th123@@QAE_NXZ" = 0x0041FBF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update@CProfileCharacterSelect@th123@@UAE_NXZ" = 0x00851F1B
+"_g_active_menu_input" = 0x0089A394
+[units.cprofilecharacterselect-native-update.coff_eh]
+layout = "unwind"
+handler_address = 0x00851F1B
+handler_size = 38
+xdata_address = 0x0087D0A0
+xdata_size = 44
+[units.cprofilecharacterselect-native-update.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilecharacterselect-native-update.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.profile-roster-vector-index]
+artifact_kind = "coff"
+source = "src/ui/ProfileCharacterSelectUpdate.cpp"
+object = "build/ui/ProfileCharacterSelectUpdate.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??A?$vector@HV?$allocator@H@std@@@std@@QAEAAHI@Z"
+target_address = 0x00420380
+size = 43
+compare_size = 43
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "src/input/InputManager.hpp", "src/input/Input.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+[units.profile-roster-vector-index.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
