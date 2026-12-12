@@ -367,10 +367,16 @@ def verify_literal_symbol(
             expected_from_name = int(hex_part, 16).to_bytes(len(hex_part) // 2, "little")
             if lit != expected_from_name:
                 raise ValueError(f"COFF literal {name} bytes {lit.hex()} != {expected_from_name.hex()}")
-    pe_lit = target_bytes(pe_data, target_va + addend, len(lit))
+    # The relocation's addend selects a byte within the constant, not a
+    # different constant base. Verify the entire original literal and reject
+    # out-of-range interior references. The caller still replays target_va +
+    # addend and compares the complete resulting instruction bytes.
+    if not 0 <= addend < len(lit):
+        raise ValueError(f"literal relocation addend leaves {name}: 0x{addend:X}")
+    pe_lit = target_bytes(pe_data, target_va, len(lit))
     if pe_lit != lit:
         raise ValueError(
-            f"literal mismatch for {name} at 0x{target_va + addend:08X}: "
+            f"literal mismatch for {name} at 0x{target_va:08X}: "
             f"coff={lit.hex()} target={pe_lit.hex()}"
         )
 
