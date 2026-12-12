@@ -29949,3 +29949,341 @@ xdata_size = 44
 "??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
 "??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
+[units.deck-sort-map-dtor]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$map@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@@std@@QAE@XZ"
+target_address = 0x0044F8F0
+size = 52
+compare_size = 52
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?erase@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0044F560
+
+[units.deck-sort-map-head]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@XZ"
+target_address = 0x008399B0
+size = 55
+compare_size = 55
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-head.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.deck-spell-map-increment]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ"
+target_address = 0x0042F220
+size = 99
+compare_size = 99
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-spell-map-increment.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.deck-sort-map-increment]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAEXXZ"
+target_address = 0x00836D40
+size = 99
+compare_size = 99
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-increment.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.deck-count-map-erase-node]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z"
+target_address = 0x00430190
+size = 695
+compare_size = 695
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-count-map-erase-node.symbols]
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7out_of_range@std@@6B@" = 0x00857610
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0042EF50
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@@Z" = 0x0044DC60
+"?_Max@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@PAU342@@Z" = 0x0044DB10
+"?_Min@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@PAU342@@Z" = 0x0044DB30
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@@Z" = 0x0042F1C0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"__CxxThrowException@8" = 0x0081FF80
+"__TI3?AVout_of_range@std@@" = 0x0087FBC4
+"___security_cookie" = 0x008943B8
+"__ehhandler$?erase@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x0084CB48
+[units.deck-count-map-erase-node.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CB48
+handler_size = 35
+xdata_address = 0x008787EC
+xdata_size = 44
+[units.deck-count-map-erase-node.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.deck-count-map-erase-node.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
+[units.deck-sort-map-erase-range]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z"
+target_address = 0x0044F560
+size = 201
+compare_size = 201
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-erase-range.symbols]
+"?_Erase@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z" = 0x00839970
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAEXXZ" = 0x00836D40
+"?erase@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x0044F120
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.deck-sort-map-insert]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?insert@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@2@@Z"
+target_address = 0x0044F4A0
+size = 185
+compare_size = 185
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-insert.symbols]
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAEXXZ" = 0x0044DD10
+"?_Insert@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@ABU?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@2@@Z" = 0x0044EF20
+
+[units.deck-filter-deque-push-back]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?push_back@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@3@@std@@QAEXABViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@@Z"
+target_address = 0x0044F7A0
+size = 121
+compare_size = 121
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-filter-deque-push-back.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?_Growmap@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@3@@std@@IAEXI@Z" = 0x00477FB0
+
+[units.deck-count-map-max]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Max@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@PAU342@@Z"
+target_address = 0x0044DB10
+size = 28
+compare_size = 28
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.deck-count-map-min]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Min@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@PAU342@@Z"
+target_address = 0x0044DB30
+size = 27
+compare_size = 27
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.deck-sort-map-erase-subtree]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Erase@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z"
+target_address = 0x00839970
+size = 53
+compare_size = 53
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-erase-subtree.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.deck-sort-map-erase-node]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z"
+target_address = 0x0044F120
+size = 695
+compare_size = 695
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-erase-node.symbols]
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7out_of_range@std@@6B@" = 0x00857610
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAEXXZ" = 0x00836D40
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z" = 0x008388F0
+"?_Max@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@PAU342@@Z" = 0x00836D20
+"?_Min@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@PAU342@@Z" = 0x0044DBE0
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z" = 0x0044DCB0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"__CxxThrowException@8" = 0x0081FF80
+"__TI3?AVout_of_range@std@@" = 0x0087FBC4
+"___security_cookie" = 0x008943B8
+"__ehhandler$?erase@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x0084CB48
+[units.deck-sort-map-erase-node.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CB48
+handler_size = 35
+xdata_address = 0x008787EC
+xdata_size = 44
+[units.deck-sort-map-erase-node.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.deck-sort-map-erase-node.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
+[units.deck-sort-map-decrement]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAEXXZ"
+target_address = 0x0044DD10
+size = 137
+compare_size = 137
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-decrement.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.deck-sort-map-insert-node]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Insert@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@ABU?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@2@@Z"
+target_address = 0x0044EF20
+size = 509
+compare_size = 509
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-insert-node.symbols]
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"??_7length_error@std@@6B@" = 0x00857A00
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"?_Buynode@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@2@D@Z" = 0x0044DFC0
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z" = 0x008388F0
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z" = 0x0044DCB0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"__CxxThrowException@8" = 0x0081FF80
+"__TI3?AVlength_error@std@@" = 0x0087FC00
+"___security_cookie" = 0x008943B8
+"__ehhandler$?_Insert@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@ABU?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@2@@Z" = 0x008532B8
+[units.deck-sort-map-insert-node.coff_eh]
+layout = "unwind"
+handler_address = 0x008532B8
+handler_size = 35
+xdata_address = 0x0087E9AC
+xdata_size = 44
+[units.deck-sort-map-insert-node.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.deck-sort-map-insert-node.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
+[units.deck-filter-deque-growmap]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Growmap@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@3@@std@@IAEXI@Z"
+target_address = 0x00477FB0
+size = 343
+compare_size = 343
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-filter-deque-growmap.symbols]
+"??$_Allocate@PAViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@YAPAPAViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@0@IPAPAV120@@Z" = 0x0044DC00
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Xlen@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@3@@std@@KAXXZ" = 0x00479090
+"_memmove_s" = 0x0081FCC1
+
+[units.deck-sort-map-rotate-left]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Lrotate@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z"
+target_address = 0x008388F0
+size = 78
+compare_size = 78
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.deck-sort-map-max]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Max@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@PAU342@@Z"
+target_address = 0x00836D20
+size = 28
+compare_size = 28
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.deck-sort-map-min]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Min@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@PAU342@@Z"
+target_address = 0x0044DBE0
+size = 27
+compare_size = 27
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.deck-sort-map-rotate-right]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Rrotate@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@@Z"
+target_address = 0x0044DCB0
+size = 82
+compare_size = 82
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+
+[units.deck-sort-map-allocate-node]
+artifact_kind = "coff"
+source = "src/ui/MenuCursorBindings.cpp"
+object = "build/ui/MenuCursorBindings.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@U?$less@H@3@V?$allocator@U?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@std@@@3@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@2@D@Z"
+target_address = 0x0044DFC0
+size = 69
+compare_size = 69
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
+[units.deck-sort-map-allocate-node.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
