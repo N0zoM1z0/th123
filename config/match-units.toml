@@ -27100,7 +27100,7 @@ symbol = "??0ScenarioNativeLifetime@th123@@QAE@XZ"
 target_address = 0x00462330
 size = 1670
 compare_size = 1670
-inputs = ["src/battle/ScenarioData.hpp","src/battle/ScriptCommandRegistry.hpp","src/assets/TextFontOwner.hpp","src/battle/SystemEffectManager.hpp","src/battle/ScenarioSpriteLayerOwner.hpp","scripts/coff_eh.py"]
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp"]
 [units.scenario-native-constructor.symbols]
 "??$register_command@V?$TCommand1@H@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00459740
 "??$register_command@V?$TCommand1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x004595B0
@@ -27418,3 +27418,79 @@ target_address = 0x004085D0
 size = 71
 compare_size = 71
 inputs = ["config/texture-query-inputs.json", "src/assets/TextFontOwner.hpp"]
+
+[units.scenario-native-destructor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeDestructor.cpp"
+object = "build/battle/ScenarioNativeDestructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScenarioNativeLifetime@th123@@QAE@XZ"
+target_address = 0x004606C0
+size = 476
+compare_size = 476
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp"]
+[units.scenario-native-destructor.symbols]
+"??1?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@UAE@XZ" = 0x004605E0
+"??1CScript@@QAE@XZ" = 0x00405660
+"??1ScenarioResultResource@th123@@QAE@XZ" = 0x0045C240
+"??1ScenarioSpriteLayerOwner@th123@@QAE@XZ" = 0x0045DBC0
+"??1TextFontOwner194@th123@@QAE@XZ" = 0x00411760
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7ScenarioNativeLifetime@th123@@6B@" = 0x0085A0A4
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?clear@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@QAEXXZ" = 0x0045CEB0
+"?clear_commands@CScript@@QAEXXZ" = 0x004056C0
+"?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x0045EA40
+"?release_all@ScenarioSpriteLayerOwner@th123@@QAEXXZ" = 0x0045BA20
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1ScenarioNativeLifetime@th123@@QAE@XZ" = 0x00850EA0
+[units.scenario-native-destructor.coff_eh]
+layout = "unwind"
+handler_address = 0x00850EA0
+handler_size = 203
+xdata_address = 0x0087BF54
+xdata_size = 140
+[units.scenario-native-destructor.coff_eh.symbols]
+"??1?$SystemEffectManager@VSystemEffectObject@@@th123@@UAE@XZ" = 0x00460650
+"??1TextFontOwner194@th123@@QAE@XZ" = 0x00411760
+"??1?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@@std@@QAE@XZ" = 0x00460660
+"??1?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@QAE@XZ" = 0x0045D490
+"??1CScript@@QAE@XZ" = 0x00405660
+"??1ScenarioResultResource@th123@@QAE@XZ" = 0x0045C240
+"??1ScenarioSpriteLayerOwner@th123@@QAE@XZ" = 0x0045DBC0
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1ScenarioPendingOwner@th123@@QAE@XZ" = 0x0043F3C0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenario-native-destructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+
+[units.scenario-pending-destructor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeDestructor.cpp"
+object = "build/battle/ScenarioNativeDestructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScenarioPendingOwner@th123@@QAE@XZ"
+target_address = 0x0043F3C0
+size = 8
+compare_size = 8
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp"]
+[units.scenario-pending-destructor.symbols]
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+
+[units.scenario-native-load-page]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeDestructor.cpp"
+object = "build/battle/ScenarioNativeDestructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?load_page@ScenarioNativeLifetime@th123@@QAE_NPBD@Z"
+target_address = 0x004608A0
+size = 92
+compare_size = 92
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp"]
+[units.scenario-native-load-page.symbols]
+"?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@2@@Z" = 0x0045E370
+"?hide_and_reset@ScenarioResultResource@th123@@QAEXXZ" = 0x0045BD80
+"?load@CScript@@QAE_NPBDH@Z" = 0x00405810
+"?reset_runtime@ScenarioNativeLifetime@th123@@QAEXXZ" = 0x0045FFB0

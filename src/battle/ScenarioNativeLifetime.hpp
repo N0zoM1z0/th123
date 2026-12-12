@@ -1,0 +1,54 @@
+#pragma once
+#include "battle/ScenarioData.hpp"
+#include "assets/TextFontOwner.hpp"
+#include "ScenarioSpriteLayerOwner.hpp"
+
+namespace th123 {
+
+// The TH123 native scene has an additional 0x320-byte sprite/list owner
+// before its three strings, and its command registry starts at 0x36c.
+struct ScenarioPendingOwner {
+    unsigned char unknown_00[8];
+    std::deque<short> pending_08;
+    ~ScenarioPendingOwner();
+};
+
+// Constructor-facing TH123 layout. Older scene method views are not yet
+// unified with this owner; do not use their 0x524 allocation size here.
+struct ScenarioNativeLifetime {
+    ScenarioNativeLifetime();
+    ~ScenarioNativeLifetime();
+    bool load_page(const char *path);
+    void reset_runtime();
+    virtual void configure(CInputManager *);
+    virtual void clear_runtime();
+    virtual signed char update();
+    virtual void render();
+
+    SystemEffectManager< ::SystemEffectObject> system_effects_004;
+    CInputManager *input_064;
+    TextFontOwner194 font_068;
+    TextFontConfig128 config_1fc;
+    int field_324;
+    unsigned char unknown_328[0x14];
+    std::map<std::string,ScenarioTextEntryDC> text_entries_33c;
+    std::list<ScenarioRenderEntry9C> render_entries_348;
+    std::list<ScenarioRenderEntry9C> render_entries_354;
+    std::list<ScenarioRenderEntry9C> render_entries_360;
+    CScript script_36c;
+    ScenarioResultResource result_3a0;
+    ScenarioSpriteLayerOwner layers_4c8;
+    std::string string_7e8,string_804,string_820;
+    unsigned char unknown_83c[0x1c];
+    ScenarioPendingOwner pending_858;
+};
+typedef char CheckScenarioMap[offsetof(ScenarioNativeLifetime,text_entries_33c)==0x33c?1:-1];
+typedef char CheckScenarioScript[offsetof(ScenarioNativeLifetime,script_36c)==0x36c?1:-1];
+typedef char CheckScenarioResult[offsetof(ScenarioNativeLifetime,result_3a0)==0x3a0?1:-1];
+typedef char CheckScenarioLayer[offsetof(ScenarioNativeLifetime,layers_4c8)==0x4c8?1:-1];
+typedef char CheckScenarioString[offsetof(ScenarioNativeLifetime,string_7e8)==0x7e8?1:-1];
+typedef char CheckScenarioPending[offsetof(ScenarioNativeLifetime,pending_858)==0x858?1:-1];
+
+typedef char CheckScenarioExtent[sizeof(ScenarioNativeLifetime)==0x874?1:-1];
+
+}
