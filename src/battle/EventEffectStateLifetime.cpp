@@ -15,9 +15,9 @@ typedef char EventEffect_sprites_off[(offsetof(EventEffectStateData,sprites_18)=
 typedef char EventEffect_background_off[(offsetof(EventEffectStateData,background_entries_28)==0x28)?1:-1];
 typedef char EventEffect_rows_off[(offsetof(EventEffectStateData,stage_rows_3c)==0x3c)?1:-1];
 typedef char EventEffect_emitter_off[(offsetof(EventEffectStateData,emitter_48)==0x48)?1:-1];
-typedef char EventEffect_x_off[(offsetof(EventEffectStateData,runtime_x_dc)==0xdc)?1:-1];
-typedef char EventEffect_z_off[(offsetof(EventEffectStateData,runtime_z_e4)==0xe4)?1:-1];
-typedef char EventEffect_size[(sizeof(EventEffectStateData)==0xe8)?1:-1];
+typedef char EventEffect_x_off[(offsetof(EventEffectStateData,runtime_scale_dc)==0xdc)?1:-1];
+typedef char EventEffect_z_off[(offsetof(EventEffectStateData,runtime_z_e8)==0xe8)?1:-1];
+typedef char EventEffect_size[(sizeof(EventEffectStateData)==0xec)?1:-1];
 
 EventEffectStateData::EventEffectStateData()
 {

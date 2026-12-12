@@ -125,15 +125,15 @@ void BattleObjectManager::update_background_runtime_466f40()
         if ((int)effect_level_f8 + effect_level_delta_fc > 255) {
             effect_level_f8 = 255;
             effect_level_delta_fc = 0;
-            update_background_pattern_660b30(16);
+            update_background_pattern_660b30(21);
         } else if ((int)effect_level_f8 + effect_level_delta_fc < 60) {
             effect_level_f8 = 60;
             effect_level_delta_fc = 0;
-            update_background_pattern_660b30(16);
+            update_background_pattern_660b30(21);
         } else {
             effect_level_f8 = static_cast<unsigned char>((int)effect_level_f8 + effect_level_delta_fc);
             effect_level_delta_fc = 0;
-            update_background_pattern_660b30(16);
+            update_background_pattern_660b30(21);
         }
     } else {
         if (effect_level_f8 < 245)
@@ -148,46 +148,46 @@ void BattleObjectManager::update_background_runtime_466f40()
     drift_e4 += 0.005f;
     drift_ec += 0.005f;
 
-    if (background_x_100 < g_event_effect_state->runtime_x_dc) {
+    if (background_x_100 < (g_event_effect_state->runtime_x_e0 * g_event_effect_state->runtime_scale_dc)) {
         const double next = background_x_100 + 0.01f;
         background_x_100 = static_cast<float>(
-            next < g_event_effect_state->runtime_x_dc
+            next < (g_event_effect_state->runtime_x_e0 * g_event_effect_state->runtime_scale_dc)
                 ? next
-                : g_event_effect_state->runtime_x_dc);
-    } else if (background_x_100 > g_event_effect_state->runtime_x_dc) {
+                : (g_event_effect_state->runtime_x_e0 * g_event_effect_state->runtime_scale_dc));
+    } else if (background_x_100 > (g_event_effect_state->runtime_x_e0 * g_event_effect_state->runtime_scale_dc)) {
         const double next = background_x_100 - 0.01f;
         background_x_100 = static_cast<float>(
-            next > g_event_effect_state->runtime_x_dc
+            next > (g_event_effect_state->runtime_x_e0 * g_event_effect_state->runtime_scale_dc)
                 ? next
-                : g_event_effect_state->runtime_x_dc);
+                : (g_event_effect_state->runtime_x_e0 * g_event_effect_state->runtime_scale_dc));
     }
 
-    if (background_y_104 < g_event_effect_state->runtime_y_e0) {
+    if (background_y_104 < (g_event_effect_state->runtime_y_e4 * g_event_effect_state->runtime_scale_dc)) {
         const double next = background_y_104 + 0.01f;
         background_y_104 = static_cast<float>(
-            next < g_event_effect_state->runtime_y_e0
+            next < (g_event_effect_state->runtime_y_e4 * g_event_effect_state->runtime_scale_dc)
                 ? next
-                : g_event_effect_state->runtime_y_e0);
-    } else if (background_y_104 > g_event_effect_state->runtime_y_e0) {
+                : (g_event_effect_state->runtime_y_e4 * g_event_effect_state->runtime_scale_dc));
+    } else if (background_y_104 > (g_event_effect_state->runtime_y_e4 * g_event_effect_state->runtime_scale_dc)) {
         const double next = background_y_104 - 0.01f;
         background_y_104 = static_cast<float>(
-            next > g_event_effect_state->runtime_y_e0
+            next > (g_event_effect_state->runtime_y_e4 * g_event_effect_state->runtime_scale_dc)
                 ? next
-                : g_event_effect_state->runtime_y_e0);
+                : (g_event_effect_state->runtime_y_e4 * g_event_effect_state->runtime_scale_dc));
     }
 
-    if (background_z_108 < g_event_effect_state->runtime_z_e4) {
+    if (background_z_108 < (g_event_effect_state->runtime_z_e8 * g_event_effect_state->runtime_scale_dc)) {
         const double next = background_z_108 + 0.01f;
         background_z_108 = static_cast<float>(
-            next < g_event_effect_state->runtime_z_e4
+            next < (g_event_effect_state->runtime_z_e8 * g_event_effect_state->runtime_scale_dc)
                 ? next
-                : g_event_effect_state->runtime_z_e4);
-    } else if (background_z_108 > g_event_effect_state->runtime_z_e4) {
+                : (g_event_effect_state->runtime_z_e8 * g_event_effect_state->runtime_scale_dc));
+    } else if (background_z_108 > g_event_effect_state->runtime_z_e8) {
         const double next = background_z_108 - 0.01f;
         background_z_108 = static_cast<float>(
-            next > g_event_effect_state->runtime_z_e4
+            next > (g_event_effect_state->runtime_z_e8 * g_event_effect_state->runtime_scale_dc)
                 ? next
-                : g_event_effect_state->runtime_z_e4);
+                : (g_event_effect_state->runtime_z_e8 * g_event_effect_state->runtime_scale_dc));
     }
 
     g_event_effect_state

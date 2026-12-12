@@ -1766,3 +1766,5 @@ input-history-deque-unchecked-fill,0x0046CC30,92,92,src/library/InputHistoryDequ
 practice-native-reset-state,0x0042A2D0,64,64,src/battle/PracticeStateReset.cpp,?reset@PracticeInputState@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-roster-bind-opponent,0x0046B450,58,58,src/battle/FighterRosterBinding.cpp,?reset_for_roster_45e040@Fighter@th123@@QAEXPAU12@@Z,exact,selected cold VC8 SP1 complete function replay
 battlemanager-native-pair-initialization,0x00479520,279,279,src/battle/BattlePairInitialization.cpp,?initialize_battle_fighter_pair_46a490@ArcadePairSetupView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+weather-native-reset-runtime,0x00478560,94,94,src/battle/EventEffectStateRuntime.cpp,?reset_runtime_state_469f40@EventEffectStateData@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+weather-native-resource-initialize,0x00478880,949,949,src/battle/EventEffectRuntimeInitialize.cpp,?initialize_effect_runtime@EventEffectStateData@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

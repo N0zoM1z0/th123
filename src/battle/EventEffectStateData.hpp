@@ -19,9 +19,10 @@ struct EventEffectStateData {
     std::deque<BackgroundRenderEntry> background_entries_28;
     std::map<signed char, std::vector<unsigned char> > stage_rows_3c;
     CEffectManager<WeatherEffectObject> emitter_48;
-    float runtime_x_dc;
-    float runtime_y_e0;
-    float runtime_z_e4;
+    float runtime_scale_dc;
+    float runtime_x_e0;
+    float runtime_y_e4;
+    float runtime_z_e8;
 
     EventEffectStateData();
     ~EventEffectStateData();

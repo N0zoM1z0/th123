@@ -33744,3 +33744,84 @@ inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "s
 "?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z" = 0x00439770
 "?stage_surface_heights@@3PAMA" = 0x008971D8
 "_memset" = 0x008201B0
+
+[units.weather-native-reset-runtime]
+artifact_kind = "coff"
+source = "src/battle/EventEffectStateRuntime.cpp"
+object = "build/battle/EventEffectStateRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_runtime_state_469f40@EventEffectStateData@th123@@QAEXXZ"
+target_address = 0x00478560
+size = 94
+compare_size = 94
+inputs = ["src/battle/EventEffectStateData.hpp", "src/battle/EffectManager.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventEffectState.hpp", "src/engine/Sprite.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Title.hpp"]
+[units.weather-native-reset-runtime.symbols]
+"?_Tidy@?$deque@UBackgroundRenderEntry@th123@@V?$allocator@UBackgroundRenderEntry@th123@@@std@@@std@@IAEXXZ" = 0x00433A50
+"?g_battle_transition_mode@th123@@3EA" = 0x008971CE
+"?g_event_runtime_state@th123@@3HA" = 0x0088526C
+"?g_event_runtime_zero@th123@@3HA" = 0x0089AAF8
+"?publish_stage_state_469d50@EventEffectStateData@th123@@QAEXC@Z" = 0x00478370
+"?release_all_tracked_objects@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.weather-native-resource-initialize]
+artifact_kind = "coff"
+source = "src/battle/EventEffectRuntimeInitialize.cpp"
+object = "build/battle/EventEffectRuntimeInitialize.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_effect_runtime@EventEffectStateData@th123@@QAEXXZ"
+target_address = 0x00478880
+size = 949
+compare_size = 949
+inputs = ["src/battle/EventEffectStateData.hpp", "src/battle/EffectManager.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventEffectState.hpp", "src/engine/Sprite.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/assets/TextureManagerLifetime.hpp", "scripts/coff_eh.py"]
+[units.weather-native-resource-initialize.symbols]
+"??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z" = 0x004782E0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CEffectSprite@@6B@" = 0x00857770
+"??_C@_0BG@LBNADCIH@data?1weather?1?$CF02d?4bmp?$AA@" = 0x0085B250
+"??_C@_0BM@FKNODKOJ@data?1csv?1background?1sky?4csv?$AA@" = 0x0085B234
+"??_C@_0BP@PKACDGMH@data?1weather?1effect?1effect?4pat?$AA@" = 0x0085B268
+"?_Assign_n@?$vector@IV?$allocator@I@std@@@std@@IAEXIABI@Z" = 0x0040C5F0
+"?_Assign_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXIABVCEffectSprite@@@Z" = 0x0046FD80
+"?_Insert_n@?$vector@EV?$allocator@E@std@@@std@@IAEXV?$_Vector_iterator@EV?$allocator@E@std@@@2@IABE@Z" = 0x00477E00
+"?_Tidy@?$deque@UBackgroundRenderEntry@th123@@V?$allocator@UBackgroundRenderEntry@th123@@@std@@@std@@IAEXXZ" = 0x00433A50
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
+"?advance_row@CsvReader@th123@@QAE_NXZ" = 0x0040F8A0
+"?g_battle_transition_mode@th123@@3EA" = 0x008971CE
+"?g_event_runtime_state@th123@@3HA" = 0x0088526C
+"?g_event_runtime_zero@th123@@3HA" = 0x0089AAF8
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?insert@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@@Z" = 0x004787C0
+"?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
+"?load_texture@TextureManager@@QAE?AUDesignTextureHandle@th123@@PBDPAI1@Z" = 0x00405030
+"?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
+"?publish_stage_state_469d50@EventEffectStateData@th123@@QAEXC@Z" = 0x00478370
+"?release_all_tracked_objects@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+"?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_effect_runtime@EventEffectStateData@th123@@QAEXXZ" = 0x00851C87
+"__imp__wsprintfA" = 0x008571D8
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.weather-native-resource-initialize.coff_eh]
+layout = "unwind"
+handler_address = 0x00851C87
+handler_size = 101
+xdata_address = 0x0087CE8C
+xdata_size = 76
+[units.weather-native-resource-initialize.coff_eh.symbols]
+"??1CEffectSprite@@UAE@XZ" = 0x0041F8B0
+"??1CsvReader@th123@@QAE@XZ" = 0x00431E40
+"??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ" = 0x005B8F20
+"??1?$pair@CV?$vector@EV?$allocator@E@std@@@std@@@std@@QAE@XZ" = 0x00439CE0
+"??1?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@QAE@XZ" = 0x00439CE0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.weather-native-resource-initialize.coff_eh.literals]
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0BG@LBNADCIH@data?1weather?1?$CF02d?4bmp?$AA@" = 0x0085B250
+"??_C@_0BM@FKNODKOJ@data?1csv?1background?1sky?4csv?$AA@" = 0x0085B234
+"??_C@_0BP@PKACDGMH@data?1weather?1effect?1effect?4pat?$AA@" = 0x0085B268
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@00000000" = 0x0086D730
+"__real@3f800000" = 0x00867828

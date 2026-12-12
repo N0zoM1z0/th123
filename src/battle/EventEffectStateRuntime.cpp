@@ -41,14 +41,15 @@ void EventEffectStateData::reset_runtime_state_469f40()
 {
     emitter_48.release_all_tracked_objects();
     current_stage_04 = -2;
-    current_event_id_00 = 16;
-    g_event_runtime_state = 16;
+    current_event_id_00 = 21;
+    g_event_runtime_state = 21;
     g_event_runtime_zero = 0;
+    runtime_scale_dc = 1.0f;
     background_entries_28.clear();
     publish_stage_state_469d50(g_battle_transition_mode);
-    runtime_x_dc = 0.0f;
-    runtime_y_e0 = 0.0f;
-    runtime_z_e4 = 0.0f;
+    runtime_x_e0 = 0.0f;
+    runtime_y_e4 = 0.0f;
+    runtime_z_e8 = 0.0f;
 }
 
 } // namespace th123
