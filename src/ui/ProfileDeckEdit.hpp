@@ -17,7 +17,8 @@ namespace th123 {
 
 typedef std::map<short, signed char> ProfileDeckCountMap;
 typedef std::deque<short> ProfileDeckKeyDeque;
-typedef std::deque<SpellTreeIterator> ProfileDeckIteratorDeque;
+typedef std::map<int,SpellRecordView> ProfileDeckSpellMap;
+typedef std::deque<ProfileDeckSpellMap::iterator> ProfileDeckIteratorDeque;
 
 // Legacy resource-operation view; the native editor owns the actual
 // ProfileDeckResourceGroupNative20 at +0x440.
@@ -48,7 +49,9 @@ public:
     void import_deck_counts(const ProfileDeckKeyDeque &source, ProfileDeckCountMap *destination);
     void export_deck_counts(ProfileDeckKeyDeque *destination);
     int count_cards(ProfileDeckCountMap *counts);
-    void select_filter(unsigned char category);
+    void select_filter(signed char category);
+    void show_record(SpellRecordView *record);
+    void refresh_selected_record();
     int available_count_for_index_448df0(int index);
 
 private:
@@ -69,8 +72,8 @@ private:
     DesignTextureHandle mood_texture_398;
     CTile mood_tile_39c;
     ProfileDeckResourceGroupNative20 resources_440;
-    SpellTree *local_tree_460;
-    SpellTree *common_tree_464;
+    ProfileDeckSpellMap *local_tree_460;
+    ProfileDeckSpellMap *common_tree_464;
     ProfileDeckCountMap *active_counts_468;
     ProfileDeckCountMap counts_46c[4];
     ProfileDeckIteratorDeque filtered_49c;
