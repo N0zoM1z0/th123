@@ -2,6 +2,7 @@
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
 #include "MenuPractice.hpp"
+#include "DesignObjects.hpp"
 #include "GuideOverlay.hpp"
 #include "Title.hpp"
 #include "UiPrimitives.hpp"
@@ -101,26 +102,19 @@ void CMenuConfig::render()
     guide_08.render();
 }
 
+void render_menu_cursor(float x,float y,float width);
 void CMenuPractice::render()
 {
-    MenuCursorState &cursor = field<MenuCursorState>(0x25c);
-    UiDesignObject **items = &field<UiDesignObject *>(0x194);
-    UiDesignObject *selected = items[cursor.selection];
-    render_cursor(selected->x, selected->y + 4.0f, 256.0f);
-
-    field<TitleDesignResource>(0x160).render();
-
-    std::vector<UiDesignObject *> *groups =
-        &field<std::vector<UiDesignObject *> >(0x1bc);
-    UiDesignObject *&y_source = groups[1][0];
-    UiDesignObject *&x_source = groups[1][0];
-    void *owner = field<void *>(0x04);
-    int row = *reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(owner) + 0x10);
-    weather_tile_0b8.render(
-        x_source->x + 18.0f, y_source->y, 0, row);
-
-    field<GuideOverlay>(0x08).render();
+    UiDesignObject *selected = category_items_194[cursors_25c[0].selection];
+    render_menu_cursor(selected->x, static_cast<float>(selected->y + 5.0), 256.0f);
+    reinterpret_cast<CDesignObjectBase *>(groups_1bc[4][1])->base_x_04 =
+        static_cast<float>(settings_004->category_value_028[4] * 16.0);
+    design_160.render();
+    UiDesignObject *&y_source = groups_1bc[1][0];
+    UiDesignObject *&x_source = groups_1bc[1][0];
+    weather_tile_0b8.render(static_cast<float>(x_source->x + 18.0), y_source->y, 0,
+        settings_004->category_value_028[1]);
+    guide_008.render();
 }
 
 
