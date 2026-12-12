@@ -1318,3 +1318,61 @@ End: 1764 functions, 1177765 callable B, 1218846 payload B;
 +8 exact functions, +3330 callable B, +3348 payload B.
 All new/affected local cold replays passed; no full cold replay,
 whole-product link/runtime test, or central Factory acceptance.
+
+## Native fighter context lifetime, shared startup and common phases
+
+Live starting HEAD was a96b1bb, with 1781 exact functions, 1181071
+callable B and 1222152 payload B. Four prior commits since 64cf942
+(9816147, bd11515, d202429, a96b1bb) already recovered battle pair
+initialization, weather resource/runtime and container providers.
+They are baseline, not credited again in this checkpoint. The live
+tree also had four pending native slot lifetime/worker source changes;
+all were taken forward, not discarded.
+
+- 212d308: complete native four-slot context lifetime: constructor
+  46E830/227, destructor 46E420/413 (inventory's 283 B stops before
+  member destruction; full owner extends through the return),
+  released worker 46E650/126 and COM thread entries 46E6D0/32 and
+  46E6F0/32. Verified EH for ctor/dtor; migrated already-exact
+  pending worker 46E5C0/142 to real four-slot owner without duplicate
+  ledger credit. Actual context extent 0x58, worker pair 10/18,
+  wake/done 20/24, owned slots 28, active 38, vector 3C, release list
+  4C. All declared header consumers cold-replayed.
+- ed9a83b: shared battle runtime initializer 43C230/643. Allocates
+  real native slot context, battle object manager, event state,
+  effect manager and practice state; loads common resources and
+  builds stage BGM lookup map. Complete relocations/EH verified.
+- c259a25: action callbacks 46DEC0/323, physics/status dispatch
+  46E010/187, fighter render ordering 46E0D0/382, owned/fighter
+  render 46E250/133, layer render 46E2E0/87, trail render 46E340/71,
+  effect finalization 46E390/71, release all slots 46E920/184.
+  Character ID 21 explicitly resets render-order flag to zero;
+  this branch was the remaining full-render-owner mismatch.
+  All eight exact; complete affected header replay.
+- fe1f977: actual per-fighter position 463550/351, transient status
+  46A240/237, timers 46A330/470, common action update 463CE0/150.
+  Shared pointer-only NativeFighterPhaseObject.hpp names verified
+  offsets including motion/clamps, freeze/health, timers, effect
+  subobject and resource state. Byte-sized bitwise ground test
+  closes final motion residual. The seven dispatch functions
+  continued to match after sharing the header.
+- 6a04d39: airborne recovery window 463890/350 and resource
+  regeneration 463AA0/561, with CPU recovery selection, input
+  gating, weather-dependent recovery and capacity thresholds,
+  and native frame-modulo bonus tiers. Thirteen affected exact
+  units replayed. All callables in the newly recovered common
+  action/motion/status/timer path now have natural C++ bodies.
+- 3d7c9aa: linked CBattleManager action/physics entry wrappers
+  4796B0/11, 4796C0/11, story loading reset 4386F0/35.
+  Existing story slot initialization now invokes real native
+  four-slot context. Six affected story/phase units passed replay.
+
+End before documentation: 1804 exact functions, 1186158 callable B,
+1227239 payload B; +23 functions/+5087 B in both byte metrics.
+The older practice state 42A310, pre-reset 482170, card advance
+468D10, arcade 483200/482E50 candidates remain nonexact; this
+checkpoint concentrated on the native fighter context and the
+common update chain instead. Legacy nominal receiver/global views
+are not all reconciled for whole-product linking. No full cold
+replay, whole-product link/runtime test or central Factory
+acceptance was attempted. No ASM or artificial padding used.
