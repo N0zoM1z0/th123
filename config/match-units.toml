@@ -35485,3 +35485,46 @@ inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp"
 "___security_cookie" = 0x008943B8
 "__imp__wsprintfA" = 0x008571D8
 "_play_bgm" = 0x0043FF10
+
+[units.story-native-slot-08]
+artifact_kind = "coff"
+source = "src/battle/StoryBattleCallbacks.cpp"
+object = "build/battle/StoryBattleCallbacks.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_08@CBattleManagerStory@th123@@UAEXXZ"
+target_address = 0x0047FDC0
+size = 20
+compare_size = 20
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/BattleController.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/FighterCardRuntime.hpp", "src/config/ScoreArcadeRewards.hpp", "src/battle/Collision.hpp"]
+[units.story-native-slot-08.symbols]
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+
+[units.story-native-slot-2c]
+artifact_kind = "coff"
+source = "src/battle/StoryBattleCallbacks.cpp"
+object = "build/battle/StoryBattleCallbacks.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_2c@CBattleManagerStory@th123@@UAEXPAUFighter@2@@Z"
+target_address = 0x00480080
+size = 107
+compare_size = 107
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/BattleController.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/FighterCardRuntime.hpp", "src/config/ScoreArcadeRewards.hpp", "src/battle/Collision.hpp"]
+[units.story-native-slot-2c.symbols]
+"?award_random_card@ScoreArcadeView@th123@@QAE_NXZ" = 0x00432130
+"?emit_effect_at_collision_center@CollisionContext@th123@@QAEXHH@Z" = 0x00479CB0
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+
+[units.story-native-battle-render]
+artifact_kind = "coff"
+source = "src/battle/StoryBattleCallbacks.cpp"
+object = "build/battle/StoryBattleCallbacks.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CBattleManagerStory@th123@@UAEXXZ"
+target_address = 0x00480340
+size = 46
+compare_size = 46
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/BattleController.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/FighterCardRuntime.hpp", "src/config/ScoreArcadeRewards.hpp", "src/battle/Collision.hpp"]
+[units.story-native-battle-render.symbols]
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?render_scenario@BattlePhaseBlock@th123@@QAEXXZ" = 0x004629D0
+"?run_shared_pre_phase_46bf00@CBattleManager@th123@@QAEXXZ" = 0x0047A9B0

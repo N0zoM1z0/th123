@@ -1848,3 +1848,6 @@ story-native-phase-transition,0x00480370,889,948,src/battle/StoryPhaseTransition
 story-native-roster-transition,0x0047FDE0,337,337,src/battle/StoryRosterTransition.cpp,?prepare_match_roster_470060@CBattleManagerStory@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-info-refresh-roster,0x004815C0,78,78,src/battle/InfoManagerStoryBinding.cpp,?refresh_roster_state_471ec0@CInfoManagerStoryBindingView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-battle-setup,0x0047FBD0,496,496,src/battle/StoryBattleSetup.cpp,?slot_04@CBattleManagerStory@th123@@UAEXPAUMatchSetup@2@@Z,exact,selected cold VC8 SP1 complete function replay
+story-native-slot-08,0x0047FDC0,20,20,src/battle/StoryBattleCallbacks.cpp,?slot_08@CBattleManagerStory@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-slot-2c,0x00480080,107,107,src/battle/StoryBattleCallbacks.cpp,?slot_2c@CBattleManagerStory@th123@@UAEXPAUFighter@2@@Z,exact,selected cold VC8 SP1 complete function replay
+story-native-battle-render,0x00480340,46,46,src/battle/StoryBattleCallbacks.cpp,?render@CBattleManagerStory@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
