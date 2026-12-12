@@ -10,6 +10,29 @@ PlayerSlotRecord *get_player_slot_record(unsigned);
 struct PlayerSlotDeckLoader {
     std::deque<unsigned short> *load_character_deck(std::deque<unsigned short> *,int);
 };
+void CBattleManagerArcade::choose_compatible_stage(MatchSetup *setup)
+{
+    if(setup->sides_08[0].character_key_00!=6) return;
+    // MatchSetup::Side stores the native checked card deque at +8.
+    struct SideView {
+        int key;
+        unsigned char options[4];
+        std::deque<short> deck;
+        void *tail;
+    };
+    SideView &side=*reinterpret_cast<SideView *>(&setup->sides_08[0]);
+    std::deque<short> &cards=side.deck;
+    for (std::deque<short>::iterator it=cards.begin();
+         it!=reinterpret_cast<SideView *>(&setup->sides_08[0])->deck.end(); ++it)
+        if(*it==6) return;
+    if(setup->stage_04==14 || setup->stage_04==16 || setup->stage_04==34)
+        return;
+    switch(selector_random_roll(3)) {
+    case 0:setup->stage_04=14;break;
+    case 1:setup->stage_04=16;break;
+    case 2:setup->stage_04=34;break;
+    }
+}
 void CBattleManagerArcade::finalize_arcade_round()
 {
     if(opponents_908.empty()) return;

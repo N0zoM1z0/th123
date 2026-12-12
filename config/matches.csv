@@ -1730,3 +1730,4 @@ arcade-unlock-deck-cards,0x00432580,671,671,src/config/ScoreArcadeRewards.cpp,?u
 arcade-award-random-card,0x00432130,826,826,src/config/ScoreArcadeRewards.cpp,?award_random_card@ScoreArcadeView@th123@@QAE_NXZ,exact,"native weighted random arcade reward selection across common and unlocked character cards; shared iterator, checked deque and two resource lifetimes"
 cmenuend-native-constructor,0x00449740,195,195,src/ui/MenuContinueEndLifetime.cpp,??0CMenuEnd@th123@@QAE@PAX@Z,exact,selected cold VC8 SP1 complete function replay
 cmenuend-native-deleting-dtor,0x00449890,30,30,src/ui/MenuContinueEndLifetime.cpp,??_GCMenuEnd@th123@@UAEPAXI@Z,exact,selected cold VC8 SP1 complete function replay
+arcade-native-compatible-stage,0x00482B70,212,212,src/battle/BattleManagerArcadeRound.cpp,?choose_compatible_stage@CBattleManagerArcade@th123@@QAEXPAUMatchSetup@2@@Z,exact,selected cold VC8 SP1 complete function replay

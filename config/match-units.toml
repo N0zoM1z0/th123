@@ -33007,3 +33007,17 @@ inputs = ["src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMo
 [units.cmenuend-native-deleting-dtor.symbols]
 "??1CMenuEnd@th123@@UAE@XZ" = 0x00449810
 "??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.arcade-native-compatible-stage]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerArcadeRound.cpp"
+object = "build/battle/BattleManagerArcadeRound.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?choose_compatible_stage@CBattleManagerArcade@th123@@QAEXPAUMatchSetup@2@@Z"
+target_address = 0x00482B70
+size = 212
+compare_size = 212
+inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp"]
+[units.arcade-native-compatible-stage.symbols]
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"__invalid_parameter_noinfo" = 0x0081FF70
