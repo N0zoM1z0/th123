@@ -446,7 +446,7 @@ The local ledger is now 1,549 exact owners, 1,111,860 callable bytes and
 
 Private candidates retained in .analysis/gpt-web-scenario-close/.
 TimelineLoader-typed.cpp is complete first-pass natural source for the
-2,098-byte 45A660 callable, 2,228-byte owned payload; emits 2,208 B.
+2,098-byte 45A660 callable, 2,232-byte owned payload (corrected in the subsequent checkpoint); emits 2,208 B.
 Unsigned baseline 2,244 B, by-value CSpriteEx handle 2,252 B,
 find-order and event-write controls 2,240 B, scoped named temporaries
 2,264 B. None is exact; stack homes, blank sprite argument passing and
@@ -457,6 +457,65 @@ and iterator temporary variants are neutral. The previous 45EF50
 scenario install and 45B0D0 balloon-render candidates remain unaccepted,
 as does the 460900/6692 complete scenario command owner. This checkpoint
 did not solve their residuals or the large per-character action owners.
-The byte interpolator 456180, BGM 43FE10/43FF10 and full nominal
-scene/texture type unification remain open. No full product link,
+The byte interpolator 456180 and full nominal scene/texture type
+unification remain open. BGM 43FE10/43FF10 was subsequently closed below. No full product link,
 full cold replay or central Factory acceptance has been claimed.
+
+
+## Timeline copy and audio checkpoint (gpt-web, 2026-12-12)
+
+Base 667196a, four implementation/verification commits through 2f8200f:
+22 complete owners / 6,497 callable and payload bytes. Local ledger
+1,571 functions, 1,118,357 callable B and 1,158,868 payload B.
+
+- f6cfe16: BGM load 43FE10/246 and playback 43FF10/292 (50 primary
+  relocations). Native TH123 path hash lookup in the checked unsigned set
+  at 8998C0 conditionally sets gain to 0.9f, not 0.5f. Original music
+  transition 440040/208 and timeline update replay exact. The set name
+  g_quiet_bgm_paths describes the observed use, not recovered original
+  spelling; population/lifetime of that global remains to be reviewed.
+- 69547ef: the actual RenderTimelineEntry has a deque<DesignTextureHandle>
+  and six independent color bytes, not unsigned tokens and a six-byte
+  array. Implicit record copy 45A410/263, handle deque copy 459F10/254,
+  sprite deque copy 45A010/254 and node allocation 45A580/149 include
+  full associated unwind or inline catch metadata. Corrected the old
+  destructor's nominal handle and Tidy bindings without changing its
+  verified bytes. All 19 selected dependent owners replayed exact.
+- e762a33: the two full checked SDK range insertion owners 458380/1818
+  and 458AA0/1819 plus wrappers 4592F0/88 and 459350/88. These are
+  genuinely compiler-generated functions from the now-canonical record
+  layout, not hand-authored business functions. Both complete code
+  COMDATs include their two catches, 27-byte associated handler and
+  140-byte xdata. 114 primary relocations for the two large owners.
+- 2f8200f: twelve actual supporting deque providers (1,226 B) for
+  push_front, checked indexing, pop_front/pop_back, Tidy and forward/
+  backward copy. Both large insertion owners also replayed exact.
+  Do not count the folded 417510 append or 413C70 Tidy twice.
+
+Open work and corrected extent:
+- 45A660 native callable ends after RET at 45AE92; payload owns the
+  outer ten-entry table at 45AE94, its 19-byte case index at 45AEBC,
+  compiler alignment, four-entry sampler and five-entry pivot tables
+  at 45AED0/45AEE0 and 45AEF4/45AF04. The last table ends at 45AF18;
+  eight subsequent bytes are CC before 45AF20. Thus full owned payload
+  is **2232 B**, not 2228. Private TimelineLoader-public.cpp emits
+  2196 B using the corrected public record type; nativehandle and
+  blank-value variants emit 2240 and 2220 B. None is exact. Private
+  by-value sprite handle declaration is experimental, not a change
+  to the accepted public CSpriteEx ABI.
+- 456180 byte interpolation cached-start variant emits exactly 211 B
+  but has nine non-relocation differences; other condition placements
+  regress or change extent. 45EDC0 reference-to-token variant still has
+  the same five SDK erase register differences as prior.
+- 45EF50 scenario install tested the TH105 proven nonthrowing
+  entry-constructor declaration in private headers. Native EH initial
+  state improves, but pair temporary destruction/slot register order
+  and other scheduling still differ; 729/744/748 B candidates are not
+  accepted, and public exception specification was not changed.
+- 460900 and 45B0D0, other larger battle/character owners remain
+  unresolved, no credit this turn.
+
+Private evidence under .analysis/gpt-web-timeline-finish/, including
+copy-replay.log and the candidate sources. Only selected/new affected
+units replayed; no full cold replay, product link, or central Factory
+acceptance claimed.
