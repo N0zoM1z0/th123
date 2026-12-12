@@ -29400,3 +29400,53 @@ inputs = ["src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "s
 "??3@YAXPAX@Z" = 0x0081F6FA
 "?_Xlen@?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@KAXXZ" = 0x00479090
 "_memmove_s" = 0x0081FCC1
+
+[units.info-combo-render]
+artifact_kind = "coff"
+source = "src/battle/InfoComboRender.cpp"
+object = "build/battle/InfoComboRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_combo_46a660@InfoComboResourceRuntimeView@th123@@QAEXMMPAUFighter@2@PAV?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@@Z"
+target_address = 0x00478C90
+size = 413
+compare_size = 413
+inputs = ["src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/engine/RenderModeManager.hpp"]
+[units.info-combo-render.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@4028000000000000" = 0x00858010
+"__real@4059000000000000" = 0x00857B20
+
+[units.info-combo-release]
+artifact_kind = "coff"
+source = "src/battle/InfoComboResourceRelease.cpp"
+object = "build/battle/InfoComboResourceRelease.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_combo_46a610@InfoComboResourceRuntimeView@th123@@QAEXXZ"
+target_address = 0x00478C40
+size = 7
+compare_size = 7
+inputs = ["src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/engine/RenderModeManager.hpp"]
+
+[units.number-float-adapter-integer]
+artifact_kind = "coff"
+source = "src/ui/NumberFloatValue.cpp"
+object = "build/ui/NumberFloatValue.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_integer@?$TNumberValue@PAM@th123@@UAEHXZ"
+target_address = 0x00478C70
+size = 10
+compare_size = 10
+inputs = ["src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
+[units.number-float-adapter-integer.symbols]
+"__ftol2_sse" = 0x00820230
+
+[units.number-float-adapter-floating]
+artifact_kind = "coff"
+source = "src/ui/NumberFloatValue.cpp"
+object = "build/ui/NumberFloatValue.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_floating@?$TNumberValue@PAM@th123@@UAEMXZ"
+target_address = 0x00478C80
+size = 6
+compare_size = 6
+inputs = ["src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
