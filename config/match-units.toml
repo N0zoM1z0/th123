@@ -29568,3 +29568,21 @@ xdata_size = 76
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.cmenuselect-primary-selection.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.cprofilecharacterselect-native-render]
+artifact_kind = "coff"
+source = "src/ui/ProfileCharacterSelectRender.cpp"
+object = "build/ui/ProfileCharacterSelectRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CProfileCharacterSelect@th123@@UAEXXZ"
+target_address = 0x0044D2C0
+size = 275
+compare_size = 275
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/UiPrimitives.hpp", "src/ui/DesignBaseLifetime.hpp", "src/engine/Sprite.hpp"]
+[units.cprofilecharacterselect-native-render.symbols]
+"?render@GuideOverlay@th123@@QAEXXZ" = 0x00443260
+"?render_menu_cursor@th123@@YAXMMM@Z" = 0x00443A50
+"?render_profile_player_slot@Menu@th123@@IAEXPAUPlayerSlotRecord@2@MM@Z" = 0x00443C10
+"__real@4014000000000000" = 0x00858210
+"__real@43800000" = 0x00858EE0
+"__real@c2800000" = 0x00859770
