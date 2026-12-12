@@ -21,12 +21,14 @@ struct FighterCardRuntimeView {
     signed char resource_level_5e6;
     unsigned char unknown_5e7;
     std::deque<FighterSequenceSlot> cards_5e8;
-    unsigned char unknown_5fc[0xf0];
+    std::deque<short> history_5fc;
+    unsigned char unknown_610[0xdc];
     int statistic_candidate_6ec;
     int post_advance_value_6f0;
 
     bool is_card_entry_ready(signed char index);
     void select_front_card(int source_token);
+    void consume_card(signed char index, signed char count, int source_token);
 };
 
 typedef char CheckCardOther[offsetof(FighterCardRuntimeView, other_170) == 0x170 ? 1 : -1];
@@ -36,6 +38,7 @@ typedef char CheckCardEffect[offsetof(FighterCardRuntimeView, sequence_effect_3e
 typedef char CheckCardWeather[offsetof(FighterCardRuntimeView, weather_52c) == 0x52c ? 1 : -1];
 typedef char CheckCardLevel[offsetof(FighterCardRuntimeView, resource_level_5e6) == 0x5e6 ? 1 : -1];
 typedef char CheckCardDeque[offsetof(FighterCardRuntimeView, cards_5e8) == 0x5e8 ? 1 : -1];
+typedef char CheckCardHistory[offsetof(FighterCardRuntimeView, history_5fc) == 0x5fc ? 1 : -1];
 typedef char CheckCardStatistic[offsetof(FighterCardRuntimeView, statistic_candidate_6ec) == 0x6ec ? 1 : -1];
 typedef char CheckCardPostAdvance[offsetof(FighterCardRuntimeView, post_advance_value_6f0) == 0x6f0 ? 1 : -1];
 

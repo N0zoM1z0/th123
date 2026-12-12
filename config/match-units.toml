@@ -26658,3 +26658,22 @@ inputs = ["src/battle/CommonFighterActionInitialization.hpp", "src/battle/Collis
 "?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
 "__ftol2_sse" = 0x00820230
 "__real@3fe8000000000000" = 0x00858820
+
+[units.fighter-card-consume]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?consume_card@FighterCardRuntimeView@th123@@QAEXCCH@Z"
+target_address = 0x00469C70
+size = 518
+compare_size = 518
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.fighter-card-consume.symbols]
+"??C?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@std@@QBEPAUFighterSequenceSlot@th123@@XZ" = 0x00468BA0
+"?erase@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAE?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@V32@@Z" = 0x00469920
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?invoke_indexed_record@PlayerIndexedCallbackView@th123@@QAEXHH@Z" = 0x004366E0
+"?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
+"?reset_and_set_color@FighterSequenceEffectView@th123@@QAEXXZ" = 0x0046EC50
+"__invalid_parameter_noinfo" = 0x0081FF70
