@@ -1,18 +1,12 @@
 #include "Collision.hpp"
 #include "SharedBattlePhase.hpp"
-#include "FighterPhaseContext.hpp"
+#include "NativeFighterSlotContext.hpp"
+#include "BattleManagerVirtuals.hpp"
+#include "engine/RenderModeManager.hpp"
 #include "BattleObjectManagerRuntime.hpp"
 
 namespace th123 {
 
-
-struct PhaseStaticService {
-    void *vtable_00;
-
-    void phase_010c0();
-    void phase_04980(int value);
-    void phase_04a10(int value);
-};
 
 struct InfoManagerPhaseView;
 typedef void (__thiscall *InfoManagerPhaseCallback)(
@@ -25,9 +19,7 @@ struct InfoManagerPhaseView {
 BattleObjectManager *g_battle_object_manager;
 FighterPhaseContext *g_fighter_phase_context;
 EffectSink *g_effect_sink;
-PhaseStaticService g_battle_phase_static_service = {
-    reinterpret_cast<void *>(0x006c09a8)
-};
+void __cdecl render_battle_debug_overlay();
 
 void Fighter::emit_fighter_effect_433cc0(
     int effect_code,
@@ -43,31 +35,32 @@ void Fighter::emit_fighter_effect_433cc0(
 void SharedBattlePhaseController::run_shared_battle_phase_sequence()
 {
     g_battle_object_manager->phase_466980();
-    g_battle_phase_static_service.phase_04a10(1);
-    g_battle_phase_static_service.phase_04980(2);
-    g_fighter_phase_context->phase_463970();
-    g_battle_phase_static_service.phase_04980(1);
+    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_mode(2);
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_owned_and_fighters();
+    g_render_mode_manager.set_mode(1);
     g_battle_object_manager->phase_4669f0();
-    g_fighter_phase_context->phase_463a00(-2);
-    g_fighter_phase_context->phase_463ab0();
-    g_fighter_phase_context->phase_463a60();
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_owned_layer(-2);
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->finalize_render_state();
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_trails();
     g_effect_sink->phase_18(-1);
-    g_fighter_phase_context->phase_463a00(-1);
-    g_fighter_phase_context->phase_463820();
-    g_fighter_phase_context->phase_463a00(1);
-    g_fighter_phase_context->phase_463a00(2);
-    g_effect_sink->phase_18(1);
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_owned_layer(-1);
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_fighters();
     g_battle_object_manager->phase_466a50();
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_owned_layer(1);
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_owned_layer(2);
+    g_effect_sink->phase_18(1);
+    reinterpret_cast<NativeFighterSlotContext *>(g_fighter_phase_context)->render_owned_layer(3);
 }
 
-void SharedBattlePhaseController::run_battle_phase_and_info_callback()
+void CBattleManager::run_shared_pre_phase_46bf00()
 {
-    g_battle_phase_static_service.phase_010c0();
-    run_shared_battle_phase_sequence();
-
+    g_render_mode_manager.prepare_frame();
+    reinterpret_cast<SharedBattlePhaseController *>(this)->run_shared_battle_phase_sequence();
     InfoManagerPhaseView *manager =
         reinterpret_cast<InfoManagerPhaseView *>(g_info_manager);
     manager->vtable_00[5](manager);
+    render_battle_debug_overlay();
 }
 
 } // namespace th123

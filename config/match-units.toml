@@ -34547,8 +34547,51 @@ inputs = ["src/battle/BattleObjectManagerRuntime.hpp", "src/battle/BackgroundBas
 "?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
 "?step_transition_4656a0@BackgroundBase@th123@@QAEXXZ" = 0x0046F040
 "?update_background_entries_469b70@EventEffectStateData@th123@@QAEXXZ" = 0x00478110
-"?update_background_pattern_660b30@th123@@YAXH@Z" = 0x006DCF60
+"?update_weather_emission@th123@@YAXH@Z" = 0x006DCF60
 "__imp__SetEvent@4" = 0x00857040
 "__invalid_parameter_noinfo" = 0x0081FF70
 "__real@3f747ae140000000" = 0x0085AAF8
 "__real@3f847ae140000000" = 0x00858C08
+
+[units.battle-native-shared-render-sequence]
+artifact_kind = "coff"
+source = "src/battle/SharedBattlePhase.cpp"
+object = "build/battle/SharedBattlePhase.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_shared_battle_phase_sequence@SharedBattlePhaseController@th123@@QAEXXZ"
+target_address = 0x0047A8D0
+size = 209
+compare_size = 209
+inputs = ["src/battle/Collision.hpp", "src/battle/SharedBattlePhase.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/BattleObjectManagerRuntime.hpp", "src/engine/RenderModeManager.hpp", "src/platform/BattleThreadHandle.hpp"]
+[units.battle-native-shared-render-sequence.symbols]
+"?finalize_render_state@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E390
+"?g_battle_object_manager@th123@@3PAUBattleObjectManager@1@A" = 0x008985E0
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?phase_466980@BattleObjectManager@th123@@QAEXXZ" = 0x00470500
+"?phase_4669f0@BattleObjectManager@th123@@QAEXXZ" = 0x00470570
+"?phase_466a50@BattleObjectManager@th123@@QAEXXZ" = 0x004705D0
+"?render_fighters@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E0D0
+"?render_owned_and_fighters@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E250
+"?render_owned_layer@NativeFighterSlotContext@th123@@QAEXH@Z" = 0x0046E2E0
+"?render_trails@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E340
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+
+[units.battlemanager-native-shared-pre-phase]
+artifact_kind = "coff"
+source = "src/battle/SharedBattlePhase.cpp"
+object = "build/battle/SharedBattlePhase.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_shared_pre_phase_46bf00@CBattleManager@th123@@QAEXXZ"
+target_address = 0x0047A9B0
+size = 39
+compare_size = 39
+inputs = ["src/battle/Collision.hpp", "src/battle/SharedBattlePhase.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/BattleObjectManagerRuntime.hpp", "src/engine/RenderModeManager.hpp", "src/platform/BattleThreadHandle.hpp"]
+[units.battlemanager-native-shared-pre-phase.symbols]
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?prepare_frame@RenderModeManager@th123@@QAEXXZ" = 0x004010C0
+"?render_battle_debug_overlay@th123@@YAXXZ" = 0x0043E320
+"?run_shared_battle_phase_sequence@SharedBattlePhaseController@th123@@QAEXXZ" = 0x0047A8D0
