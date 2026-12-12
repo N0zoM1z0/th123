@@ -26607,3 +26607,39 @@ inputs = ["src/battle/Collision.hpp","src/battle/GlobalBattlePairState.hpp"]
 "__real@43870000" = 0x00858198
 "__real@43b40000" = 0x00857D98
 "__real@c07a400000000000" = 0x008581A0
+
+[units.fighter-consume-skill-card]
+artifact_kind = "coff"
+source = "src/characters/FighterSkillCard.cpp"
+object = "build/characters/FighterSkillCard.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?consume_skill_card@FighterInputPolicyView@th123@@QAEXXZ"
+target_address = 0x00489660
+size = 1044
+compare_size = 1108
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/CollisionPhaseRuntime.hpp","src/battle/SpellRuntime.hpp","src/battle/Collision.hpp","src/battle/SpellData.hpp"]
+[units.fighter-consume-skill-card.symbols]
+"?call_469c70@FighterInputPolicyView@th123@@QAEXHHH@Z" = 0x00469C70
+"?call_483d60@CommonActionEntryView@th123@@QAEXXZ" = 0x00483D60
+"?emit_effect@CommonActionEntryView@th123@@QAEXFMMEH@Z" = 0x00438CE0
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?refresh_scalar_modifiers@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468B50
+"__real@4059000000000000" = 0x00857B20
+
+[units.fighter-consume-skill-card-5]
+artifact_kind = "coff"
+source = "src/characters/FighterSkillCard.cpp"
+object = "build/characters/FighterSkillCard.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?consume_skill_card_5@FighterInputPolicyView@th123@@QAEXXZ"
+target_address = 0x00489AC0
+size = 911
+compare_size = 972
+inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActionInitialization.hpp","src/battle/CollisionPhaseRuntime.hpp","src/battle/SpellRuntime.hpp","src/battle/Collision.hpp","src/battle/SpellData.hpp"]
+[units.fighter-consume-skill-card-5.symbols]
+"?call_469c70@FighterInputPolicyView@th123@@QAEXHHH@Z" = 0x00469C70
+"?call_483d60@CommonActionEntryView@th123@@QAEXXZ" = 0x00483D60
+"?emit_effect@CommonActionEntryView@th123@@QAEXFMMEH@Z" = 0x00438CE0
+"?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
+"?refresh_scalar_modifiers@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468B50
+"__real@4059000000000000" = 0x00857B20
