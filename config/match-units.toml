@@ -33578,3 +33578,18 @@ size = 57
 compare_size = 57
 inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp", "src/input/InputManager.hpp", "src/characters/FighterInputPolicy.hpp"]
 [units.fighter-native-reset-input-snapshot.symbols]
+
+[units.fighter-native-cpu-practice-input]
+artifact_kind = "coff"
+source = "src/battle/FighterCpuInput.cpp"
+object = "build/battle/FighterCpuInput.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_cpu_input@NativeScriptedInputView@th123@@QAEXXZ"
+target_address = 0x0046CB00
+size = 282
+compare_size = 300
+inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp", "src/input/InputManager.hpp", "src/battle/GameMode.hpp", "src/ui/MenuPractice.hpp"]
+[units.fighter-native-cpu-practice-input.symbols]
+"?classify_fighter_x_boundary@NativeBoundaryFighterView@th123@@QAECXZ" = 0x004393B0
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"__real@4020000000000000" = 0x00858EB8
