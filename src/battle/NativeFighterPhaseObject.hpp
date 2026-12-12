@@ -24,7 +24,9 @@ struct FighterPhaseSubobjectView {
 // Pointer-only common fighter view, verified at each used native offset.
 struct FighterPhaseObjectView {
 #define SLOT(n) virtual void slot_##n();
-    SLOT(00) SLOT(04) SLOT(08) SLOT(0c) SLOT(10) SLOT(14) SLOT(18) SLOT(1c)
+    SLOT(00) SLOT(04)
+    virtual int set_action(int action);
+    SLOT(0c) SLOT(10) SLOT(14) SLOT(18) SLOT(1c)
     SLOT(20) SLOT(24) SLOT(28) SLOT(2c) SLOT(30) SLOT(34) SLOT(38) SLOT(3c)
     SLOT(40) SLOT(44) SLOT(48) SLOT(4c) SLOT(50)
 #undef SLOT
@@ -44,12 +46,15 @@ struct FighterPhaseObjectView {
     unsigned short freeze_196;
     unsigned char fields_198[0x1b4];
     int character_34c;
-    unsigned char fields_350[0x9c];
+    signed char player_350;
+    unsigned char fields_351[0x9b];
     FighterEmbeddedState3d0Runtime effect_3ec;
     short snapshot_health_498;
-    unsigned char fields_49a[0xc];
+    unsigned char fields_49a[4];
+    short resource_49e, resource_capacity_4a0, recharge_delay_4a2, capacity_progress_4a4;
     short pending_freeze_4a6, freeze_4a8, timer_4aa;
-    unsigned char fields_4ac[0x10];
+    unsigned char fields_4ac[0xe];
+    short recovery_window_4ba;
     short timer_4bc, limit_4be, hold_4c0;
     unsigned char fields_4c2[2];
     unsigned char surface_gate_4c4;
@@ -57,7 +62,9 @@ struct FighterPhaseObjectView {
     short timer_51c,timer_51e,timer_520,timer_522,timer_524,timer_526;
     unsigned char fields_528[4];
     int weather_52c;
-    unsigned char fields_530[0x34];
+    unsigned char fields_530[0x30];
+    short resource_tier_560;
+    unsigned char fields_562[2];
     float motion_scale_564,motion_scale_568;
     unsigned char fields_56c[5];
     unsigned char clamp_x_571,clamp_y_572;
@@ -77,7 +84,10 @@ struct FighterPhaseObjectView {
     float overlap_744;
     unsigned char fields_748[4];
     float peer_component_74c;
-    unsigned char fields_750[0x5c];
+    void *input_link_750;
+    int horizontal_754,vertical_758;
+    int buttons_75c[6];
+    unsigned char fields_774[0x38];
     signed char input_timer_7ac;
     unsigned char fields_7ad[0x1f];
     signed char mode_7cc;
@@ -99,6 +109,10 @@ PHASE_OFFSET(freeze_196,0x196);
 PHASE_OFFSET(character_34c,0x34c);
 PHASE_OFFSET(effect_3ec,0x3ec);
 PHASE_OFFSET(snapshot_health_498,0x498);
+PHASE_OFFSET(resource_49e,0x49e);
+PHASE_OFFSET(recovery_window_4ba,0x4ba);
+PHASE_OFFSET(resource_tier_560,0x560);
+PHASE_OFFSET(input_link_750,0x750);
 PHASE_OFFSET(pending_freeze_4a6,0x4a6);
 PHASE_OFFSET(timer_4bc,0x4bc);
 PHASE_OFFSET(surface_gate_4c4,0x4c4);

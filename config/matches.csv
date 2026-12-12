@@ -1798,3 +1798,5 @@ fighter-native-integrate-position,0x00463550,351,351,src/battle/NativeFighterMot
 fighter-native-process-transient-status,0x0046A240,237,237,src/battle/NativeFighterStatus.cpp,?process_transient_status@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-decrement-timers,0x0046A330,470,470,src/battle/NativeFighterStatus.cpp,?decrement_timers@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-update-common-character,0x00463CE0,150,150,src/battle/NativeFighterStatus.cpp,?update_common_character@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-update-recovery-window,0x00463890,350,350,src/battle/NativeFighterRecovery.cpp,?update_recovery_window@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-update-resources,0x00463AA0,561,561,src/battle/NativeFighterResources.cpp,?update_resources@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

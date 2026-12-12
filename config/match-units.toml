@@ -34384,3 +34384,33 @@ inputs = ["src/battle/NativeFighterPhaseObject.hpp", "src/battle/FighterPhaseRen
 "?is_idle_or_moving@FighterObjectQueryView@th123@@QAEHXZ" = 0x00469EE0
 "?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ" = 0x0046CAC0
 "?update_recovery_window@FighterPhaseObjectView@th123@@QAEXXZ" = 0x00463890
+
+[units.fighter-native-update-recovery-window]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterRecovery.cpp"
+object = "build/battle/NativeFighterRecovery.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_recovery_window@FighterPhaseObjectView@th123@@QAEXXZ"
+target_address = 0x00463890
+size = 350
+compare_size = 350
+inputs = ["src/battle/NativeFighterPhaseObject.hpp", "src/battle/FighterPhaseRenderState.hpp", "src/battle/FighterEmbeddedStateRuntime.hpp", "src/battle/Collision.hpp", "src/battle/PracticeInputState.hpp", "src/ui/MenuPractice.hpp"]
+[units.fighter-native-update-recovery-window.symbols]
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"?is_y_at_or_below_stage_surface@th123@@YIHPAUFighter@1@@Z" = 0x00439850
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?update_fighter_facing_from_other_x@th123@@YI_NPAUFighter@1@@Z" = 0x00469E80
+
+[units.fighter-native-update-resources]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterResources.cpp"
+object = "build/battle/NativeFighterResources.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_resources@FighterPhaseObjectView@th123@@QAEXXZ"
+target_address = 0x00463AA0
+size = 561
+compare_size = 561
+inputs = ["src/battle/NativeFighterPhaseObject.hpp", "src/battle/FighterPhaseRenderState.hpp", "src/battle/FighterEmbeddedStateRuntime.hpp", "src/battle/Collision.hpp"]
+[units.fighter-native-update-resources.symbols]
+"?g_frame_counter@th123@@3IA" = 0x008985D8
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
