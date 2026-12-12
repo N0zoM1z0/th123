@@ -30630,3 +30630,404 @@ xdata_size = 92
 "??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.string-append-cstr-operator-plus]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z"
+target_address = 0x004088B0
+size = 186
+compare_size = 186
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.string-append-cstr-operator-plus.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00408620
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x00854918
+[units.string-append-cstr-operator-plus.coff_eh]
+layout = "unwind"
+handler_address = 0x00854918
+handler_size = 35
+xdata_address = 0x008805D0
+xdata_size = 44
+[units.string-append-cstr-operator-plus.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.string-append-cstr-operator-plus.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.boost-regex-search-string]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??$regex_search@U?$char_traits@D@std@@V?$allocator@D@2@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@@Z"
+target_address = 0x00448D60
+size = 160
+compare_size = 160
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-regex-search-string.symbols]
+"??$regex_search@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@0@Z" = 0x00448670
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.boost-regex-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??0?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@PBDI@Z"
+target_address = 0x00446CE0
+size = 120
+compare_size = 120
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-regex-constructor.symbols]
+"?do_assign@?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@AAEAAV12@PBD0I@Z" = 0x0084A120
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@PBDI@Z" = 0x0084F218
+[units.boost-regex-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F218
+handler_size = 35
+xdata_address = 0x0087A8EC
+xdata_size = 44
+[units.boost-regex-constructor.coff_eh.symbols]
+"??1?$shared_ptr@V?$basic_regex_implementation@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@@boost@@QAE@XZ" = 0x008388B0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.boost-regex-constructor.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.string-cstr-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+target_address = 0x00401DC0
+size = 59
+compare_size = 59
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.string-cstr-constructor.symbols]
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+
+[units.boost-match-results-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??0?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@ABV?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@Z"
+target_address = 0x00447D50
+size = 46
+compare_size = 46
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+
+[units.boost-regex-destructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??1?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QAE@XZ"
+target_address = 0x008388B0
+size = 53
+compare_size = 53
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+
+[units.boost-match-results-destructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ"
+target_address = 0x00447510
+size = 141
+compare_size = 141
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-match-results-destructor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ" = 0x0084F308
+[units.boost-match-results-destructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F308
+handler_size = 35
+xdata_address = 0x0087A9AC
+xdata_size = 44
+[units.boost-match-results-destructor.coff_eh.symbols]
+"??1?$vector@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.boost-match-results-destructor.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.boost-match-results-str]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "?str@?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z"
+target_address = 0x004471D0
+size = 210
+compare_size = 210
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-match-results-str.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??A?$vector@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@std@@QBEABU?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@I@Z" = 0x008366D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?str@?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ" = 0x00447080
+"___security_cookie" = 0x008943B8
+"__ehhandler$?str@?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z" = 0x0084F2E1
+[units.boost-match-results-str.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F2E1
+handler_size = 60
+xdata_address = 0x0087A978
+xdata_size = 52
+[units.boost-match-results-str.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.boost-match-results-str.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.boost-regex-search-iterators]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??$regex_search@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@0@Z"
+target_address = 0x00448670
+size = 235
+compare_size = 235
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-regex-search-iterators.symbols]
+"??0?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@2@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@2@W4_match_flags@regex_constants@2@0@Z" = 0x00448100
+"??1?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ" = 0x00448070
+"?find@?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ" = 0x008499B0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$regex_search@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@YA_NV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@0@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@0@W4_match_flags@regex_constants@0@0@Z" = 0x0084F57B
+[units.boost-regex-search-iterators.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F57B
+handler_size = 44
+xdata_address = 0x0087AB78
+xdata_size = 44
+[units.boost-regex-search-iterators.coff_eh.symbols]
+"??1?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ" = 0x00448070
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.boost-regex-search-iterators.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.boost-submatch-vector-index]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??A?$vector@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@std@@@std@@QBEABU?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@I@Z"
+target_address = 0x008366D0
+size = 60
+compare_size = 60
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-submatch-vector-index.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.boost-submatch-str]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "?str@?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+target_address = 0x00447080
+size = 326
+compare_size = 326
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-submatch-str.symbols]
+"?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAE_NI_N@Z" = 0x00402360
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z" = 0x00446FD0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?str@?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ" = 0x0084F299
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.boost-submatch-str.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F299
+handler_size = 52
+xdata_address = 0x0087A94C
+xdata_size = 44
+[units.boost-submatch-str.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.boost-submatch-str.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.boost-perl-matcher-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??0?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@2@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@2@W4_match_flags@regex_constants@2@0@Z"
+target_address = 0x00448100
+size = 243
+compare_size = 243
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-perl-matcher-constructor.symbols]
+"??0?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ" = 0x00447FD0
+"??1?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ" = 0x004475F0
+"??_L@YGXPAXIHP6EX0@Z1@Z" = 0x0082008B
+"?construct_init@?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@3@W4_match_flags@regex_constants@3@@Z" = 0x00844110
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0AAV?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@2@ABV?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@2@W4_match_flags@regex_constants@2@0@Z" = 0x0084F43E
+[units.boost-perl-matcher-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F43E
+handler_size = 73
+xdata_address = 0x0087AA8C
+xdata_size = 60
+[units.boost-perl-matcher-constructor.coff_eh.symbols]
+"??1?$scoped_ptr@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@boost@@QAE@XZ" = 0x00447FB0
+"??1?$repeater_count@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@re_detail@boost@@QAE@XZ" = 0x00446830
+"??1?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ" = 0x004475F0
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.boost-perl-matcher-constructor.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.boost-perl-matcher-destructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??1?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ"
+target_address = 0x00448070
+size = 129
+compare_size = 129
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-perl-matcher-destructor.symbols]
+"??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ" = 0x00447510
+"??1?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ" = 0x004475F0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ" = 0x0084F3E6
+[units.boost-perl-matcher-destructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F3E6
+handler_size = 49
+xdata_address = 0x0087AA58
+xdata_size = 52
+[units.boost-perl-matcher-destructor.coff_eh.symbols]
+"??1?$scoped_ptr@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@boost@@QAE@XZ" = 0x00447FB0
+"??1?$repeater_count@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@re_detail@boost@@QAE@XZ" = 0x00446830
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.boost-perl-matcher-destructor.coff_eh.literals]
+"??_C@_0BJ@KJDHJPGF@?$JA?Z?$JB?$LB?$JA?f?$IC?p?$JBI?$JB?p?$IC?$LF?$IC?D?$IC?$KN?$IC?$LO?$IC?$LD?$IC?$KC?$AA@" = 0x00859218
+"??_C@_0DG@LFKEOOOD@?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2?4?$CI?2d?$HL1?03?$HN?$CJ?2@" = 0x0085941C
+"??_C@_0O@HNBOPLHP@?5?$IC?V?$JA?Z?$JB?$LB?$IC?$LF?$IC?$NM?$IC?$LH?$AA@" = 0x0085940C
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.string-grow]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAE_NI_N@Z"
+target_address = 0x00402360
+size = 188
+compare_size = 188
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.string-grow.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
+"?_Xlen@_String_base@std@@SAXXZ" = 0x007FB8FB
+"_memcpy_s" = 0x0081FC46
+
+[units.string-append-repeated-char]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z"
+target_address = 0x00446FD0
+size = 166
+compare_size = 166
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.string-append-repeated-char.symbols]
+"?_Chassign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXIID@Z" = 0x004104B0
+"?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
+"?_Xlen@_String_base@std@@SAXXZ" = 0x007FB8FB
+
+[units.boost-recursion-info-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??0?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ"
+target_address = 0x00447FD0
+size = 44
+compare_size = 44
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+
+[units.boost-recursion-info-destructor]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectMainState.cpp"
+object = "build/ui/MenuConnectMainState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/DNDEBUG"]
+boost_regex_headers = true
+symbol = "??1?$recursion_info@V?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@@re_detail@boost@@QAE@XZ"
+target_address = 0x004475F0
+size = 8
+compare_size = 8
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
+[units.boost-recursion-info-destructor.symbols]
+"??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ" = 0x00447510
