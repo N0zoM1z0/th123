@@ -1645,3 +1645,39 @@ End: 1871 exact functions, 1200429 callable B, 1241990 payload B;
 +12 functions/+2550 callable B/+2910 payload B. Selected local
 cold replay only; no whole-product link/runtime test or central
 Factory acceptance. No ASM or artificial padding.
+
+## Meirin object action-entry workstream
+
+- `dbbdd51`: `AttackObject::adopt_parent` at `50CED0/71` is exact. The
+  Meirin case 901 call passes its owner; the callee records it at +174
+  and appends `this` to the checked child list at +178. Both relocations
+  verify against the actual folded SDK owners `6FB680`/`47D030`. Cold
+  replay passed for the new unit and the ten affected construction and
+  destruction units. The exact ledger now has 1,872 owners.
+- `src/characters/MeirinObjectActionEntry.cpp` is the full **nonexact**
+  candidate for virtual object action entry `738F70`. The native owner
+  comprises 10,566 callable bytes through `73B8B5`, two alignment bytes,
+  42 destinations at `73B8B8`, and the 200-byte index at `73B960`
+  (10,936 payload bytes). The pinned VC8 ordinary COFF candidate emits
+  10,868 B; both dispatches have the same 41 nondefault action IDs and
+  identical compressed index bytes. Both contain 50 indirect calls;
+  direct-call histograms also agree (including 45 float-to-int calls and
+  86 random draws). This does not prove the jump destinations, bindings,
+  literal bytes, or function body exact. No ledger credit for this root.
+- Continue by recovering native stack home reuse (native `sub esp,14h`,
+  candidate `1Ch`) and x87 lifetimes, then align case-local branch/range
+  and shared-tail scheduling. Case 800 reloads stored scale before using
+  it; case 820 keeps its double loop denominator live across the back
+  edge; cases 852/853 overwrite only the third word of the same packet
+  before the second spawn. Native 854/855/857 and 856/858 converge to
+  shared suffixes. Do not adjust the owner length to include/exclude
+  bytes merely to match the current COFF. See
+  `.analysis/gpt-62-object-entry/MeirinProduction.{shape,compare.json}`
+  and `meirin_diff.py` for the per-case diagnostic (not an oracle). The
+  `/fp:strict` and `/fp:fast` probes regressed on the earlier same-root
+  candidate. No replay of unrelated units was run.
+- The separate Utsuho `7B5F10` 4,220-byte owner still has the known
+  415/416 prefix overmerge. `.analysis/gpt-62-object-entry/` preserves
+  counter-store order and explicit case-to-case tail controls. The
+  former are neutral; the latter alter register lifetime and other case
+  scheduling. The original 4,200-byte candidate remains the best there.
