@@ -332,7 +332,7 @@ below are historical diagnostics of the named candidate, not acceptance.
 | Marisa update `4D5200` | `.analysis/wip/characters/MarisaObjectUpdate.{cpp,hpp}` and `.analysis/wip/marisa-audit-20261202/README.md`. The old 99.76% figure was a length ratio, not an exact percentage. |
 | Score load `433330` | `.analysis/score-load-next/CURRENT.md`; full 1,672 bytes, six remaining SIB encodings. Keep the canonical reader/header pair; the inventory's early `delete[]` call is not the owner boundary. |
 | Collision prep `465E10` | `.analysis/attack-transition-next/CURRENT.md`; full 2,138 bytes, 160 differing bytes, 40 named relocations. Collision debug renderer `46A780/3049` **is** accepted but does not credit preparation. |
-| Per-character `F+28` ActionState switches (`dispatch_action_state_vslot28`, 21 owners, about 36% of `.text`) | `.analysis/actionstate-port/HANDOFF.md`. These are ported from TH105's exact sources: Yukari `5CA930`, Komachi `6448B0`, Udonge `61D570`, Remilia `5879A0`, Suika `5EE620`, Yuyuko `5A5800` and Iku `687970` have all their cases present. Their per-case semantic ratios are 97.6–99.97%. None of them is byte-exact, has been through the COFF oracle, or has credit. Yukari differs only in cases 565/566, an x87 hoist triggered by the native spelling of its TH123 prologue hitstun line. |
+| Per-character `F+28` ActionState switches (`dispatch_action_state_vslot28`, 21 owners, about 36% of `.text`) | Yukari `5CA930` is now exact; see the complete owner audit below. Other TH105 ports in `.analysis/actionstate-port/HANDOFF.md` (Komachi `6448B0`, Udonge `61D570`, Remilia `5879A0`, Suika `5EE620`, Yuyuko `5A5800`, Iku `687970`) remain nonexact. Their old semantic scores are not byte evidence. |
 
 Additional parked investigations: `.analysis/{score-progress-next,attackobject-destructor-next,collision-gates-refine-next,aya-work,utsuho-work,suwako-entry-next,string-row-range-next}/`.
 `CharacterObject` normal destruction `4ADAA0/145` is already accepted; the
@@ -1798,3 +1798,26 @@ were checked independently. The entire renderer and all nine relocations
 match. Cold replay was limited to this owner and the one linked consumer
 `design-rectangle-vector-construct`; both passed. No credit for the
 pending Design loader itself or other gauge/tile functions.
+
+## Complete Yukari fighter action dispatcher
+
+The complete Yukari fighter vtable slot `85D7BC+28` at `5CA930` is
+now exact: **70,138 callable / 71,416 owned bytes**. The TH105-derived
+port in `.analysis/actionstate-port/work` was still 16 bytes too
+large. A live `const signed char &` binding to the facing field in
+`clamp826` restores all four `fild; fmul [esi+F4]` sequences in
+565/566. No change to the prologue behavior is necessary. Binding
+the X coordinate or the horizontal speed instead leaves the drift.
+The promoted source retains actual integer query returns with the
+observed low-byte tests; the native two-int resource method and
+signed-byte card arguments were verified against their callees.
+
+The full audit in `.analysis/yukari-f28-next/strict.json` verified
+nine tables (162 pointers, 623 index bytes and seven alignment bytes)
+through `5DC028`. All **2,139 relocations** are resolved: 175 internal,
+1,119 direct external transfers, 827 verified literal sites, and
+18 global references. No associated EH or other code payload is
+emitted by this root. The complete owner SHA-256 is
+`6df52d13f03c627857ea7c08efc4d5dd0e79b1612ca7b75b600354d05e1a6d5d`.
+Rebuild only `--unit yukari-fighter-action-state`; this does not
+credit any other fighter dispatcher or unmatched dependency.
