@@ -1,49 +1,11 @@
 #include "NativeFighterSlotContext.hpp"
 #include "FighterPhaseRenderState.hpp"
-#include "FighterEmbeddedStateRuntime.hpp"
+#include "NativeFighterPhaseObject.hpp"
 #include "engine/RenderModeManager.hpp"
 
 namespace th123 {
 
 extern signed char g_fighter_phase_order_flag;
-
-struct FighterPhaseSubobjectView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void slot_10();
-    virtual void render_layer(int);
-    virtual void render_objects();
-};
-
-struct FighterPhaseObjectView {
-#define SLOT(n) virtual void slot_##n();
-    SLOT(00) SLOT(04) SLOT(08) SLOT(0c) SLOT(10) SLOT(14) SLOT(18) SLOT(1c)
-    SLOT(20) SLOT(24) SLOT(28) SLOT(2c) SLOT(30) SLOT(34) SLOT(38) SLOT(3c)
-    SLOT(40)
-#undef SLOT
-    unsigned char fields_004[0x138];
-    short action_13c;
-    unsigned char fields_13e[0x20e];
-    int character_34c;
-    unsigned char fields_350[0x9c];
-    FighterEmbeddedState3d0Runtime effect_3ec;
-    unsigned char fields_after_effect[0x6f8-0x3ec-sizeof(FighterEmbeddedState3d0Runtime)];
-    FighterPhaseSubobjectView *owned_6f8;
-    unsigned char fields_6fc[0x18];
-    FighterPhaseRenderState trail_714;
-
-    void update_common_character();
-    void integrate_position();
-    void process_transient_status();
-    void decrement_timers();
-};
-
-typedef char FighterPhaseCharacterOffset[offsetof(FighterPhaseObjectView, character_34c)==0x34c?1:-1];
-typedef char FighterPhaseEffectOffset[offsetof(FighterPhaseObjectView, effect_3ec)==0x3ec?1:-1];
-typedef char FighterPhaseOwnedOffset[offsetof(FighterPhaseObjectView, owned_6f8)==0x6f8?1:-1];
-typedef char FighterPhaseTrailOffset[offsetof(FighterPhaseObjectView, trail_714)==0x714?1:-1];
 
 void NativeFighterSlotContext::run_action_callbacks()
 {

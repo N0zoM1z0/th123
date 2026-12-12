@@ -1794,3 +1794,7 @@ fighter-slot-native-render-owned-layer,0x0046E2E0,87,87,src/battle/NativeFighter
 fighter-slot-native-render-trails,0x0046E340,71,71,src/battle/NativeFighterPhaseDispatch.cpp,?render_trails@NativeFighterSlotContext@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-slot-native-finalize-render-state,0x0046E390,71,71,src/battle/NativeFighterPhaseDispatch.cpp,?finalize_render_state@NativeFighterSlotContext@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-slot-native-release-all,0x0046E920,184,184,src/battle/NativeFighterSlotReleaseAll.cpp,?release_slots_and_signal@NativeFighterSlotContext@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-integrate-position,0x00463550,351,351,src/battle/NativeFighterMotion.cpp,?integrate_position@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-process-transient-status,0x0046A240,237,237,src/battle/NativeFighterStatus.cpp,?process_transient_status@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-decrement-timers,0x0046A330,470,470,src/battle/NativeFighterStatus.cpp,?decrement_timers@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-update-common-character,0x00463CE0,150,150,src/battle/NativeFighterStatus.cpp,?update_common_character@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
