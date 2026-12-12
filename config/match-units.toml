@@ -28609,3 +28609,68 @@ inputs = ["src/ui/SceneRenderClusterRuntime.hpp","src/ui/SceneTimelineEntries.hp
 "__invalid_parameter_noinfo" = 0x0081FF70
 "_load_bgm_source" = 0x0043FE10
 "_play_bgm" = 0x0043FF10
+
+[units.timeline-event-dereference]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineErase.cpp"
+object = "build/ui/SceneTimelineErase.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??Dconst_iterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QBEABUSceneInterpolationEntry24@th123@@XZ"
+target_address = 0x004565E0
+size = 36
+compare_size = 36
+inputs = ["src/ui/SceneTimelineEntries.hpp","scripts/coff_eh.py"]
+[units.timeline-event-dereference.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.timeline-event-increment]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineErase.cpp"
+object = "build/ui/SceneTimelineErase.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QAEXXZ"
+target_address = 0x0041EBC0
+size = 99
+compare_size = 99
+inputs = ["src/ui/SceneTimelineEntries.hpp","scripts/coff_eh.py"]
+[units.timeline-event-increment.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.timeline-event-tree-erase]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineErase.cpp"
+object = "build/ui/SceneTimelineErase.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QAE?AViterator@12@V312@@Z"
+target_address = 0x0041EE40
+size = 695
+compare_size = 695
+inputs = ["src/ui/SceneTimelineEntries.hpp","scripts/coff_eh.py"]
+[units.timeline-event-tree-erase.symbols]
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7out_of_range@std@@6B@" = 0x00857610
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QAEXXZ" = 0x0041EBC0
+"?_Lrotate@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@2@@Z" = 0x0041EAD0
+"?_Max@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@2@PAU342@@Z" = 0x0041EB20
+"?_Min@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@2@PAU342@@Z" = 0x0041EB40
+"?_Rrotate@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@2@@Z" = 0x0041EB60
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"__CxxThrowException@8" = 0x0081FF80
+"__TI3?AVout_of_range@std@@" = 0x0087FBC4
+"___security_cookie" = 0x008943B8
+"__ehhandler$?erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th123@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th123@@@std@@$00@std@@@std@@QAE?AViterator@12@V312@@Z" = 0x0084CB48
+[units.timeline-event-tree-erase.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CB48
+handler_size = 35
+xdata_address = 0x008787EC
+xdata_size = 44
+[units.timeline-event-tree-erase.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.timeline-event-tree-erase.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
