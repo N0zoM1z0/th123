@@ -1589,3 +1589,4 @@ info-combo-render,0x00478C90,413,413,src/battle/InfoComboRender.cpp,?render_comb
 info-combo-release,0x00478C40,7,7,src/battle/InfoComboResourceRelease.cpp,?release_combo_46a610@InfoComboResourceRuntimeView@th123@@QAEXXZ,exact,complete native combo value rendering and resource or number adapter dependency
 number-float-adapter-integer,0x00478C70,10,10,src/ui/NumberFloatValue.cpp,?get_integer@?$TNumberValue@PAM@th123@@UAEHXZ,exact,complete native combo value rendering and resource or number adapter dependency
 number-float-adapter-floating,0x00478C80,6,6,src/ui/NumberFloatValue.cpp,?get_floating@?$TNumberValue@PAM@th123@@UAEMXZ,exact,complete native combo value rendering and resource or number adapter dependency
+player-slot-set-profile-color,0x00434C80,516,516,src/ui/PlayerSlotColor.cpp,?set_profile_color@PlayerSlotRecord@th123@@QAEXEEE@Z,exact,complete native profile name length adjustment color font configuration texture creation and unwind

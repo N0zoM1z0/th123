@@ -29450,3 +29450,39 @@ target_address = 0x00478C80
 size = 6
 compare_size = 6
 inputs = ["src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
+
+[units.player-slot-set-profile-color]
+artifact_kind = "coff"
+source = "src/ui/PlayerSlotColor.cpp"
+object = "build/ui/PlayerSlotColor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?set_profile_color@PlayerSlotRecord@th123@@QAEXEEE@Z"
+target_address = 0x00434C80
+size = 516
+compare_size = 516
+inputs = ["src/ui/MenuSelect.hpp","src/ui/ProfileMenuBaseDataLifetime.hpp","src/ui/Title.hpp","src/assets/TextFontOwner.hpp","scripts/coff_eh.py"]
+[units.player-slot-set-profile-color.symbols]
+"??0TextFontOwner194@th123@@QAE@XZ" = 0x004116D0
+"??1TextFontOwner194@th123@@QAE@XZ" = 0x00411760
+"??_C@_0O@LAEHDGPN@?$ICl?$ICr?5?$IDS?$IDV?$IDb?$IDN?$AA@" = 0x00858764
+"?configure@TextFontOwner194@th123@@QAEXPBUTextFontConfig128@2@@Z" = 0x00411840
+"?create_text_texture@TitleResourceManager@th123@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z" = 0x004050A0
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?set_profile_color@PlayerSlotRecord@th123@@QAEXEEE@Z" = 0x0084E19B
+"_strcpy_s" = 0x00820C26
+[units.player-slot-set-profile-color.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E19B
+handler_size = 57
+xdata_address = 0x00879B0C
+xdata_size = 44
+[units.player-slot-set-profile-color.coff_eh.symbols]
+"??1TextFontOwner194@th123@@QAE@XZ" = 0x00411760
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.player-slot-set-profile-color.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0O@LAEHDGPN@?$ICl?$ICr?5?$IDS?$IDV?$IDb?$IDN?$AA@" = 0x00858764
