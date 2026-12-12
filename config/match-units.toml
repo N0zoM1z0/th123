@@ -32054,3 +32054,52 @@ inputs = ["src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Gu
 "_dispatch_indexed_event" = 0x0043E1E0
 "_g_active_menu_input" = 0x0089A394
 "_is_menu_initial_press" = 0x0043DE30
+
+[units.music-list-populate]
+artifact_kind = "coff"
+source = "src/ui/MusicListPopulate.cpp"
+object = "build/ui/MusicListPopulate.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?populate@MusicList@th123@@UAEXXZ"
+target_address = 0x00449F00
+size = 883
+compare_size = 883
+inputs = ["src/ui/MenuMusic.hpp", "src/ui/FileList.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/Title.hpp", "src/ui/Tile.hpp", "src/assets/CsvReader.hpp", "src/assets/ReplayHeader.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "src/config/ScoreData.hpp", "src/config/ScoreMusicLookup.hpp", "scripts/coff_eh.py"]
+[units.music-list-populate.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_C@_0BK@JKNBGOKG@data?1csv?1system?1music?4csv?$AA@" = 0x008595D0
+"??_C@_0CA@KHJOGMDJ@data?1csv?1system?1music_limit?4csv?$AA@" = 0x008595EC
+"??_C@_0CH@FHBNAFPJ@?$DMcolor?5808080?$DO?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$DM?1@" = 0x008595A8
+"?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z" = 0x00410050
+"?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ" = 0x004101B0
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
+"?advance_row@CsvReader@th123@@QAE_NXZ" = 0x0040F8A0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?contains_bgm_path@ScoreMusicLookupView@th123@@QAE_NPBD@Z" = 0x0042FEF0
+"?get_replay_header_variant@th123@@YAEXZ" = 0x0043DC10
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
+"?next_string@CsvReader@th123@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0040F7A0
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?populate@MusicList@th123@@UAEXXZ" = 0x0084F878
+[units.music-list-populate.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F878
+handler_size = 150
+xdata_address = 0x0087AD90
+xdata_size = 92
+[units.music-list-populate.coff_eh.symbols]
+"??1CsvReader@th123@@QAE@XZ" = 0x00431E40
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??3@YAXPAX0@Z" = 0x0040B170
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.music-list-populate.coff_eh.literals]
+"??_C@_0BK@JKNBGOKG@data?1csv?1system?1music?4csv?$AA@" = 0x008595D0
+"??_C@_0CA@KHJOGMDJ@data?1csv?1system?1music_limit?4csv?$AA@" = 0x008595EC
+"??_C@_0CH@FHBNAFPJ@?$DMcolor?5808080?$DO?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$DM?1@" = 0x008595A8
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC

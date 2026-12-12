@@ -1692,3 +1692,4 @@ profile-menu-commit-rename,0x00452670,529,529,src/ui/ProfileMenuCommit.cpp,?comm
 string-prefix-cstr-operator-plus,0x0042BEA0,179,179,src/assets/String28Operations.cpp,??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z,exact,complete native SDK prefix string concatenation and associated unwind
 cmenupractice-configure-subcursor,0x0044A3A0,283,283,src/ui/MenuPracticeRuntime.cpp,?configure_subcursor@CMenuPractice@th123@@QAEXH@Z,exact,complete native practice settings update and subcursor binding
 cmenupractice-update,0x0044A4C0,592,592,src/ui/MenuPracticeUpdate.cpp,?update@CMenuPractice@th123@@UAE_NXZ,exact,complete native practice settings update and subcursor binding
+music-list-populate,0x00449F00,883,883,src/ui/MusicListPopulate.cpp,?populate@MusicList@th123@@UAEXXZ,exact,complete native music catalog CSV selection and locked label population with full unwind
