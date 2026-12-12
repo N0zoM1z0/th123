@@ -30497,3 +30497,50 @@ compare_size = 43
 inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Title.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "src/input/InputManager.hpp", "src/input/Input.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
 [units.profile-roster-vector-index.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.profile-menu-cursor-render]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuCursorRender.cpp"
+object = "build/ui/ProfileMenuCursorRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_menu_cursor@th123@@YAXMMM@Z"
+target_address = 0x00443A50
+size = 237
+compare_size = 237
+inputs = ["src/engine/Sprite.hpp", "src/engine/RenderModeManager.hpp", "src/engine/D3DBackend.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.profile-menu-cursor-render.symbols]
+"?g_menu_cursor_arrow_a@th123@@3VCSprite@@A" = 0x0089A754
+"?g_menu_cursor_arrow_b@th123@@3VCSprite@@A" = 0x0089A7E8
+"?g_menu_cursor_phase@th123@@3MA" = 0x0089A450
+"?g_menu_cursor_sprite@th123@@3VCSprite@@A" = 0x0089A6C0
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?render@CSprite@@UAEXMM@Z" = 0x004066E0
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"__real@3f60000000000000" = 0x00858EC8
+"__real@3ff0000000000000" = 0x008677C8
+"__real@4010000000000000" = 0x00857F50
+"__real@401c000000000000" = 0x00858EC0
+"__real@4020000000000000" = 0x00858EB8
+"__real@402c000000000000" = 0x00858EB0
+
+[units.number-char-adapter-integer]
+artifact_kind = "coff"
+source = "src/ui/NumberCharValue.cpp"
+object = "build/ui/NumberCharValue.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_integer@?$TNumberValue@PAC@th123@@UAEHXZ"
+target_address = 0x0044DDA0
+size = 7
+compare_size = 7
+inputs = ["src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
+
+[units.number-char-adapter-floating]
+artifact_kind = "coff"
+source = "src/ui/NumberCharValue.cpp"
+object = "build/ui/NumberCharValue.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_floating@?$TNumberValue@PAC@th123@@UAEMXZ"
+target_address = 0x0044DDB0
+size = 15
+compare_size = 15
+inputs = ["src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
