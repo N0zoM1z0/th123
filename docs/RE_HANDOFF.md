@@ -1013,3 +1013,70 @@ Outstanding candidate work in .analysis/gpt-web-profile-finish/:
 
 Verification remained selected cold replay of new and affected units.
 No full cold replay, whole-product link, or central Factory acceptance.
+
+## Native battle/configuration/deck/music menu checkpoint
+
+Base: 63c0bb3 (1698 exact functions, 1158282 callable B,
+1199066 payload B). Four implementation commits:
+
+- 61caa77: 444B50/81 battle pause renderer, 4452F0/30 scalar deleting
+  destructor, 40DF90/43 checked unsigned vector subscript. Native
+  MenuBattle.hpp now owns the 0x78 CMenuBattle layout with CDesignBase
+  and std::vector<unsigned>. Seven affected units replayed.
+- 26950c1: configuration constructor 445A20/956, primary update
+  4455F0/840 (868 payload), secondary cursor setup 4453E0/485 (516
+  payload), render 445310/200, deleting destructor 445DE0/30.
+  CMenuConfig is 0x2B0, with eight primary rows, five replay-save
+  choices, both audio bars, display and secondary flags, two real
+  cursor states. Real value-returning TextureManager::load_texture,
+  branch-local cursor binding and argument-evaluating min/max
+  order matter. Constructor EH 84F1EC/87, xdata 87A8A8/68.
+  Eleven affected units replayed exact.
+- a44c76d: **450880/2214 four-deck editor constructor is now fully
+  exact**, superseding earlier constructor residual notes. Expose the
+  natural inline checked-map lookup helper (CDesignBase reference,
+  UiDesignObject **output, int id) instead of repeated direct macro
+  expansion or extern template map-find suppression. Real native
+  texture value return, natural cursor setup, font/digit formatting,
+  four deck maps, five guides and shared card resources. 91 primary
+  relocations, EH entry 8500A5, owned handler 275 B from 84FFC0,
+  xdata 87B288/140. Six new/affected units replayed exact.
+  Private successful source variants in .analysis/gpt-web-deck-finish/.
+- 5d8c630: CMenuMusic is 0x1F4, with track_count_144,
+  column_rows_148 and guide_14c. Constructor 449D80/342 computes
+  signed (count+1)/2 and sets two-column/16-visible-row cursors.
+  Primary update 449A00/459 handles odd final rows, unlocked
+  music, profile submenu and title BGM; update 449BD0/38.
+  Real destructors 449C50/33 (MusicList), 449CC0/185 and
+  449EE0/30. EH records for constructor/destructor/primary update
+  replayed. Eight affected units replayed exact. The full natural
+  renderer is present in MenuMusicRuntime.cpp, but 4498B0/336
+  retains two differing operand-offset bytes at +F6 and +100:
+  compiler loads window_start before column_rows rather than the
+  target's reverse order for second-column index. No exact ledger
+  credit for render. Trials in .analysis/gpt-web-music-menu/.
+
+Remaining investigated candidates:
+- .analysis/gpt-web-battle-menu/BattleMenuUpdate.cpp: 444BB0/822
+  callable/904 payload, natural 904-byte object, 7 unequal
+  comparable bytes. Configuration byte73 is read anew for each
+  condition (0/1 refresh continuation, 4 asks confirmation).
+  Native schedules load selection and receiver before conditional
+  jump; current compiler schedules after it. Bool, local mode,
+  reference and goto variants did not improve. Do not mask.
+- .analysis/gpt-web-battle-menu/BattleCtor-iters.cpp: 444F40/800,
+  explicit end then begin iterator locals close frame size but
+  six stack-home bytes remain (this/end/erase-return).
+- .analysis/gpt-web-deck-finish/CharCtor-native*.cpp: 44D780/820
+  character selection constructor still nonexact. New native
+  binder/count variants emit 808 or 813; older 820-byte candidate
+  remains imperfect. No credit.
+- Scene/timeline loader and previous very large battle/character
+  candidates were inspected, not solved in this checkpoint.
+  Prioritize real type/compilation context rather than equivalent
+  expression permutations without evidence.
+
+Checkpoint total: 1713 exact functions, 1164248 callable B,
+1205091 payload B; +15 functions, +5966 callable B, +6025 payload B.
+All selected cold replays passed. No full replay, whole-product link,
+or central Factory acceptance.
