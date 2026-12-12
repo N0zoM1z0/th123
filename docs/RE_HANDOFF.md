@@ -363,3 +363,52 @@ edit a hash to make a receipt pass. Rebuild and compare the selected graph when
 needed. For a fresh workspace transfer the private sources, evidence, and local
 target/tools separately; do not add them to Git. See
 [RE_ARTIFACTS.md](RE_ARTIFACTS.md) for what was removed and how to resume.
+
+## Scenario execution follow-up (gpt-web, 2026-12-12)
+
+Five implementation commits from 4cb0a67 through b33491b add 15 exact
+owners / 4,294 callable and payload bytes. The new local ledger is 1,534
+owners, 1,107,602 callable bytes, 1,148,067 payload bytes.
+
+- dae9ffb: balloon animation 45B740/371, result update 45C0A0/403.
+- 5f722f8: native label selection 45CD20/276, trim 45D720/242,
+  text rebuild 45E5D0/659; complete associated unwind where present.
+  The real default render entry constructor initializes alpha=0,
+  delta=5 and resource handle=0.
+- d446560: balloon create 45BB50/550 and entry destructor 45AF20/90,
+  with complete associated handlers and xdata. Actual entry ctor
+  initializes texture handle only. The same-character branch interpolates
+  width over six ticks; new character opens over ten ticks.
+- f0b8e31: four-slot initialization 46EAD0/88 and real pending-list
+  push_back 46E7B0/50. Native pending list starts at context+0;
+  wake handle at +20. Scene installation reads/writes a complete
+  MatchSetup::Side at +858 including its pointer at +874, correcting
+  the earlier observed scenario extent from 0x874 to 0x878. Older
+  three-slot/layout views elsewhere are still not unified.
+- b33491b: native text pair creation 45D820/114, copy 45D6A0/115,
+  text-entry copy 45D4D0/337, tree decrement 45C7D0/159,
+  map insert 45E900/317 and internal insert 45E3C0/523.
+  Actual VC8 SDK instantiations and complete associated unwind.
+  No duplicate credit for previously registered rotations or destructors.
+
+Private candidate directory: .analysis/gpt-web-scenario-execute/.
+ScenarioNativeUpdate.cpp is a complete natural C++ first-pass port of
+the scene command dispatcher, built against public native scene and
+four-slot headers using /O2 /GS /GR /EHsc /MT. Native 460900 has
+6,584 callable bytes and 108-byte switch table (6,692 total); candidate
+emits 6,756 bytes. Structural comparison fails. It remains context only,
+not an exact unit or evidence of runtime-equivalent behavior. Check
+register allocation, string overloads, real call boundaries, state
+transitions and native EH before promotion. ScenarioInstall.cpp and
+ScenarioInstall-constpair.cpp are private 711/707-byte hypotheses against
+45EF50/697. Their newly verified map dependencies are now public.
+Individual balloon render 45B0D0/1329 is still open; natural full
+candidates remain in Balloon-*.cpp, including the latest 1,278/1,284
+byte variants. Floating-point sequencing and stack homes need further
+work; do not count an extent ratio as an exact percentage. None of
+these three unresolved owners has credit.
+
+Bounded local replay only: see update-replay.log, text-replay.log,
+create-replay.log and slot-init-replay.log for selected affected units.
+No full-repository replay, whole-product link or central Factory
+acceptance claimed.
