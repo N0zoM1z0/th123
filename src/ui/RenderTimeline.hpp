@@ -10,7 +10,7 @@ namespace th123 {
 
 struct RenderTimelineEntry {
     // Native loader pushes four-byte texture tokens; these are not sprites.
-    std::deque<unsigned> texture_handles_00;
+    std::deque<DesignTextureHandle> texture_handles_00;
     std::deque<CSpriteEx> sprites_14;
     float translate_x_28;
     float translate_y_2c;
@@ -25,7 +25,9 @@ struct RenderTimelineEntry {
     float uv_secondary_height_50;
     unsigned char alpha_54;
     unsigned char flag_55;
-    unsigned char colors_56[6];
+    unsigned char red_56, red_initial_57;
+    unsigned char green_58, green_initial_59;
+    unsigned char blue_5a, blue_initial_5b;
     float scale_secondary_x_5c;
     float scale_secondary_y_60;
     float rotation_secondary_z_64;

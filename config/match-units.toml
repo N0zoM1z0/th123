@@ -5345,6 +5345,8 @@ symbol = "?render@RenderTimelineEntry@th123@@QAEXXZ"
 target_address = 0x004570B0
 size = 282
 compare_size = 282
+inputs = ["src/ui/RenderTimeline.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp"]
+
 [units.rendertimelineentry-render.symbols]
 "??A?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEAAVCSpriteEx@@I@Z" = 0x00456C80
 "?finalize_render@CSpriteEx@@QAEXXZ" = 0x004075D0
@@ -6341,6 +6343,8 @@ symbol = "??1SceneClusterLifetimeView@th123@@QAE@XZ"
 target_address = 0x0041F340
 size = 247
 compare_size = 247
+inputs = ["src/ui/RenderTimeline.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp"]
+
 [units.scenerendercluster-dtor.symbols]
 "??1CScript@@QAE@XZ" = 0x00405660
 "??3@YAXPAX@Z" = 0x0081F6FA
@@ -6489,11 +6493,13 @@ symbol = "??1RenderTimelineEntry@th123@@QAE@XZ"
 target_address = 0x0041ED60
 size = 223
 compare_size = 223
+inputs = ["src/ui/RenderTimeline.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp"]
+
 [units.rendertimelineentry-dtor.symbols]
-"?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ" = 0x00413C70
+"?_Tidy@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@IAEXXZ" = 0x00413C70
 "?_Tidy@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@IAEXXZ" = 0x0043CB30
 "?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
-"?release_title_resource_handle@TitleResourceManager@th123@@QAEEI@Z" = 0x00405110
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
 "___security_cookie" = 0x008943B8
 "__ehhandler$??1RenderTimelineEntry@th123@@QAE@XZ" = 0x0084CB23
 "__invalid_parameter_noinfo" = 0x0081FF70
@@ -8927,6 +8933,8 @@ symbol = "?render@RenderTimelineList@th123@@QAEXXZ"
 target_address = 0x004571D0
 size = 145
 compare_size = 145
+inputs = ["src/ui/RenderTimeline.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp"]
+
 [units.rendertimelinelist-render.symbols]
 "?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
 "?render@RenderTimelineEntry@th123@@QAEXXZ" = 0x004570B0
@@ -9463,6 +9471,7 @@ symbol = "??0RenderTimelineEntry@th123@@QAE@XZ"
 target_address = 0x00457040
 size = 111
 compare_size = 111
+inputs = ["src/ui/RenderTimeline.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp"]
 
 [units.profileeditor168-initialize]
 artifact_kind = "coff"
@@ -28729,3 +28738,130 @@ inputs = ["src/audio/BgmHandleResult.hpp"]
 "?set_level@BgmPlaybackServiceView@th123@@QAEXIHHM@Z" = 0x00403C70
 "__invalid_parameter_noinfo" = 0x0081FF70
 "__real@3f666666" = 0x00858D58
+
+[units.timeline-record-copy]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0RenderTimelineEntry@th123@@QAE@ABU01@@Z"
+target_address = 0x0045A410
+size = 263
+compare_size = 263
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-record-copy.symbols]
+"__ehhandler$??0RenderTimelineEntry@th123@@QAE@ABU01@@Z" = 0x008508C8
+"___security_cookie" = 0x008943B8
+"??0?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE@ABV01@@Z" = 0x00459F10
+"??0?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAE@ABV01@@Z" = 0x0045A010
+[units.timeline-record-copy.coff_eh]
+layout = "unwind"
+handler_address = 0x008508C8
+handler_size = 35
+xdata_address = 0x0087BA90
+xdata_size = 44
+[units.timeline-record-copy.coff_eh.symbols]
+"??1?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE@XZ" = 0x004139F0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.timeline-record-copy.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+
+[units.timeline-handle-deque-copy]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE@ABV01@@Z"
+target_address = 0x00459F10
+size = 254
+compare_size = 254
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-handle-deque-copy.symbols]
+"__ehhandler$??0?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAE@ABV01@@Z" = 0x00850880
+"___security_cookie" = 0x008943B8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$insert@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@std@@@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@QAEXV?$_Deque_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@V?$_Deque_const_iterator@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@$00@1@1@Z" = 0x004592F0
+"?_Tidy@?$deque@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@IAEXXZ" = 0x00413C70
+"__CxxThrowException@8" = 0x0081FF80
+[units.timeline-handle-deque-copy.coff_eh]
+layout = "inline-catch"
+handler_address = 0x00850880
+handler_size = 27
+xdata_address = 0x0087B9E0
+xdata_size = 88
+[units.timeline-handle-deque-copy.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.timeline-handle-deque-copy.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+
+[units.timeline-sprite-deque-copy]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAE@ABV01@@Z"
+target_address = 0x0045A010
+size = 254
+compare_size = 254
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-sprite-deque-copy.symbols]
+"__ehhandler$??0?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAE@ABV01@@Z" = 0x008508A0
+"___security_cookie" = 0x008943B8
+"__invalid_parameter_noinfo" = 0x0081FF70
+"??$insert@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@std@@@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@QAEXV?$_Deque_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@V?$_Deque_const_iterator@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@$00@1@1@Z" = 0x00459350
+"?_Tidy@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@IAEXXZ" = 0x0043CB30
+"__CxxThrowException@8" = 0x0081FF80
+[units.timeline-sprite-deque-copy.coff_eh]
+layout = "inline-catch"
+handler_address = 0x008508A0
+handler_size = 27
+xdata_address = 0x0087BA38
+xdata_size = 88
+[units.timeline-sprite-deque-copy.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.timeline-sprite-deque-copy.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+
+[units.timeline-record-buy-node]
+artifact_kind = "coff"
+source = "src/ui/SceneTimelineProviders.cpp"
+object = "build/ui/SceneTimelineProviders.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$list@URenderTimelineEntry@th123@@V?$allocator@URenderTimelineEntry@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@URenderTimelineEntry@th123@@V?$allocator@URenderTimelineEntry@th123@@@std@@@2@PAU342@0ABURenderTimelineEntry@th123@@@Z"
+target_address = 0x0045A580
+size = 149
+compare_size = 149
+inputs = ["src/ui/RenderTimeline.hpp", "src/ui/SceneTimelineEntries.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "scripts/coff_eh.py"]
+[units.timeline-record-buy-node.symbols]
+"__ehhandler$?_Buynode@?$list@URenderTimelineEntry@th123@@V?$allocator@URenderTimelineEntry@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@URenderTimelineEntry@th123@@V?$allocator@URenderTimelineEntry@th123@@@std@@@2@PAU342@0ABURenderTimelineEntry@th123@@@Z" = 0x008508F0
+"___security_cookie" = 0x008943B8
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??$_Construct@URenderTimelineEntry@th123@@U12@@std@@YAXPAURenderTimelineEntry@th123@@ABU12@@Z" = 0x0045A520
+"??3@YAXPAX@Z" = 0x0081F6FA
+"__CxxThrowException@8" = 0x0081FF80
+[units.timeline-record-buy-node.coff_eh]
+layout = "inline-catch"
+handler_address = 0x008508F0
+handler_size = 27
+xdata_address = 0x0087BABC
+xdata_size = 88
+[units.timeline-record-buy-node.coff_eh.symbols]
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.timeline-record-buy-node.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
