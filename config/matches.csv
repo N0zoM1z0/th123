@@ -1861,3 +1861,5 @@ story-native-round-reset,0x00480730,294,294,src/battle/StoryRoundReset.cpp,?rese
 battleinfo-native-bind-normal-roster,0x0047E260,214,214,src/battle/InfoManagerBaseBinding.cpp,?bind_fighters_46ef40@CInfoManagerBaseBindView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 battleinfo-native-emit-group-effect,0x0047ED40,85,85,src/battle/BattleInfoRecordEffect.cpp,?emit_group_effect_46f9f0@BattleInfoRecordEffectRuntimeView@th123@@QAEXHH@Z,exact,selected cold VC8 SP1 complete function replay
 effect-native-release-tracked-objects,0x0047E1D0,122,122,src/battle/EffectObjectManagerRelease.cpp,?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+battleinfo-native-normal-update,0x0047D6F0,168,168,src/battle/InfoManagerRuntime.cpp,?update_normal_46e5a0@InfoManagerResourceView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+battleinfo-native-normal-render,0x0047D7A0,1221,1221,src/battle/InfoManagerNormalRender.cpp,?render_normal_46e650@CInfoManagerNormalRenderView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

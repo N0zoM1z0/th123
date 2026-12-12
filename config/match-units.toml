@@ -35720,3 +35720,53 @@ inputs = ["src/battle/EffectManager.hpp", "src/battle/EffectManagerTrackedState.
 "??3@YAXPAX@Z" = 0x0081F6FA
 "?release_handle@?$CHandleManagerEx@VInfoEffectObject@@@@QAEXI@Z" = 0x0045ED10
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.battleinfo-native-normal-update]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerRuntime.cpp"
+object = "build/battle/InfoManagerRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_normal_46e5a0@InfoManagerResourceView@th123@@QAEXXZ"
+target_address = 0x0047D6F0
+size = 168
+compare_size = 168
+inputs = ["src/battle/InfoManagerResources.hpp", "src/engine/RenderModeManager.hpp"]
+[units.battleinfo-native-normal-update.symbols]
+"?g_fighter_state_4b8_default@th123@@3HA" = 0x008971C0
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"?update_4327c0@InfoLongRuntimeView@th123@@QAEXXZ" = 0x00436180
+"?update_46ac30@InfoShortRuntimeView@th123@@QAEXXZ" = 0x004792E0
+"?update_runtime_46ff30@BattleInfoRecordF8@th123@@QAEXXZ" = 0x0047F280
+"__real@4024000000000000" = 0x00871520
+
+[units.battleinfo-native-normal-render]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerNormalRender.cpp"
+object = "build/battle/InfoManagerNormalRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_normal_46e650@CInfoManagerNormalRenderView@th123@@QAEXXZ"
+target_address = 0x0047D7A0
+size = 1221
+compare_size = 1221
+inputs = ["src/engine/Sprite.hpp", "src/battle/Collision.hpp", "src/battle/InfoManagerResources.hpp", "src/engine/RenderModeManager.hpp", "src/input/InputSelection.hpp", "src/input/Input.hpp", "src/ui/UiPrimitives.hpp"]
+[units.battleinfo-native-normal-render.symbols]
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_scene_renderer@th123@@3PAUNormalSceneRendererProfileView@1@A" = 0x008985E4
+"?get_network_session@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
+"?get_player_slot_record@th123@@YAPAUPlayerSlotRecord@1@I@Z" = 0x0043E010
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?lookup_orientation_cosine@th123@@YAMH@Z" = 0x004096D0
+"?render_4325c0@InfoLongNormalRenderView@th123@@QAEXXZ" = 0x00435F80
+"?render_46a800@InfoShortNormalRenderView@th123@@QAEXXZ" = 0x00478E30
+"?render_470710@BattleInfoNormalRenderView@th123@@QAEXM@Z" = 0x0047FA60
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"?set_state_22@RenderModeManager@th123@@QAEXH@Z" = 0x00404DE0
+"__real@3fe0000000000000" = 0x008677A0
+"__real@401c000000000000" = 0x00858EC0
+"__real@4020000000000000" = 0x00858EB8
+"__real@405c000000000000" = 0x0085B408
+"__real@4065e00000000000" = 0x0085B400
+"__real@4069000000000000" = 0x00857948
+"__real@407cd00000000000" = 0x0085B3F8
+"__real@44200000" = 0x008575A4
+"__real@4f800000" = 0x00871554

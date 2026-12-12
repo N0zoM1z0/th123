@@ -72,13 +72,13 @@ void InfoManagerResourceView::update_normal_46e5a0()
     }
 
     *reinterpret_cast<float *>(bytes(this) + 0x488) =
-        static_cast<float>(g_info_mode_value_6fa88c) / 10.0f;
+        static_cast<float>(g_info_mode_value_6fa88c) / 10.0;
     reinterpret_cast<InfoRuntimeUiGate *>(
         *reinterpret_cast<void **>(bytes(this) + 0x48c))->enabled_14 =
-        g_fighter_state_4b8_default == 16;
+        g_fighter_state_4b8_default == 21;
     reinterpret_cast<InfoRuntimeUiGate *>(
         *reinterpret_cast<void **>(bytes(this) + 0x490))->enabled_14 =
-        g_fighter_state_4b8_default != 16;
+        g_fighter_state_4b8_default != 21;
     reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04)->slot_14();
     ++*reinterpret_cast<int *>(bytes(this) + 0x484);
 }
