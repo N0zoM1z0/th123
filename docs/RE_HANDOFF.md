@@ -179,6 +179,57 @@ whole-product link. Background constructor and transition residuals were
 not resolved in this checkpoint. No full-product build or global cold replay
 was run; no central Factory acceptance requested.
 
+## 2026-12-12 checkpoint: roster factory and native scenario/font lifecycle
+
+Base `8110a86`; five implementation commits through `8671bb0` add
+14 exact owners, 4,455 callable bytes and 4,545 payload bytes.
+
+- `d4688c5`: score secondary-character availability `42EE80/40`;
+  session guard and network check. All 26 selected units (25 existing plus
+  the new owner) in the ScoreData header closure replayed exact.
+- `e146ba7`: synchronous fighter slot factory `46DA40/1058` and full
+  1,148-byte payload, 70 primary relocations and 21 construction unwind
+  funclets (258 handler bytes and 204 xdata bytes). The 21 constructor
+  bindings are witnessed by native allocation extents and RTTI. Keep the
+  allocation-facing roster classes separate from the older constructor
+  views until their actual layouts and signatures have been unified.
+- `dbd4792`: native scenario constructor `462330/1670` with 95 primary
+  relocations, 203 handler bytes and 140 xdata bytes; all 26 command
+  registrations, native Japanese font name and member construction.
+  `ScenarioNativeLifetime` has its observed map at +33C, lists at
+  +348/+354/+360, script +36C, result +3A0, layer owner +4C8, strings
+  +7E8/+804/+820, pending owner +858 with deque at +860. Its reconstructed
+  member extent is 0x874. **The older CScenarioData (0x524) and
+  BattleManagerSceneLifetime (0x528 scenario) views are stale layout
+  hypotheses**; do not infer whole-object allocation or runtime correctness
+  from their previously matched call bodies. Review the other scene methods
+  and containing battle managers before unifying these layouts.
+- `0c27ecc`: native scenario balloon layer initialize `45AF80/333`,
+  list sentinel `45C990/29`, list clear `45B910/150`, release
+  `45BA20/50`, clear-entries `45BA60/11`, constructor and destructor
+  `45DB40/128`, `45DBC0/128`. Five actual sprite/texture members and the
+  checked SDK list replace the opaque layer storage. All three associated
+  EH owners, six literal definitions, and the parent scenario constructor
+  replayed exact. Remaining entry fields are opaque at their observed offsets.
+- `8671bb0`: font constructor `4116D0/138`, destructor `411760/210`,
+  gradient/configuration `411840/439`, private list tidy `4085D0/71`.
+  Native source requires real VC8 /GL + LTCG; ordinary COFF emitted
+  142/203/404 bytes. New bounded `font-owner-v1` graph checks all four
+  complete owners, existing sentinel `412C80/26` (no duplicate credit),
+  fixed named call sites, real CRT providers, literals, CFG and owner
+  boundaries. Six positive/negative tests in `test-font-owner-pe.py`
+  pass. The private tidy uses the native ESI receiver; do not export it
+  or invent an ordinary-call wrapper.
+
+The actual unfinished general attack-hit owner `47AA50`, collision prep
+`465E10`, background constructor residuals and larger per-character
+updates remain open. Scenario pending-owner destruction, scene
+map/list lifetime dependencies, and the full `4606C0` scene destructor
+also remain open. Local diagnostic sources and score replay log are in
+`.analysis/gpt-web-combat-next/`. Only affected/new units were replayed;
+no whole-product link, global cold replay, or central Factory acceptance
+has been claimed.
+
 ## First workstream: select/design resources
 
 Evidence index: `.analysis/select-constructor-next/CURRENT.md`. Start with the
