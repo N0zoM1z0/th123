@@ -1807,3 +1807,4 @@ battle-native-shared-runtime-destroy,0x0043C6C0,160,160,src/battle/SharedBattleT
 fighter-native-release-common-pat,0x00468A00,245,245,src/battle/CommonFighterPatRelease.cpp,?release_common_fighter_pat@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
 battle-native-reset-fighter-fields-6bc-728,0x00479710,130,130,src/battle/NativeBattleInputReset.cpp,?reset_fighter_fields_6bc_728@th123@@YIXPAX@Z,exact,selected cold VC8 SP1 complete function replay
 battle-native-reset-fighter-fields-6b4-728,0x004797A0,222,222,src/battle/NativeBattleInputReset.cpp,?reset_fighter_fields_6b4_728@th123@@YIXPAX@Z,exact,selected cold VC8 SP1 complete function replay
+battleobjectmanager-native-background-update,0x004709E0,1108,1108,src/battle/BattleObjectManagerRuntime.cpp,?update_background_runtime_466f40@BattleObjectManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

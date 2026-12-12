@@ -34529,3 +34529,26 @@ size = 222
 compare_size = 222
 inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp"]
 [units.battle-native-reset-fighter-fields-6b4-728.symbols]
+
+[units.battleobjectmanager-native-background-update]
+artifact_kind = "coff"
+source = "src/battle/BattleObjectManagerRuntime.cpp"
+object = "build/battle/BattleObjectManagerRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_background_runtime_466f40@BattleObjectManager@th123@@QAEXXZ"
+target_address = 0x004709E0
+size = 1108
+compare_size = 1108
+inputs = ["src/battle/BattleObjectManagerRuntime.hpp", "src/battle/BackgroundBase.hpp", "src/battle/BattleRenderHelpers.hpp", "src/battle/EventEffectState.hpp", "src/battle/EventEffectStateData.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/EffectManager.hpp", "src/battle/EffectSprite.hpp"]
+[units.battleobjectmanager-native-background-update.symbols]
+"?_Buynode@?$list@PAUBackgroundBase@th123@@V?$allocator@PAUBackgroundBase@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUBackgroundBase@th123@@V?$allocator@PAUBackgroundBase@th123@@@std@@@2@PAU342@0ABQAUBackgroundBase@th123@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAUBackgroundBase@th123@@V?$allocator@PAUBackgroundBase@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
+"?erase@?$list@PAUBackgroundBase@th123@@V?$allocator@PAUBackgroundBase@th123@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0057A500
+"?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
+"?step_transition_4656a0@BackgroundBase@th123@@QAEXXZ" = 0x0046F040
+"?update_background_entries_469b70@EventEffectStateData@th123@@QAEXXZ" = 0x00478110
+"?update_background_pattern_660b30@th123@@YAXH@Z" = 0x006DCF60
+"__imp__SetEvent@4" = 0x00857040
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@3f747ae140000000" = 0x0085AAF8
+"__real@3f847ae140000000" = 0x00858C08
