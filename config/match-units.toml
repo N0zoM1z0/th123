@@ -2641,7 +2641,7 @@ symbol = "?reload_common_resources@ProfileDeckRefreshFacade@th123@@QAEEEEE@Z"
 target_address = 0x00438500
 size = 332
 compare_size = 332
-inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/AttackObject.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScriptCommandRuntime.hpp", "src/battle/SpellData.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/SystemEffectObject.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObject.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/AttackObject.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScriptCommandRuntime.hpp", "src/battle/SpellData.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/SystemEffectObject.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObject.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "scripts/coff_eh.py"]
 
 [units.profiledeckrefreshfacade-reload-common-resources.symbols]
 "?configure@ScenarioEffectOwner194@th123@@QAEXPBUScenarioEffectConfig128@2@@Z" = 0x00411840
@@ -2669,7 +2669,7 @@ symbol = "?clear_common_resources@ProfileDeckRefreshFacade@th123@@QAEXXZ"
 target_address = 0x004372C0
 size = 235
 compare_size = 235
-inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/AttackObject.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScriptCommandRuntime.hpp", "src/battle/SpellData.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/SystemEffectObject.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObject.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/SpellTexturePool.hpp", "src/assets/String28.hpp", "src/battle/AnimationAuxiliarySprite.hpp", "src/battle/AnimationSpriteState.hpp", "src/battle/AttackObject.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScriptCommandRuntime.hpp", "src/battle/SpellData.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/SystemEffectObject.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/characters/CharacterObject.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/ProfileDeckEdit.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "scripts/coff_eh.py"]
 
 [units.profiledeckrefreshfacade-clear-common-resources.symbols]
 "?_Erase@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x004311D0
@@ -29586,3 +29586,94 @@ inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.
 "__real@4014000000000000" = 0x00858210
 "__real@43800000" = 0x00858EE0
 "__real@c2800000" = 0x00859770
+
+[units.profile-deck-native-dtor]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckDestructor.cpp"
+object = "build/ui/ProfileDeckDestructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CProfileDeckEdit@th123@@UAE@XZ"
+target_address = 0x00450720
+size = 345
+compare_size = 345
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-native-dtor.symbols]
+"??1?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@QAE@XZ" = 0x00440D70
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"??_7CProfileDeckEdit@th123@@6B@" = 0x00859980
+"??_7IColor@@6B@" = 0x00857658
+"??_7Menu@th123@@6B@" = 0x00859068
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"?_Tidy@?$deque@USpellTreeIterator@th123@@V?$allocator@USpellTreeIterator@th123@@@std@@@std@@IAEXXZ" = 0x00433A50
+"?clear_common_resources@ProfileDeckRefreshFacade@th123@@QAEXXZ" = 0x004372C0
+"?clear_spell_entries@SpellDataOwner@th123@@QAEXXZ" = 0x004373B0
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"?reload_common_resources@ProfileDeckRefreshFacade@th123@@QAEEEEE@Z" = 0x00438500
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1CProfileDeckEdit@th123@@UAE@XZ" = 0x0084FF96
+"_g_scene_mode" = 0x00882A94
+[units.profile-deck-native-dtor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084FF96
+handler_size = 209
+xdata_address = 0x0087B204
+xdata_size = 132
+[units.profile-deck-native-dtor.coff_eh.symbols]
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"??1CTile@@UAE@XZ" = 0x0040AF50
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"??1?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@QAE@XZ" = 0x00440D70
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"??1?$deque@USpellTreeIterator@th123@@V?$allocator@USpellTreeIterator@th123@@@std@@@std@@QAE@XZ" = 0x0043CBE0
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.profile-deck-native-dtor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+
+[units.profile-deck-native-deleting-dtor]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckDestructor.cpp"
+object = "build/ui/ProfileDeckDestructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCProfileDeckEdit@th123@@UAEPAXI@Z"
+target_address = 0x00451130
+size = 30
+compare_size = 30
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-native-deleting-dtor.symbols]
+"??1CProfileDeckEdit@th123@@UAE@XZ" = 0x00450720
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.profile-deck-count-map-dtor]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckDestructor.cpp"
+object = "build/ui/ProfileDeckDestructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@QAE@XZ"
+target_address = 0x00440D70
+size = 52
+compare_size = 52
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-count-map-dtor.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?erase@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 0x00430510
+
+[units.player-slot-get-deck]
+artifact_kind = "coff"
+source = "src/ui/PlayerSlotDeckAccess.cpp"
+object = "build/ui/PlayerSlotDeckAccess.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?get_deck@PlayerSlotDeckAccess@th123@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@HC@Z"
+target_address = 0x004356A0
+size = 65
+compare_size = 65
+inputs = ["src/ui/PlayerSlotDeckAccess.hpp"]
+[units.player-slot-get-deck.symbols]
+"??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z" = 0x0042DBB0

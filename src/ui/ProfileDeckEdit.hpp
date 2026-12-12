@@ -2,6 +2,8 @@
 
 #include <deque>
 #include <map>
+#include "DesignBaseLifetime.hpp"
+#include "ProfileDeckResourceLifetime.hpp"
 
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
@@ -17,9 +19,8 @@ typedef std::map<short, signed char> ProfileDeckCountMap;
 typedef std::deque<short> ProfileDeckKeyDeque;
 typedef std::deque<SpellTreeIterator> ProfileDeckIteratorDeque;
 
-// Only the first 0x20 bytes of the current resource-owner teardown at
-// 0x00433A80 are touched by CProfileDeckEdit. They are the observed
-// DwordDeque4 + SpellTree pair and end immediately before counts_3c0.
+// Legacy resource-operation view; the native editor owns the actual
+// ProfileDeckResourceGroupNative20 at +0x440.
 struct ProfileDeckResourceGroup20 {
     DwordDeque4 handles_00;
     SpellTree tree_14;
@@ -39,19 +40,22 @@ struct ProfileDeckRefreshFacade {
 
 class CProfileDeckEdit : public Menu {
 public:
+    CProfileDeckEdit(PlayerSlotRecord *player,int character,CSprite *stand);
     virtual ~CProfileDeckEdit();
     virtual bool update();
     virtual void render();
 
-    void import_deck_counts(const ProfileDeckKeyDeque &source);
+    void import_deck_counts(const ProfileDeckKeyDeque &source, ProfileDeckCountMap *destination);
     void export_deck_counts(ProfileDeckKeyDeque *destination);
+    int count_cards(ProfileDeckCountMap *counts);
+    void select_filter(unsigned char category);
     int available_count_for_index_448df0(int index);
 
 private:
     PlayerSlotRecord *player_04;
     int character_08;
-    int mode_0c;
-    TitleDesignResource design_10;
+    CSprite *stand_0c;
+    CDesignBase design_10;
     UiDesignObject *objects_44[20];
     DesignTextureHandle texture_94;
     CSprite sprite_98;
@@ -62,17 +66,20 @@ private:
     CTile tile_25c;
     DesignTextureHandle texture_300;
     CSprite sprite_304;
-    ProfileDeckResourceGroup20 resources_398;
-    SpellTree *local_tree_3b8;
-    SpellTree *common_tree_3bc;
-    ProfileDeckCountMap counts_3c0;
-    ProfileDeckIteratorDeque filtered_3cc;
-    unsigned char color_3e0;
-    unsigned char total_3e1;
-    MenuCursorState cursor_3e4;
-    MenuCursorState cursor_3f8;
-    unsigned char flags_40c[4];
-    GuideOverlay guides_410[4];
+    DesignTextureHandle mood_texture_398;
+    CTile mood_tile_39c;
+    ProfileDeckResourceGroupNative20 resources_440;
+    SpellTree *local_tree_460;
+    SpellTree *common_tree_464;
+    ProfileDeckCountMap *active_counts_468;
+    ProfileDeckCountMap counts_46c[4];
+    ProfileDeckIteratorDeque filtered_49c;
+    signed char color_4b0, total_4b1;
+    MenuCursorState cursor_4b4;
+    MenuCursorState cursor_4c8;
+    MenuCursorState cursor_4dc;
+    unsigned char flags_4f0[5];
+    GuideOverlay guides_4f8[5];
 };
 
 typedef char CSprite_size_must_be_0x94[
@@ -81,7 +88,7 @@ typedef char CTile_size_must_be_0xa4[
     sizeof(CTile) == 0xA4 ? 1 : -1];
 typedef char ProfileDeckResourceGroup20_size_must_be_0x20[
     sizeof(ProfileDeckResourceGroup20) == 0x20 ? 1 : -1];
-typedef char CProfileDeckEdit_size_must_be_0x6b0[
-    sizeof(CProfileDeckEdit) == 0x6B0 ? 1 : -1];
+typedef char CProfileDeckEdit_size_must_be_0x840[
+    sizeof(CProfileDeckEdit) == 0x840 ? 1 : -1];
 
 } // namespace th123
