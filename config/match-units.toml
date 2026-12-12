@@ -35006,3 +35006,116 @@ inputs = ["src/battle/NativeFighterPhaseObject.hpp", "src/battle/Collision.hpp",
 [units.fighter-native-movement-action-state.symbols]
 "?is_y_at_or_below_stage_surface@th123@@YIHPAUFighter@1@@Z" = 0x00439850
 "?update_fighter_facing_from_other_x@th123@@YI_NPAUFighter@1@@Z" = 0x00469E80
+
+[units.fighter-trail-native-period]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseRenderState.cpp"
+object = "build/battle/FighterPhaseRenderState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?set_period@FighterPhaseRenderState@th123@@QAECC@Z"
+target_address = 0x004630C0
+size = 10
+compare_size = 10
+inputs = ["src/battle/FighterPhaseRenderState.hpp", "src/battle/EffectSprite.hpp", "src/battle/BattleRenderHelpers.hpp", "src/engine/RenderModeManager.hpp"]
+[units.fighter-trail-native-period.symbols]
+
+[units.fighter-trail-native-color-mask]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseRenderState.cpp"
+object = "build/battle/FighterPhaseRenderState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?set_color_mask@FighterPhaseRenderState@th123@@QAEHH@Z"
+target_address = 0x004630D0
+size = 10
+compare_size = 10
+inputs = ["src/battle/FighterPhaseRenderState.hpp", "src/battle/EffectSprite.hpp", "src/battle/BattleRenderHelpers.hpp", "src/engine/RenderModeManager.hpp"]
+[units.fighter-trail-native-color-mask.symbols]
+
+[units.fighter-trail-native-list-buy-head]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseRenderState.cpp"
+object = "build/battle/FighterPhaseRenderState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$list@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@2@XZ"
+target_address = 0x004630E0
+size = 29
+compare_size = 29
+inputs = ["src/battle/FighterPhaseRenderState.hpp", "src/battle/EffectSprite.hpp", "src/battle/BattleRenderHelpers.hpp", "src/engine/RenderModeManager.hpp"]
+[units.fighter-trail-native-list-buy-head.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.fighter-trail-native-erase-entry]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseRenderState.cpp"
+object = "build/battle/FighterPhaseRenderState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$list@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z"
+target_address = 0x00463290
+size = 101
+compare_size = 101
+inputs = ["src/battle/FighterPhaseRenderState.hpp", "src/battle/EffectSprite.hpp", "src/battle/BattleRenderHelpers.hpp", "src/engine/RenderModeManager.hpp"]
+[units.fighter-trail-native-erase-entry.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7IColor@@6B@" = 0x00857658
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighter-trail-native-clear-list]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseRenderState.cpp"
+object = "build/battle/FighterPhaseRenderState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?clear@?$list@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@std@@QAEXXZ"
+target_address = 0x00463250
+size = 60
+compare_size = 60
+inputs = ["src/battle/FighterPhaseRenderState.hpp", "src/battle/EffectSprite.hpp", "src/battle/BattleRenderHelpers.hpp", "src/engine/RenderModeManager.hpp"]
+[units.fighter-trail-native-clear-list.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7IColor@@6B@" = 0x00857658
+
+[units.fighter-trail-native-list-buy-entry]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseRenderState.cpp"
+object = "build/battle/FighterPhaseRenderState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$list@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@2@PAU342@0ABUPhaseRenderEntry@th123@@@Z"
+target_address = 0x00463350
+size = 80
+compare_size = 80
+inputs = ["src/battle/FighterPhaseRenderState.hpp", "src/battle/EffectSprite.hpp", "src/battle/BattleRenderHelpers.hpp", "src/engine/RenderModeManager.hpp"]
+[units.fighter-trail-native-list-buy-entry.symbols]
+"??0CSpriteEx@@QAE@ABV0@@Z" = 0x00456670
+"??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.fighter-trail-native-list-size-growth]
+artifact_kind = "coff"
+source = "src/battle/FighterPhaseRenderState.cpp"
+object = "build/battle/FighterPhaseRenderState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Incsize@?$list@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@std@@IAEXI@Z"
+target_address = 0x004633A0
+size = 160
+compare_size = 160
+inputs = ["src/battle/FighterPhaseRenderState.hpp", "src/battle/EffectSprite.hpp", "src/battle/BattleRenderHelpers.hpp", "src/engine/RenderModeManager.hpp", "scripts/coff_eh.py"]
+[units.fighter-trail-native-list-size-growth.symbols]
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"??_7length_error@std@@6B@" = 0x00857A00
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"__CxxThrowException@8" = 0x0081FF80
+"__TI3?AVlength_error@std@@" = 0x0087FC00
+"___security_cookie" = 0x008943B8
+"__ehhandler$?_Incsize@?$list@UPhaseRenderEntry@th123@@V?$allocator@UPhaseRenderEntry@th123@@@std@@@std@@IAEXI@Z" = 0x00853328
+[units.fighter-trail-native-list-size-growth.coff_eh]
+layout = "unwind"
+handler_address = 0x00853328
+handler_size = 35
+xdata_address = 0x0087EACC
+xdata_size = 44
+[units.fighter-trail-native-list-size-growth.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.fighter-trail-native-list-size-growth.coff_eh.literals]
+"??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
