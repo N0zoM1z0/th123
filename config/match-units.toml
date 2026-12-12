@@ -35809,3 +35809,72 @@ inputs = ["src/battle/FighterCardRuntime.hpp", "src/battle/FighterNativeInput.hp
 "?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
 "?invoke_indexed_record@PlayerIndexedCallbackView@th123@@QAEXHH@Z" = 0x004366E0
 "?update_observed_record_statistics@ScoreData@th123@@QAEXHHHH@Z" = 0x0042F680
+
+[units.infoeffect-native-load-resources]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerVirtuals.cpp"
+object = "build/battle/EffectManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?load_effect_resource_and_preallocate@?$CEffectManager@VInfoEffectObject@@@@UAEXPBDI@Z"
+target_address = 0x0047EC50
+size = 30
+compare_size = 30
+inputs = ["src/battle/EffectManager.hpp", "src/battle/EffectManagerTrackedState.hpp", "src/characters/TObjectManagerBase.hpp", "src/battle/CollisionList.hpp", "src/engine/CriticalSectionWrapper.hpp"]
+[units.infoeffect-native-load-resources.symbols]
+"?load_effect_resource@IEffectManager@@QAEXPBD@Z" = 0x0043B460
+"?preallocate_object_pool@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXI@Z" = 0x0047E720
+
+[units.infoeffect-native-release-all]
+artifact_kind = "coff"
+source = "src/battle/EffectManagerVirtuals.cpp"
+object = "build/battle/EffectManagerVirtuals.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_all_effects@?$CEffectManager@VInfoEffectObject@@@@UAEXXZ"
+target_address = 0x0047E7A0
+size = 8
+compare_size = 8
+inputs = ["src/battle/EffectManager.hpp", "src/battle/EffectManagerTrackedState.hpp", "src/characters/TObjectManagerBase.hpp", "src/battle/CollisionList.hpp", "src/engine/CriticalSectionWrapper.hpp"]
+[units.infoeffect-native-release-all.symbols]
+"?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ" = 0x0047E1D0
+
+[units.battleinfo-native-base-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerBaseLifetime.cpp"
+object = "build/battle/InfoManagerBaseLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCInfoManagerBaseLifecycle@th123@@UAEPAXI@Z"
+target_address = 0x0047EAB0
+size = 30
+compare_size = 30
+inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/battle/EffectSprite.hpp"]
+[units.battleinfo-native-base-deleting-destructor.symbols]
+"??1CInfoManagerBaseLifecycle@th123@@UAE@XZ" = 0x0047E9F0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.battleinfo-native-normal-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerNormalLifetime.cpp"
+object = "build/battle/InfoManagerNormalLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCInfoManagerNormalLifecycle@th123@@UAEPAXI@Z"
+target_address = 0x0047EC70
+size = 30
+compare_size = 30
+inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/battle/EffectSprite.hpp"]
+[units.battleinfo-native-normal-deleting-destructor.symbols]
+"??1CInfoManagerNormalLifecycle@th123@@UAE@XZ" = 0x0047EBA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.battleinfo-native-story-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerStoryLifetime.cpp"
+object = "build/battle/InfoManagerStoryLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCInfoManagerStoryLifecycle@th123@@UAEPAXI@Z"
+target_address = 0x004817F0
+size = 30
+compare_size = 30
+inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/battle/EffectSprite.hpp"]
+[units.battleinfo-native-story-deleting-destructor.symbols]
+"??1CInfoManagerStoryLifecycle@th123@@UAE@XZ" = 0x00481780
+"??3@YAXPAX@Z" = 0x0081F6FA

@@ -214,12 +214,16 @@ void CEffectManager<ObjectType>::clear_effect_context(int context)
 TH123_INSTANTIATE_EFFECT_LOAD(CSelectObject);
 TH123_INSTANTIATE_EFFECT_LOAD(WeatherEffectObject);
 TH123_INSTANTIATE_EFFECT_LOAD(EffectObject);
+TH123_INSTANTIATE_EFFECT_LOAD(InfoEffectObject);
 
 #undef TH123_INSTANTIATE_EFFECT_LOAD
 
 
 template void CEffectManager<CSelectObject>::clear_effects_and_resources();
 template void CEffectManager<CSelectObject>::release_all_effects();
+template void CEffectManager<InfoEffectObject>::release_all_effects();
+template void CEffectManager<WeatherEffectObject>::release_all_effects();
+template void CEffectManager<EffectObject>::release_all_effects();
 template void CEffectManager<CSelectObject>::update_effects();
 template void CEffectManager<CSelectObject>::render_effects_for_layer(signed char);
 template void CEffectManager<CSelectObject>::on_effect_manager_idle();
