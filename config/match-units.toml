@@ -34628,3 +34628,53 @@ inputs = ["src/battle/BattleObjectManagerRuntime.hpp", "src/battle/EventEffectSt
 "?mark_stage_available@ScoreStageAvailabilityView@th123@@QAEXH@Z" = 0x00430C60
 "?push_back@?$list@UBattleRenderRequest@th123@@V?$allocator@UBattleRenderRequest@th123@@@std@@@std@@QAEXABUBattleRenderRequest@th123@@@Z" = 0x0046E7B0
 "__imp__SetEvent@4" = 0x00857040
+
+[units.battle-native-render-debug-overlay]
+artifact_kind = "coff"
+source = "src/battle/BattleDebugOverlay.cpp"
+object = "build/battle/BattleDebugOverlay.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_battle_debug_overlay@th123@@YAXXZ"
+target_address = 0x0043E320
+size = 109
+compare_size = 109
+inputs = ["src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/input/InputSelection.hpp", "src/engine/Sprite.hpp"]
+[units.battle-native-render-debug-overlay.symbols]
+"?g_battle_diagnostics_enabled@th123@@3EA" = 0x008998B2
+"?g_battle_diagnostics_number@th123@@3VCNumber@1@A" = 0x00882940
+"?g_battle_diagnostics_value@th123@@3HA" = 0x0089FFC0
+"?g_network_session@th123@@3PAUCNetworkBase@1@A" = 0x008986A0
+"?render@CNumber@th123@@QAEXHMMHD@Z" = 0x00414940
+"__real@41200000" = 0x0086782C
+"__real@43e90000" = 0x00858C18
+"__real@44200000" = 0x008575A4
+
+[units.battleobjectmanager-native-battle-object-render-worker-proc-4678d0]
+artifact_kind = "coff"
+source = "src/battle/BattleObjectManagerRuntime.cpp"
+object = "build/battle/BattleObjectManagerRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?battle_object_render_worker_proc_4678d0@th123@@YGKPAX@Z"
+target_address = 0x00471590
+size = 32
+compare_size = 32
+inputs = ["src/battle/BattleObjectManagerRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EventEffectStateData.hpp"]
+[units.battleobjectmanager-native-battle-object-render-worker-proc-4678d0.symbols]
+"?render_worker_loop_4677b0@BattleObjectManager@th123@@QAEXXZ" = 0x00471460
+"__imp__CoInitialize@4" = 0x008572C4
+"__imp__CoUninitialize@0" = 0x008572C8
+
+[units.battleobjectmanager-native-battle-object-manager-worker-proc-466cf0]
+artifact_kind = "coff"
+source = "src/battle/BattleObjectManagerRuntime.cpp"
+object = "build/battle/BattleObjectManagerRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?battle_object_manager_worker_proc_466cf0@th123@@YGKPAX@Z"
+target_address = 0x00470870
+size = 32
+compare_size = 32
+inputs = ["src/battle/BattleObjectManagerRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EventEffectStateData.hpp"]
+[units.battleobjectmanager-native-battle-object-manager-worker-proc-466cf0.symbols]
+"?manager_worker_loop_466c70@BattleObjectManager@th123@@QAEXXZ" = 0x004707F0
+"__imp__CoInitialize@4" = 0x008572C4
+"__imp__CoUninitialize@0" = 0x008572C8
