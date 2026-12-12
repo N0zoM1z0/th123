@@ -26422,3 +26422,129 @@ xdata_size = 44
 [units.bg-sprite-vector-assign.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+
+[units.bg-sprite-vector-size]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?size@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@QBEIXZ"
+target_address = 0x0046EE20
+size = 33
+compare_size = 33
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+
+[units.bg-sprite-vector-fill-range]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Ufill@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEPAVCEffectSprite@@PAV3@IABV3@@Z"
+target_address = 0x0046F930
+size = 58
+compare_size = 58
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.bg-sprite-vector-fill-range.symbols]
+"??$_Uninit_fill_n@PAVCEffectSprite@@IV1@V?$allocator@VCEffectSprite@@@std@@@std@@YAXPAVCEffectSprite@@IABV1@AAV?$allocator@VCEffectSprite@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0046F6B0
+
+[units.bg-sprite-vector-move-range]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Umove@PAVCEffectSprite@@@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEPAVCEffectSprite@@PAV2@00@Z"
+target_address = 0x0046F990
+size = 41
+compare_size = 41
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.bg-sprite-vector-move-range.symbols]
+"??$_Uninit_copy@PAVCEffectSprite@@PAV1@V?$allocator@VCEffectSprite@@@std@@@std@@YAPAVCEffectSprite@@PAV1@00AAV?$allocator@VCEffectSprite@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0046F630
+
+[units.bg-sprite-move-backward]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Unchecked_move_backward@PAVCEffectSprite@@PAV1@@stdext@@YAPAVCEffectSprite@@PAV1@00@Z"
+target_address = 0x0046F780
+size = 43
+compare_size = 43
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.bg-sprite-move-backward.symbols]
+"??$_Copy_backward_opt@PAVCEffectSprite@@PAV1@@std@@YAPAVCEffectSprite@@PAV1@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0046F5D0
+
+[units.bg-sprite-vector-destroy-range]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Destroy@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXPAVCEffectSprite@@0@Z"
+target_address = 0x00439990
+size = 41
+compare_size = 41
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+
+[units.cspriteex-copy-constructor]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0CSpriteEx@@QAE@ABV0@@Z"
+target_address = 0x00456670
+size = 118
+compare_size = 118
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.cspriteex-copy-constructor.symbols]
+"??_7CSpriteBase@@6B@" = 0x00857698
+"??_7CSpriteEx@@6B@" = 0x0085772C
+
+[units.cspriteex-copy-assignment]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??4CSpriteEx@@QAEAAV0@ABV0@@Z"
+target_address = 0x00456900
+size = 395
+compare_size = 395
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+
+[units.bg-sprite-vector-insert]
+artifact_kind = "coff"
+source = "src/library/BackgroundSpriteVector.cpp"
+object = "build/library/BackgroundSpriteVector.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Insert_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXV?$_Vector_iterator@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@2@IABVCEffectSprite@@@Z"
+target_address = 0x0046FA40
+size = 824
+compare_size = 824
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.bg-sprite-vector-insert.symbols]
+"__ehhandler$?_Insert_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXV?$_Vector_iterator@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@2@IABVCEffectSprite@@@Z" = 0x0085188B
+"___security_cookie" = 0x008943B8
+"??0CSpriteEx@@QAE@ABV0@@Z" = 0x00456670
+"??_7CEffectSprite@@6B@" = 0x00857770
+"?_Xlen@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@KAXXZ" = 0x0042BE20
+"?size@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@QBEIXZ" = 0x0046EE20
+"??$_Allocate@VCEffectSprite@@@std@@YAPAVCEffectSprite@@IPAV1@@Z" = 0x00439620
+"??$_Uninit_copy@PAVCEffectSprite@@PAV1@V?$allocator@VCEffectSprite@@@std@@@std@@YAPAVCEffectSprite@@PAV1@00AAV?$allocator@VCEffectSprite@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0046F630
+"?_Ufill@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEPAVCEffectSprite@@PAV3@IABV3@@Z" = 0x0046F930
+"?_Destroy@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXPAVCEffectSprite@@0@Z" = 0x00439990
+"??3@YAXPAX@Z" = 0x0081F6FA
+"__CxxThrowException@8" = 0x0081FF80
+"??$_Umove@PAVCEffectSprite@@@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEPAVCEffectSprite@@PAV2@00@Z" = 0x0046F990
+"??$fill@PAVCEffectSprite@@V1@@std@@YAXPAVCEffectSprite@@0ABV1@@Z" = 0x0046F680
+"??$_Unchecked_move_backward@PAVCEffectSprite@@PAV1@@stdext@@YAPAVCEffectSprite@@PAV1@00@Z" = 0x0046F780
+[units.bg-sprite-vector-insert.coff_eh]
+layout = "inline-catch-unwind"
+handler_address = 0x0085188B
+handler_size = 41
+xdata_address = 0x0087CAEC
+xdata_size = 148
+[units.bg-sprite-vector-insert.coff_eh.symbols]
+"??1CEffectSprite@@UAE@XZ" = 0x0041F8B0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.bg-sprite-vector-insert.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
