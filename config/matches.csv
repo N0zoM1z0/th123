@@ -1758,3 +1758,4 @@ fighter-native-recovery-action-range,0x00469F10,28,28,src/battle/FighterObjectQu
 fighter-native-input-sample,0x0046C8E0,480,480,src/battle/FighterInputSample.cpp,?sample_input@NativeScriptedInputView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-reset-input-snapshot,0x0046CAC0,57,57,src/battle/FighterInputSnapshotReset.cpp,?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-cpu-practice-input,0x0046CB00,282,300,src/battle/FighterCpuInput.cpp,?update_cpu_input@NativeScriptedInputView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-scripted-input,0x0046D5D0,696,696,src/battle/FighterScriptedInput.cpp,?update_scripted_input@NativeScriptedInputView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

@@ -33593,3 +33593,23 @@ inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.
 "?classify_fighter_x_boundary@NativeBoundaryFighterView@th123@@QAECXZ" = 0x004393B0
 "?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
 "__real@4020000000000000" = 0x00858EB8
+
+[units.fighter-native-scripted-input]
+artifact_kind = "coff"
+source = "src/battle/FighterScriptedInput.cpp"
+object = "build/battle/FighterScriptedInput.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_scripted_input@NativeScriptedInputView@th123@@QAEXXZ"
+target_address = 0x0046D5D0
+size = 696
+compare_size = 696
+inputs = ["src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp", "src/input/InputManager.hpp", "src/characters/FighterInputPolicy.hpp", "src/battle/FighterObjectQueries.hpp"]
+[units.fighter-native-scripted-input.symbols]
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"?is_in_hitstun@FighterObjectQueryView@th123@@QAEHXZ" = 0x00469EF0
+"?is_in_recovery_action@FighterObjectQueryView@th123@@QAEHXZ" = 0x00469F10
+"?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
+"?reset_input_snapshot@FighterInputPolicyView@th123@@QAEXXZ" = 0x0046CAC0
+"?sample_input@NativeScriptedInputView@th123@@QAEXXZ" = 0x0046C8E0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?update_cpu_input@NativeScriptedInputView@th123@@QAEXXZ" = 0x0046CB00
