@@ -34505,3 +34505,27 @@ inputs = ["src/battle/FighterPatLoading.hpp", "src/battle/PatResourceContracts.h
 "?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
 "?release@TextureManager@@QAEEUDesignTextureHandle@th123@@@Z" = 0x00405110
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.battle-native-reset-fighter-fields-6bc-728]
+artifact_kind = "coff"
+source = "src/battle/NativeBattleInputReset.cpp"
+object = "build/battle/NativeBattleInputReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_fighter_fields_6bc_728@th123@@YIXPAX@Z"
+target_address = 0x00479710
+size = 130
+compare_size = 130
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp"]
+[units.battle-native-reset-fighter-fields-6bc-728.symbols]
+
+[units.battle-native-reset-fighter-fields-6b4-728]
+artifact_kind = "coff"
+source = "src/battle/NativeBattleInputReset.cpp"
+object = "build/battle/NativeBattleInputReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_fighter_fields_6b4_728@th123@@YIXPAX@Z"
+target_address = 0x004797A0
+size = 222
+compare_size = 222
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/PracticeInputState.hpp"]
+[units.battle-native-reset-fighter-fields-6b4-728.symbols]
