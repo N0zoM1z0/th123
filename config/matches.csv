@@ -1670,3 +1670,14 @@ cmenuresult-dtor,0x0044C410,256,256,src/ui/MenuResult.cpp,??1CMenuResult@th123@@
 cmenuresult-deleting-dtor,0x0044C730,30,30,src/ui/MenuResult.cpp,??_GCMenuResult@th123@@UAEPAXI@Z,exact,native result menu layout and complete body
 cmenuresult-render,0x0044BBA0,270,270,src/ui/MenuResult.cpp,?render@CMenuResult@th123@@UAEXXZ,exact,native result menu layout and complete body
 cmenuresult-refresh-character,0x0044BCB0,342,342,src/ui/MenuResultRefresh.cpp,?refresh_selected_character@CMenuResult@th123@@AAEXXZ,exact,native result menu layout and complete body
+cprofilemenu-ctor,0x00453390,496,496,src/ui/ProfileMenu.cpp,??0CProfileMenu@th123@@QAE@XZ,exact,native profile menu and complete state body
+cprofilemenu-dtor,0x004531E0,422,422,src/ui/ProfileMenu.cpp,??1CProfileMenu@th123@@UAE@XZ,exact,native profile menu and complete state body
+cprofilemenu-deleting-dtor,0x00453580,30,30,src/ui/ProfileMenu.cpp,??_GCProfileMenu@th123@@UAEPAXI@Z,exact,native profile menu and complete state body
+cprofilemenu-render,0x00451C20,223,223,src/ui/ProfileMenu.cpp,?render@CProfileMenu@th123@@UAEXXZ,exact,native profile menu and complete state body
+cprofilemenu-update,0x004530E0,227,256,src/ui/ProfileMenuUpdate.cpp,?update@CProfileMenu@th123@@UAE_NXZ,exact,native profile menu and complete state body
+cprofilemenu-update-primary,0x00451B00,256,284,src/ui/ProfileMenuPrimary.cpp,?update_primary@CProfileMenu@th123@@AAE_NXZ,exact,native profile menu and complete state body
+cprofilemenu-update-state-one,0x00452890,446,464,src/ui/ProfileMenuStateOne.cpp,?update_state_one@CProfileMenu@th123@@AAE_NXZ,exact,native profile menu and complete state body
+cprofilemenu-update-state-two,0x00451D00,236,236,src/ui/ProfileMenuStateTwoThree.cpp,?update_state_two@CProfileMenu@th123@@AAE_NXZ,exact,native profile menu and complete state body
+cprofilemenu-update-state-three,0x00451DF0,248,248,src/ui/ProfileMenuStateTwoThree.cpp,?update_state_three@CProfileMenu@th123@@AAE_NXZ,exact,native profile menu and complete state body
+cprofilemenu-update-state-four,0x00452A60,371,388,src/ui/ProfileMenuState45.cpp,?update_state_four@CProfileMenu@th123@@AAE_NXZ,exact,native profile menu and complete state body
+cprofilemenu-update-state-five,0x00452BF0,371,388,src/ui/ProfileMenuState45.cpp,?update_state_five@CProfileMenu@th123@@AAE_NXZ,exact,native profile menu and complete state body

@@ -31338,3 +31338,361 @@ inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenu
 "__imp__wsprintfA" = 0x008571D8
 "_character_key_to_name" = 0x0043F3F0
 "_g_active_menu_input" = 0x0089A394
+
+[units.cprofilemenu-ctor]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenu.cpp"
+object = "build/ui/ProfileMenu.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0CProfileMenu@th123@@QAE@XZ"
+target_address = 0x00453390
+size = 496
+compare_size = 496
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-ctor.symbols]
+"??0GuideOverlay@th123@@QAE@XZ" = 0x004432B0
+"??0ProfileEditor168@th123@@QAE@XZ" = 0x0042A2A0
+"??0ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F880
+"??0TitleDesignResource@th123@@QAE@XZ" = 0x00422B20
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??_7CProfileMenu@th123@@6B@" = 0x00859BD0
+"??_C@_0BJ@NADBAADB@data?1profile?1profile?4dat?$AA@" = 0x00859BE0
+"??_L@YGXPAXIHP6EX0@Z1@Z" = 0x0082008B
+"?bind_object_alt@TitleDesignResource@th123@@QAEXPAPAUUiDesignObject@2@H@Z" = 0x0044E2B0
+"?initialize@ProfileEditor168@th123@@QAEXPAXH@Z" = 0x00429E70
+"?initialize_profile_menu@Menu@th123@@IAEXXZ" = 0x00443EA0
+"?load@GuideOverlay@th123@@QAEXH@Z" = 0x00443160
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0CProfileMenu@th123@@QAE@XZ" = 0x00850530
+"_g_active_menu_input" = 0x0089A394
+"_g_scene_mode" = 0x00882A94
+"_profile_editor_records" = 0x0089A4F8
+[units.cprofilemenu-ctor.coff_eh]
+layout = "unwind"
+handler_address = 0x00850530
+handler_size = 171
+xdata_address = 0x0087B5F8
+xdata_size = 116
+[units.cprofilemenu-ctor.coff_eh.symbols]
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F940
+"??1TitleDesignResource@th123@@QAE@XZ" = 0x00422BC0
+"??1ProfileEditor168@th123@@QAE@XZ" = 0x00429E60
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilemenu-ctor.coff_eh.literals]
+"??_C@_0BJ@NADBAADB@data?1profile?1profile?4dat?$AA@" = 0x00859BE0
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@4014000000000000" = 0x00858210
+"__real@4039000000000000" = 0x00859B00
+"__real@405d000000000000" = 0x00859AF8
+"__real@43800000" = 0x00858EE0
+
+[units.cprofilemenu-dtor]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenu.cpp"
+object = "build/ui/ProfileMenu.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CProfileMenu@th123@@UAE@XZ"
+target_address = 0x004531E0
+size = 422
+compare_size = 422
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-dtor.symbols]
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??1ProfileEditor168@th123@@QAE@XZ" = 0x00429E60
+"??1ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F940
+"??1TitleDesignResource@th123@@QAE@XZ" = 0x00422BC0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CProfileMenu@th123@@6B@" = 0x00859BD0
+"??_7Menu@th123@@6B@" = 0x00859068
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"?cleanup@ProfileMenuBaseData@th123@@QAEXXZ" = 0x00434BD0
+"?shutdown@ProfileEditor168@th123@@QAEXXZ" = 0x00429EE0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1CProfileMenu@th123@@UAE@XZ" = 0x00850480
+"_g_scene_mode" = 0x00882A94
+"_reset_profile_menu_data" = 0x0043DF60
+[units.cprofilemenu-dtor.coff_eh]
+layout = "unwind"
+handler_address = 0x00850480
+handler_size = 171
+xdata_address = 0x0087B584
+xdata_size = 116
+[units.cprofilemenu-dtor.coff_eh.symbols]
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F940
+"??1TitleDesignResource@th123@@QAE@XZ" = 0x00422BC0
+"??1ProfileEditor168@th123@@QAE@XZ" = 0x00429E60
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilemenu-dtor.coff_eh.literals]
+"??_C@_0BJ@NADBAADB@data?1profile?1profile?4dat?$AA@" = 0x00859BE0
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@4014000000000000" = 0x00858210
+"__real@4039000000000000" = 0x00859B00
+"__real@405d000000000000" = 0x00859AF8
+"__real@43800000" = 0x00858EE0
+
+[units.cprofilemenu-deleting-dtor]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenu.cpp"
+object = "build/ui/ProfileMenu.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCProfileMenu@th123@@UAEPAXI@Z"
+target_address = 0x00453580
+size = 30
+compare_size = 30
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-deleting-dtor.symbols]
+"??1CProfileMenu@th123@@UAE@XZ" = 0x004531E0
+"??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.cprofilemenu-render]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenu.cpp"
+object = "build/ui/ProfileMenu.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?render@CProfileMenu@th123@@UAEXXZ"
+target_address = 0x00451C20
+size = 223
+compare_size = 223
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-render.symbols]
+"?render@GuideOverlay@th123@@QAEXXZ" = 0x00443260
+"?render@ProfileEditor168@th123@@QAEXMM@Z" = 0x0042A050
+"?render_menu_cursor@th123@@YAXMMM@Z" = 0x00443A50
+"?render_profile_menu_footer@CProfileMenu@th123@@AAEXXZ" = 0x004439F0
+"__real@4014000000000000" = 0x00858210
+"__real@4039000000000000" = 0x00859B00
+"__real@405d000000000000" = 0x00859AF8
+"__real@43800000" = 0x00858EE0
+"_render_menu_list@4" = 0x00443B40
+
+[units.cprofilemenu-update]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuUpdate.cpp"
+object = "build/ui/ProfileMenuUpdate.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update@CProfileMenu@th123@@UAE_NXZ"
+target_address = 0x004530E0
+size = 227
+compare_size = 256
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-update.symbols]
+"?update@GuideOverlay@th123@@QAEXXZ" = 0x00443220
+"?update_primary@CProfileMenu@th123@@AAE_NXZ" = 0x00451B00
+"?update_state_five@CProfileMenu@th123@@AAE_NXZ" = 0x00452BF0
+"?update_state_four@CProfileMenu@th123@@AAE_NXZ" = 0x00452A60
+"?update_state_one@CProfileMenu@th123@@AAE_NXZ" = 0x00452890
+"?update_state_six@CProfileMenu@th123@@AAE_NXZ" = 0x00452D80
+"?update_state_three@CProfileMenu@th123@@AAE_NXZ" = 0x00451DF0
+"?update_state_two@CProfileMenu@th123@@AAE_NXZ" = 0x00451D00
+
+[units.cprofilemenu-update-primary]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuPrimary.cpp"
+object = "build/ui/ProfileMenuPrimary.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_primary@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00451B00
+size = 256
+compare_size = 284
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-update-primary.symbols]
+"?set_mode@ProfileMenuController@th123@@QAEXH@Z" = 0x0040EA10
+"?update@MenuCursorState@th123@@QAE_NXZ" = 0x0041FBF0
+"_dispatch_indexed_event" = 0x0043E1E0
+"_g_active_menu_input" = 0x0089A394
+"_g_profile_menu_controller" = 0x008A02F0
+"_is_menu_initial_press" = 0x0043DE30
+
+[units.cprofilemenu-update-state-one]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuStateOne.cpp"
+object = "build/ui/ProfileMenuStateOne.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_state_one@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00452890
+size = 446
+compare_size = 464
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-update-state-one.symbols]
+"??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z" = 0x00412CA0
+"??1ProfileStringTemporary@th123@@QAE@XZ" = 0x00401E00
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"??_C@_03PJAAFMJP@?4pf?$AA@" = 0x00859B58
+"??_C@_0BE@BGGIJHJE@?5?$IC?I?$IP?c?$IP?$JB?$IC?$KL?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859B90
+"?assign@MenuString28@th123@@QAEAAU12@ABUProfileStringTemporary@2@II@Z" = 0x004020D0
+"?commit_state_one@CProfileMenu@th123@@AAE_NXZ" = 0x00451F20
+"?concatenate_profile_string@@YA?AUProfileStringTemporary@th123@@ABUMenuString28@2@PBD@Z" = 0x004088B0
+"?contains@ProfileNameList@th123@@QBE_NPBUMenuString28@2@@Z" = 0x0043C9A0
+"?read_profile_name@ProfileEditor168@th123@@QAEXPAUMenuString28@2@@Z" = 0x00451EF0
+"?show_profile_message@Menu@th123@@IAEXPBD_N@Z" = 0x00443730
+"?update_selection@ProfileEditor168@th123@@QAECXZ" = 0x00429F00
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update_state_one@CProfileMenu@th123@@AAE_NXZ" = 0x00850370
+"_dispatch_indexed_event" = 0x0043E1E0
+"_g_profile_name_list" = 0x0089A890
+"_update_profile_confirmation" = 0x00443960
+"_update_profile_message" = 0x004437D0
+[units.cprofilemenu-update-state-one.coff_eh]
+layout = "unwind"
+handler_address = 0x00850370
+handler_size = 43
+xdata_address = 0x0087B4F0
+xdata_size = 52
+[units.cprofilemenu-update-state-one.coff_eh.symbols]
+"??1ProfileStringTemporary@th123@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilemenu-update-state-one.coff_eh.literals]
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"??_C@_03PJAAFMJP@?4pf?$AA@" = 0x00859B58
+"??_C@_0BE@BGGIJHJE@?5?$IC?I?$IP?c?$IP?$JB?$IC?$KL?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859B90
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.cprofilemenu-update-state-two]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuStateTwoThree.cpp"
+object = "build/ui/ProfileMenuStateTwoThree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_state_two@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00451D00
+size = 236
+compare_size = 236
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-update-state-two.symbols]
+"??0CProfileCharacterSelect@th123@@QAE@PAUPlayerSlotRecord@1@@Z" = 0x0044D780
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?load_profile@PlayerSlotRecord@th123@@QAE_NPBD@Z" = 0x00435300
+"?select_profile@Menu@th123@@IAEHPAUMenuString28@2@0@Z" = 0x004449E0
+"?set_profile_color@PlayerSlotRecord@th123@@QAEXEEE@Z" = 0x00434C80
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update_state_two@CProfileMenu@th123@@AAE_NXZ" = 0x008501CB
+[units.cprofilemenu-update-state-two.coff_eh]
+layout = "unwind"
+handler_address = 0x008501CB
+handler_size = 38
+xdata_address = 0x0087B3AC
+xdata_size = 44
+[units.cprofilemenu-update-state-two.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilemenu-update-state-two.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.cprofilemenu-update-state-three]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuStateTwoThree.cpp"
+object = "build/ui/ProfileMenuStateTwoThree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_state_three@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00451DF0
+size = 248
+compare_size = 248
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-update-state-three.symbols]
+"??0CProfileKeyConfig@th123@@QAE@PAUPlayerSlotRecord@1@H@Z" = 0x004518A0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?load_profile@PlayerSlotRecord@th123@@QAE_NPBD@Z" = 0x00435300
+"?select_profile@Menu@th123@@IAEHPAUMenuString28@2@0@Z" = 0x004449E0
+"?set_profile_color@PlayerSlotRecord@th123@@QAEXEEE@Z" = 0x00434C80
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update_state_three@CProfileMenu@th123@@AAE_NXZ" = 0x008501CB
+"_dispatch_indexed_event" = 0x0043E1E0
+[units.cprofilemenu-update-state-three.coff_eh]
+layout = "unwind"
+handler_address = 0x008501CB
+handler_size = 38
+xdata_address = 0x0087B3AC
+xdata_size = 44
+[units.cprofilemenu-update-state-three.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilemenu-update-state-three.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.cprofilemenu-update-state-four]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuState45.cpp"
+object = "build/ui/ProfileMenuState45.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_state_four@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00452A60
+size = 371
+compare_size = 388
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-update-state-four.symbols]
+"??1ProfileStringTemporary@th123@@QAE@XZ" = 0x00401E00
+"??_C@_0BE@FJGJLFNO@?5?$IC?p?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BA4
+"?assign@MenuString28@th123@@QAEAAU12@ABUProfileStringTemporary@2@II@Z" = 0x004020D0
+"?commit_state_four@CProfileMenu@th123@@AAE_NXZ" = 0x00452190
+"?concatenate_profile_string@@YA?AUProfileStringTemporary@th123@@ABUMenuString28@2@PBD@Z" = 0x004088B0
+"?select_profile@Menu@th123@@IAEHPAUMenuString28@2@0@Z" = 0x004449E0
+"?show_profile_message@Menu@th123@@IAEXPBD_N@Z" = 0x00443730
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update_state_four@CProfileMenu@th123@@AAE_NXZ" = 0x00850398
+"_update_profile_confirmation" = 0x00443960
+"_update_profile_message" = 0x004437D0
+[units.cprofilemenu-update-state-four.coff_eh]
+layout = "unwind"
+handler_address = 0x00850398
+handler_size = 35
+xdata_address = 0x0087B524
+xdata_size = 44
+[units.cprofilemenu-update-state-four.coff_eh.symbols]
+"??1ProfileStringTemporary@th123@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilemenu-update-state-four.coff_eh.literals]
+"??_C@_0BC@KJIMHOLA@?5?$IC?p?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BB8
+"??_C@_0BE@FJGJLFNO@?5?$IC?p?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BA4
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.cprofilemenu-update-state-five]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuState45.cpp"
+object = "build/ui/ProfileMenuState45.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_state_five@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00452BF0
+size = 371
+compare_size = 388
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+[units.cprofilemenu-update-state-five.symbols]
+"??1ProfileStringTemporary@th123@@QAE@XZ" = 0x00401E00
+"??_C@_0BC@KJIMHOLA@?5?$IC?p?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BB8
+"?assign@MenuString28@th123@@QAEAAU12@ABUProfileStringTemporary@2@II@Z" = 0x004020D0
+"?commit_state_five@CProfileMenu@th123@@AAE_NXZ" = 0x00452520
+"?concatenate_profile_string@@YA?AUProfileStringTemporary@th123@@ABUMenuString28@2@PBD@Z" = 0x004088B0
+"?select_profile@Menu@th123@@IAEHPAUMenuString28@2@0@Z" = 0x004449E0
+"?show_profile_message@Menu@th123@@IAEXPBD_N@Z" = 0x00443730
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update_state_five@CProfileMenu@th123@@AAE_NXZ" = 0x00850398
+"_update_profile_confirmation" = 0x00443960
+"_update_profile_message" = 0x004437D0
+[units.cprofilemenu-update-state-five.coff_eh]
+layout = "unwind"
+handler_address = 0x00850398
+handler_size = 35
+xdata_address = 0x0087B524
+xdata_size = 44
+[units.cprofilemenu-update-state-five.coff_eh.symbols]
+"??1ProfileStringTemporary@th123@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilemenu-update-state-five.coff_eh.literals]
+"??_C@_0BC@KJIMHOLA@?5?$IC?p?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BB8
+"??_C@_0BE@FJGJLFNO@?5?$IC?p?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BA4
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
