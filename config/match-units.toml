@@ -360,6 +360,7 @@ compare_size = 8
 [units.transform-box-from-local-frame]
 artifact_kind = "coff"
 source = "src/battle/CollisionPreparation.cpp"
+inputs = ["src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp"]
 object = "build/battle/CollisionPreparation.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?transform_box_from_local_frame@CollisionGeometryObject@th123@@QAEXPAULocalAabb@2@0@Z"
@@ -373,6 +374,7 @@ compare_size = 335
 [units.transform-box-from-local-frame-flipped-y]
 artifact_kind = "coff"
 source = "src/battle/CollisionPreparation.cpp"
+inputs = ["src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp"]
 object = "build/battle/CollisionPreparation.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?transform_box_from_local_frame_flipped_y@CollisionGeometryObject@th123@@QAEXPAULocalAabb@2@0@Z"
@@ -386,6 +388,7 @@ compare_size = 445
 [units.build-oriented-box-and-descriptor]
 artifact_kind = "coff"
 source = "src/battle/CollisionPreparation.cpp"
+inputs = ["src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp"]
 object = "build/battle/CollisionPreparation.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?build_oriented_box_and_descriptor@CollisionGeometryObject@th123@@QAEXPAHFFF00@Z"

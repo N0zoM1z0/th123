@@ -331,7 +331,7 @@ below are historical diagnostics of the named candidate, not acceptance.
 | Sakuya update `501BE0` | `.analysis/sakuya-object-next/`; retain `work/blend_correct.cpp` and its header. Packet-hoisting and float-facing controls were rejected. |
 | Marisa update `4D5200` | `.analysis/wip/characters/MarisaObjectUpdate.{cpp,hpp}` and `.analysis/wip/marisa-audit-20261202/README.md`. The old 99.76% figure was a length ratio, not an exact percentage. |
 | Score load `433330` | `.analysis/score-load-next/CURRENT.md`; full 1,672 bytes, six remaining SIB encodings. Keep the canonical reader/header pair; the inventory's early `delete[]` call is not the owner boundary. |
-| Collision prep `465E10` | `.analysis/attack-transition-next/CURRENT.md`; full 2,138 bytes, 160 differing bytes, 40 named relocations. Collision debug renderer `46A780/3049` **is** accepted but does not credit preparation. |
+| Collision prep `465E10` | `src/battle/CollisionPreparation.cpp` has the complete 2,138-byte candidate with 90 differences and 40 verified relocations; `.analysis/attack-transition-next/CURRENT.md` has the evidence. Collision debug renderer `46A780/3049` is independently exact. |
 | Per-character `F+28` ActionState switches (`dispatch_action_state_vslot28`, 21 owners, about 36% of `.text`) | Yukari `5CA930` is now exact; see the complete owner audit below. Other TH105 ports in `.analysis/actionstate-port/HANDOFF.md` (Komachi `6448B0`, Udonge `61D570`, Remilia `5879A0`, Suika `5EE620`, Yuyuko `5A5800`, Iku `687970`) remain nonexact. Their old semantic scores are not byte evidence. |
 
 Additional parked investigations: `.analysis/{score-progress-next,attackobject-destructor-next,collision-gates-refine-next,aya-work,utsuho-work,suwako-entry-next,string-row-range-next}/`.
@@ -1875,3 +1875,24 @@ texture manager storage and seven literal references all verify. The
 rectangle constructor and sprite deleting destructor also passed the
 same scoped replay. All 13 linked verifier mutation/identity tests
 passed. The enclosing design loader remains nonexact.
+
+## Collision geometry: real preparation caller context
+
+`465E10` now has a complete C++ implementation in the same TU as the
+three verified geometry methods. Use the existing `LocalAabb` and
+`ShapeWords` definitions from `src/battle/Collision.hpp`; `FrameGeometry`
+keeps each checked vector at its TH123 offset. Actual same-TU method
+visibility alone reduces the full byte residual from 160 to 90. All 40
+root relocations and the two SDK strings are verified; writeback and group
+B/extension processing now match, with the remaining mismatches confined
+to group A refresh and the first indexed transform. No exact credit for
+the root. Cold replay passed all three geometry methods and the existing
+collision-phase caller. See `.analysis/attack-transition-next/tracked-geometry.diff`.
+
+Separately, Suika `5EE620` (101,293 callable bytes) still has a nonexact
+port. Sharing the turn block and joining after the chained velocity clear
+removes the duplicated 214/217 landing and turn logic. Each region now
+has its native normalized instruction count, but the last meter branch
+polarity, 215 layout and remote padding still differ. The altered
+102,800-byte candidate is too short for the 103,008-byte owner, so neither
+case lengths nor the removal of the redundant code earns credit.
