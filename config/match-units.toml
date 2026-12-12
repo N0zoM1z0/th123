@@ -26243,3 +26243,43 @@ inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "
 "__real@44960000" = 0x0085AE90
 "__real@bf800000" = 0x0087150C
 "__real@c0000000" = 0x0085AD10
+
+[units.backgroundbase-initialize-common]
+artifact_kind = "coff"
+source = "src/battle/BackgroundInitializeCommon.cpp"
+object = "build/battle/BackgroundInitializeCommon.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_common_4664a0@BackgroundBase@th123@@QAEXHHH@Z"
+target_address = 0x0046FE40
+size = 1013
+compare_size = 1013
+inputs = ["src/battle/BackgroundBase.hpp","src/battle/EffectSprite.hpp","src/engine/Sprite.hpp","src/assets/TextureManagerLifetime.hpp","src/assets/ResourceHandleManager.hpp","src/engine/CriticalSectionWrapper.hpp","src/engine/TextureHandleValue.hpp","scripts/coff_eh.py"]
+[units.backgroundbase-initialize-common.symbols]
+"??_7CEffectSprite@@6B@" = 0x00857770
+"??_C@_0CF@BBJCMFBI@data?1background?1BG?$CF02d?10000_?$CF02d@" = 0x0085A5BC
+"??_C@_0CM@POJMPEJC@data?1background?1BG?$CF02d?10000?$FL?$CF02d@" = 0x0085A590
+"?_Assign_n@?$vector@IV?$allocator@I@std@@@std@@IAEXIABI@Z" = 0x0040C5F0
+"?_Assign_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXIABVCEffectSprite@@@Z" = 0x0046FD80
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?load_texture@TextureManager@@QAE?AUDesignTextureHandle@th123@@PBDPAI1@Z" = 0x00405030
+"?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z" = 0x00406C60
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_common_4664a0@BackgroundBase@th123@@QAEXHHH@Z" = 0x008518EB
+"__imp__wsprintfA" = 0x008571D8
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.backgroundbase-initialize-common.coff_eh]
+layout = "unwind"
+handler_address = 0x008518EB
+handler_size = 57
+xdata_address = 0x0087CBAC
+xdata_size = 44
+[units.backgroundbase-initialize-common.coff_eh.symbols]
+"??1CEffectSprite@@UAE@XZ" = 0x0041F8B0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.backgroundbase-initialize-common.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0CF@BBJCMFBI@data?1background?1BG?$CF02d?10000_?$CF02d@" = 0x0085A5BC
+"??_C@_0CM@POJMPEJC@data?1background?1BG?$CF02d?10000?$FL?$CF02d@" = 0x0085A590

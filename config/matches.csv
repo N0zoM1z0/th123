@@ -1426,3 +1426,4 @@ bg38-slot-10,0x00476D60,1441,1441,src/battle/BG38Render.cpp,?slot_10@BG38@th123@
 bg36-slot-10,0x004757A0,1795,1795,src/battle/BG36Render.cpp,?slot_10@BG36@th123@@UAEXXZ,exact,complete native VC8 SP1 1795 B; checked sky cloud and bird rendering with all relocations verified
 bg37-slot-10,0x004762C0,1738,1738,src/battle/BG37Render.cpp,?slot_10@BG37@th123@@UAEXXZ,exact,complete native VC8 SP1 1738 B; checked sky cloud and bird rendering with all relocations verified
 bg34-slot-10,0x00473FC0,3399,3399,src/battle/BG34Render.cpp,?slot_10@BG34@th123@@UAEXXZ,exact,complete native VC8 SP1 3399 B two tiled passes reflected overlays animation and opacity fade; all 150 relocations verified
+backgroundbase-initialize-common,0x0046FE40,1013,1013,src/battle/BackgroundInitializeCommon.cpp,?initialize_common_4664a0@BackgroundBase@th123@@QAEXHHH@Z,exact,complete native VC8 SP1 dual background texture formats and oversized single tile path with typed texture return and full EH
