@@ -56,4 +56,30 @@ bool ScoreArcadeView::unlock_deck_cards(int character,std::deque<short> *deck)
     reinterpret_cast<SpellDataOwner *>(&resources)->clear_spell_entries();
     return true;
 }
+bool ScoreArcadeView::award_random_card()
+{
+    int roll=selector_random_roll(100);
+    unsigned char rarity;
+    if(roll>=50) rarity=1;
+    else if(roll>=20) rarity=2;
+    else if(roll>=6) rarity=3;
+    else rarity=(roll<2)+4;
+    std::deque<unsigned> candidates;
+    ProfileDeckResourceGroupNative20 resources;
+    NativeSpellMap::iterator it;
+    for(it=common_cards().begin();it!=common_cards().end();++it)
+        if(it->second.value_3e==rarity)
+            candidates.push_back(it->first | 0x140000);
+    for(unsigned i=0;i<get_score_data()->secondary_indices_6c.size();++i) {
+        int character=get_score_data()->secondary_indices_6c[i];
+        reinterpret_cast<SpellDataOwner *>(&resources)->load_spell_csv_via_32e20(character,0,0);
+        for(it=resources.tree_14.begin();it!=resources.tree_14.end();++it)
+            if(it->second.value_3e==rarity)
+                candidates.push_back((character<<16)|it->first);
+        reinterpret_cast<SpellDataOwner *>(&resources)->clear_spell_entries();
+    }
+    if(candidates.empty())return false;
+    record_keys_198.insert(candidates[selector_random_roll(candidates.size())]);
+    return true;
+}
 }
