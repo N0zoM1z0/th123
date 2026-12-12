@@ -26960,3 +26960,47 @@ inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/b
 "??0CSprite@@QAE@ABV0@@Z" = 0x0045B610
 "??2@YAPAXI@Z" = 0x0081FBDC
 "?_Growmap@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@IAEXI@Z" = 0x00469740
+
+[units.fighter-card-reshuffle]
+artifact_kind = "coff"
+source = "src/battle/FighterCardReshuffle.cpp"
+object = "build/battle/FighterCardReshuffle.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reshuffle_hand@FighterCardRuntimeView@th123@@QAEXXZ"
+target_address = 0x00469AA0
+size = 179
+compare_size = 179
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.fighter-card-reshuffle.symbols]
+"?_Tidy@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@IAEXXZ" = 0x00468C80
+"?draw_card@FighterCardRuntimeView@th123@@QAEXXZ" = 0x00469990
+"?return_spell_record_id@SpellDataOwner@th123@@QAEXF@Z" = 0x00435D40
+"?shuffle_selection@SpellDataOwner@th123@@QAEXXZ" = 0x00435C70
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.card-deque-tidy]
+artifact_kind = "coff"
+source = "src/battle/FighterCardReshuffle.cpp"
+object = "build/battle/FighterCardReshuffle.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?_Tidy@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@IAEXXZ"
+target_address = 0x00468C80
+size = 135
+compare_size = 135
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-deque-tidy.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7IColor@@6B@" = 0x00857658
+
+[units.spelldataowner-return-spell-record-id]
+artifact_kind = "coff"
+source = "src/battle/SpellSelectionReturn.cpp"
+object = "build/battle/SpellSelectionReturn.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?return_spell_record_id@SpellDataOwner@th123@@QAEXF@Z"
+target_address = 0x00435D40
+size = 16
+compare_size = 16
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.spelldataowner-return-spell-record-id.symbols]
+"?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CA80

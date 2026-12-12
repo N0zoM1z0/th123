@@ -33,6 +33,7 @@ struct FighterCardRuntimeView {
     void consume_card(signed char index, signed char count, int source_token);
     void draw_card();
     void rotate_card();
+    void reshuffle_hand();
 };
 
 typedef char CheckCardOther[offsetof(FighterCardRuntimeView, other_170) == 0x170 ? 1 : -1];
