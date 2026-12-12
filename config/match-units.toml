@@ -29337,3 +29337,66 @@ xdata_size = 88
 [units.scenario-event-list-insert-range.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@" = 0x00870FC8
+
+[units.info-combo-record-update]
+artifact_kind = "coff"
+source = "src/battle/InfoShortRecordRuntime.cpp"
+object = "build/battle/InfoShortRecordRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_46ac30@InfoShortRecord34Runtime@th123@@QAEXXZ"
+target_address = 0x004792E0
+size = 572
+compare_size = 572
+inputs = ["src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/engine/RenderModeManager.hpp"]
+[units.info-combo-record-update.symbols]
+"?lookup_orientation_cosine@th123@@YAMH@Z" = 0x004096D0
+"?push_back@?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@QAEXABUInfoComboEntry@th123@@@Z" = 0x00479270
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@4072c00000000000" = 0x008591F8
+"__real@c072c00000000000" = 0x0085B2D8
+
+[units.info-combo-record-render]
+artifact_kind = "coff"
+source = "src/battle/InfoShortRecordRuntime.cpp"
+object = "build/battle/InfoShortRecordRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render_46a800@InfoShortRecord34Runtime@th123@@QAEXXZ"
+target_address = 0x00478E30
+size = 156
+compare_size = 156
+inputs = ["src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/engine/RenderModeManager.hpp"]
+[units.info-combo-record-render.symbols]
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?render_combo_46a660@InfoComboResourceRuntimeView@th123@@QAEXMMPAUFighter@2@PAV?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@@Z" = 0x00478C90
+"?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
+"__real@4080400000000000" = 0x0085B2B8
+
+[units.info-combo-deque-append]
+artifact_kind = "coff"
+source = "src/battle/InfoComboDeque.cpp"
+object = "build/battle/InfoComboDeque.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?push_back@?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@QAEXABUInfoComboEntry@th123@@@Z"
+target_address = 0x00479270
+size = 101
+compare_size = 101
+inputs = ["src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/engine/RenderModeManager.hpp"]
+[units.info-combo-deque-append.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?_Growmap@?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@IAEXI@Z" = 0x00479110
+
+[units.info-combo-deque-grow]
+artifact_kind = "coff"
+source = "src/battle/InfoComboDeque.cpp"
+object = "build/battle/InfoComboDeque.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?_Growmap@?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@IAEXI@Z"
+target_address = 0x00479110
+size = 341
+compare_size = 341
+inputs = ["src/battle/InfoComboRuntime.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/engine/RenderModeManager.hpp"]
+[units.info-combo-deque-grow.symbols]
+"??$_Allocate@PAUInfoComboEntry@th123@@@std@@YAPAPAUInfoComboEntry@th123@@IPAPAU12@@Z" = 0x0044DC00
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Xlen@?$deque@UInfoComboEntry@th123@@V?$allocator@UInfoComboEntry@th123@@@std@@@std@@KAXXZ" = 0x00479090
+"_memmove_s" = 0x0081FCC1
