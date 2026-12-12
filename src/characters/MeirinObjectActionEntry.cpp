@@ -349,7 +349,6 @@ void MeirinObjectEntryView::initialize_action_entry()
     case 826: {
         float payload[3];
         float value;
-        float offset;
         index_18c = 7;
         select_sequence(static_cast<int>(params_35c[2]));
         short sequence = sequence_id_13e;
@@ -372,7 +371,7 @@ void MeirinObjectEntryView::initialize_action_entry()
             if (params_35c[3] >= 5.0f) {
                 ++phase_index_194;
             }
-            if (10.0f < params_35c[3] != (10.0f == params_35c[3])) {
+            if (params_35c[3] >= 10.0f) {
                 ++phase_index_194;
             }
             payload[0] = 0.0;
@@ -400,10 +399,10 @@ void MeirinObjectEntryView::initialize_action_entry()
             rotation_12c = scalar;
             scalar = random_float(30);
             field_128 = (15.0 - scalar);
-            scalar = random_float(30);
-            offset = 15.0;
-            field_128 = (field_128 + 40.0);
-            field_124 = offset - scalar - static_cast<float>(facing_104 * 25);
+            const float heading = static_cast<float>(15.0 - random_float(30));
+            const int facing_offset = facing_104 * 25;
+            field_128 += 40.0;
+            field_124 = heading - facing_offset;
             return;
         }
         break;

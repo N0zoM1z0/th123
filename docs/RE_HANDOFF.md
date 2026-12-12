@@ -1697,4 +1697,16 @@ addresses themselves agree relative to entry SP. The remaining extra
 home at entry SP minus `18h` carries x87 single-precision temporaries,
 including conversions in case 815, rather than an extra packet word.
 See `MeirinWordSequence.{shape,stack}` in the ignored work directory.
-The final 10,848-byte emitted owner remains nonexact and uncredited.
+That 10,848-byte emitted owner remained nonexact and uncredited.
+
+Case 826 follow-up: the third scale threshold is the native ordered
+`>= 10.0f` compare, not a comparison of two predicates. Round the
+random heading difference before updating the other rotation, and
+compute the signed facing offset before that store. The complete case
+now has the native 674 B and 171 instructions with matching mnemonic
+and length in order. All 19 case literal references match their PE
+bytes; all 11 direct call targets match. The remaining case deltas are
+24 stack displacements (+4), the frame pop size, and one branch to a
+shared function epilogue. This case diagnostic does not constitute exact
+credit. The full owner emits 10,816 B against the required 10,936 B and
+retains the 18h frame. See `MeirinThreshold-heading.shape`.
