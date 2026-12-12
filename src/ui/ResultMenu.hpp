@@ -153,14 +153,13 @@ private:
     int character_count_0ac;
     MenuCursorState character_cursor_0b0;
     int selected_character_0c4;
-    ResultList results_0c8[15];
-    bool initialized_1040[15];
-    unsigned char reserved_104f;
-    TitleDesignResource design_1050;
-    UiDesignObject *selection_1084;
-    int reserved_1088;
-    MenuCursorState result_cursor_108c;
-    GuideOverlay guide_10a0;
+    ResultList results_0c8[20];
+    bool initialized_1568[20];
+    TitleDesignResource design_157c;
+    UiDesignObject *selection_15b0;
+    int reserved_15b4;
+    MenuCursorState result_cursor_15b8;
+    GuideOverlay guide_15cc;
 };
 
 typedef char ResultListBase_size_must_be_0xb8[
@@ -177,7 +176,7 @@ typedef char ResultStringDeque20_size_must_be_0x14[
     sizeof(ResultStringDeque20) == 0x14 ? 1 : -1];
 typedef char ResultList_size_must_be_0x108[
     sizeof(ResultList) == 0x108 ? 1 : -1];
-typedef char CMenuResult_size_must_be_0x1148[
-    sizeof(CMenuResult) == 0x1148 ? 1 : -1];
+typedef char CMenuResult_size_must_be_0x1674[
+    sizeof(CMenuResult) == 0x1674 ? 1 : -1];
 
 } // namespace th123

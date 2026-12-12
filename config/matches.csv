@@ -1665,3 +1665,8 @@ cmenuconnect-middle-state,0x00448A60,699,760,src/ui/MenuConnectJoinState.cpp,?up
 cmenuconnect-load-address-list,0x00447700,881,881,src/ui/MenuConnectAddressList.cpp,?load_address_list@CMenuConnect@th123@@AAE_NXZ,exact,complete native middle-state dispatch or address list loader with actual file and checked deque lifetime
 cmenuconnect-native-render,0x00445E20,752,768,src/ui/MenuConnectRender.cpp,?render@CMenuConnect@th123@@UAEXXZ,exact,complete native connect render or host menu state with actual shared receiver layout
 cmenuconnect-host-state,0x00446D60,322,322,src/ui/MenuConnectStateOne.cpp,?update_state_one@CMenuConnect@th123@@AAE_NXZ,exact,complete native connect render or host menu state with actual shared receiver layout
+cmenuresult-update-active,0x0044C120,619,619,src/ui/MenuResultUpdate.cpp,?update_active@CMenuResult@th123@@AAE_NXZ,exact,native result menu layout and complete body
+cmenuresult-dtor,0x0044C410,256,256,src/ui/MenuResult.cpp,??1CMenuResult@th123@@UAE@XZ,exact,native result menu layout and complete body
+cmenuresult-deleting-dtor,0x0044C730,30,30,src/ui/MenuResult.cpp,??_GCMenuResult@th123@@UAEPAXI@Z,exact,native result menu layout and complete body
+cmenuresult-render,0x0044BBA0,270,270,src/ui/MenuResult.cpp,?render@CMenuResult@th123@@UAEXXZ,exact,native result menu layout and complete body
+cmenuresult-refresh-character,0x0044BCB0,342,342,src/ui/MenuResultRefresh.cpp,?refresh_selected_character@CMenuResult@th123@@AAEXXZ,exact,native result menu layout and complete body

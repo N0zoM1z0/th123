@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ProfileMenuBaseDataLifetime.hpp"
 #include <deque>
 #include <string>
 
@@ -106,21 +107,21 @@ private:
     signed char commit_profile_change();
     void render_profile_menu_footer();
 
-    ProfileMenuBaseData base_data_004;
-    int state_340;
-    signed char substate_344;
-    unsigned char reserved_345[3];
-    TitleDesignResource design_348;
-    UiDesignObject *label_37c;
-    UiDesignObject *items_380[7];
-    MenuCursorState cursor_39c;
-    ProfileEditor168 editor_3b0;
-    std::string string_518;
-    std::string string_534;
-    std::string string_550;
-    std::string string_56c;
-    std::string string_588;
-    GuideOverlay guides_5a4[5];
+    ProfileMenuBaseDataLifetime base_data_004;
+    int state_7f0;
+    signed char substate_7f4;
+    unsigned char reserved_7f5[3];
+    TitleDesignResource design_7f8;
+    UiDesignObject *label_82c;
+    UiDesignObject *items_830[7];
+    MenuCursorState cursor_84c;
+    ProfileEditor168 editor_860;
+    std::string string_9c8;
+    std::string string_9e4;
+    std::string string_a00;
+    std::string string_a1c;
+    std::string string_a38;
+    GuideOverlay guides_a54[5];
 };
 
 typedef char ProfileMenuBaseData_size_must_be_0x33c[
@@ -137,7 +138,7 @@ typedef char ProfileStringTemporary_size_must_be_0x1c[
     sizeof(ProfileStringTemporary) == 0x1C ? 1 : -1];
 typedef char ProfileMenu_std_string_size_must_be_0x1c[
     sizeof(std::string) == 0x1C ? 1 : -1];
-typedef char CProfileMenu_size_must_be_0x8ec[
-    sizeof(CProfileMenu) == 0x8EC ? 1 : -1];
+typedef char CProfileMenu_size_must_be_0xd9c[
+    sizeof(CProfileMenu) == 0xD9C ? 1 : -1];
 
 } // namespace th123
