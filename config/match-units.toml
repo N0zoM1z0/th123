@@ -31031,3 +31031,95 @@ compare_size = 8
 inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/platform/SystemUtilities.hpp", "scripts/boost_regex_headers.py", "config/boost-regex-source-lock.json", "scripts/coff_eh.py"]
 [units.boost-recursion-info-destructor.symbols]
 "??1?$match_results@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@@boost@@QAE@XZ" = 0x00447510
+
+[units.cmenuconnect-middle-state]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectJoinState.cpp"
+object = "build/ui/MenuConnectJoinState.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_state_middle@CMenuConnect@th123@@AAE_NXZ"
+target_address = 0x00448A60
+size = 699
+compare_size = 760
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/config/ConnectConfigIni.hpp"]
+[units.cmenuconnect-middle-state.symbols]
+"??_C@_06OEBIBNPI@?$JA?Z?$JB?$LB?$JC?$IG?$AA@" = 0x008593F0
+"??_C@_0BB@BNHHCFHF@?$JB?N?$JA?m?$IC?p?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x008593F8
+"??_C@_0BB@HKHOLIAJ@?$IC?$LH?$IC?E?$IC?I?$JB?N?$JA?m?$JC?$IG?$IC?E?$IC?$LH?$AA@" = 0x008593BC
+"??_C@_0BD@IFEBPDKB@?$JA?Z?$JB?$LB?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008593A8
+"??_C@_0BH@HEFFJCDL@?$JB?N?$JA?m?$IC?$KK?$INs?$IC?m?$IC?j?$IC?D?$IC?$KC?$IC?$NM?$IC?$LJ?$IC?q?$AA@" = 0x00859390
+"??_C@_0BJ@OAPKMOPF@?$IK?O?$JA?m?$IC?p?$IO?s?$IC?$KP?$JFt?$IC?$KP?$IC?D?$IC?$KC?$IC?$NM?$IC?$LJ?$IC?q?$AA@" = 0x00859374
+"??_C@_0CA@OOEIDODI@?$IC?$LH?$IC?E?$IC?I?$JB?N?$JA?m?$JC?$IG?$IC?E?$IC?$LH?5?$IK?O?$JA?m?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x008593D0
+"?finalize_message_4425d0@CMenuConnect@th123@@AAEDXZ" = 0x00446B20
+"?finish_transition@CMenuConnect@th123@@AAEXXZ" = 0x00448340
+"?hide_profile_message_43f8d0@CMenuConnect@th123@@AAEXXZ" = 0x004439C0
+"?show_profile_message@Menu@th123@@IAEXPBD_N@Z" = 0x00443730
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"?status@JoinStatusView@th123@@QAEHXZ" = 0x00416020
+"?update_endpoint_clipboard@CMenuConnect@th123@@AAEXXZ" = 0x004469E0
+"?update_endpoint_digits@CMenuConnect@th123@@AAEXXZ" = 0x004472B0
+"?update_endpoint_history@CMenuConnect@th123@@AAEXXZ" = 0x004476A0
+"_clear_network_session" = 0x0043E0D0
+"_dispatch_indexed_event" = 0x0043E1E0
+"_g_active_menu_input" = 0x0089A394
+"_g_next_scene_mode" = 0x00882A98
+"_g_scene_mode" = 0x00882A94
+"_is_menu_initial_press" = 0x0043DE30
+"_update_profile_confirmation" = 0x00443960
+"_update_profile_message" = 0x004437D0
+
+[units.cmenuconnect-load-address-list]
+artifact_kind = "coff"
+source = "src/ui/MenuConnectAddressList.cpp"
+object = "build/ui/MenuConnectAddressList.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?load_address_list@CMenuConnect@th123@@AAE_NXZ"
+target_address = 0x00447700
+size = 881
+compare_size = 881
+inputs = ["src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/FileReaderInline.hpp", "src/assets/FileReader.hpp", "src/ui/MenuCursor.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/Title.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py"]
+[units.cmenuconnect-load-address-list.symbols]
+"??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z" = 0x00401DC0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CFileReader@@6B@" = 0x0085823C
+"??_C@_02PCIJFNDE@?$AN?6?$AA@" = 0x00871010
+"??_C@_04NKJDMFKO@?$DMbr?$DO?$AA@" = 0x00858704
+"??_C@_0M@JCKJILKG@address?4txt?$AA@" = 0x008592F0
+"??_U@YAPAXI@Z" = 0x007FB991
+"??_V@YAXPAX@Z" = 0x00820846
+"?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ" = 0x004101B0
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00408620
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?bind_vertical@MenuCursorState@th123@@QAEXPAVCInputManager@@HH@Z" = 0x00420460
+"?create_text_texture@TitleResourceManager@th123@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z" = 0x004050A0
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ" = 0x0043E050
+"?push_back@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z" = 0x0040FB10
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEI@Z" = 0x00405110
+"?set_texture@CTile@@QAEXIHHHH@Z" = 0x00409CB0
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?load_address_list@CMenuConnect@th123@@AAE_NXZ" = 0x0084F350
+"__imp__CloseHandle@4" = 0x008570A4
+"__imp__CreateFileA@28" = 0x0085709C
+"__imp__GetFileSize@8" = 0x00857074
+"__imp__ReadFile@20" = 0x00857098
+"_profile_editor_records" = 0x0089A4F8
+"_strtok_s" = 0x0082107F
+[units.cmenuconnect-load-address-list.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F350
+handler_size = 72
+xdata_address = 0x0087A9D8
+xdata_size = 68
+[units.cmenuconnect-load-address-list.coff_eh.symbols]
+"??1CFileReader@@UAE@XZ" = 0x0040D120
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cmenuconnect-load-address-list.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_02PCIJFNDE@?$AN?6?$AA@" = 0x00871010
+"??_C@_04NKJDMFKO@?$DMbr?$DO?$AA@" = 0x00858704
+"??_C@_0M@JCKJILKG@address?4txt?$AA@" = 0x008592F0

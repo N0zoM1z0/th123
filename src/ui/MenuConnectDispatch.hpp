@@ -26,5 +26,11 @@ private:
     bool load_address_list();
     bool load_history_list();
     void parse_endpoint(const std::string &);
+    char finalize_message_4425d0();
+    void update_endpoint_digits();
+    void update_endpoint_history();
+    void update_endpoint_clipboard();
+    void finish_transition();
+    void hide_profile_message_43f8d0();
 };
 }
