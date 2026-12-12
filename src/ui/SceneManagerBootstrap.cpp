@@ -1,16 +1,8 @@
 #include "battle/GameMode.hpp"
+#include "battle/NativeBattlePhaseBlock.hpp"
+#include "battle/BattleManagerSceneLifetime.hpp"
 
 namespace th123 {
-
-struct NormalSceneManagerBootstrap {
-    unsigned char storage_000[0x5b4];
-    NormalSceneManagerBootstrap();
-};
-
-struct ArcadeSceneManagerBootstrap {
-    unsigned char storage_000[0x5c8];
-    ArcadeSceneManagerBootstrap();
-};
 
 struct InfoManagerNormalBootstrap {
     unsigned char storage_000[0x688];
@@ -25,22 +17,12 @@ struct BattleManagerBaseStoryDependency {
 
 struct StorySceneManagerBootstrap : BattleManagerBaseStoryDependency {
     unsigned char storage_074[0x34];
-    StorySceneManagerBootstrap();
 };
 
-StorySceneManagerBootstrap::StorySceneManagerBootstrap()
-{
-}
 
 struct InfoManagerStoryBootstrap {
     unsigned char storage_000[0x610];
     InfoManagerStoryBootstrap();
-};
-
-struct BattlePhaseBlockBootstrap {
-    unsigned char storage_000[0x5b0];
-    BattlePhaseBlockBootstrap();
-    ~BattlePhaseBlockBootstrap();
 };
 
 struct SceneRendererDeleteView {
@@ -51,11 +33,11 @@ struct InfoManagerDeleteView {
     virtual ~InfoManagerDeleteView();
 };
 
-extern NormalSceneManagerBootstrap *g_scene_renderer_normal;
+extern NormalSceneManagerLifetime *g_scene_renderer_normal;
 extern InfoManagerNormalBootstrap *g_info_manager_normal;
 extern StorySceneManagerBootstrap *g_story_scene_renderer;
 extern InfoManagerStoryBootstrap *g_story_info_manager;
-extern BattlePhaseBlockBootstrap *g_battle_phase_block_bootstrap;
+extern NativeBattlePhaseBlock *g_battle_phase_block_bootstrap;
 extern SceneRendererDeleteView *g_scene_renderer_delete;
 extern InfoManagerDeleteView *g_info_manager_delete;
 extern GameMode g_game_mode;
@@ -64,15 +46,15 @@ void __cdecl initialize_story_managers();
 
 void __cdecl initialize_normal_scene_managers()
 {
-    g_scene_renderer_normal = new NormalSceneManagerBootstrap;
+    g_scene_renderer_normal = new NormalSceneManagerLifetime;
     g_info_manager_normal = new InfoManagerNormalBootstrap;
 }
 
 void __cdecl initialize_arcade_scene_managers()
 {
     g_scene_renderer_normal =
-        reinterpret_cast<NormalSceneManagerBootstrap *>(
-            new ArcadeSceneManagerBootstrap);
+        reinterpret_cast<NormalSceneManagerLifetime *>(
+            new ArcadeSceneManagerLifetime);
     g_info_manager_normal = new InfoManagerNormalBootstrap;
 }
 
@@ -80,7 +62,7 @@ void __cdecl initialize_story_scene_managers()
 {
     g_story_scene_renderer = new StorySceneManagerBootstrap;
     g_story_info_manager = new InfoManagerStoryBootstrap;
-    g_battle_phase_block_bootstrap = new BattlePhaseBlockBootstrap;
+    g_battle_phase_block_bootstrap = new NativeBattlePhaseBlock;
 }
 
 void __cdecl destroy_scene_managers()

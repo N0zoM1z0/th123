@@ -8169,9 +8169,10 @@ symbol = "??1NormalSceneManagerLifetime@th123@@UAE@XZ"
 target_address = 0x00438780
 size = 91
 compare_size = 91
+inputs = ["src/battle/BattleManagerSceneLifetime.hpp", "src/battle/ScenarioNativeLifetime.hpp"]
 [units.cbattlemanager-dtor.symbols]
 "??1BattleManagerBaseDependency@th123@@UAE@XZ" = 0x00479880
-"??1ScenarioDataLifetime@th123@@QAE@XZ" = 0x004606C0
+"??1ScenarioNativeLifetime@th123@@QAE@XZ" = 0x004606C0
 "___security_cookie" = 0x008943B8
 "__ehhandler$??1NormalSceneManagerLifetime@th123@@UAE@XZ" = 0x0084E4A8
 
@@ -8184,9 +8185,10 @@ symbol = "??0NormalSceneManagerLifetime@th123@@QAE@XZ"
 target_address = 0x00438720
 size = 89
 compare_size = 89
+inputs = ["src/battle/BattleManagerSceneLifetime.hpp", "src/battle/ScenarioNativeLifetime.hpp"]
 [units.cbattlemanager-ctor.symbols]
 "??0BattleManagerBaseDependency@th123@@QAE@XZ" = 0x00479910
-"??0ScenarioDataLifetime@th123@@QAE@XZ" = 0x00462330
+"??0ScenarioNativeLifetime@th123@@QAE@XZ" = 0x00462330
 "??_7NormalSceneManagerLifetime@th123@@6B@" = 0x008588EC
 "___security_cookie" = 0x008943B8
 "__ehhandler$??0NormalSceneManagerLifetime@th123@@QAE@XZ" = 0x0084E4A8
@@ -8979,10 +8981,11 @@ symbol = "?destroy_scene_managers@th123@@YAXXZ"
 target_address = 0x0043C660
 size = 95
 compare_size = 95
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/BattleManagerSceneLifetime.hpp"]
 [units.destroy-scene-managers.symbols]
-"??1BattlePhaseBlockBootstrap@th123@@QAE@XZ" = 0x0043C170
+"??1NativeBattlePhaseBlock@th123@@QAE@XZ" = 0x0043C170
 "??3@YAXPAX@Z" = 0x0081F6FA
-"?g_battle_phase_block_bootstrap@th123@@3PAUBattlePhaseBlockBootstrap@1@A" = 0x008985F4
+"?g_battle_phase_block_bootstrap@th123@@3PAUNativeBattlePhaseBlock@1@A" = 0x008985F4
 "?g_info_manager_delete@th123@@3PAUInfoManagerDeleteView@1@A" = 0x008985E8
 "?g_scene_renderer_delete@th123@@3PAUSceneRendererDeleteView@1@A" = 0x008985E4
 
@@ -8995,6 +8998,7 @@ symbol = "?prepare_scene_resources_by_mode@th123@@YAXXZ"
 target_address = 0x0043DE70
 size = 45
 compare_size = 45
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/BattleManagerSceneLifetime.hpp", "src/battle/GameMode.hpp"]
 [units.prepare-scene-resources-by-mode.symbols]
 "?destroy_scene_managers@th123@@YAXXZ" = 0x0043C660
 "?g_game_mode@th123@@3W4GameMode@1@A" = 0x00898690
@@ -34741,4 +34745,129 @@ xdata_size = 84
 "@__security_check_cookie@4" = 0x0081FB35
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.battle-native-phase-block-destructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battlemanager-native-arcade-constructor]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerSceneLifetime.cpp"
+object = "build/battle/BattleManagerSceneLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0ArcadeSceneManagerLifetime@th123@@QAE@XZ"
+target_address = 0x004399C0
+size = 103
+compare_size = 103
+inputs = ["src/battle/BattleManagerSceneLifetime.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/assets/TextFontOwner.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py"]
+[units.battlemanager-native-arcade-constructor.symbols]
+"??0NormalSceneManagerLifetime@th123@@QAE@XZ" = 0x00438720
+"??_7ArcadeSceneManagerLifetime@th123@@6B@" = 0x0085899C
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0ArcadeSceneManagerLifetime@th123@@QAE@XZ" = 0x0084E518
+[units.battlemanager-native-arcade-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E518
+handler_size = 35
+xdata_address = 0x00879E18
+xdata_size = 44
+[units.battlemanager-native-arcade-constructor.coff_eh.symbols]
+"??1NormalSceneManagerLifetime@th123@@UAE@XZ" = 0x00438780
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battlemanager-native-arcade-constructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battle-native-initialize-normal-scene-managers]
+artifact_kind = "coff"
+source = "src/ui/SceneManagerBootstrap.cpp"
+object = "build/ui/SceneManagerBootstrap.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_normal_scene_managers@th123@@YAXXZ"
+target_address = 0x00439680
+size = 166
+compare_size = 166
+inputs = ["src/battle/BattleManagerSceneLifetime.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/assets/TextFontOwner.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/NativeBattlePhaseBlock.hpp", "src/assets/CsvReader.hpp", "src/battle/GameMode.hpp"]
+[units.battle-native-initialize-normal-scene-managers.symbols]
+"??0InfoManagerNormalBootstrap@th123@@QAE@XZ" = 0x0047EAF0
+"??0NormalSceneManagerLifetime@th123@@QAE@XZ" = 0x00438720
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?g_info_manager_normal@th123@@3PAUInfoManagerNormalBootstrap@1@A" = 0x008985E8
+"?g_scene_renderer_normal@th123@@3PAUNormalSceneManagerLifetime@1@A" = 0x008985E4
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_normal_scene_managers@th123@@YAXXZ" = 0x0084E556
+[units.battle-native-initialize-normal-scene-managers.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E556
+handler_size = 49
+xdata_address = 0x00879E44
+xdata_size = 52
+[units.battle-native-initialize-normal-scene-managers.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battle-native-initialize-normal-scene-managers.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battle-native-initialize-arcade-scene-managers]
+artifact_kind = "coff"
+source = "src/ui/SceneManagerBootstrap.cpp"
+object = "build/ui/SceneManagerBootstrap.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_arcade_scene_managers@th123@@YAXXZ"
+target_address = 0x00439D10
+size = 166
+compare_size = 166
+inputs = ["src/battle/BattleManagerSceneLifetime.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/assets/TextFontOwner.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/NativeBattlePhaseBlock.hpp", "src/assets/CsvReader.hpp", "src/battle/GameMode.hpp"]
+[units.battle-native-initialize-arcade-scene-managers.symbols]
+"??0ArcadeSceneManagerLifetime@th123@@QAE@XZ" = 0x004399C0
+"??0InfoManagerNormalBootstrap@th123@@QAE@XZ" = 0x0047EAF0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?g_info_manager_normal@th123@@3PAUInfoManagerNormalBootstrap@1@A" = 0x008985E8
+"?g_scene_renderer_normal@th123@@3PAUNormalSceneManagerLifetime@1@A" = 0x008985E4
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_arcade_scene_managers@th123@@YAXXZ" = 0x0084E556
+[units.battle-native-initialize-arcade-scene-managers.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E556
+handler_size = 49
+xdata_address = 0x00879E44
+xdata_size = 52
+[units.battle-native-initialize-arcade-scene-managers.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battle-native-initialize-arcade-scene-managers.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battle-native-initialize-story-scene-managers]
+artifact_kind = "coff"
+source = "src/ui/SceneManagerBootstrap.cpp"
+object = "build/ui/SceneManagerBootstrap.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_story_scene_managers@th123@@YAXXZ"
+target_address = 0x0043C580
+size = 211
+compare_size = 211
+inputs = ["src/battle/BattleManagerSceneLifetime.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/assets/TextFontOwner.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/NativeBattlePhaseBlock.hpp", "src/assets/CsvReader.hpp", "src/battle/GameMode.hpp"]
+[units.battle-native-initialize-story-scene-managers.symbols]
+"??0BattleManagerBaseStoryDependency@th123@@QAE@XZ" = 0x00479910
+"??0InfoManagerStoryBootstrap@th123@@QAE@XZ" = 0x004816F0
+"??0NativeBattlePhaseBlock@th123@@QAE@XZ" = 0x0043C4C0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_7StorySceneManagerBootstrap@th123@@6B@" = 0x00858934
+"?g_battle_phase_block_bootstrap@th123@@3PAUNativeBattlePhaseBlock@1@A" = 0x008985F4
+"?g_story_info_manager@th123@@3PAUInfoManagerStoryBootstrap@1@A" = 0x008985E8
+"?g_story_scene_renderer@th123@@3PAUStorySceneManagerBootstrap@1@A" = 0x008985E4
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_story_scene_managers@th123@@YAXXZ" = 0x0084EA21
+[units.battle-native-initialize-story-scene-managers.coff_eh]
+layout = "unwind"
+handler_address = 0x0084EA21
+handler_size = 60
+xdata_address = 0x0087A208
+xdata_size = 60
+[units.battle-native-initialize-story-scene-managers.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battle-native-initialize-story-scene-managers.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
