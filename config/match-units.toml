@@ -29273,3 +29273,15 @@ inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActio
 "__real@c2340000" = 0x0085B998
 "__real@c2b40000" = 0x0085B990
 "__real@c3070000" = 0x0085B994
+
+[units.fighter-common-round-reset]
+artifact_kind = "coff"
+source = "src/battle/FighterCommonRoundReset.cpp"
+object = "build/battle/FighterCommonRoundReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_common_character_state@FighterRoundResetView@th123@@QAEXXZ"
+target_address = 0x0048B000
+size = 528
+compare_size = 528
+[units.fighter-common-round-reset.symbols]
+"?reset_base_round@FighterRoundResetView@th123@@QAEXXZ" = 0x0046B9A0
