@@ -74,6 +74,8 @@ public:
     virtual void initialize_action_entry() = 0;
     virtual void slot40();
 
+    void adopt_parent(AttackObject *parent);
+
     unsigned char unknown_158[0x168 - 0x158];
     void *owner_168;
     void *related_16c;

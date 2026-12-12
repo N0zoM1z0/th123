@@ -1870,3 +1870,4 @@ infoeffect-native-release-all,0x0047E7A0,8,8,src/battle/EffectManagerVirtuals.cp
 battleinfo-native-base-deleting-destructor,0x0047EAB0,30,30,src/battle/InfoManagerBaseLifetime.cpp,??_GCInfoManagerBaseLifecycle@th123@@UAEPAXI@Z,exact,selected cold VC8 SP1 complete function replay
 battleinfo-native-normal-deleting-destructor,0x0047EC70,30,30,src/battle/InfoManagerNormalLifetime.cpp,??_GCInfoManagerNormalLifecycle@th123@@UAEPAXI@Z,exact,selected cold VC8 SP1 complete function replay
 battleinfo-native-story-deleting-destructor,0x004817F0,30,30,src/battle/InfoManagerStoryLifetime.cpp,??_GCInfoManagerStoryLifecycle@th123@@UAEPAXI@Z,exact,selected cold VC8 SP1 complete function replay
+attackobject-adopt-parent,0x0050CED0,71,71,src/characters/AttackObjectParent.cpp,?adopt_parent@AttackObject@construction@th123@@QAEXPAV123@@Z,exact,selected cold VC8 SP1 whole body and both checked-list relocations verified

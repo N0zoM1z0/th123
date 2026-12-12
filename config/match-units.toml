@@ -35878,3 +35878,18 @@ inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/InfoComboRuntime.hp
 [units.battleinfo-native-story-deleting-destructor.symbols]
 "??1CInfoManagerStoryLifecycle@th123@@UAE@XZ" = 0x00481780
 "??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.attackobject-adopt-parent]
+artifact_kind = "coff"
+source = "src/characters/AttackObjectParent.cpp"
+object = "build/characters/AttackObjectParent.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?adopt_parent@AttackObject@construction@th123@@QAEXPAV123@@Z"
+target_address = 0x0050CED0
+size = 71
+compare_size = 71
+inputs = ["src/characters/CharacterObjectConstruction.hpp", "src/battle/AnimationSpriteState.hpp"]
+
+[units.attackobject-adopt-parent.symbols]
+"?_Buynode@?$list@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@2@PAU342@0ABQAVAttackObject@construction@th123@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAVAttackObject@construction@th123@@V?$allocator@PAVAttackObject@construction@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
