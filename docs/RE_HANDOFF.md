@@ -1589,3 +1589,59 @@ or full cold replay was performed.
 End: 1859 exact functions, 1197879 callable B, 1239080 payload B;
 +11 functions/+3024 callable B/+3059 payload B. No ASM or
 artificial padding.
+
+## Native normal HUD, expanded info effects and story card checkpoint
+
+Base 24c7dca: 1859 exact functions, 1197879 callable B,
+1239080 payload B. Starting worktree clean.
+
+- e23b6c4: normal HUD pair binding 47E260/214 and group effect
+  emission 47ED40/85. Correct fighter resource offsets +358/+57C
+  and native design-object position/byte-facing arguments. Both
+  normal/story emission wrappers replayed.
+- 575035a: effect manager tracked object release 47E1D0/122.
+  Use real EffectObjectBase/CObjectBase inheritance and checked
+  list; actual handle at +15C. Four generated specializations
+  have the same native callable shape; ledger counts only one.
+- fad3b6b: normal HUD update 47D6F0/168 and complete normal HUD
+  render 47D7A0/1221 (67 relocations). Weather-mode sentinel 21,
+  double division by 10, positive/negative HUD shifts, native
+  network names +4/+24 and sprites +284/+318, local name length
+  +C8, width limited to 112, centered at 175/461. Explicit float
+  conversion of unsigned name length preserves native x87
+  conversion. All five affected units replayed.
+- b9a445e: expanded HUD effect action initialization
+  6DCB70/266 (626 payload), complete jump and index tables.
+  Correct additional effect families 270..315 and final alpha
+  reset at 320/323. 21 relocations (13 internal, 8 external).
+- 7beefc2: complete story card advance 468F10/346, 13
+  relocations. Genuine SpellRecordCopyShort health temporary,
+  explicit next card identifier before duration lookup and
+  native state store order; actual checked std::deque subscript
+  provider retained. Story round and selection callers replayed.
+- d246dbe: native InfoEffectManager resource loading 47EC50/30,
+  release-all wrapper 47E7A0/8, and base/normal/story scalar
+  deleting destructors 47EAB0/30, 47EC70/30, 4817F0/30.
+  Actual template instantiation and emitted lifetime functions;
+  16 affected units replayed.
+- 2f82509: nonexact natural source candidates for combo resource
+  loading 478EF0/413 (427 emitted) and checked card removal
+  468D10/198 (190 emitted). Combo binds all four real number
+  adapters and six design labels; no synthetic layout/padding.
+  Card removal now explicitly validates front before pop, then
+  updates resource count and maximum health. Retained multiple
+  alternate binding and pop forms in .analysis/gpt-web-hud-next/.
+  Both compile and six related exact units replayed, no ledger
+  credit for either candidate.
+
+Remaining: bottom-level card removal 468D10 still differs at
+zero register reuse and subsequent record lookup; combo loader
+478EF0 needs adapter lifetime register scheduling. Prior
+47A110/479F90/479E10 and group collisions, 460900, 45EF50,
+42A310, 482170, 483200 and 4715B0 remain open. Nominal provider
+aliases and full product linkage have not been globally reconciled.
+
+End: 1871 exact functions, 1200429 callable B, 1241990 payload B;
++12 functions/+2550 callable B/+2910 payload B. Selected local
+cold replay only; no whole-product link/runtime test or central
+Factory acceptance. No ASM or artificial padding.
