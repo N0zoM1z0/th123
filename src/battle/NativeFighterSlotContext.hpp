@@ -28,6 +28,14 @@ struct NativeFighterSlotContext {
     unsigned char slot_active(unsigned slot);
     void swap_slots(unsigned first, unsigned second);
     void rebuild_active_slots();
+    void release_slots_and_signal();
+    void run_action_callbacks();
+    void commit_physics_status_timers();
+    void render_fighters();
+    void render_owned_and_fighters();
+    void render_owned_layer(int value);
+    void render_trails();
+    void finalize_render_state();
     void release_slot(unsigned slot);
     bool activate_slot(unsigned slot);
     void initialize_slot(unsigned slot, MatchSetup::Side *side, bool asynchronous);
