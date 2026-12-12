@@ -30544,3 +30544,29 @@ target_address = 0x0044DDB0
 size = 15
 compare_size = 15
 inputs = ["src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
+
+[units.profile-menu-list-render]
+artifact_kind = "coff"
+source = "src/ui/ProfileUiInfrastructure.cpp"
+object = "build/ui/ProfileUiInfrastructure.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "_render_menu_list@4"
+target_address = 0x00443B40
+size = 202
+compare_size = 202
+inputs = ["src/input/InputManager.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileUiInfrastructure.hpp", "src/ui/UiPrimitives.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp"]
+[units.profile-menu-list-render.symbols]
+"?g_profile_character_background@th123@@3VCSprite@@A" = 0x00882BE0
+"?g_profile_global_cursor@th123@@3UMenuCursorState@1@A" = 0x0089A2C4
+"?render@CSprite@@UAEXMM@Z" = 0x004066E0
+"?render_item@ProfileNameList@th123@@QAEXMMI@Z" = 0x0043CBF0
+"?render_menu_cursor@th123@@YAXMMM@Z" = 0x00443A50
+"__real@4030000000000000" = 0x00857978
+"__real@4060000000000000" = 0x00858ED8
+"__real@42b00000" = 0x00858EE8
+"__real@43800000" = 0x00858EE0
+"__real@43b00000" = 0x00858EE4
+"__real@43c20000" = 0x00858ED4
+"__real@43c40000" = 0x00858ED0
+"__real@4f800000" = 0x00871554
+"_g_profile_name_list" = 0x0089A890

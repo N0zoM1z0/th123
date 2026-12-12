@@ -75,15 +75,13 @@ extern "C" void __stdcall render_menu_list(bool alternate)
 {
     g_profile_character_background.render(352.0f, 88.0f);
     if (alternate) {
-        g_menu_cursor_sprite.scale_x_88 = 0.5f;
-        g_menu_cursor_sprite.scale_y_8c = 1.0f;
         float y = static_cast<float>(
             static_cast<double>(
                 g_profile_global_cursor.selection -
                 g_profile_global_cursor.window_start) *
                 16.0 +
             128.0);
-        g_menu_cursor_sprite.render(388.0f, y);
+        render_menu_cursor(388.0f,y,256.0f);
     }
 
     unsigned int i = 0;

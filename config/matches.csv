@@ -1642,3 +1642,4 @@ profile-roster-vector-index,0x00420380,43,43,src/ui/ProfileCharacterSelectUpdate
 profile-menu-cursor-render,0x00443A50,237,237,src/ui/ProfileMenuCursorRender.cpp,?render_menu_cursor@th123@@YAXMMM@Z,exact,complete native menu cursor drawing or genuine signed byte number adapter
 number-char-adapter-integer,0x0044DDA0,7,7,src/ui/NumberCharValue.cpp,?get_integer@?$TNumberValue@PAC@th123@@UAEHXZ,exact,complete native menu cursor drawing or genuine signed byte number adapter
 number-char-adapter-floating,0x0044DDB0,15,15,src/ui/NumberCharValue.cpp,?get_floating@?$TNumberValue@PAC@th123@@UAEMXZ,exact,complete native menu cursor drawing or genuine signed byte number adapter
+profile-menu-list-render,0x00443B40,202,202,src/ui/ProfileUiInfrastructure.cpp,_render_menu_list@4,exact,complete native profile list rendering with shared animated cursor

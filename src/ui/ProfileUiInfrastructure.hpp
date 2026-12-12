@@ -21,6 +21,7 @@ struct ProfileRenderListView {
 extern CSprite g_profile_message_sprite;
 extern CSprite g_profile_character_background;
 extern CSprite g_menu_cursor_sprite;
+void render_menu_cursor(float x, float y, float width);
 extern CTile g_profile_tile;
 
 } // namespace th123
