@@ -1,4 +1,5 @@
-#include "BgmHandleResult.hpp"
+#include "audio/BgmHandleResult.hpp"
+#include <set>
 #include <cstring>
 
 namespace th123 {
@@ -32,6 +33,7 @@ extern String28CallGate g_bgm_source_path;
 extern BgmPlaybackServiceView g_bgm_service;
 extern ScoreDataBgmView g_score_data;
 extern int g_bgm_handle;
+extern std::set<unsigned> g_quiet_bgm_paths;
 
 unsigned __cdecl case_insensitive_crc32(
     const unsigned char *bytes,
@@ -58,6 +60,9 @@ extern "C" void __cdecl load_bgm_source(const char *path)
             g_bgm_service.fade(g_bgm_handle, 1000, 0, true);
         g_bgm_handle = g_bgm_service.allocate_handle().value;
         g_bgm_service.play(g_bgm_handle, source, false, 1.0f);
+        const unsigned hash = case_insensitive_crc32(reinterpret_cast<const unsigned char *>(source), static_cast<int>(std::strlen(source)));
+        if (g_quiet_bgm_paths.find(hash) != g_quiet_bgm_paths.end())
+            g_bgm_service.set_level(g_bgm_handle, 0, 0, 0.9f);
         g_score_data.publish_bgm_path(source);
     }
 }
@@ -71,6 +76,9 @@ extern "C" void __cdecl play_bgm(const char *path)
             g_bgm_service.fade(g_bgm_handle, 1000, 0, true);
         g_bgm_handle = g_bgm_service.allocate_handle().value;
         g_bgm_service.play(g_bgm_handle, source, true, 1.0f);
+        const unsigned hash = case_insensitive_crc32(reinterpret_cast<const unsigned char *>(source), static_cast<int>(std::strlen(source)));
+        if (g_quiet_bgm_paths.find(hash) != g_quiet_bgm_paths.end())
+            g_bgm_service.set_level(g_bgm_handle, 0, 0, 0.9f);
         g_bgm_service.schedule_or_start(g_bgm_handle, 500);
         g_score_data.publish_bgm_path(source);
         return;

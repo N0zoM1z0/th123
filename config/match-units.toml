@@ -28674,3 +28674,58 @@ xdata_size = 44
 [units.timeline-event-tree-erase.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+
+[units.bgm-load-source]
+artifact_kind = "coff"
+source = "src/audio/BgmPlayback.cpp"
+object = "build/audio/BgmPlayback.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "_load_bgm_source"
+target_address = 0x0043FE10
+size = 246
+compare_size = 246
+inputs = ["src/audio/BgmHandleResult.hpp"]
+[units.bgm-load-source.symbols]
+"?allocate_handle@BgmPlaybackServiceView@th123@@QAE?AUBgmHandleResult@2@XZ" = 0x004039A0
+"?assign@String28CallGate@th123@@QAEXPBDI@Z" = 0x00402200
+"?case_insensitive_crc32@th123@@YAIPBEH@Z" = 0x00409B50
+"?fade@BgmPlaybackServiceView@th123@@QAEXIHH_N@Z" = 0x00403C20
+"?find@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z" = 0x0042F780
+"?g_bgm_handle@th123@@3HA" = 0x00899D5C
+"?g_bgm_service@th123@@3UBgmPlaybackServiceView@1@A" = 0x0089FE50
+"?g_bgm_source_path@th123@@3UString28CallGate@1@A" = 0x00882920
+"?g_quiet_bgm_paths@th123@@3V?$set@IU?$less@I@std@@V?$allocator@I@2@@std@@A" = 0x008998C0
+"?g_score_data@th123@@3UScoreDataBgmView@1@A" = 0x00899F60
+"?play@BgmPlaybackServiceView@th123@@QAEXIPBD_NM@Z" = 0x004039C0
+"?publish_bgm_path@ScoreDataBgmView@th123@@QAEXPBD@Z" = 0x00430CA0
+"?set_level@BgmPlaybackServiceView@th123@@QAEXIHHM@Z" = 0x00403C70
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@3f666666" = 0x00858D58
+
+[units.bgm-play]
+artifact_kind = "coff"
+source = "src/audio/BgmPlayback.cpp"
+object = "build/audio/BgmPlayback.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "_play_bgm"
+target_address = 0x0043FF10
+size = 292
+compare_size = 292
+inputs = ["src/audio/BgmHandleResult.hpp"]
+[units.bgm-play.symbols]
+"?allocate_handle@BgmPlaybackServiceView@th123@@QAE?AUBgmHandleResult@2@XZ" = 0x004039A0
+"?assign@String28CallGate@th123@@QAEXPBDI@Z" = 0x00402200
+"?case_insensitive_crc32@th123@@YAIPBEH@Z" = 0x00409B50
+"?fade@BgmPlaybackServiceView@th123@@QAEXIHH_N@Z" = 0x00403C20
+"?find@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z" = 0x0042F780
+"?g_bgm_handle@th123@@3HA" = 0x00899D5C
+"?g_bgm_service@th123@@3UBgmPlaybackServiceView@1@A" = 0x0089FE50
+"?g_bgm_source_path@th123@@3UString28CallGate@1@A" = 0x00882920
+"?g_quiet_bgm_paths@th123@@3V?$set@IU?$less@I@std@@V?$allocator@I@2@@std@@A" = 0x008998C0
+"?g_score_data@th123@@3UScoreDataBgmView@1@A" = 0x00899F60
+"?play@BgmPlaybackServiceView@th123@@QAEXIPBD_NM@Z" = 0x004039C0
+"?publish_bgm_path@ScoreDataBgmView@th123@@QAEXPBD@Z" = 0x00430CA0
+"?schedule_or_start@BgmPlaybackServiceView@th123@@QAEXIH@Z" = 0x00403B20
+"?set_level@BgmPlaybackServiceView@th123@@QAEXIHHM@Z" = 0x00403C70
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@3f666666" = 0x00858D58
