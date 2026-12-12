@@ -1837,3 +1837,27 @@ relocations. See `.analysis/komachi-f28-next/CURRENT.md` for the current
 candidate and raw packet-home evidence. Yukari-style live field bindings
 in Aya 810 were neutral for phase/owner and regressed for sequence; the
 original 23,456-byte Aya candidate and its 141 differences still stand.
+A bounded read-only VC8 observation shows the unwanted 551 next-block
+return is deleted by ordinary suffix merging (five matching tuples),
+*before* the charged-sequence tail is pooled. Both phase stores and
+virtual calls exist before that pass. Rearranging the positive and
+negative charge branches and removing the inherited unused helper
+arguments do not change the owner. The debugger-observed object equals
+the ordinary 73,104-byte candidate with all 2,095 COFF relocation records.
+Tenshi `6C3950` was independently rebuilt against all 58,412 bytes; its
+27 verified mismatches remain. New Y-offset binding restores the early
+load but disturbs the deadline/owner register assignment, and the orbit
+angle value/assignment forms do not recover the x87 order.
+
+## Complete Arcade phase transition
+
+`482E50/331` is exact in `src/battle/BattleManagerArcadeTransitions.cpp`.
+In phase 5, call round finalization once after the two possible win-count
+updates; VC8 places the receiver load and call separately in each arm,
+matching the native duplicate calls. In phase 7, keep the guarded award
+loop and reset the frame at the results-menu exit. These forms restore
+the original two-register prologue and constructor cleanup. All 18 body
+relocations match, along with the folded `852010/38` cleanup and handler
+(entry `85201B`), 44 bytes of unwind data at `87D168`, six associated
+relocations and both COFF-defined strings. Replay was limited to the
+new dispatcher and its two previously exact siblings in the same TU.

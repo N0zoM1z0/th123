@@ -32755,6 +32755,48 @@ compare_size = 190
 [units.arcade-character-deque-copy-forward-range.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
 
+[units.arcade-native-phase-transition]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerArcadeTransitions.cpp"
+object = "build/battle/BattleManagerArcadeTransitions.obj"
+inputs = ["scripts/coff_eh.py", "src/audio/BgmTransition.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectManager.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/battle/InfoEffectEmitter.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/PostSequenceTransition.hpp", "src/characters/TObjectManagerBase.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/platform/BattleThreadHandle.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuEnd.hpp", "src/ui/SceneTransitionState.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?transition_slot_34@CBattleManagerArcade@th123@@UAEXH@Z"
+target_address = 0x00482E50
+size = 331
+compare_size = 331
+
+[units.arcade-native-phase-transition.symbols]
+"??0CMenuEnd@th123@@QAE@PAX@Z" = 0x00449740
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?award_random_card@ScoreArcadeView@th123@@QAE_NXZ" = 0x00432130
+"?finalize_arcade_round@CBattleManagerArcade@th123@@QAEXXZ" = 0x00482DD0
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?publish_transition_effect_46e040@PostSequenceTransitionView@th123@@QAEHH@Z" = 0x0047DD30
+"?transition_slot_34@CBattleManager@th123@@UAEXH@Z" = 0x00481EB0
+"?unlock_common_character_card@ScoreArcadeView@th123@@QAE_NI@Z" = 0x00432470
+"?unlock_deck_cards@ScoreArcadeView@th123@@QAE_NHPAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x00432580
+"___security_cookie" = 0x008943B8
+"__ehhandler$?transition_slot_34@CBattleManagerArcade@th123@@UAEXH@Z" = 0x0085201B
+
+[units.arcade-native-phase-transition.coff_eh]
+layout = "unwind"
+handler_address = 0x0085201B
+handler_size = 38
+xdata_address = 0x0087D168
+xdata_size = 44
+
+[units.arcade-native-phase-transition.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+
+[units.arcade-native-phase-transition.coff_eh.literals]
+"??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
 [units.arcade-native-prepare-transition]
 artifact_kind = "coff"
 source = "src/battle/BattleManagerArcadeTransitions.cpp"

@@ -80,8 +80,7 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
     reinterpret_cast<ArcadeSharedPhaseView *>(this)->run_post_update_callbacks_view();
     return 0;
 }
-// Full phase dispatch, including the now recovered card-reward providers
-// and native result-menu constructor. Exact instruction scheduling is open.
+// Publish the round result, award the earned cards and enter the results menu.
 void CBattleManagerArcade::transition_slot_34(int phase)
 {
     phase_88 = phase;
@@ -90,13 +89,11 @@ void CBattleManagerArcade::transition_slot_34(int phase)
         reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)->publish_transition_effect_46e040(17);
         if (SECOND->terminal_finalize_576 != 0) {
             reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_common_character_card(SECOND->character_key_34c);
-            if (SECOND->terminal_delay_573 != 0) {
-                wins_91c += 1;
-                finalize_arcade_round();
-            } else {
+            if (SECOND->terminal_delay_573 != 0)
+                ++wins_91c;
+            else
                 wins_91c += 2;
-                finalize_arcade_round();
-            }
+            finalize_arcade_round();
         } else {
             reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_common_character_card(FIRST->character_key_34c);
         }
@@ -105,10 +102,17 @@ void CBattleManagerArcade::transition_slot_34(int phase)
         ArcadeFighterView *fighter = FIRST;
         reinterpret_cast<ScoreArcadeView *>(get_score_data())->unlock_deck_cards(
             fighter->character_key_34c, &fighter->cards_5fc);
-        for (int i = 0; i < wins_91c; ++i)
-            reinterpret_cast<ScoreArcadeView *>(get_score_data())->award_random_card();
-        install_menu_object(new CMenuEnd(this));
-        break;
+        int awarded = 0;
+        if (awarded < wins_91c) {
+            do {
+                reinterpret_cast<ScoreArcadeView *>(get_score_data())->award_random_card();
+                ++awarded;
+            } while (awarded < wins_91c);
+        }
+        CMenuEnd *menu = new CMenuEnd(this);
+        install_menu_object(menu);
+        frame_counter_04 = 0;
+        return;
     }
     default:
         CBattleManager::transition_slot_34(phase);
