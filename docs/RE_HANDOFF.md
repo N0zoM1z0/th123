@@ -1529,3 +1529,63 @@ full cold replay was performed.
 End: 1848 exact functions, 1194855 callable B, 1236021 payload B;
 +12 functions/+3635 callable B/+3720 payload B. No ASM or
 artificial padding.
+
+## Native story setup, dispatch, HUD and continue checkpoint
+
+Base b11b97c: 1848 exact functions, 1194855 callable B,
+1236021 payload B. Starting worktree clean.
+
+- 9e0d291: story battle setup 47FBD0/496; 44 relocations.
+  Replay slot configuration, story CSV initial row and native
+  four-slot fighter startup, ordinary stage/BGM fallback, continue
+  counters and metadata. Corrected virtual slot 04 setup parameter,
+  slot 0C integer return and slot 2C fighter parameter. All 13
+  affected story units replayed.
+- 40cf555: story cleanup 47FDC0/20, terminal effect and card reward
+  480080/107, shared rendering and scenario overlay 480340/46.
+  All complete functions and relocations verified.
+- 0bc62fa: complete normal HUD gauge binding 47EDE0/648, story
+  HUD value binding 481180/351 and dynamic story HUD update
+  481030/323. Corrected stale TH105 health/spirit/charge offsets
+  to +184/+186/+498/+49E/+4A4/+5E4. Both real gauge templates,
+  story attachment and HUD update entry replayed.
+- 21b20f6: story pair HUD binding 481610/215 and card refresh
+  wrapper 481400/11. Correct native +358/+57C fighter offsets
+  and use actual InfoManagerResourceView provider in story round
+  resolution. Seven affected exact units replayed.
+- b83abe0: complete story dispatcher 480E00/513 (548 payload).
+  Native replay skip-loop structure is while-not-ready with early
+  exit on button 1 counter==2; normal speed selection occurs only
+  after leaving story phases 0/4/6. Correct shared return-2 block,
+  full switch table, EH and 31 relocations (9 internal/22 external).
+  Original do-loop/return variants 552/548 B were nonexact.
+- 7131ced: continue round reset 480730/294; 21 relocations. Actual
+  mutable-list iterator assignment inside inline
+  NativeBattlePhaseBlock::reset_round_runtime, scenario reset,
+  fighter/effect/HUD reset, Continue label stepping. Phase 1 is
+  entered even when the label is absent (last 1-byte branch
+  residual). All 29 affected block/menu units replayed.
+- a0d0335: integrated nonexact native card consumption
+  468D10/198 in FighterCardAdvance.cpp. Actual deque pop and
+  remaining level/health limit update; natural pop_front form
+  emits 166 B and does not yet reproduce native checked access.
+  Retained 190/192 B experiments in earlier private directories,
+  no ledger credit. Shared FighterCardRuntimeView now names
+  health +184 and maximum health +186; story card advance
+  468F10/346 uses the real field, but still 235/294 comparable B
+  matching after six variants. All 34 affected card/guard-crush
+  units replayed.
+
+Remaining leads: both card advances, story record render provider,
+other InfoManager runtime/normal binding and stale nominal
+receiver/global views. Earlier collision geometry 47A110/479F90,
+479E10 and group traversal remain nonexact, as do 4715B0, 42A310,
+482170, 45EF50, 483200 and 482E50. The present checkpoint focused
+on the complete story battle controller and HUD chain. Experiments
+and comparison logs are retained in .analysis/gpt-web-story-next/.
+No whole-product link/runtime test, central Factory acceptance,
+or full cold replay was performed.
+
+End: 1859 exact functions, 1197879 callable B, 1239080 payload B;
++11 functions/+3024 callable B/+3059 payload B. No ASM or
+artificial padding.
