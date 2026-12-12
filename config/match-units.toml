@@ -33308,3 +33308,51 @@ xdata_size = 52
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.battlemanager-native-frame-dispatch.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battlemanager-native-setup]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerSetup.cpp"
+object = "build/battle/BattleManagerSetup.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?prepare_battle_setup_472110@CBattleManager@th123@@UAEXPAUMatchSetup@2@@Z"
+target_address = 0x00481810
+size = 334
+compare_size = 334
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
+[units.battlemanager-native-setup.symbols]
+"??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
+"?award_random_card@ScoreArcadeView@th123@@QAE_NXZ" = 0x00432130
+"?clear_record_keys@ScoreData@th123@@QAEXXZ" = 0x0042F740
+"?configure_session_input_slots@BattleInputSlotConfigView@th123@@QAEXCC@Z" = 0x0042E9D0
+"?g_battle_object_manager@th123@@3PAUBattleObjectManager@1@A" = 0x008985E0
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?g_match_identifier@th123@@3HA" = 0x008971D4
+"?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ" = 0x0043E050
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_player2_input@th123@@YAPAUBattleInputGate@1@XZ" = 0x0043E090
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?initialize_battle_fighter_pair_46a490@ArcadePairSetupView@th123@@QAEXXZ" = 0x00479520
+"?initialize_slot@NativeFighterSlotContext@th123@@QAEXIPAUSide@MatchSetup@2@_N@Z" = 0x0046EAD0
+"?load_battle_setup_slot@BattleInputGate@th123@@QAEXCPAUMatchSetup@2@@Z" = 0x0042DFF0
+"?mt19937_seed_u32@th123@@YAXI@Z" = 0x00409890
+"?reset_battle_render_state_and_signal_465f70@BattleObjectManagerResetView@th123@@QAEXXZ" = 0x00470890
+"?save_battle_setup_slot@BattleInputGate@th123@@QAEXCPAUMatchSetup@2@@Z" = 0x0042DEB0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?set_stage_music_433860@BattleAudioSetupView@th123@@QAEXHH@Z" = 0x00438880
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__imp__wsprintfA" = 0x008571D8
+"_load_bgm_source" = 0x0043FE10
+
+[units.battlemanager-native-phase-object-update]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerSetup.cpp"
+object = "build/battle/BattleManagerSetup.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_08@CBattleManager@th123@@UAEXXZ"
+target_address = 0x00481960
+size = 17
+compare_size = 17
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
+[units.battlemanager-native-phase-object-update.symbols]

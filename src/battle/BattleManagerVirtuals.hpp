@@ -5,8 +5,10 @@
 
 namespace th123 {
 
+struct MenuInput;
+
 struct BattleManagerPhaseObject {
-    virtual void slot_00();
+    virtual void slot_00(MenuInput *input);
     virtual void slot_04();
     virtual signed char status_08();
     virtual void run_phase_tail_0c();

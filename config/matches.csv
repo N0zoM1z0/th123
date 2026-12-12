@@ -1744,3 +1744,5 @@ battlemanager-native-weather-timer,0x004823C0,329,368,src/battle/BattleManagerWe
 weather-native-secondary-effect,0x004388E0,67,67,src/battle/EventSubobject130.cpp,?trigger_secondary_event_effect@EventSubobject130@th123@@QAEXH@Z,exact,selected cold VC8 SP1 complete function replay
 weather-native-select-mode,0x00439770,119,119,src/battle/WeatherMode.cpp,?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z,exact,selected cold VC8 SP1 complete function replay
 battlemanager-native-frame-dispatch,0x00482530,569,604,src/battle/BattleManagerDispatcher.cpp,?dispatch_battle_state_frame_472b20@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
+battlemanager-native-setup,0x00481810,334,334,src/battle/BattleManagerSetup.cpp,?prepare_battle_setup_472110@CBattleManager@th123@@UAEXPAUMatchSetup@2@@Z,exact,selected cold VC8 SP1 complete function replay
+battlemanager-native-phase-object-update,0x00481960,17,17,src/battle/BattleManagerSetup.cpp,?slot_08@CBattleManager@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
