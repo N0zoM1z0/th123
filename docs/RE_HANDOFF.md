@@ -709,3 +709,71 @@ Pending experiments in .analysis/gpt-web-deck-native/:
 
 Only selected new/affected functions were cold-replayed. No full replay,
 whole-product link, or central Factory acceptance claimed.
+
+## Four-deck update and render checkpoint (gpt-web, 2026-12-12)
+
+Base 4d83cd3; four implementation commits through 49f7a09 add six
+complete owners / 5,335 callable and payload bytes. Local ledger:
+1,640 exact functions, 1,139,707 callable B, 1,180,276 payload B,
+25.09% of target .text.
+
+- 35a63b1: native per-deck export 44F820/155 (actual second argument
+  is count-map pointer) and active deck select 450050/48. Export
+  clears destination and emits each key at most four times, preserving
+  ordered checked traversal. All 45 header-dependent units replayed
+  exact; log .analysis/gpt-web-deck-close/export-replay.log.
+- 6154e86: full native CProfileDeckEdit::update 450080/1691, 69
+  external relocations. Complete five-guide behavior, confirmation
+  dialogs, validation and export of all four 20-card decks, profile
+  serialization, card count editing, F1 clear, input repeat and
+  movement between deck-selector and card-list focus. Essential
+  source form: named ordinary int repeat_interval=6 (preserves native
+  idiv) and separately declared checked count iterator assigned from
+  find, not direct initialization. Both iterassign and keylocal
+  variants exact; public version uses named short key. Dialog view
+  declarations preserve observed member-call ECX ABI; the existing
+  dialog implementations use no receiver payload. No new claim for
+  folded iterator providers.
+- d2f0974: complete CProfileDeckEdit::render 44E3C0/2910, 122
+  external relocations, EH entry 84FE8B, section 44 B and xdata
+  87B1AC/44. Actual selected-deck mood tile at (246,106);
+  special selector cursor (32,114); otherwise card-list cursor.
+  Active count-map card grid and alpha fade, name textures of width
+  300, name-scale min(1.0,189.0/(float(length)*7.0)) in list,
+  231.0 limit for selected title, actual unsigned length conversion,
+  mode 2 draw/mode 1 restore, three-digit available count, owned count
+  and reset sprite scale for unknown card. Critical: distinct
+  if/else cursor calls merged naturally, explicit float conversion of
+  row in 16.0 multiplication, and explicit float conversion of both
+  name lengths before double arithmetic. The latter resolved the final
+  eight instruction bytes (four x87 opcode bytes and two exchanged
+  deque operand pairs). Full native sprite cleanup and defined literals
+  replayed. Render/update/filter all exact.
+- 49f7a09: full character select update 44D4A0/488 and genuine checked
+  roster vector index 420380/43. The previous eight-byte mismatch
+  resolves by writing secondary_indices_6c[3 * row_e50.selection +
+  column_e3c.selection] directly rather than caching index in a local.
+  Complete actual 0x840 CProfileDeckEdit construction call and
+  allocation unwind (entry 851F1B, section 38 B, xdata 87D0A0/44).
+  Replayed character select update/render/destructor and vector index.
+
+Outstanding natural C++ candidates are in .analysis/gpt-web-deck-close/.
+- Deck editor constructor 450880/2214 remains unaccepted. Updated
+  current-header and true cursor binding visibility variants
+  DeckCtor-bind.cpp and DeckCtor-bind-native.cpp emit 2182 and 2161 B.
+  Earlier native-find-if candidate emits 2195 B. Native design receiver
+  stays in EBP from construction across the resource loading and lookup
+  sequence, whereas candidates allocate the mood tile pointer or
+  wsprintf call target there. Remaining design lookup and stack-home
+  differences need real source/type context; do not count extent alone.
+- Character select constructor 44D780/820: new CharCtor-bind-row.cpp
+  and bind-count/arrays/signed variants emit 820 B, but 338/712
+  comparable bytes agree; early zero-register allocation changes.
+  Older 801 B candidate has longer matching prefix. Neither is exact.
+- The 46B9A0/1525 base fighter reset two-byte residual was not revisited;
+  this checkpoint focused on closing two large deck business owners
+  and character navigation. Other old large character/scenario
+  candidates remain open.
+No complete product link, whole-repository replay, or central Factory
+acceptance claimed. All new and selected affected exact owners passed
+local replay.
