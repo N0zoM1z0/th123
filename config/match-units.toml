@@ -34992,3 +34992,17 @@ xdata_size = 60
 "??_C@_0BK@KCHCCFBD@data?1scenario?1?$CFs?1?$CF03d?4txt?$AA@" = 0x0085A1E8
 "??_C@_0L@BHIMHHKN@?1story?4csv?$AA@" = 0x0085870C
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.fighter-native-movement-action-state]
+artifact_kind = "coff"
+source = "src/characters/FighterMovementActionState.cpp"
+object = "build/characters/FighterMovementActionState.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_movement_action_state@FighterMovementActionStateView@th123@@QAEXXZ"
+target_address = 0x004636D0
+size = 442
+compare_size = 442
+inputs = ["src/battle/NativeFighterPhaseObject.hpp", "src/battle/Collision.hpp", "src/battle/PatResourceContracts.hpp"]
+[units.fighter-native-movement-action-state.symbols]
+"?is_y_at_or_below_stage_surface@th123@@YIHPAUFighter@1@@Z" = 0x00439850
+"?update_fighter_facing_from_other_x@th123@@YI_NPAUFighter@1@@Z" = 0x00469E80

@@ -1827,3 +1827,4 @@ story-native-advance-page,0x004629E0,118,118,src/battle/NativeStoryPhaseRuntime.
 story-native-consume-transition-code,0x00462A60,58,58,src/battle/NativeStoryPhaseRuntime.cpp,?consume_transition_code_458d90@ScenarioTransitionView@th123@@QAEHXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-finish,0x00462AA0,162,162,src/battle/NativeStoryPhaseRuntime.cpp,?finish_story@NativeBattlePhaseBlock@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-initialize,0x00462BE0,312,312,src/battle/NativeStoryPhaseRuntime.cpp,?initialize_character_story_script_458f10@BattlePhaseBlock@th123@@QAEXHPAXH@Z,exact,selected cold VC8 SP1 complete function replay
+fighter-native-movement-action-state,0x004636D0,442,442,src/characters/FighterMovementActionState.cpp,?update_movement_action_state@FighterMovementActionStateView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
