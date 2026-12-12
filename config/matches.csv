@@ -1712,3 +1712,5 @@ musiclist-native-destructor,0x00449C50,33,33,src/ui/MenuMusicRuntime.cpp,??1Musi
 music-menu-native-destructor,0x00449CC0,185,185,src/ui/MenuMusicRuntime.cpp,??1CMenuMusic@th123@@UAE@XZ,exact,native dynamic two-column music menu and real C++ lifetime
 music-menu-native-constructor,0x00449D80,342,342,src/ui/MenuMusicRuntime.cpp,??0CMenuMusic@th123@@QAE@XZ,exact,native dynamic two-column music menu and real C++ lifetime
 music-menu-native-deleting-destructor,0x00449EE0,30,30,src/ui/MenuMusicRuntime.cpp,??_GCMenuMusic@th123@@UAEPAXI@Z,exact,native dynamic two-column music menu and real C++ lifetime
+arcade-native-post-round,0x004829D0,198,198,src/battle/BattleManagerArcadePost.cpp,?post_pipeline_slot_30@CBattleManagerArcade@th123@@UAEXXZ,exact,complete native arcade round result or next-opponent setup with verified native state offsets
+arcade-native-next-round,0x00482DD0,121,121,src/battle/BattleManagerArcadeRound.cpp,?finalize_arcade_round@CBattleManagerArcade@th123@@QAEXXZ,exact,complete native arcade round result or next-opponent setup with verified native state offsets

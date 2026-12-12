@@ -32634,3 +32634,34 @@ inputs = ["scripts/coff_eh.py", "src/assets/CsvReader.hpp", "src/assets/ReplayHe
 [units.music-menu-native-deleting-destructor.symbols]
 "??1CMenuMusic@th123@@UAE@XZ" = 0x00449CC0
 "??3@YAXPAX@Z" = 0x0081F6FA
+
+[units.arcade-native-post-round]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerArcadePost.cpp"
+object = "build/battle/BattleManagerArcadePost.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?post_pipeline_slot_30@CBattleManagerArcade@th123@@UAEXXZ"
+target_address = 0x004829D0
+size = 198
+compare_size = 198
+inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp"]
+
+[units.arcade-native-next-round]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerArcadeRound.cpp"
+object = "build/battle/BattleManagerArcadeRound.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?finalize_arcade_round@CBattleManagerArcade@th123@@QAEXXZ"
+target_address = 0x00482DD0
+size = 121
+compare_size = 121
+inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp"]
+[units.arcade-native-next-round.symbols]
+"?choose_compatible_stage@CBattleManagerArcade@th123@@QAEXPAUMatchSetup@2@@Z" = 0x00482B70
+"?get_bgm_for_character@th123@@YAEH@Z" = 0x0043F570
+"?get_match_setup@th123@@YAPAUMatchSetup@1@XZ" = 0x0043DEB0
+"?get_player_slot_record@th123@@YAPAUPlayerSlotRecord@1@I@Z" = 0x0043E010
+"?get_stage_for_character@th123@@YAEH@Z" = 0x0043F520
+"?load_character_deck@PlayerSlotDeckLoader@th123@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z" = 0x004356F0
+"?start_async_engine_scene_load@th123@@YAEH@Z" = 0x0043E8F0
+"__invalid_parameter_noinfo" = 0x0081FF70
