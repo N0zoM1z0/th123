@@ -35323,3 +35323,23 @@ xdata_size = 44
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.story-native-run-story-pipeline-4717e0.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.story-native-round-resolution]
+artifact_kind = "coff"
+source = "src/battle/StoryRoundResolution.cpp"
+object = "build/battle/StoryRoundResolution.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_30@CBattleManagerStory@th123@@UAEXXZ"
+target_address = 0x004800F0
+size = 591
+compare_size = 591
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
+[units.story-native-round-resolution.symbols]
+"?add_nonnegative@ScenarioResultResource@th123@@QAEXHHH@Z" = 0x0045BDE0
+"?advance_story_card@FighterCardRuntimeView@th123@@QAE_NXZ" = 0x00468F10
+"?consume_transition_code_458d90@ScenarioTransitionView@th123@@QAEHXZ" = 0x00462A60
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?refresh_story_card@StoryCardInfoView@th123@@QAEXXZ" = 0x00481400
+"?select_front_card@FighterCardRuntimeView@th123@@QAEXH@Z" = 0x00468DE0
+"?unlock_common_character_card@ScoreArcadeView@th123@@QAE_NI@Z" = 0x00432470

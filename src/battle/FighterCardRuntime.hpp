@@ -27,6 +27,8 @@ struct FighterCardRuntimeView {
     unsigned char unknown_610[0xdc];
     int statistic_candidate_6ec;
     int post_advance_value_6f0;
+    unsigned char unknown_6f4;
+    unsigned char story_statistic_pending_6f5;
 
     bool is_card_entry_ready(signed char index);
     void select_front_card(int source_token);
@@ -34,6 +36,7 @@ struct FighterCardRuntimeView {
     void draw_card();
     void rotate_card();
     void reshuffle_hand();
+    bool advance_story_card();
 };
 
 typedef char CheckCardOther[offsetof(FighterCardRuntimeView, other_170) == 0x170 ? 1 : -1];
@@ -47,6 +50,7 @@ typedef char CheckCardLevel[offsetof(FighterCardRuntimeView, resource_level_5e6)
 typedef char CheckCardDeque[offsetof(FighterCardRuntimeView, cards_5e8) == 0x5e8 ? 1 : -1];
 typedef char CheckCardHistory[offsetof(FighterCardRuntimeView, history_5fc) == 0x5fc ? 1 : -1];
 typedef char CheckCardStatistic[offsetof(FighterCardRuntimeView, statistic_candidate_6ec) == 0x6ec ? 1 : -1];
+typedef char CheckCardStoryFlag[offsetof(FighterCardRuntimeView, story_statistic_pending_6f5) == 0x6f5 ? 1 : -1];
 typedef char CheckCardPostAdvance[offsetof(FighterCardRuntimeView, post_advance_value_6f0) == 0x6f0 ? 1 : -1];
 
 } // namespace th123
