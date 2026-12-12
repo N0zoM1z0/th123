@@ -223,12 +223,58 @@ Base `8110a86`; five implementation commits through `8671bb0` add
 
 The actual unfinished general attack-hit owner `47AA50`, collision prep
 `465E10`, background constructor residuals and larger per-character
-updates remain open. Scenario pending-owner destruction, scene
-map/list lifetime dependencies, and the full `4606C0` scene destructor
-also remain open. Local diagnostic sources and score replay log are in
+updates remain open. Scenario lifetime dependencies and the full destructor
+were subsequently completed in the checkpoint below. Local diagnostic sources and score replay log are in
 `.analysis/gpt-web-combat-next/`. Only affected/new units were replayed;
 no whole-product link, global cold replay, or central Factory acceptance
 has been claimed.
+
+## 2026-12-12 checkpoint: native scenario runtime and four-slot lifecycle
+
+Base `f0688ae`; seven implementation commits through `91d281d` add
+33 complete exact owners, 5,269 callable/payload bytes (1,519 owners total).
+
+- `1ceefb0`: `4606C0/476` complete native scene destructor, associated
+  unwind handler/xdata (203/140 bytes), `43F3C0/8` pending-owner destructor,
+  and `4608A0/92` page load. Constructor/destructor use the shared
+  `ScenarioNativeLifetime.hpp` layout; page load hides/resets result UI.
+- `fc0b8c8`: 15 real SDK tree/list lifetime providers, 1,911 bytes.
+  Full `45E010/857` checked single-node tree erase and associated EH
+  verified; the inventory's 802-byte candidate is short. Likewise the
+  full `460660/52` map and `45D490/29` list destructors are longer than
+  their old inventory estimates. No padding or shortened owner credit.
+- `65a5330`: `46E9E0/103` rebuild, `46EA50/69` release, `46EAA0/38`
+  activation, `46E7F0/50` list append. The native slot context has four
+  pointers at +28, four activity bytes at +38, vector at +3C and release
+  list at +4C, not the previous three-slot hypotheses.
+- `d3c6477`: `45C6B0/90` configure, `45FF70/61` clear and
+  `45FFB0/399` full reset, including slot 3 release and verified string
+  and list calls. Window X/Y at +328/+32C; width/state/color at
+  +330/+334/+338. 28 affected owners replayed exact.
+- `8fdcb91`: `460140/1052` full scenario render (46 relocations),
+  `45B8C0/76` balloon-layer traversal. 30 affected owners replayed.
+  The compiler-emitted member pointer thunk binds to `45C630`;
+  the existing `45EE90` implementation is still a differently named
+  provider and requires nominal type unification for a whole-product link.
+- `b8007d8`: `45D160/411` complete alpha fade/update with checked list
+  removal, `45BE90/260` result rendering and `45CE40/102` list erase.
+- `91d281d`: `46D9E0/11` slot lookup, `46D9F0/11` activity query,
+  `46DA00/49` pointer/activity swap. Factory now stores through the
+  four-slot type. All 11 affected/new owners replay exact, including
+  the 1,148-byte full factory payload and its unwind comparison.
+
+Open work: `45B0D0/1329` individual balloon draw has a compiled natural
+C++ hypothesis at `.analysis/gpt-web-scenario-next/ScenarioBalloonRender.cpp`
+(1,257 bytes, nonexact); height/slot and clamp-expression controls emit
+1,245 or 1,280 bytes and are also nonexact. Its proposed member fields
+and float scheduling are not yet a recovered implementation. The native
+`460900` scene update (inventory 6,584 callable bytes) has been investigated
+against the TH105 source and the local `scenario.c` decompilation; no complete
+new C++ candidate or byte-exact credit for this owner yet. The earlier
+three-slot and scenario layout views elsewhere remain to be reviewed;
+do not assume a runnable whole-product link. Bounded replay logs and private
+experiments remain in `.analysis/gpt-web-scenario-next/`. No full cold replay
+or central Factory acceptance was requested.
 
 ## First workstream: select/design resources
 
