@@ -35705,3 +35705,18 @@ size = 85
 compare_size = 85
 inputs = ["src/battle/BattleInfoRecordEffectRuntime.hpp", "src/battle/InfoManagerResources.hpp", "src/battle/EffectManager.hpp", "src/ui/UiPrimitives.hpp"]
 [units.battleinfo-native-emit-group-effect.symbols]
+
+[units.effect-native-release-tracked-objects]
+artifact_kind = "coff"
+source = "src/battle/EffectObjectManagerRelease.cpp"
+object = "build/battle/EffectObjectManagerRelease.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_all_tracked_objects@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXXZ"
+target_address = 0x0047E1D0
+size = 122
+compare_size = 122
+inputs = ["src/battle/EffectManager.hpp", "src/battle/EffectManagerTrackedState.hpp", "src/battle/EffectObjectHierarchy.hpp", "src/characters/TObjectManagerBase.hpp", "src/characters/CharacterObject.hpp"]
+[units.effect-native-release-tracked-objects.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?release_handle@?$CHandleManagerEx@VInfoEffectObject@@@@QAEXI@Z" = 0x0045ED10
+"__invalid_parameter_noinfo" = 0x0081FF70
