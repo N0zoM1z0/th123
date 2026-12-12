@@ -631,3 +631,81 @@ Private experiments are in .analysis/gpt-web-battle-next/. Outstanding:
 
 Only selected changed/new and directly affected owners replayed.
 No full cold replay, whole-program link, or central Factory acceptance.
+
+## Native four-deck editor checkpoint (gpt-web, 2026-12-12)
+
+Base 830346f; five implementation/verification commits through 0dee232
+add 40 locally exact functions, 8,644 callable B and 8,667 payload B.
+Local ledger: 1,634 functions, 1,134,372 callable B, 1,174,941 payload B
+(24.97% of target .text).
+
+- beeaca4: native deck editor destructor 450720/345, scalar deleting
+  destructor 451130/30, count-map destructor 440D70/52 and player deck
+  access 4356A0/65. Corrected editor size from stale TH105-style
+  0x6B0 to actual 0x840. Mood texture +398 and tile +39C; spell resource
+  group +440; local/common trees +460/+464; active count-map pointer
+  +468; four real 12-byte maps +46C; deque +49C; color/total +4B0/+4B1;
+  cursors +4B4/+4C8/+4DC; flags +4F0 and five A8-byte guides +4F8.
+  Destructor EH section 209 B, entry 84FF96, xdata 87B204/132.
+  PlayerSlotDeckAccess is the signed-short native access view; the
+  existing unsigned-short serialization view was not globally changed.
+- 25ba499: count 44E230/114, import 44F630/360, find 44E050/109,
+  insert 44F3E0/189, increment 42EF50/99, decrement 44DB50/137.
+  Ordinary insert(value) and real SDK definitions preserve compiler
+  context. Do not replace them with hint-insert or extern-template
+  declarations: those trials changed the generated code.
+- c864f24: actual count-map constructor 44F8C0/43, head 44E010/55,
+  insert-node 42FF90/509 (EH section 35 B, entry 8532B8,
+  xdata 87E9AC/44), allocate 44DF80/57, rotations 44DC60/78
+  and 42F1C0/82.
+- 520a360: show record 44DDC0/439, available count 44E0C0/358
+  (native limit 999), refresh selected record 44E330/143, complete
+  five-way sorted filter 44F930/1797 callable and 1820 payload.
+  Filter removes zero counts, populates checked spell iterators for
+  common/local/type1/type2/owned-only categories, handles empty-owned
+  fallback, sorts using actual record value_50, then binds cursor and
+  refreshes preview. Crucial source evidence: read sorting key into
+  const int before make_pair and expose the genuine cursor binding
+  definition in the same TU. The function is in MenuCursorBindings.cpp;
+  both original cursor binding methods remain there and pass replay.
+  Public editor uses real map<int,SpellRecordView> pointers and
+  deque<ProfileDeckSpellMap::iterator>; updated previously verified
+  destructor's nominal relocation names, not their target addresses.
+  Full switch 69 relocations (7 internal,62 external), EH section
+  35 B, entry 84FEB8, xdata 87B1D8/44. All 23 changed/affected/new
+  units replayed (filter-replay.log).
+- 0dee232: twenty actual SDK providers emitted by the filter, 3583 B.
+  Includes full 695-byte node erases 430190 and 44F120, 509-byte
+  sorted insert 44EF20, 343-byte deque growmap 477FB0, range erase
+  44F560/201, ordinary insert 44F4A0/185, deque push_back 44F7A0/121.
+  Both erases use EH entry 84CB48 and xdata 8787EC/44; sorted insert
+  uses entry 8532B8 and xdata 87E9AC/44. Full function sizes override
+  undersized Ghidra inventory candidates where necessary; verified
+  trailing CC boundaries. No duplicate credits for existing folded
+  providers. All 20 passed filter-provider-replay.log.
+
+Pending experiments in .analysis/gpt-web-deck-native/:
+- Full deck editor constructor 450880/2214: natural compiled candidate
+  ProfileDeckConstructor.cpp 2182 B; variants design-pointer/ref 2162,
+  dimensions/find-if 2225, native-find 2161, native-find-if 2195,
+  native-find-pointer 2145. None exact. Layout, four deck import,
+  mood texture, digit rendering and five guide/cursor setup recovered
+  in candidate; stack locals, design lookup and scheduling unresolved.
+  Private constructor uses the earlier spell-tree pointer declarations:
+  adapt local_tree_460 to &resources_440.tree_14 and common_tree_464 to
+  actual typed map view before testing against current public header.
+  Try genuine cursor binding definition visibility, as proven for filter.
+- Character select update 44D4A0/488: now complete natural compiled
+  candidate ProfileCharacterSelectUpdate.cpp, correct actual allocation
+  of 0x840 and last-row navigation. 408/416 non-relocation bytes match;
+  all 18 relocation sites align. Differences at 0x1A6..0x1AE in
+  register choice/order for the final selected character assignment.
+  Local/reference spellings unchanged; split-score candidate 486 B.
+  No exact registration. Character select constructor 44D780/820
+  remains unresolved from prior checkpoint.
+- Fighter base reset 46B9A0/1525 not revisited in this checkpoint;
+  earlier two-byte mismatch remains. Prioritized the newly recovered
+  deck system instead.
+
+Only selected new/affected functions were cold-replayed. No full replay,
+whole-product link, or central Factory acceptance claimed.
