@@ -22,7 +22,8 @@ struct PracticeSceneView {
 extern PracticeSceneView *g_scene_renderer;
 
 struct PracticeInputState {
-    int unknown_00;
+    unsigned char enabled_00;
+    unsigned char unknown_01[3];
     int position_mode_04;
     int weather_override_08;
     int unknown_0c;
@@ -34,6 +35,12 @@ struct PracticeInputState {
     int practice_mode_34;
     int unknown_38;
     int recovery_mode_3c;
+    int option_40;
+    int option_44;
+    unsigned char flag_48;
+    unsigned char unknown_49;
+    unsigned char flag_4a;
+    void reset();
     void update_local_practice_battle_controls_427190();
     void update_practice_state();
 };

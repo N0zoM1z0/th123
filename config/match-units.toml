@@ -33690,3 +33690,57 @@ compare_size = 92
 inputs = []
 [units.input-history-deque-unchecked-fill.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.practice-native-reset-state]
+artifact_kind = "coff"
+source = "src/battle/PracticeStateReset.cpp"
+object = "build/battle/PracticeStateReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset@PracticeInputState@th123@@QAEXXZ"
+target_address = 0x0042A2D0
+size = 64
+compare_size = 64
+inputs = ["src/battle/PracticeInputState.hpp", "src/input/InputManager.hpp"]
+[units.practice-native-reset-state.symbols]
+
+[units.fighter-native-roster-bind-opponent]
+artifact_kind = "coff"
+source = "src/battle/FighterRosterBinding.cpp"
+object = "build/battle/FighterRosterBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_for_roster_45e040@Fighter@th123@@QAEXPAU12@@Z"
+target_address = 0x0046B450
+size = 58
+compare_size = 58
+inputs = ["src/battle/Collision.hpp", "src/battle/CollisionPhaseRuntime.hpp"]
+[units.fighter-native-roster-bind-opponent.symbols]
+
+[units.battlemanager-native-pair-initialization]
+artifact_kind = "coff"
+source = "src/battle/BattlePairInitialization.cpp"
+object = "build/battle/BattlePairInitialization.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_battle_fighter_pair_46a490@ArcadePairSetupView@th123@@QAEXXZ"
+target_address = 0x00479520
+size = 279
+compare_size = 279
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GlobalBattlePairState.hpp", "src/battle/EventEffectStateData.hpp", "src/battle/PracticeInputState.hpp", "src/ui/MenuPractice.hpp"]
+[units.battlemanager-native-pair-initialization.symbols]
+"?activate_slot@NativeFighterSlotContext@th123@@QAE_NI@Z" = 0x0046EAA0
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?g_frame_counter@th123@@3IA" = 0x008985D8
+"?g_global_battle_setup_state@th123@@3UGlobalBattlePairState@1@A" = 0x00898600
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"?get_slot@NativeFighterSlotContext@th123@@QAEPAUFighterPhaseObjectView@2@I@Z" = 0x0046D9E0
+"?initialize_pair_metadata@GlobalBattlePairState@th123@@QAEXPAM000@Z" = 0x00429560
+"?reset@PracticeInputState@th123@@QAEXXZ" = 0x0042A2D0
+"?reset_collision_extents@CollisionContext@th123@@QAEXXZ" = 0x00479D20
+"?reset_for_roster_45e040@Fighter@th123@@QAEXPAU12@@Z" = 0x0046B450
+"?reset_runtime_state_469f40@EventEffectStateData@th123@@QAEXXZ" = 0x00478560
+"?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z" = 0x00439770
+"?stage_surface_heights@@3PAMA" = 0x008971D8
+"_memset" = 0x008201B0
