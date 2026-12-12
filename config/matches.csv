@@ -1706,3 +1706,9 @@ cmenuconfig-native-ctor,0x00445A20,956,956,src/ui/MenuConfigConstructor.cpp,??0C
 cmenuconfig-native-render,0x00445310,200,200,src/ui/MenuOverlayWave.cpp,?render@CMenuConfig@th123@@UAEXXZ,exact,"complete native eight-category configuration menu owner, real checked resources and switch payloads"
 cmenuconfig-deleting-dtor,0x00445DE0,30,30,src/ui/MenuOverlayWave.cpp,??_GCMenuConfig@th123@@UAEPAXI@Z,exact,"complete native eight-category configuration menu owner, real checked resources and switch payloads"
 profile-deck-native-constructor,0x00450880,2214,2214,src/ui/ProfileDeckConstructor.cpp,??0CProfileDeckEdit@th123@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z,exact,"complete native four-deck constructor, checked design lookup and all thirteen lifetime states"
+music-menu-native-primary-update,0x00449A00,459,459,src/ui/MenuMusicRuntime.cpp,?update_primary@CMenuMusic@th123@@AAE_NXZ,exact,native dynamic two-column music menu and real C++ lifetime
+music-menu-native-update,0x00449BD0,38,38,src/ui/MenuMusicRuntime.cpp,?update@CMenuMusic@th123@@UAE_NXZ,exact,native dynamic two-column music menu and real C++ lifetime
+musiclist-native-destructor,0x00449C50,33,33,src/ui/MenuMusicRuntime.cpp,??1MusicList@th123@@UAE@XZ,exact,native dynamic two-column music menu and real C++ lifetime
+music-menu-native-destructor,0x00449CC0,185,185,src/ui/MenuMusicRuntime.cpp,??1CMenuMusic@th123@@UAE@XZ,exact,native dynamic two-column music menu and real C++ lifetime
+music-menu-native-constructor,0x00449D80,342,342,src/ui/MenuMusicRuntime.cpp,??0CMenuMusic@th123@@QAE@XZ,exact,native dynamic two-column music menu and real C++ lifetime
+music-menu-native-deleting-destructor,0x00449EE0,30,30,src/ui/MenuMusicRuntime.cpp,??_GCMenuMusic@th123@@UAEPAXI@Z,exact,native dynamic two-column music menu and real C++ lifetime

@@ -32454,3 +32454,183 @@ xdata_size = 140
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
 "??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+
+[units.music-menu-native-primary-update]
+artifact_kind = "coff"
+source = "src/ui/MenuMusicRuntime.cpp"
+object = "build/ui/MenuMusicRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_primary@CMenuMusic@th123@@AAE_NXZ"
+target_address = 0x00449A00
+size = 459
+compare_size = 459
+inputs = ["scripts/coff_eh.py", "src/assets/CsvReader.hpp", "src/assets/ReplayHeader.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/config/ScoreData.hpp", "src/config/ScoreMusicLookup.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/FileList.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuMusic.hpp", "src/ui/ProfileMenu.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+[units.music-menu-native-primary-update.symbols]
+"??0CProfileMenu@th123@@QAE@XZ" = 0x00453390
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z" = 0x00412C20
+"??_C@_0BB@LKHOAMDE@data?1bgm?1op2?4ogg?$AA@" = 0x00857D7C
+"?contains_bgm_path@ScoreMusicLookupView@th123@@QAE_NPBD@Z" = 0x0042FEF0
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?update@MenuCursorState@th123@@QAE_NXZ" = 0x0041FBF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update_primary@CMenuMusic@th123@@AAE_NXZ" = 0x0084CDAB
+"_dispatch_indexed_event" = 0x0043E1E0
+"_g_active_menu_input" = 0x0089A394
+"_is_menu_initial_press" = 0x0043DE30
+"_play_bgm" = 0x0043FF10
+[units.music-menu-native-primary-update.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CDAB
+handler_size = 38
+xdata_address = 0x00878AA0
+xdata_size = 44
+[units.music-menu-native-primary-update.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.music-menu-native-primary-update.coff_eh.literals]
+"??_C@_0BB@LKHOAMDE@data?1bgm?1op2?4ogg?$AA@" = 0x00857D7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0CC@PHLGDEAG@data?1menu?1musicroom?1musicroom?4da@" = 0x00859584
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@4010000000000000" = 0x00857F50
+"__real@4030000000000000" = 0x00857978
+"__real@4070000000000000" = 0x008579C0
+"__real@43800000" = 0x00858EE0
+
+[units.music-menu-native-update]
+artifact_kind = "coff"
+source = "src/ui/MenuMusicRuntime.cpp"
+object = "build/ui/MenuMusicRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update@CMenuMusic@th123@@UAE_NXZ"
+target_address = 0x00449BD0
+size = 38
+compare_size = 38
+inputs = ["scripts/coff_eh.py", "src/assets/CsvReader.hpp", "src/assets/ReplayHeader.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/config/ScoreData.hpp", "src/config/ScoreMusicLookup.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/FileList.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuMusic.hpp", "src/ui/ProfileMenu.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+[units.music-menu-native-update.symbols]
+"?item_count@CFileList@th123@@QBEHXZ" = 0x0043C770
+"?update@GuideOverlay@th123@@QAEXXZ" = 0x00443220
+"?update_primary@CMenuMusic@th123@@AAE_NXZ" = 0x00449A00
+
+[units.musiclist-native-destructor]
+artifact_kind = "coff"
+source = "src/ui/MenuMusicRuntime.cpp"
+object = "build/ui/MenuMusicRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1MusicList@th123@@UAE@XZ"
+target_address = 0x00449C50
+size = 33
+compare_size = 33
+inputs = ["scripts/coff_eh.py", "src/assets/CsvReader.hpp", "src/assets/ReplayHeader.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/config/ScoreData.hpp", "src/config/ScoreMusicLookup.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/FileList.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuMusic.hpp", "src/ui/ProfileMenu.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+[units.musiclist-native-destructor.symbols]
+"??1CFileList@th123@@UAE@XZ" = 0x0043D190
+"?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ" = 0x004101B0
+
+[units.music-menu-native-destructor]
+artifact_kind = "coff"
+source = "src/ui/MenuMusicRuntime.cpp"
+object = "build/ui/MenuMusicRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CMenuMusic@th123@@UAE@XZ"
+target_address = 0x00449CC0
+size = 185
+compare_size = 185
+inputs = ["scripts/coff_eh.py", "src/assets/CsvReader.hpp", "src/assets/ReplayHeader.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/config/ScoreData.hpp", "src/config/ScoreMusicLookup.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/FileList.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuMusic.hpp", "src/ui/ProfileMenu.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+[units.music-menu-native-destructor.symbols]
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1CFileList@th123@@UAE@XZ" = 0x0043D190
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??_7CMenuMusic@th123@@6B@" = 0x00859574
+"??_7Menu@th123@@6B@" = 0x00859068
+"?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ" = 0x004101B0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1CMenuMusic@th123@@UAE@XZ" = 0x0084F79F
+"_g_scene_mode" = 0x00882A94
+[units.music-menu-native-destructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F79F
+handler_size = 74
+xdata_address = 0x0087AD08
+xdata_size = 68
+[units.music-menu-native-destructor.coff_eh.symbols]
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1MusicList@th123@@UAE@XZ" = 0x00449C50
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.music-menu-native-destructor.coff_eh.literals]
+"??_C@_0BB@LKHOAMDE@data?1bgm?1op2?4ogg?$AA@" = 0x00857D7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0CC@PHLGDEAG@data?1menu?1musicroom?1musicroom?4da@" = 0x00859584
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@4010000000000000" = 0x00857F50
+"__real@4030000000000000" = 0x00857978
+"__real@4070000000000000" = 0x008579C0
+"__real@43800000" = 0x00858EE0
+
+[units.music-menu-native-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuMusicRuntime.cpp"
+object = "build/ui/MenuMusicRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0CMenuMusic@th123@@QAE@XZ"
+target_address = 0x00449D80
+size = 342
+compare_size = 342
+inputs = ["scripts/coff_eh.py", "src/assets/CsvReader.hpp", "src/assets/ReplayHeader.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/config/ScoreData.hpp", "src/config/ScoreMusicLookup.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/FileList.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuMusic.hpp", "src/ui/ProfileMenu.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+[units.music-menu-native-constructor.symbols]
+"??0CDesignBase@th123@@QAE@XZ" = 0x00422B20
+"??0GuideOverlay@th123@@QAE@XZ" = 0x004432B0
+"??0MusicList@th123@@QAE@XZ" = 0x00449C00
+"??_7CMenuMusic@th123@@6B@" = 0x00859574
+"??_C@_0CC@PHLGDEAG@data?1menu?1musicroom?1musicroom?4da@" = 0x00859584
+"?bind_object_alt@CDesignBase@th123@@QAEXPAPAUUiDesignObject@2@H@Z" = 0x0044E2B0
+"?item_count@CFileList@th123@@QBEHXZ" = 0x0043C770
+"?load@GuideOverlay@th123@@QAEXH@Z" = 0x00443160
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0CMenuMusic@th123@@QAE@XZ" = 0x0084F7EF
+"_g_active_menu_input" = 0x0089A394
+"_g_scene_mode" = 0x00882A94
+[units.music-menu-native-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F7EF
+handler_size = 74
+xdata_address = 0x0087AD4C
+xdata_size = 68
+[units.music-menu-native-constructor.coff_eh.symbols]
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1MusicList@th123@@UAE@XZ" = 0x00449C50
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.music-menu-native-constructor.coff_eh.literals]
+"??_C@_0BB@LKHOAMDE@data?1bgm?1op2?4ogg?$AA@" = 0x00857D7C
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0CC@PHLGDEAG@data?1menu?1musicroom?1musicroom?4da@" = 0x00859584
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@4010000000000000" = 0x00857F50
+"__real@4030000000000000" = 0x00857978
+"__real@4070000000000000" = 0x008579C0
+"__real@43800000" = 0x00858EE0
+
+[units.music-menu-native-deleting-destructor]
+artifact_kind = "coff"
+source = "src/ui/MenuMusicRuntime.cpp"
+object = "build/ui/MenuMusicRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GCMenuMusic@th123@@UAEPAXI@Z"
+target_address = 0x00449EE0
+size = 30
+compare_size = 30
+inputs = ["scripts/coff_eh.py", "src/assets/CsvReader.hpp", "src/assets/ReplayHeader.hpp", "src/assets/String28.hpp", "src/assets/String28Operations.hpp", "src/config/ScoreData.hpp", "src/config/ScoreMusicLookup.hpp", "src/engine/ColorInterface.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/FileList.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuMusic.hpp", "src/ui/ProfileMenu.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp"]
+[units.music-menu-native-deleting-destructor.symbols]
+"??1CMenuMusic@th123@@UAE@XZ" = 0x00449CC0
+"??3@YAXPAX@Z" = 0x0081F6FA

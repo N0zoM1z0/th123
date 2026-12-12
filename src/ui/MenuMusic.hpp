@@ -4,7 +4,7 @@
 #include "GuideOverlay.hpp"
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
-#include "Title.hpp"
+#include "DesignBaseLifetime.hpp"
 
 #include <deque>
 #include <string>
@@ -33,16 +33,18 @@ private:
     bool update_primary();
 
     MusicList music_list_004;
-    TitleDesignResource design_0e0;
+    CDesignBase design_0e0;
     UiDesignObject *row_anchor_114;
     unsigned int reserved_118;
     MenuCursorState cursors_11c[2];
-    GuideOverlay guide_144;
+    int track_count_144;
+    int column_rows_148;
+    GuideOverlay guide_14c;
 };
 
 typedef char MusicList_size_must_be_0xdc[
     sizeof(MusicList) == 0xdc ? 1 : -1];
-typedef char CMenuMusic_size_must_be_0x1ec[
-    sizeof(CMenuMusic) == 0x1ec ? 1 : -1];
+typedef char CMenuMusic_size_must_be_0x1f4[
+    sizeof(CMenuMusic) == 0x1f4 ? 1 : -1];
 
 } // namespace th123
