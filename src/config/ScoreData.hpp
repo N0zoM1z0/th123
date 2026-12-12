@@ -33,6 +33,7 @@ struct ScoreData {
     void record_story_event(int event_id, int selected_column);
     void clear_record_keys();
     bool has_available_item(int item);
+    void mark_secondary_available(int character);
 
     unsigned char initialized_00;
     unsigned char unknown_01[3];

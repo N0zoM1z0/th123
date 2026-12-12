@@ -27025,3 +27025,17 @@ inputs = ["src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/
 "?transform_local_aabb_to_world@CollisionContext@th123@@QAEXPBUActorPosition@2@PBULocalAabb@2@PAUWorldAabb@2@@Z" = 0x00479D40
 "__real@3fe0000000000000" = 0x008677A0
 "__real@3ff0000000000000" = 0x008677C8
+
+[units.score-mark-secondary-available]
+artifact_kind = "coff"
+source = "src/config/ScoreRosterAvailability.cpp"
+object = "build/config/ScoreRosterAvailability.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?mark_secondary_available@ScoreData@th123@@QAEXH@Z"
+target_address = 0x0042EE80
+size = 40
+compare_size = 40
+inputs = ["src/config/ScoreData.hpp", "src/input/InputSelection.hpp"]
+[units.score-mark-secondary-available.symbols]
+"?get_network_session@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
