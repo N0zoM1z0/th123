@@ -777,3 +777,85 @@ Outstanding natural C++ candidates are in .analysis/gpt-web-deck-close/.
 No complete product link, whole-repository replay, or central Factory
 acceptance claimed. All new and selected affected exact owners passed
 local replay.
+
+## Connect dispatch and original Boost header checkpoint (gpt-web, 2026-12-12)
+
+Base 81fc85c; six commits through 6c4ab51 add 24 complete local exact
+owners, 5,242 callable B and 5,332 payload B. Local ledger: 1,664 exact
+functions, 1,144,949 callable B, 1,185,608 payload B, 25.21% of .text.
+
+- 709c02e: shared cursor renderer 443A50/237, signed-byte number
+  adapters 44DDA0/7 and 44DDB0/15. Native cursor width / 512.0,
+  double left = x - 7.0, first arrow at (left,y+8), second at
+  (left-14,y-1), opposite rotations from the phase at 89A450.
+  Both deck and character-selection renderers replayed exact.
+- f88825f: full profile list renderer 443B40/202. Correct call to
+  the new animated cursor with width 256 rather than a stale direct
+  sprite draw. Existing infrastructure and affected deck render
+  (five selected owners total) replayed exact.
+- 1e40036: complete connect main state 448E00/827 callable, 856
+  payload, 47 relocs (8 internal/39 external), seven unwind actions,
+  EH entry 84F69D, 123-byte handler section, xdata 87AC18/92.
+  The real Boost regex/match_results/search definitions compile
+  exactly with /O2 /GS /GR /EHsc /MT /DNDEBUG. The same original
+  Boost 1.40 source closure verified for TH105 is compatible here;
+  this is not proof of the exclusive historical release.
+  Source lock SHA256
+  847c4101e4d3e4b91a1130f2ffc8d49e1c904457bd5910e5045f05d4d29b881a.
+  Explicit boost_regex_headers=true COFF recipes verify the unchanged
+  184-file package, override only their include path, and record all
+  source hashes in replay provenance. Local offline import:
+  python3 scripts/boost_regex_headers.py --source-cache /references/th105/.tools/upstream/boost-1.40.0-vc8
+  The actual upstream files and original license live in ignored
+  .tools/upstream/boost-1.40.0-vc8; a fresh checkout needs the verified
+  package before replaying these units. No network retrieval in builds.
+  Five package closure/mutation tests in test-boost-regex-headers.py.
+- 572be7b: 17 complete real Boost/STL providers totaling 2374 B.
+  regex constructor/destructor 446CE0/120 and 8388B0/53; checked
+  string and iterator regex_search 448D60/160 and 448670/235;
+  match_results ctor/dtor/str 447D50/46,447510/141,4471D0/210;
+  sub_match::str 447080/326, vector index 8366D0/60;
+  perl_matcher ctor/dtor 448100/243,448070/129; recursion_info
+  ctor/dtor 447FD0/44,4475F0/8; string cstr ctor 401DC0/59,
+  operator+ 4088B0/186, Grow 402360/188, append 446FD0/166.
+  All complete providers and present associated EH sections passed
+  strict replay. The underlying regex engine find and construct_init
+  and do_assign providers remain unaccepted.
+- 54659e9: fix strict literal base verification for nonzero COFF
+  addends. Whole literal compared at its declared base; interior
+  addend must be within extent, and full resolved relocation and code
+  bytes still compare. Native CRLF literal at 871010 has legitimate
+  second DIR32 relocation to 871012. Former implementation incorrectly
+  compared all three literal bytes starting at 871012. No masks or
+  changes to owner boundaries. Five new tests (including changed
+  prefix/interior/COFF literal and out-of-bounds rejections), ten
+  existing EH tests, three representative earlier EH owner replays
+  and the new connect units passed.
+- 6c4ab51: full connect middle state 448A60/699 callable,760
+  payload,61 relocs (17 internal,44 external); native status +3BC,
+  session reason +3B4 (old TH105 +3B4/+3AC were stale).
+  Actual address.txt loader 447700/881,42 relocs, EH entry 84F350,
+  handler 72 B, xdata 87A9D8/68. Uses real inline CFileReader
+  operations, checked deque and known cursor binder. Preserves the
+  target's early return on no first token, which leaves the raw
+  allocated buffer unreleased. This is a witnessed native behavior,
+  not a recommended resource-management pattern. Literal at 859374
+  verified in full rather than the initially inspected suffix at
+  85937C. Shared CMenuConnectDispatch.hpp keeps main/middle/address
+  and outer dispatch declarations consistent; other legacy method
+  receiver aliases and full constructor/render class unification
+  remain open. All 23 shared-header selected owners passed after the
+  address-loader literal verification correction.
+
+Pending natural C++ experiments in .analysis/gpt-web-deck-ctor/:
+- Deck editor 450880/2214 constructor: separate actual mood dimension
+  variables and pointer-walking object lookup loops preserve 2182 B
+  extent but remain nonexact; assigned iterator variant 2195 B.
+  Null mood output trial is a rejected control, NOT recovered semantics.
+- Character select 44D780/820 constructor: real count/row/input locals
+  and branch forms still emit 808/813 B; previous 820 B candidate has
+  unrelated register allocation differences. Neither is exact.
+- Base fighter reset 46B9A0/1525: implicit conversions through real
+  SpellRecordCopyShort value_1e/value_3c emit 1527/1528/1530 B.
+  No improvement over earlier 1525 B with two unequal bytes.
+No full cold replay, whole-product link, or central Factory acceptance.
