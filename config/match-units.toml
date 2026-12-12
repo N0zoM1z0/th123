@@ -35770,3 +35770,23 @@ inputs = ["src/engine/Sprite.hpp", "src/battle/Collision.hpp", "src/battle/InfoM
 "__real@407cd00000000000" = 0x0085B3F8
 "__real@44200000" = 0x008575A4
 "__real@4f800000" = 0x00871554
+
+[units.infoeffect-native-initialize-action]
+artifact_kind = "coff"
+source = "src/battle/InfoEffectVisual.cpp"
+object = "build/battle/InfoEffectVisual.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_action@InfoEffectVisualView@th123@@QAEXXZ"
+target_address = 0x006DCB70
+size = 266
+compare_size = 626
+inputs = ["src/battle/AnimationSpriteState.hpp", "src/engine/Sprite.hpp", "src/engine/ColorInterface.hpp"]
+[units.infoeffect-native-initialize-action.symbols]
+"?dispatch_indexed_event_member@InfoEffectVisualView@th123@@QAEXI@Z" = 0x00439490
+"__real@3f000000" = 0x008677A8
+"__real@40000000" = 0x008589F0
+"__real@40800000" = 0x00867860
+"__real@40a00000" = 0x0085B870
+"__real@41a00000" = 0x0085AE94
+"__real@bf800000" = 0x0087150C
+"__real@c2040000" = 0x0085E890
