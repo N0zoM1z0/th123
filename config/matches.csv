@@ -1740,3 +1740,6 @@ cbattlemanager-native-post-round,0x00481980,277,277,src/battle/BattleManagerVirt
 cbattlemanager-native-phase-object-tail,0x00481AC0,44,44,src/battle/BattleManagerVirtuals.cpp,?update_phase_object_if_needed_4724b0@CBattleManager@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
 cbattlemanager-native-constant-one,0x00483760,6,6,src/battle/BattleManagerVirtuals.cpp,?constant_one_471920@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
 versus-secondary-deck-card-reward,0x00432820,443,443,src/config/ScoreArcadeRewards.cpp,?unlock_secondary_deck_cards@ScoreArcadeView@th123@@QAE_NHPAV?$deque@FV?$allocator@F@std@@@std@@@Z,exact,selected cold VC8 SP1 complete function replay
+battlemanager-native-weather-timer,0x004823C0,329,368,src/battle/BattleManagerWeather.cpp,?update_event_effect_timer_472a70@CBattleManager@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
+weather-native-secondary-effect,0x004388E0,67,67,src/battle/EventSubobject130.cpp,?trigger_secondary_event_effect@EventSubobject130@th123@@QAEXH@Z,exact,selected cold VC8 SP1 complete function replay
+weather-native-select-mode,0x00439770,119,119,src/battle/WeatherMode.cpp,?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z,exact,selected cold VC8 SP1 complete function replay

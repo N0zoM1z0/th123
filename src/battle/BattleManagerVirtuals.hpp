@@ -33,7 +33,7 @@ struct CBattleManager {
     virtual void post_pipeline_slot_30();
     virtual void transition_slot_34(int value);
     virtual void update_phase_object_if_needed_4724b0();
-    virtual int update_event_effect_timer_472a70();
+    virtual void update_event_effect_timer_472a70();
     virtual void pre_reset_slot_40();
 
     unsigned frame_counter_04;

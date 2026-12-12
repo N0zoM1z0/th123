@@ -27,7 +27,7 @@ void EventSubobject130::trigger_global_effect(int value)
 
 void EventSubobject130::trigger_secondary_event_effect(int event_id)
 {
-    if (event_id == 16)
+    if (event_id == 21)
         return;
 
     g_secondary_event_effect_id = event_id;

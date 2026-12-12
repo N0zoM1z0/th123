@@ -33206,3 +33206,66 @@ xdata_size = 44
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
 "??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battlemanager-native-weather-timer]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerWeather.cpp"
+object = "build/battle/BattleManagerWeather.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_event_effect_timer_472a70@CBattleManager@th123@@UAEXXZ"
+target_address = 0x004823C0
+size = 329
+compare_size = 368
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/EventSubobject130.hpp"]
+[units.battlemanager-native-weather-timer.symbols]
+"?g_current_weather_id@th123@@3HA" = 0x008971C0
+"?g_frame_counter@th123@@3IA" = 0x008985D8
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"?g_secondary_event_effect_id@th123@@3HA" = 0x008971C4
+"?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z" = 0x00439770
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?trigger_secondary_event_effect@EventSubobject130@th123@@QAEXH@Z" = 0x004388E0
+"?update_presentation@BattlePresentationView@th123@@QAEXXZ" = 0x00479640
+"__ftol2_sse" = 0x00820230
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3fe8000000000000" = 0x00858820
+
+[units.weather-native-secondary-effect]
+artifact_kind = "coff"
+source = "src/battle/EventSubobject130.cpp"
+object = "build/battle/EventSubobject130.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?trigger_secondary_event_effect@EventSubobject130@th123@@QAEXH@Z"
+target_address = 0x004388E0
+size = 67
+compare_size = 67
+inputs = ["src/battle/EventSubobject130.hpp", "src/battle/InfoEffectEmitter.hpp", "src/battle/EventEffectState.hpp", "src/battle/EventEffectStateData.hpp"]
+[units.weather-native-secondary-effect.symbols]
+"?emit_effect@InfoEffectEmitterView@th123@@QAEPAVInfoEffectObject@@HMMHH@Z" = 0x0047DCF0
+"?g_info_effect_emitter@th123@@3PAUInfoEffectEmitterView@1@A" = 0x008985E8
+"?g_secondary_event_effect_id@th123@@3HA" = 0x008971C4
+"?lookup_event_effect_record@th123@@YAHH@Z" = 0x0043F5C0
+"__real@42000000" = 0x00867888
+"__real@43a00000" = 0x00858978
+
+[units.weather-native-select-mode]
+artifact_kind = "coff"
+source = "src/battle/WeatherMode.cpp"
+object = "build/battle/WeatherMode.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z"
+target_address = 0x00439770
+size = 119
+compare_size = 119
+inputs = ["src/battle/EventSubobject130.hpp", "src/battle/InfoEffectEmitter.hpp"]
+[units.weather-native-select-mode.symbols]
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?emit_effect@InfoEffectEmitterView@th123@@QAEPAVInfoEffectObject@@HMMHH@Z" = 0x0047DCF0
+"?g_current_weather_id@th123@@3HA" = 0x008971C0
+"?g_info_effect_emitter@th123@@3PAUInfoEffectEmitterView@1@A" = 0x008985E8
+"?g_secondary_event_effect_id@th123@@3HA" = 0x008971C4
+"?lookup_event_effect_record@th123@@YAHH@Z" = 0x0043F5C0
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"?trigger_global_effect@EventSubobject130@th123@@QAEXH@Z" = 0x00438930
+"__real@42000000" = 0x00867888
+"__real@43a00000" = 0x00858978
