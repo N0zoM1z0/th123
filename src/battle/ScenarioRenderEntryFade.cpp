@@ -26,3 +26,5 @@ void CScenarioData::trim_render_entries_and_begin_fade_455cd0()
 
 // The native scene teardown uses this complete checked-SDK specialization.
 template void std::list<th123::ScenarioRenderEntry9C>::clear();
+
+template std::list<th123::ScenarioRenderEntry9C>::iterator std::list<th123::ScenarioRenderEntry9C>::erase(std::list<th123::ScenarioRenderEntry9C>::iterator);

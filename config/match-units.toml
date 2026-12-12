@@ -27894,3 +27894,50 @@ inputs = ["src/battle/ScenarioSpriteLayerOwner.hpp", "src/engine/Sprite.hpp", "s
 [units.scenario-layer-render.symbols]
 "?render_entry@ScenarioSpriteLayerOwner@th123@@QAEXPAUScenarioBalloonEntry@2@@Z" = 0x0045B0D0
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.scenario-native-update-list]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeFade.cpp"
+object = "build/battle/ScenarioNativeFade.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_list@ScenarioNativeLifetime@th123@@QAEXPAV?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@@Z"
+target_address = 0x0045D160
+size = 411
+compare_size = 411
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp"]
+[units.scenario-native-update-list.symbols]
+"?erase@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0045CE40
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.scenario-result-render]
+artifact_kind = "coff"
+source = "src/battle/ScenarioResultRender.cpp"
+object = "build/battle/ScenarioResultRender.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?render@ScenarioResultResource@th123@@QAEXXZ"
+target_address = 0x0045BE90
+size = 260
+compare_size = 260
+inputs = ["src/battle/ScenarioData.hpp", "src/ui/Title.hpp", "src/engine/RenderModeManager.hpp"]
+[units.scenario-result-render.symbols]
+"?draw_profile_overlay@th123@@YAXE@Z" = 0x00443DE0
+"?draw_rect@RenderModeManager@th123@@QAEHMMMMIE@Z" = 0x004012A0
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?render@CTile@@QAEXMMHH@Z" = 0x00409DF0
+"__real@43f00000" = 0x008575A8
+"__real@44200000" = 0x008575A4
+
+[units.scenario-render-list-erase]
+artifact_kind = "coff"
+source = "src/battle/ScenarioRenderEntryFade.cpp"
+object = "build/battle/ScenarioRenderEntryFade.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z"
+target_address = 0x0045CE40
+size = 102
+compare_size = 102
+inputs = ["src/battle/ScenarioData.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py"]
+[units.scenario-render-list-erase.symbols]
+"??1ScenarioRenderEntry9C@th123@@QAE@XZ" = 0x0045C3F0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"__invalid_parameter_noinfo" = 0x0081FF70

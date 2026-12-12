@@ -20,6 +20,7 @@ struct ScenarioNativeLifetime {
     ~ScenarioNativeLifetime();
     bool load_page(const char *path);
     void reset_runtime();
+    void update_list(std::list<ScenarioRenderEntry9C> *entries);
     virtual void configure(CInputManager *);
     virtual void clear_runtime();
     virtual signed char update();
