@@ -8956,16 +8956,17 @@ inputs = ["src/ui/RenderTimeline.hpp","src/engine/Sprite.hpp","src/engine/Textur
 
 [units.fighterphasecontext-pending-worker-loop-464d40]
 artifact_kind = "coff"
-source = "src/battle/FighterPhaseContextLifetime.cpp"
-object = "build/battle/FighterPhaseContextLifetime.obj"
+source = "src/battle/NativeFighterSlotWorkers.cpp"
+object = "build/battle/NativeFighterSlotWorkers.obj"
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
-symbol = "?pending_worker_loop_464d40@FighterPhaseContextLifetime@th123@@QAEXXZ"
+symbol = "?pending_worker_loop@NativeFighterSlotContext@th123@@QAEXXZ"
 target_address = 0x0046E5C0
 size = 142
 compare_size = 142
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp"]
 [units.fighterphasecontext-pending-worker-loop-464d40.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
-"?initialize_slot_sync@FighterPhaseContextLifetime@th123@@QAEXIPAUSide@MatchSetup@2@@Z" = 0x0046DA40
+"?initialize_slot_sync_4642f0@FighterPhaseContextRuntimeView@th123@@QAEXIPAUSide@MatchSetup@2@@Z" = 0x0046DA40
 "__imp__WaitForSingleObject@8" = 0x008570A0
 "__invalid_parameter_noinfo" = 0x0081FF70
 
@@ -27075,7 +27076,7 @@ symbol = "?initialize_slot_sync_4642f0@FighterPhaseContextRuntimeView@th123@@QAE
 target_address = 0x0046DA40
 size = 1058
 compare_size = 1148
-inputs = ["src/battle/FighterPhaseContextRuntime.hpp","src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp","src/battle/GameMode.hpp","src/battle/Collision.hpp","src/config/ScoreData.hpp","src/input/InputSelection.hpp","scripts/coff_eh.py"]
+inputs = ["src/battle/FighterPhaseContextRuntime.hpp","src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp","src/battle/FighterPhaseContext.hpp","src/battle/GameMode.hpp","src/battle/Collision.hpp","src/config/ScoreData.hpp","src/input/InputSelection.hpp","scripts/coff_eh.py"]
 [units.fighter-slot-initialize-sync.symbols]
 "??0Alice@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x00524850
 "??0Aya@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0067D7E0
@@ -27783,7 +27784,7 @@ symbol = "?rebuild_active_slots@NativeFighterSlotContext@th123@@QAEXXZ"
 target_address = 0x0046E9E0
 size = 103
 compare_size = 103
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 [units.fighter-native-rebuild-active-slots.symbols]
 "?erase@?$vector@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@2@V32@0@Z" = 0x00464EE0
 "?push_back@?$vector@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAEXABQAUFighterPhaseObjectView@th123@@@Z" = 0x007EBDF0
@@ -27798,7 +27799,7 @@ symbol = "?release_slot@NativeFighterSlotContext@th123@@QAEXI@Z"
 target_address = 0x0046EA50
 size = 69
 compare_size = 69
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 [units.fighter-native-release-slot.symbols]
 "?push_back@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAEXABQAUFighterPhaseObjectView@th123@@@Z" = 0x0046E7F0
 "?rebuild_active_slots@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E9E0
@@ -27813,7 +27814,7 @@ symbol = "?activate_slot@NativeFighterSlotContext@th123@@QAE_NI@Z"
 target_address = 0x0046EAA0
 size = 38
 compare_size = 38
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 [units.fighter-native-activate-slot.symbols]
 "?rebuild_active_slots@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E9E0
 
@@ -27826,7 +27827,7 @@ symbol = "?push_back@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFig
 target_address = 0x0046E7F0
 size = 50
 compare_size = 50
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 [units.fighter-native-release-list-append.symbols]
 "?_Buynode@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@2@PAU342@0ABQAUFighterPhaseObjectView@th123@@@Z" = 0x006FB680
 "?_Incsize@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
@@ -27840,7 +27841,7 @@ symbol = "?configure@ScenarioNativeLifetime@th123@@UAEXPAVCInputManager@@@Z"
 target_address = 0x0045C6B0
 size = 90
 compare_size = 90
-inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 [units.scenario-native-configure.symbols]
 "?configure@TextFontOwner194@th123@@QAEXPBUTextFontConfig128@2@@Z" = 0x00411840
 "?reset@ScenarioResultResource@th123@@QAEXXZ" = 0x0045C030
@@ -27854,7 +27855,7 @@ symbol = "?clear_runtime@ScenarioNativeLifetime@th123@@UAEXXZ"
 target_address = 0x0045FF70
 size = 61
 compare_size = 61
-inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 [units.scenario-native-clear-runtime.symbols]
 "?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@2@@Z" = 0x0045E370
 "?release_all_tracked_objects@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEXXZ" = 0x0045F210
@@ -27868,7 +27869,7 @@ symbol = "?reset_runtime@ScenarioNativeLifetime@th123@@QAEXXZ"
 target_address = 0x0045FFB0
 size = 399
 compare_size = 399
-inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 [units.scenario-native-reset-runtime.symbols]
 "??_C@_00CNPNBAHC@?$AA@" = 0x00871030
 "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0045C870
@@ -27977,7 +27978,7 @@ symbol = "?get_slot@NativeFighterSlotContext@th123@@QAEPAUFighterPhaseObjectView
 target_address = 0x0046D9E0
 size = 11
 compare_size = 11
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 
 [units.fighter-native-slot-active]
 artifact_kind = "coff"
@@ -27988,7 +27989,7 @@ symbol = "?slot_active@NativeFighterSlotContext@th123@@QAEEI@Z"
 target_address = 0x0046D9F0
 size = 11
 compare_size = 11
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 
 [units.fighter-native-swap-slots]
 artifact_kind = "coff"
@@ -27999,7 +28000,7 @@ symbol = "?swap_slots@NativeFighterSlotContext@th123@@QAEXII@Z"
 target_address = 0x0046DA00
 size = 49
 compare_size = 49
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp"]
 
 [units.scenario-balloon-update]
 artifact_kind = "coff"
@@ -28214,7 +28215,7 @@ symbol = "?initialize_slot@NativeFighterSlotContext@th123@@QAEXIPAUSide@MatchSet
 target_address = 0x0046EAD0
 size = 88
 compare_size = 88
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/GameMode.hpp"]
 [units.fighter-slot-native-initialize.symbols]
 "?initialize_slot_sync_4642f0@FighterPhaseContextRuntimeView@th123@@QAEXIPAUSide@MatchSetup@2@@Z" = 0x0046DA40
 "?push_back@?$list@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@std@@QAEXABUFighterPhaseInitRequest@th123@@@Z" = 0x0046E7B0
@@ -28230,7 +28231,7 @@ symbol = "?push_back@?$list@UFighterPhaseInitRequest@th123@@V?$allocator@UFighte
 target_address = 0x0046E7B0
 size = 50
 compare_size = 50
-inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/GameMode.hpp"]
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/GameMode.hpp"]
 [units.fighter-slot-native-queue-append.symbols]
 "?_Buynode@?$list@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@2@PAU342@0ABUFighterPhaseInitRequest@th123@@@Z" = 0x0046E3E0
 "?_Incsize@?$list@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@std@@IAEXI@Z" = 0x0046E710
@@ -32756,7 +32757,7 @@ symbol = "?prepare_arcade_transition@CBattleManagerArcade@th123@@QAEXXZ"
 target_address = 0x00482D10
 size = 189
 compare_size = 189
-inputs = ["src/battle/PostSequenceTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
+inputs = ["src/battle/PostSequenceTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
 [units.arcade-native-prepare-transition.symbols]
 "??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
 "?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0057A500
@@ -32782,7 +32783,7 @@ symbol = "?run_info_phase_pipeline_472f10@CBattleManagerArcade@th123@@UAEHXZ"
 target_address = 0x00483770
 size = 220
 compare_size = 220
-inputs = ["src/battle/PostSequenceTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
+inputs = ["src/battle/PostSequenceTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
 [units.arcade-native-info-phase.symbols]
 "?fade_bgm@th123@@YAXHH@Z" = 0x0043E180
 "?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
@@ -33318,7 +33319,7 @@ symbol = "?prepare_battle_setup_472110@CBattleManager@th123@@UAEXPAUMatchSetup@2
 target_address = 0x00481810
 size = 334
 compare_size = 334
-inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
 [units.battlemanager-native-setup.symbols]
 "??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
 "?award_random_card@ScoreArcadeView@th123@@QAE_NXZ" = 0x00432130
@@ -33354,7 +33355,7 @@ symbol = "?slot_08@CBattleManager@th123@@UAEXXZ"
 target_address = 0x00481960
 size = 17
 compare_size = 17
-inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
 [units.battlemanager-native-phase-object-update.symbols]
 
 [units.fighter-native-reset-round-counters]
@@ -33724,7 +33725,7 @@ symbol = "?initialize_battle_fighter_pair_46a490@ArcadePairSetupView@th123@@QAEX
 target_address = 0x00479520
 size = 279
 compare_size = 279
-inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GlobalBattlePairState.hpp", "src/battle/EventEffectStateData.hpp", "src/battle/PracticeInputState.hpp", "src/ui/MenuPractice.hpp"]
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GlobalBattlePairState.hpp", "src/battle/EventEffectStateData.hpp", "src/battle/PracticeInputState.hpp", "src/ui/MenuPractice.hpp"]
 [units.battlemanager-native-pair-initialization.symbols]
 "?activate_slot@NativeFighterSlotContext@th123@@QAE_NI@Z" = 0x0046EAA0
 "?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
@@ -34031,3 +34032,123 @@ size = 82
 compare_size = 82
 inputs = []
 [units.weather-stage-tree-rotate-right.symbols]
+
+[units.fighter-slot-native-constructor]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotLifetime.cpp"
+object = "build/battle/NativeFighterSlotLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0NativeFighterSlotContext@th123@@QAE@XZ"
+target_address = 0x0046E830
+size = 227
+compare_size = 227
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp", "scripts/coff_eh.py"]
+[units.fighter-slot-native-constructor.symbols]
+"??0BattleThreadHandle@th123@@QAE@XZ" = 0x00414CD0
+"?_Buynode@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@2@XZ" = 0x00609410
+"?_Buynode@?$list@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@2@XZ" = 0x004704E0
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?native_pending_worker_entry@th123@@YGKPAX@Z" = 0x0046E6D0
+"?native_released_worker_entry@th123@@YGKPAX@Z" = 0x0046E6F0
+"?set_priority@BattleThreadHandle@th123@@QAEHH@Z" = 0x00414D80
+"?start@BattleThreadHandle@th123@@QAE_NP6GKPAX@Z0@Z" = 0x00414CF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0NativeFighterSlotContext@th123@@QAE@XZ" = 0x008517D4
+"__imp__CreateEventA@16" = 0x008570A8
+[units.fighter-slot-native-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x008517D4
+handler_size = 79
+xdata_address = 0x0087CA20
+xdata_size = 76
+[units.fighter-slot-native-constructor.coff_eh.symbols]
+"??1?$list@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@std@@QAE@XZ" = 0x004233D0
+"??1BattleThreadHandle@th123@@QAE@XZ" = 0x00414CE0
+"??1?$vector@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??1?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAE@XZ" = 0x004233D0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.fighter-slot-native-constructor.coff_eh.literals]
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.fighter-slot-native-destructor]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotLifetime.cpp"
+object = "build/battle/NativeFighterSlotLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1NativeFighterSlotContext@th123@@QAE@XZ"
+target_address = 0x0046E420
+size = 413
+compare_size = 413
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp", "scripts/coff_eh.py"]
+[units.fighter-slot-native-destructor.symbols]
+"??1BattleThreadHandle@th123@@QAE@XZ" = 0x00414CE0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?wait_for_exit@BattleThreadHandle@th123@@QAEXXZ" = 0x00414D30
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1NativeFighterSlotContext@th123@@QAE@XZ" = 0x008517D4
+"__imp__CloseHandle@4" = 0x008570A4
+"__imp__SetEvent@4" = 0x00857040
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.fighter-slot-native-destructor.coff_eh]
+layout = "unwind"
+handler_address = 0x008517D4
+handler_size = 79
+xdata_address = 0x0087CA20
+xdata_size = 76
+[units.fighter-slot-native-destructor.coff_eh.symbols]
+"??1?$list@UFighterPhaseInitRequest@th123@@V?$allocator@UFighterPhaseInitRequest@th123@@@std@@@std@@QAE@XZ" = 0x004233D0
+"??1BattleThreadHandle@th123@@QAE@XZ" = 0x00414CE0
+"??1?$vector@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??1?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAE@XZ" = 0x004233D0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.fighter-slot-native-destructor.coff_eh.literals]
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.fighter-slot-native-released-worker]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotWorkers.cpp"
+object = "build/battle/NativeFighterSlotWorkers.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?released_worker_loop@NativeFighterSlotContext@th123@@QAEXXZ"
+target_address = 0x0046E650
+size = 126
+compare_size = 126
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp"]
+[units.fighter-slot-native-released-worker.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"__imp__WaitForSingleObject@8" = 0x008570A0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighter-slot-native-pending-worker-entry]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotWorkerEntry.cpp"
+object = "build/battle/NativeFighterSlotWorkerEntry.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?native_pending_worker_entry@th123@@YGKPAX@Z"
+target_address = 0x0046E6D0
+size = 32
+compare_size = 32
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp"]
+[units.fighter-slot-native-pending-worker-entry.symbols]
+"?pending_worker_loop@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E5C0
+"__imp__CoInitialize@4" = 0x008572C4
+"__imp__CoUninitialize@0" = 0x008572C8
+
+[units.fighter-slot-native-released-worker-entry]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotWorkerEntry.cpp"
+object = "build/battle/NativeFighterSlotWorkerEntry.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?native_released_worker_entry@th123@@YGKPAX@Z"
+target_address = 0x0046E6F0
+size = 32
+compare_size = 32
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp"]
+[units.fighter-slot-native-released-worker-entry.symbols]
+"?released_worker_loop@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E650
+"__imp__CoInitialize@4" = 0x008572C4
+"__imp__CoUninitialize@0" = 0x008572C8
