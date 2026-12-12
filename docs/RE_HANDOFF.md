@@ -1475,3 +1475,57 @@ link or runtime test, or central Factory acceptance.
 
 End: 1836 exact functions, 1191220 callable B, 1232301 payload B;
 +20 functions/+2578 B in both metrics. No ASM or artificial padding.
+
+## Native story battle pipeline and roster checkpoint
+
+Base 2a494a6: 1836 exact functions, 1191220 callable B,
+1232301 payload B. Starting worktree clean.
+
+- 9071104: complete story card hand render 47FA60/353; actual
+  checked deque scaling and iterator render, seven relocations.
+- bdaacae: story pre-reset input 47FF40/306, full EH; replay
+  synchronization, scripted input, pause menu, practice update,
+  and phase-sensitive partial/full input reset.
+- 450a200: story phase pipelines 4808F0/14, 4809A0/80,
+  4809F0/194 (220 payload), 480AD0/88, 480B30/380,
+  480CB0/325. Native terminal flags, phase thresholds, delay,
+  replay exit/configuration paths, and interlude wait. Two EH
+  functions and all affected story units replayed.
+- 70a4e13: complete round resolution 4800F0/591. Actual pending
+  statistic condition and shared phase-three path; 14 relocations.
+  Integrated native card advance candidate 468F10/346, which
+  emits 346 B but matches only 235/294 comparable bytes. Not
+  registered exact. All 28 affected card/story units replayed.
+- 2c496d9: full story phase transition 480370/889 (948 payload),
+  both switch tables and complete EH; 56 relocations (16 internal,
+  40 external). Correct nested async scene/reward control flow
+  and common menu installation path. Shared CMenuContinue header
+  extracted from existing lifetime owner; all 17 affected units
+  replayed.
+- 477e9c9: complete story roster handoff 47FDE0/337 and HUD
+  rebinding 4815C0/78, 28 and 4 relocations. Native four-slot
+  release/swap/activation, replay slot, metadata, scenario advance,
+  and corrected HUD fighter offsets +358/+57C. Existing HUD emit
+  unit replayed. Other story HUD binding body still needs review.
+- 5dcdb0d: nonexact native collision candidates. Corrected 479E10
+  descriptor cross products (236/240 B); three complete group
+  traversal candidates 47A040 (189/197), 47A5B0 (362/398),
+  47A740 (362/398). Native signed counts +1CB/+1CC, boxes
+  +1D0/+220, descriptor arrays +320/+334, primary +348.
+  Compiled all candidates, replayed the three existing exact
+  HitGeometry units. No ledger credit for these functions.
+
+Remaining leads: story initial setup 47FBD0/496, round reset
+480730/294, dispatcher 480E00/513, card refresh 481400/11 and
+provider 481180, remaining story HUD binding and virtual helpers.
+Card consumption 468D10/198 and 468F10/346 need codegen work;
+geometry traversal loop/register differences and previous
+47A110/479F90 mismatches persist. Experiments and comparisons
+are retained under .analysis/gpt-web-geometry-next/. Distinguish
+exact callable bodies from unverified transitive callees. No
+whole-product link/runtime test, central Factory acceptance, or
+full cold replay was performed.
+
+End: 1848 exact functions, 1194855 callable B, 1236021 payload B;
++12 functions/+3635 callable B/+3720 payload B. No ASM or
+artificial padding.
