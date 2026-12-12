@@ -18,9 +18,9 @@ void CInfoManagerStoryBindingView::refresh_roster_state_471ec0()
     unsigned char *self = reinterpret_cast<unsigned char *>(this);
     Fighter *fighter = g_scene_renderer->fighters_0c[1];
     reinterpret_cast<InfoShortRecordBindView *>(self + 0x1a0)->bind_46a620(self + 0x100, fighter);
-    *reinterpret_cast<void **>(self + 0x480) = reinterpret_cast<unsigned char *>(fighter) + 0x33c;
+    *reinterpret_cast<void **>(self + 0x480) = reinterpret_cast<unsigned char *>(fighter) + 0x358;
     reinterpret_cast<BattleInfoStoryRecordView *>(self + 0x590)->attach_story_fighter_471be0(fighter);
-    reinterpret_cast<InfoLongRecordBindView *>(self + 0x328)->bind_432550(reinterpret_cast<unsigned char *>(fighter) + 0x4f0, 1);
+    reinterpret_cast<InfoLongRecordBindView *>(self + 0x328)->bind_432550(reinterpret_cast<unsigned char *>(fighter) + 0x57c, 1);
 }
 void CInfoManagerStoryBindingView::bind_fighters_471f10()
 {

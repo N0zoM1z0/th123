@@ -1845,3 +1845,5 @@ story-native-run-180-300-pipeline-471740,0x00480B30,380,380,src/battle/BattleMan
 story-native-run-story-pipeline-4717e0,0x00480CB0,325,325,src/battle/BattleManagerStory.cpp,?run_story_pipeline_4717e0@CBattleManagerStory@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-round-resolution,0x004800F0,591,591,src/battle/StoryRoundResolution.cpp,?slot_30@CBattleManagerStory@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-phase-transition,0x00480370,889,948,src/battle/StoryPhaseTransition.cpp,?transition_slot_34@CBattleManagerStory@th123@@UAEXH@Z,exact,selected cold VC8 SP1 complete function replay
+story-native-roster-transition,0x0047FDE0,337,337,src/battle/StoryRosterTransition.cpp,?prepare_match_roster_470060@CBattleManagerStory@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-info-refresh-roster,0x004815C0,78,78,src/battle/InfoManagerStoryBinding.cpp,?refresh_roster_state_471ec0@CInfoManagerStoryBindingView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

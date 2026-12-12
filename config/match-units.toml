@@ -35395,3 +35395,49 @@ xdata_size = 52
 "??_C@_0P@EEOAFMPH@Intermission?$CFd?$AA@" = 0x0085B5C4
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "__real@43f00000" = 0x008575A8
+
+[units.story-native-roster-transition]
+artifact_kind = "coff"
+source = "src/battle/StoryRosterTransition.cpp"
+object = "build/battle/StoryRosterTransition.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?prepare_match_roster_470060@CBattleManagerStory@th123@@QAEXXZ"
+target_address = 0x0047FDE0
+size = 337
+compare_size = 337
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/GlobalBattlePairState.hpp"]
+[units.story-native-roster-transition.symbols]
+"?activate_slot@NativeFighterSlotContext@th123@@QAE_NI@Z" = 0x0046EAA0
+"?advance_scenario_script_page_458d10@BattlePhaseBlock@th123@@QAEXXZ" = 0x004629E0
+"?copy_roster_metadata@GlobalBattlePairState@th123@@QAEXPAM000@Z" = 0x00428E00
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?g_global_battle_setup_state@th123@@3UGlobalBattlePairState@1@A" = 0x00898600
+"?get_match_setup@th123@@YAPAUMatchSetup@1@XZ" = 0x0043DEB0
+"?get_player2_input@th123@@YAPAUBattleInputGate@1@XZ" = 0x0043E090
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?get_slot@NativeFighterSlotContext@th123@@QAEPAUFighterPhaseObjectView@2@I@Z" = 0x0046D9E0
+"?load_battle_setup_slot@BattleInputGate@th123@@QAEXCPAUMatchSetup@2@@Z" = 0x0042DFF0
+"?refresh_roster_state_471ec0@CInfoManagerStoryBindingView@th123@@QAEXXZ" = 0x004815C0
+"?release_slot@NativeFighterSlotContext@th123@@QAEXI@Z" = 0x0046EA50
+"?reset_for_roster_45e040@Fighter@th123@@QAEXPAU12@@Z" = 0x0046B450
+"?save_battle_setup_slot@BattleInputGate@th123@@QAEXCPAUMatchSetup@2@@Z" = 0x0042DEB0
+"?slot_active@NativeFighterSlotContext@th123@@QAEEI@Z" = 0x0046D9F0
+"?swap_slots@NativeFighterSlotContext@th123@@QAEXII@Z" = 0x0046DA00
+
+[units.story-native-info-refresh-roster]
+artifact_kind = "coff"
+source = "src/battle/InfoManagerStoryBinding.cpp"
+object = "build/battle/InfoManagerStoryBinding.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?refresh_roster_state_471ec0@CInfoManagerStoryBindingView@th123@@QAEXXZ"
+target_address = 0x004815C0
+size = 78
+compare_size = 78
+inputs = ["src/battle/EffectManager.hpp", "src/battle/InfoLongRecordBinding.hpp", "src/battle/BattleInfoRecordEffectRuntime.hpp"]
+[units.story-native-info-refresh-roster.symbols]
+"?attach_story_fighter_471be0@BattleInfoStoryRecordView@th123@@QAEXPAUFighter@2@@Z" = 0x004812E0
+"?bind_432550@InfoLongRecordBindView@th123@@QAEXPAXE@Z" = 0x00435F10
+"?bind_46a620@InfoShortRecordBindView@th123@@QAEXPAXPAUFighter@2@@Z" = 0x00478C50
+"?g_scene_renderer@th123@@3PAUSceneRendererFighterPairView@1@A" = 0x008985E4
