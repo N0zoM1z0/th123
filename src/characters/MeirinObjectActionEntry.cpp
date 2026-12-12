@@ -34,7 +34,8 @@ void MeirinObjectEntryView::initialize_action_entry()
         rotation_12c = params_35c[0];
         select_sequence(static_cast<int>(params_35c[2]));
         if (sequence_id_13e == 2) {
-            scale_x_11c = scale_y_120 = params_35c[1];
+            scale_x_11c = params_35c[1];
+            scale_y_120 = scale_x_11c;
             field_378 = static_cast<float>(scale_x_11c * 0.5);
             return;
         }
@@ -42,12 +43,11 @@ void MeirinObjectEntryView::initialize_action_entry()
     case 801: {
         float scalar;
         select_sequence(static_cast<int>(params_35c[2]));
-        short sequence = sequence_id_13e;
-        if ((-1 < sequence) && (sequence < 7)) {
+        if (sequence_id_13e >= 0 && sequence_id_13e <= 6) {
             phase_index_194 = 1;
             rotation_12c = params_35c[0];
         }
-        if ((6 < sequence) && (sequence < 14)) {
+        if (sequence_id_13e >= 7 && sequence_id_13e <= 13) {
             scalar = random_float(360);
             rotation_12c = scalar;
             motion_004.set_components(params_35c[0], params_35c[1]);
@@ -104,11 +104,11 @@ void MeirinObjectEntryView::initialize_action_entry()
         break;
     }
     case 809: {
-        const float scale = params_35c[1];
-        scale_x_11c = scale;
+        const float *const params = params_35c;
+        scale_x_11c = params[1];
         alpha_113 = 128;
-        scale_y_120 = scale;
-        select_sequence(static_cast<int>(params_35c[2]));
+        scale_y_120 = params[1];
+        select_sequence(static_cast<int>(params[2]));
         rotation_12c = params_35c[0];
         return;
     }
@@ -121,7 +121,7 @@ void MeirinObjectEntryView::initialize_action_entry()
             scale_x_11c = 0.1f;
             scale_y_120 = value;
         }
-        if ((0 < sequence) && (sequence < 8)) {
+        if (sequence >= 1 && sequence <= 7) {
             scalar = random_float(12);
             field_378 = (6.0 - scalar);
             scalar = random_float(360);
@@ -143,12 +143,11 @@ void MeirinObjectEntryView::initialize_action_entry()
         float scalar;
         index_18c = 4;
         select_sequence(static_cast<int>(params_35c[2]));
-        short sequence = sequence_id_13e;
-        if ((-1 < sequence) && (sequence < 7)) {
+        if (sequence_id_13e >= 0 && sequence_id_13e <= 6) {
             phase_index_194 = 1;
             rotation_12c = params_35c[0];
         }
-        if ((6 < sequence) && (sequence < 14)) {
+        if (sequence_id_13e >= 7 && sequence_id_13e <= 13) {
             scalar = random_float(360);
             rotation_12c = scalar;
             motion_004.set_components(params_35c[0], params_35c[1]);
@@ -411,7 +410,7 @@ void MeirinObjectEntryView::initialize_action_entry()
         float scalar;
         index_18c = 0xb;
         select_sequence(static_cast<int>(params_35c[2]));
-        if ((-1 < sequence_id_13e) && (sequence_id_13e < 7)) {
+        if (sequence_id_13e >= 0 && sequence_id_13e <= 6) {
             float *const params = params_35c;
             phase_index_194 = 1;
             rotation_12c = params[0];
@@ -421,7 +420,7 @@ void MeirinObjectEntryView::initialize_action_entry()
             scale_x_11c = scalar;
             scale_y_120 = scalar;
         }
-        if ((6 < sequence_id_13e) && (sequence_id_13e < 14)) {
+        if (sequence_id_13e >= 7 && sequence_id_13e <= 13) {
             scalar = random_float(360);
             rotation_12c = scalar;
             motion_004.set_components(params_35c[0], params_35c[1]);
@@ -493,7 +492,7 @@ void MeirinObjectEntryView::initialize_action_entry()
             scale_x_11c = scalar;
             scale_y_120 = scalar;
         }
-        if ((1 < sequence_id_13e) && (sequence_id_13e < 9)) {
+        if (sequence_id_13e >= 2 && sequence_id_13e <= 8) {
             motion_004.set_components(params_35c[0], params_35c[1]);
             scalar = random_float(360);
             rotation_12c = scalar;
@@ -655,11 +654,10 @@ void MeirinObjectEntryView::initialize_action_entry()
     case 856: {
         float scalar;
         select_sequence(static_cast<int>(params_35c[2]));
-        short sequence = sequence_id_13e;
-        if ((-1 < sequence) && (sequence < 7)) {
+        if (sequence_id_13e >= 0 && sequence_id_13e <= 6) {
             rotation_12c = params_35c[0];
         }
-        if ((6 < sequence) && (sequence < 14)) {
+        if (sequence_id_13e >= 7 && sequence_id_13e <= 13) {
             scalar = random_float(360);
             rotation_12c = scalar;
             motion_004.set_components(params_35c[0], params_35c[1]);
@@ -751,7 +749,7 @@ void MeirinObjectEntryView::initialize_action_entry()
                 spawn_unparented(858, x_ec, y_f0, facing_104, 1, reinterpret_cast<const unsigned *>(payload), 3);
             } while (--remaining != 0);
         }
-        if ((2 < sequence_id_13e) && (sequence_id_13e < 10)) {
+        if (sequence_id_13e >= 3 && sequence_id_13e <= 9) {
             scalar = random_float(360);
             rotation_12c = scalar;
             motion_004.set_components(params_35c[0], params_35c[1]);
@@ -864,7 +862,7 @@ void MeirinObjectEntryView::initialize_action_entry()
                     reinterpret_cast<construction::AttackObject *>(owner_398));
             }
         }
-        if ((0 < sequence_id_13e) && (sequence_id_13e < 8)) {
+        if (sequence_id_13e >= 1 && sequence_id_13e <= 7) {
             scalar = random_float(12);
             field_378 = (6.0 - scalar);
             scalar = random_float(360);
@@ -920,7 +918,7 @@ void MeirinObjectEntryView::initialize_action_entry()
     case 910: {
         float scalar;
         select_sequence(static_cast<int>(params_35c[2]));
-        if ((-1 < sequence_id_13e) && (sequence_id_13e < 7)) {
+        if (sequence_id_13e >= 0 && sequence_id_13e <= 6) {
             float *const params = params_35c;
             phase_index_194 = 1;
             rotation_12c = params[0];
@@ -930,7 +928,7 @@ void MeirinObjectEntryView::initialize_action_entry()
             scale_x_11c = scalar;
             scale_y_120 = scalar;
         }
-        if ((6 < sequence_id_13e) && (sequence_id_13e < 14)) {
+        if (sequence_id_13e >= 7 && sequence_id_13e <= 13) {
             scalar = random_float(360);
             rotation_12c = scalar;
             motion_004.set_components(params_35c[0], params_35c[1]);

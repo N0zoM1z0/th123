@@ -1759,3 +1759,29 @@ did not remove the immediate/register substitution. See
 `.analysis/aya-constant-next/CURRENT.md`, `audit.py`, `probe-unit.toml`
 and `strict-result.json` before choosing the next source experiment.
 Do not promote the private unit or accept the function in pieces.
+
+A bounded, read-only trace of the pinned VC8 `c2.dll` confirms that
+`OPENTERLOAD(5)` already exists at the first case 810 guard on entry to
+`Color`; the same pseudo-register feeds both intervening constant-5
+pushes. The load is assigned EDI by `Color` rather than introduced during
+instruction scheduling. See `trace-color-bounded.jsonl` in the private
+Aya directory. The detached debug compiler object is not a witness;
+the ordinary pinned COFF rebuild and full comparison remain controlling.
+Moving a real owner/sequence local or factoring the lifetime decrement
+was neutral or regressed; no exact source change for Aya is accepted.
+
+## Meirin signed sequence-window and scale follow-up
+
+`src/characters/MeirinObjectActionEntry.cpp` still builds a complete
+nonexact candidate (`10,848 / 10,936 B`). Direct signed member ranges
+with inclusive endpoints restore the native paired AX comparisons
+in 801, 811, 827 and 910. Case 800 stores the horizontal scale and uses
+it for the other scale and subsequent half-scale; case 809 uses a
+single parameter pointer for two independent reads. Both now have the
+native instruction counts and byte extents. Cases 801, 811, 827, and
+910 also align in extent, mnemonic and instruction length, with verified
+literal bytes at their aligned operand sites. The 200-byte switch index
+still agrees. Frame `18h` vs native `14h`, address-dependent branches,
+and x87/call scheduling elsewhere remain unresolved. Explicit ribbon
+or hue tail-sharing probes regress the full function; do not credit
+matching extent alone. See `MeirinIntervals.{shape,stack}`.
