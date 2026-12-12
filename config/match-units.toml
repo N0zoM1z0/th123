@@ -35135,3 +35135,43 @@ inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/FighterCardRuntime.
 "?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
 "?set_blend_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404B80
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.story-native-input-pre-reset]
+artifact_kind = "coff"
+source = "src/battle/StoryBattleInput.cpp"
+object = "build/battle/StoryBattleInput.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?pre_reset_slot_40@CBattleManagerStory@th123@@UAEXXZ"
+target_address = 0x0047FF40
+size = 306
+compare_size = 306
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/BattleController.hpp", "src/battle/PracticeInputState.hpp", "src/ui/MenuBattle.hpp", "src/ui/MenuPractice.hpp", "src/ui/Menu.hpp", "src/ui/DesignBaseLifetime.hpp", "src/input/InputManager.hpp", "scripts/coff_eh.py"]
+[units.story-native-input-pre-reset.symbols]
+"??0CMenuBattle@th123@@QAE@PAUBattleController@1@@Z" = 0x00444F40
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?collect_battle_control_bits_42a560@BattleInputGate@th123@@QAEXXZ" = 0x0042D960
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"?get_network_session@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
+"?get_player2_input@th123@@YAPAUBattleInputGate@1@XZ" = 0x0043E090
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?publish_synchronized_control_bits_427ac0@BattleInputGate@th123@@QAEXXZ" = 0x0042ADB0
+"?reset_fighter_fields_6b4_728@th123@@YIXPAX@Z" = 0x004797A0
+"?reset_fighter_fields_6bc_728@th123@@YIXPAX@Z" = 0x00479710
+"?update_local_practice_battle_controls_427190@PracticeInputState@th123@@QAEXXZ" = 0x0042A5E0
+"?update_scripted_input@NativeScriptedInputView@th123@@QAEXXZ" = 0x0046D5D0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?pre_reset_slot_40@CBattleManagerStory@th123@@UAEXXZ" = 0x00851F1B
+[units.story-native-input-pre-reset.coff_eh]
+layout = "unwind"
+handler_address = 0x00851F1B
+handler_size = 38
+xdata_address = 0x0087D0A0
+xdata_size = 44
+[units.story-native-input-pre-reset.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.story-native-input-pre-reset.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
