@@ -34459,3 +34459,49 @@ inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseCon
 "?g_scene_renderer@th123@@3PAUStorySceneRendererView@1@A" = 0x008985E4
 "?release_slots_and_signal@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E920
 "?reset_battle_render_state_and_signal_465f70@StoryBattleObjectManagerView@th123@@QAEXXZ" = 0x00470890
+
+[units.battle-native-shared-runtime-destroy]
+artifact_kind = "coff"
+source = "src/battle/SharedBattleTeardown.cpp"
+object = "build/battle/SharedBattleTeardown.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?destroy_shared_battle_runtime@th123@@YAXXZ"
+target_address = 0x0043C6C0
+size = 160
+compare_size = 160
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/BattleObjectManagerRuntime.hpp", "src/battle/EventEffectStateData.hpp", "src/battle/EffectManager.hpp", "src/battle/PracticeInputState.hpp", "src/battle/Collision.hpp", "src/ui/MenuPractice.hpp"]
+[units.battle-native-shared-runtime-destroy.symbols]
+"??1BattleObjectManager@th123@@QAE@XZ" = 0x00470670
+"??1EventEffectStateData@th123@@QAE@XZ" = 0x0043C020
+"??1NativeFighterSlotContext@th123@@QAE@XZ" = 0x0046E420
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?destroy_scene_managers@th123@@YAXXZ" = 0x0043C660
+"?g_battle_object_manager@th123@@3PAUBattleObjectManager@1@A" = 0x008985E0
+"?g_effect_sink@th123@@3PAUEffectSink@1@A" = 0x008985F0
+"?g_event_effect_state@th123@@3PAUEventEffectStateData@1@A" = 0x008985EC
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"?prepare_shutdown_469ec0@EventEffectStateData@th123@@QAEXXZ" = 0x004784E0
+"?release_common_fighter_pat@th123@@YAXXZ" = 0x00468A00
+
+[units.fighter-native-release-common-pat]
+artifact_kind = "coff"
+source = "src/battle/CommonFighterPatRelease.cpp"
+object = "build/battle/CommonFighterPatRelease.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_common_fighter_pat@th123@@YAXXZ"
+target_address = 0x00468A00
+size = 245
+compare_size = 245
+inputs = ["src/battle/FighterPatLoading.hpp", "src/battle/PatResourceContracts.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.fighter-native-release-common-pat.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Erase@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@2@@Z" = 0x00439950
+"?_Tidy@?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@std@@IAEXXZ" = 0x00467960
+"?g_common_fighter_pat_groups@th123@@3V?$deque@UPatGroup@th123@@V?$allocator@UPatGroup@th123@@@std@@@std@@A" = 0x0089AAD4
+"?g_common_fighter_pat_lookup@th123@@3V?$map@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@@std@@A" = 0x0089AAE8
+"?g_common_fighter_pat_textures@th123@@3V?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@A" = 0x0089AAC4
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?release@TextureManager@@QAEEUDesignTextureHandle@th123@@@Z" = 0x00405110
+"__invalid_parameter_noinfo" = 0x0081FF70

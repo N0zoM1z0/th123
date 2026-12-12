@@ -1803,3 +1803,5 @@ fighter-native-update-resources,0x00463AA0,561,561,src/battle/NativeFighterResou
 battlemanager-native-run-global-action-owned-phase-view,0x004796B0,11,11,src/battle/NativeBattlePhaseLink.cpp,?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 battlemanager-native-run-global-position-status-timer-phase-view,0x004796C0,11,11,src/battle/NativeBattlePhaseLink.cpp,?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-reset-loading-runtime,0x004386F0,35,35,src/battle/StoryLoadRuntime.cpp,?reset_story_loading_runtime@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
+battle-native-shared-runtime-destroy,0x0043C6C0,160,160,src/battle/SharedBattleTeardown.cpp,?destroy_shared_battle_runtime@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-release-common-pat,0x00468A00,245,245,src/battle/CommonFighterPatRelease.cpp,?release_common_fighter_pat@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
