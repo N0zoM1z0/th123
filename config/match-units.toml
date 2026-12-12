@@ -26677,3 +26677,139 @@ inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/b
 "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
 "?reset_and_set_color@FighterSequenceEffectView@th123@@QAEXXZ" = 0x0046EC50
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.card-iterator-arrow]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??C?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@std@@QBEPAUFighterSequenceSlot@th123@@XZ"
+target_address = 0x00468BA0
+size = 67
+compare_size = 67
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-iterator-arrow.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.csprite-copy-assignment]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??4CSprite@@QAEAAV0@ABV0@@Z"
+target_address = 0x00468BF0
+size = 143
+compare_size = 143
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+
+[units.card-copy-backward-unchecked]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_backward_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00469070
+size = 186
+compare_size = 186
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-copy-backward-unchecked.symbols]
+"??4CSprite@@QAEAAV0@ABV0@@Z" = 0x00468BF0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.card-copy-forward-unchecked]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00469130
+size = 186
+compare_size = 186
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-copy-forward-unchecked.symbols]
+"??4CSprite@@QAEAAV0@ABV0@@Z" = 0x00468BF0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.card-copy-backward-random]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_backward_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x004692B0
+size = 187
+compare_size = 187
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-copy-backward-random.symbols]
+"??$_Copy_backward_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00469070
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.card-copy-forward-random]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??$_Copy_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x00469370
+size = 183
+compare_size = 183
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-copy-forward-random.symbols]
+"??$_Copy_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V12@Uforward_iterator_tag@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@V10@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00469130
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.card-copy-backward]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??$copy_backward@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V10@00@Z"
+target_address = 0x00469430
+size = 115
+compare_size = 115
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-copy-backward.symbols]
+"??$_Copy_backward_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x004692B0
+
+[units.card-copy-forward]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??$copy@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V10@00@Z"
+target_address = 0x004694B0
+size = 115
+compare_size = 115
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-copy-forward.symbols]
+"??$_Copy_opt@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@std@@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$0A@@0@0V10@Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x00469370
+
+[units.card-deque-erase-range]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAE?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@V32@0@Z"
+target_address = 0x00469530
+size = 515
+compare_size = 515
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-deque-erase-range.symbols]
+"??$copy@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V10@00@Z" = 0x004694B0
+"??$copy_backward@V?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@std@@V12@@std@@YA?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@0@V10@00@Z" = 0x00469430
+"??_7IColor@@6B@" = 0x00857658
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.card-deque-erase-one]
+artifact_kind = "coff"
+source = "src/battle/FighterCardConsume.cpp"
+object = "build/battle/FighterCardConsume.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?erase@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAE?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@V32@@Z"
+target_address = 0x00469920
+size = 108
+compare_size = 108
+inputs = ["src/assets/String28.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/FighterSequenceEffect.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/engine/ColorInterface.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp"]
+[units.card-deque-erase-one.symbols]
+"?erase@?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAE?AV?$_Deque_iterator@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@$00@2@V32@0@Z" = 0x00469530
+"__invalid_parameter_noinfo" = 0x0081FF70
