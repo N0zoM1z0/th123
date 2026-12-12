@@ -13,6 +13,9 @@ struct NativeFighterSlotContext {
     unsigned char active_38[4];
     std::vector<FighterPhaseObjectView *> fighters_3c;
     std::list<FighterPhaseObjectView *> released_4c;
+    FighterPhaseObjectView *get_slot(unsigned slot);
+    unsigned char slot_active(unsigned slot);
+    void swap_slots(unsigned first, unsigned second);
     void rebuild_active_slots();
     void release_slot(unsigned slot);
     bool activate_slot(unsigned slot);

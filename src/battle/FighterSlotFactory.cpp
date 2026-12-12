@@ -1,4 +1,5 @@
 #include "battle/FighterPhaseContextRuntime.hpp"
+#include "battle/NativeFighterSlotContext.hpp"
 #include "battle/Collision.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
@@ -118,11 +119,6 @@ struct Namazu : Character {
 typedef char NamazuAllocationSize[sizeof(Namazu) == 0x8a0 ? 1 : -1];
 } // namespace roster_factory
 
-struct FighterSlotStorage {
-    unsigned char unknown_00[0x28];
-    roster_factory::Character *owned_28[3];
-};
-
 void FighterPhaseContextRuntimeView::initialize_slot_sync_4642f0(unsigned slot, MatchSetup::Side *side)
 {
     using namespace roster_factory;
@@ -151,7 +147,8 @@ void FighterPhaseContextRuntimeView::initialize_slot_sync_4642f0(unsigned slot, 
     case 21: created = new Namazu(side); break;
     }
     reinterpret_cast<Fighter *>(created)->initialize_fighter_spell_resources();
-    reinterpret_cast<FighterSlotStorage *>(this)->owned_28[slot] = created;
+    reinterpret_cast<NativeFighterSlotContext *>(this)->owned_28[slot] =
+        reinterpret_cast<FighterPhaseObjectView *>(created);
     get_score_data()->mark_secondary_available(side->character_key_00);
 }
 }

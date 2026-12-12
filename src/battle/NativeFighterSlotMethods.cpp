@@ -3,6 +3,24 @@
 extern template void std::list<th123::FighterPhaseObjectView *>::push_back(th123::FighterPhaseObjectView * const &);
 
 namespace th123 {
+FighterPhaseObjectView *NativeFighterSlotContext::get_slot(unsigned slot)
+{
+    return owned_28[slot];
+}
+unsigned char NativeFighterSlotContext::slot_active(unsigned slot)
+{
+    return active_38[slot];
+}
+void NativeFighterSlotContext::swap_slots(unsigned first, unsigned second)
+{
+    FighterPhaseObjectView *old = owned_28[first];
+    owned_28[first] = owned_28[second];
+    owned_28[second] = old;
+    unsigned char other_active = active_38[second];
+    unsigned char old_active = active_38[first];
+    active_38[first] = other_active;
+    active_38[second] = old_active;
+}
 void NativeFighterSlotContext::release_slot(unsigned slot)
 {
     if(slot<=3 && owned_28[slot]!=0) {

@@ -27049,7 +27049,7 @@ symbol = "?initialize_slot_sync_4642f0@FighterPhaseContextRuntimeView@th123@@QAE
 target_address = 0x0046DA40
 size = 1058
 compare_size = 1148
-inputs = ["src/battle/FighterPhaseContextRuntime.hpp","src/battle/GameMode.hpp","src/battle/Collision.hpp","src/config/ScoreData.hpp","src/input/InputSelection.hpp","scripts/coff_eh.py"]
+inputs = ["src/battle/FighterPhaseContextRuntime.hpp","src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp","src/battle/GameMode.hpp","src/battle/Collision.hpp","src/config/ScoreData.hpp","src/input/InputSelection.hpp","scripts/coff_eh.py"]
 [units.fighter-slot-initialize-sync.symbols]
 "??0Alice@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x00524850
 "??0Aya@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0067D7E0
@@ -27941,3 +27941,36 @@ inputs = ["src/battle/ScenarioData.hpp", "src/ui/Title.hpp", "src/engine/Sprite.
 "??1ScenarioRenderEntry9C@th123@@QAE@XZ" = 0x0045C3F0
 "??3@YAXPAX@Z" = 0x0081F6FA
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighter-native-get-slot]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotMethods.cpp"
+object = "build/battle/NativeFighterSlotMethods.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?get_slot@NativeFighterSlotContext@th123@@QAEPAUFighterPhaseObjectView@2@I@Z"
+target_address = 0x0046D9E0
+size = 11
+compare_size = 11
+inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
+
+[units.fighter-native-slot-active]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotMethods.cpp"
+object = "build/battle/NativeFighterSlotMethods.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_active@NativeFighterSlotContext@th123@@QAEEI@Z"
+target_address = 0x0046D9F0
+size = 11
+compare_size = 11
+inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
+
+[units.fighter-native-swap-slots]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotMethods.cpp"
+object = "build/battle/NativeFighterSlotMethods.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?swap_slots@NativeFighterSlotContext@th123@@QAEXII@Z"
+target_address = 0x0046DA00
+size = 49
+compare_size = 49
+inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
