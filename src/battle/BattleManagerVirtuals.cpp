@@ -11,6 +11,11 @@ extern InfoManager *g_info_manager;
 
 namespace {
 
+struct NativeTerminalFighterView {
+    unsigned char prefix_000[0x577];
+    unsigned char round_complete_577;
+};
+
 struct InfoManagerPhaseCounter494View {
     unsigned char reserved_000[0x494];
     int counter_494;
@@ -133,13 +138,13 @@ int CBattleManager::run_120_frame_pipeline_472e10()
         if (frame_counter_04 > 120)
             reset_fighter_fields_6bc_728(this);
         run_global_action_owned_phase_view();
-        if (fighter_0c->unknown_4ec == 0 || fighter_10->unknown_4ec == 0)
+        if (reinterpret_cast<NativeTerminalFighterView *>(fighter_0c)->round_complete_577 == 0 || reinterpret_cast<NativeTerminalFighterView *>(fighter_10)->round_complete_577 == 0)
             run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
     run_post_update_callbacks_and_global_state(this);
-    if (fighter_0c->unknown_4ec != 0 && fighter_10->unknown_4ec != 0)
+    if (reinterpret_cast<NativeTerminalFighterView *>(fighter_0c)->round_complete_577 != 0 && reinterpret_cast<NativeTerminalFighterView *>(fighter_10)->round_complete_577 != 0)
         transition_slot_34(1);
     return 0;
 }
@@ -157,11 +162,11 @@ int CBattleManager::run_180_frame_pipeline_472ea0()
         run_global_position_status_timer_phase_view();
     }
     run_post_update_callbacks_and_global_state(this);
-    if (frame_counter_04 > 300) {
+    if (frame_counter_04 > 360) {
         unsigned option = get_session_setup_option();
         if (option == 2)
             return option;
-        transition_slot_34(5);
+        transition_slot_34(6);
     }
     return 0;
 }
@@ -176,7 +181,7 @@ int CBattleManager::run_info_phase_pipeline_472f10()
             ->counter_494 += 1;
     }
     if (phase_object_8c.status_08() <= 0)
-        transition_slot_34(6);
+        transition_slot_34(7);
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();

@@ -1733,3 +1733,6 @@ cmenuend-native-deleting-dtor,0x00449890,30,30,src/ui/MenuContinueEndLifetime.cp
 arcade-native-compatible-stage,0x00482B70,212,212,src/battle/BattleManagerArcadeRound.cpp,?choose_compatible_stage@CBattleManagerArcade@th123@@QAEXPAUMatchSetup@2@@Z,exact,selected cold VC8 SP1 complete function replay
 cmenucontinue-native-constructor,0x00449450,193,193,src/ui/MenuContinueEndLifetime.cpp,??0CMenuContinue@th123@@QAE@PAX@Z,exact,selected cold VC8 SP1 complete function replay
 cmenucontinue-native-deleting-dtor,0x004495A0,30,30,src/ui/MenuContinueEndLifetime.cpp,??_GCMenuContinue@th123@@UAEPAXI@Z,exact,selected cold VC8 SP1 complete function replay
+cbattlemanager-native-120-frame,0x00482860,133,133,src/battle/BattleManagerVirtuals.cpp,?run_120_frame_pipeline_472e10@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
+cbattlemanager-native-180-frame,0x004828F0,111,111,src/battle/BattleManagerVirtuals.cpp,?run_180_frame_pipeline_472ea0@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
+cbattlemanager-native-info-phase,0x00482960,102,102,src/battle/BattleManagerVirtuals.cpp,?run_info_phase_pipeline_472f10@CBattleManager@th123@@UAEHXZ,exact,selected cold VC8 SP1 complete function replay
