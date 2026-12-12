@@ -46,20 +46,47 @@ Four source checkpoints since `1174778` add 24 owners and 5,649 callable B:
 - `a6c6e78`: complete BG33 scrolling and reflected-overlay renderer
   `473620/1218`, with 59 named relocations and literals verified.
 
-The remaining background initialization and transition owners are not exact.
-Private candidates and rejected controls are in
-`.analysis/gpt-web-background-next/` with compiled objects in `build/gpt-web/`.
-The common initialization owner `46FE40/1013` emits 1,022 bytes in the
-initial candidate; separate-loop/name/return/width variants have not closed
-the owner. The transition setter `4654F0` (407 callable / 424 payload B)
-still has a 12-byte stack-home residual; do not treat it as exact.
-BG02 and BG36/BG37/BG38 constructor candidates have matching extents but
-instruction or relocation differences. BG33 constructor `473AF0/1056`
-now has a complete natural source candidate using the 24-tile grid,
-two overlay textures, and checked vector operations. The initial body
-emits 1,085 B; explicit erase, insert, fill and shared local variants
-emit 1,085–1,094 B and remain rejected. Preserve these as investigation
-inputs, not accepted owners. No whole-product replay was run.
+### Follow-up: complete stage renderers and shared initialization
+
+At `0a338f4`, five more source checkpoints add 16 exact owners and 10,860
+callable bytes to the background workstream (1,437 total exact owners;
+1,080,619 callable B; 1,120,869 owned B).
+
+- `8bed656`: BG34 overlay render `474D10/604` and sprite transform
+  `473F50/98`, plus BG38 full render `476D60/1441`.
+- `e3249ba`: BG36/BG37 full render `4757A0/1795`, `4762C0/1738`.
+- `12fa302`: BG34 complete main render `473FC0/3399`, all 150
+  relocations verified. Preserve signed opacity, the original cap expression,
+  and the current (rather than wrapped) Y position for the overlays.
+- `4c86a0b`: shared background initialization `46FE40/1013` is now
+  exact with all EH and literals. Alternate-format branch first in source,
+  plus the native TextureManager value return, closes all five residual
+  stack-home differences. Both original filename formats and the oversized
+  single-tile early return are retained. Five existing direct related units
+  replayed exact.
+- `0a338f4`: real VC8 checked sprite vector assign, erase, forward and
+  backward copy, checked wrappers, uninitialized copy and fill (nine owners,
+  772 B). Assignment includes the complete unwind handler and table.
+  The explicit SDK insert instantiation also emits real code, but
+  `46FA40` is **not credited**: catch owners need independent extent/EH
+  review. The scalar/texture-handle assignment `40C5F0` is still open.
+
+Remaining constructor and transition candidates are NOT exact. Private
+sources and controls are in `.analysis/gpt-web-background-next/` and
+`.analysis/gpt-web-background-continue/`, objects in `build/gpt-web/`.
+The transition setter `46EE90` (407 callable / 424 payload B) retains
+12 stack-home differences. BG02 and BG36/BG37/BG38 constructor candidates
+have matching extents but instruction differences. Using the true texture
+value return is neutral for their remaining discrepancies. BG38's best
+527-byte candidate has eight non-relocation differences in second-texture
+argument scheduling; extra scoped reference, fill scope, and temporary
+value controls did not close it. BG33 constructor `473AF0/1056` has a
+natural candidate with the 24-tile grid, two overlays and checked vector
+operations; 1,085–1,094 emitted bytes still differ. Its branch-specific
+container clear/insert and stack homes need further review. Do not
+count any of these as exact, and do not repeat rejected controls without
+new evidence. All accepted source checkpoints used bounded cold replay,
+not a full-product build.
 
 ## First workstream: select/design resources
 
