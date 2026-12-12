@@ -1,5 +1,7 @@
 #include "ScriptCommandRegistry.hpp"
 
+extern template void CScript::CommandMap::const_iterator::_Inc();
+
 CScript::CScript()
     : commands_00(), pending_14(),
       current_28()

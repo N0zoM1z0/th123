@@ -19,6 +19,7 @@ LIST_GROWTH_SOURCE = "src/library/ResourceHandleListGrowth.cpp"
 SCRIPT_SOURCE = "src/battle/ScriptFileLoading.cpp"
 SCRIPT_LIFE_SOURCE = "src/battle/ScriptLifecycle.cpp"
 SCRIPT_COMPARE_SOURCE = "src/library/ScriptStringCompare.cpp"
+SCRIPT_TREE_SOURCE = "src/library/ScriptCommandTree.cpp"
 SCRIPT_LOAD = "?load@CScript@@QAE_NPBDH@Z"
 SCRIPT_CLEAR = "?clear_pending_commands@CScript@@QAEXXZ"
 SCRIPT_TEXT = "?load_text@th123@@YA_NAAVFileBuffer@1@PBD@Z"
@@ -32,6 +33,17 @@ SCRIPT_KEY_PARAM = "AB" + STRING.removesuffix("std@@") + "2@@Z"
 SCRIPT_FIND = "?find@" + SCRIPT_TREE + "QAE?AViterator@12@" + SCRIPT_KEY_PARAM
 SCRIPT_BOUND = ("?_Lbound@" + SCRIPT_TREE + "IBEPAU_Node@?$_Tree_nod@" + SCRIPT_TRAITS
                 + "@2@" + SCRIPT_KEY_PARAM)
+SCRIPT_DTOR = "??1CScript@@QAE@XZ"
+SCRIPT_CLEAR_ALL = "?clear_commands@CScript@@QAEXXZ"
+SCRIPT_TREE_INC = "?_Inc@const_iterator@" + SCRIPT_TREE + "QAEXXZ"
+SCRIPT_TREE_TIDY = "?_Tidy@" + SCRIPT_TREE + "IAEXXZ"
+SCRIPT_TREE_ERASE = "?_Erase@" + SCRIPT_TREE + "IAEXPAU_Node@?$_Tree_nod@" + SCRIPT_TRAITS + "@2@@Z"
+SCRIPT_RANGE_ERASE = "?erase@" + SCRIPT_TREE + "QAE?AViterator@12@V312@0@Z"
+SCRIPT_ERASE_ONE = "?erase@" + SCRIPT_TREE + "QAE?AViterator@12@V312@@Z"
+SCRIPT_MAP_DTOR = "??1?$map@" + SCRIPT_TRAITS.removeprefix("V?$_Tmap_traits@").removesuffix("@$0A@@std@@") + "@@std@@QAE@XZ"
+SCRIPT_DEQUE = "?$deque@PAVCCommandBase@@V?$allocator@PAVCCommandBase@@@std@@@std@@"
+SCRIPT_DEQUE_DTOR = "??1" + SCRIPT_DEQUE + "QAE@XZ"
+SCRIPT_DEQUE_TIDY = "?_Tidy@" + SCRIPT_DEQUE + "IAEXXZ"
 CHAR_COMPARE = "?compare@?$char_traits@D@std@@SAHPBD0I@Z"
 SCRIPT_DELIMITER = "??_C@_02PCIJFNDE@?$AN?6?$AA@"
 SCRIPT_LITERALS = {SCRIPT_DELIMITER: {"address": 0x871010, "size": 3}}
@@ -74,6 +86,14 @@ SCRIPT_UNITS = {
     "filebuffer-load-script-text": (SCRIPT_TEXT, 0x408A20, 140, False),
     "script-factory-map-lower-bound": (SCRIPT_BOUND, 0x405FF0, 138, False),
 }
+SCRIPT_LIFE_UNITS = {
+    "script-destructor": (SCRIPT_DTOR, 0x405660, 95, True),
+    "script-factory-map-destructor": (SCRIPT_MAP_DTOR, 0x405650, 5, False),
+    "script-factory-tree-tidy": (SCRIPT_TREE_TIDY, 0x405D40, 56, False),
+    "script-factory-tree-erase-subtree": (SCRIPT_TREE_ERASE, 0x405CE0, 86, False),
+    "script-factory-tree-erase-range": (SCRIPT_RANGE_ERASE, 0x405F20, 199, False),
+    "script-factory-tree-increment": (SCRIPT_TREE_INC, 0x406420, 97, False),
+}
 SPEC = {
     "filebuffer-load-plain": (PLAIN, 0x419970, 234, True),
     "filebuffer-load-encoded": (ENCODED, 0x419A60, 267, False),
@@ -85,10 +105,12 @@ SPEC = {
     **EXCEPTION_UNITS,
     **PALETTE_UNITS,
     **SCRIPT_UNITS,
+    **SCRIPT_LIFE_UNITS,
 }
 # Export the independently callable BMP path to retain its normal ECX/stack
 # ABI. The raw reader must stay private so LTCG places its receiver in EDI.
-EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE, LIST_GROWTH, PALETTE_DISPATCH, PALETTE_BMP, SCRIPT_LOAD]
+EXPORTS = [LOAD, PLAIN, OPEN, OWNER_DTOR, PACKAGE, LIST_GROWTH, PALETTE_DISPATCH, PALETTE_BMP, SCRIPT_LOAD,
+           SCRIPT_DTOR, SCRIPT_CLEAR_ALL]
 CODE = {
     PLAIN: 0x419970, ENCODED: 0x419A60, CSV: 0x408AB0, OPEN: 0x40D1E0,
     RESET: 0x40F950, LOAD: 0x40F370, BUFFER_DTOR: 0x4055F0,
@@ -101,6 +123,9 @@ CODE = {
     "___CxxFrameHandler3": 0x81F7F7, "__invalid_parameter_noinfo": 0x81FF70,
     **{s: va for s, va, _, _ in SCRIPT_UNITS.values()}, SCRIPT_PARSE: 0x405930, "_strtok_s": 0x82107F,
     CHAR_COMPARE: 0x405560,
+    **{s: va for s, va, _, _ in SCRIPT_LIFE_UNITS.values()},
+    SCRIPT_CLEAR_ALL: 0x4056C0, SCRIPT_ERASE_ONE: 0x4060E0,
+    SCRIPT_DEQUE_DTOR: 0x4021C0, SCRIPT_DEQUE_TIDY: 0x402470,
 }
 DATA = {
     "___security_cookie": (0x8943B8, 4), SCRIPT_DELIMITER: (0x871010, 3),
@@ -149,19 +174,27 @@ def inputs():
 
 def graph_inputs():
     # The standalone bitmap graph shares the base files, not the script owners.
-    return sorted([*inputs(), SCRIPT_SOURCE, SCRIPT_LIFE_SOURCE, SCRIPT_COMPARE_SOURCE, "src/battle/ScriptCommandRegistry.hpp",
-                   "src/battle/ScriptCommandRuntime.hpp"])
+    return sorted([*inputs(), SCRIPT_SOURCE, SCRIPT_LIFE_SOURCE, SCRIPT_COMPARE_SOURCE, SCRIPT_TREE_SOURCE,
+                   "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScriptCommandRuntime.hpp"])
 
 
 def unit_source(symbol):
+    if symbol == SCRIPT_TREE_INC:
+        return SCRIPT_TREE_SOURCE
+    if any(symbol == s for s, _, _, _ in SCRIPT_LIFE_UNITS.values()) or symbol == SCRIPT_CLEAR:
+        return SCRIPT_LIFE_SOURCE
     return {LIST_GROWTH: LIST_GROWTH_SOURCE, SCRIPT_LOAD: SCRIPT_SOURCE, SCRIPT_TEXT: SCRIPT_SOURCE,
-            SCRIPT_BOUND: SCRIPT_SOURCE, SCRIPT_CLEAR: SCRIPT_LIFE_SOURCE}.get(symbol, SOURCE)
+            SCRIPT_BOUND: SCRIPT_SOURCE}.get(symbol, SOURCE)
 
 
 def owner_suffix(symbol):
-    if symbol in (SCRIPT_LOAD, SCRIPT_TEXT, SCRIPT_PARSE, SCRIPT_FIND, SCRIPT_BOUND, CHAR_COMPARE):
+    if symbol in (SCRIPT_PARSE, SCRIPT_FIND, CHAR_COMPARE) or unit_source(symbol) == SCRIPT_SOURCE:
         return ".script.ltcg.obj"
-    return {LIST_GROWTH: ".list-growth.ltcg.obj", SCRIPT_CLEAR: ".script-life.ltcg.obj"}.get(symbol, ".ltcg.obj")
+    if symbol in (SCRIPT_CLEAR_ALL, SCRIPT_DEQUE_DTOR, SCRIPT_DEQUE_TIDY) or unit_source(symbol) == SCRIPT_LIFE_SOURCE:
+        return ".script-life.ltcg.obj"
+    if unit_source(symbol) == SCRIPT_TREE_SOURCE:
+        return ".script-tree.ltcg.obj"
+    return ".list-growth.ltcg.obj" if symbol == LIST_GROWTH else ".ltcg.obj"
 
 
 def validate(unit, name=None):
@@ -184,7 +217,7 @@ def artifact_paths():
     image = common.local(IMAGE)
     folder = image.with_suffix(".sdk")
     return {common.local(SOURCE), *map(common.local, graph_inputs()), image, image.with_suffix(".map"),
-            *(image.with_suffix(prefix + suffix) for prefix in ("", ".list-growth", ".script", ".script-life")
+            *(image.with_suffix(prefix + suffix) for prefix in ("", ".list-growth", ".script", ".script-life", ".script-tree")
               for suffix in (".ltcg.obj", ".literals.obj")),
             *[folder / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj", "script-compare.obj")],
             *[ROOT / p for p in ("config/match-units.toml", "config/target.toml", "config/tools.lock.toml",
@@ -236,7 +269,9 @@ def build(name):
                (SCRIPT_SOURCE, image.with_suffix(".script.literals.obj"), ordinary),
                (SCRIPT_LIFE_SOURCE, image.with_suffix(".script-life.ltcg.obj"), PROFILE),
                (SCRIPT_LIFE_SOURCE, image.with_suffix(".script-life.literals.obj"), ordinary),
-               (SCRIPT_COMPARE_SOURCE, folder / "script-compare.obj", ordinary)]
+               (SCRIPT_COMPARE_SOURCE, folder / "script-compare.obj", ordinary),
+               (SCRIPT_TREE_SOURCE, image.with_suffix(".script-tree.ltcg.obj"), [*PROFILE, "/Ob0"]),
+               (SCRIPT_TREE_SOURCE, image.with_suffix(".script-tree.literals.obj"), ordinary)]
     for source, output, profile in recipes:
         output.unlink(missing_ok=True)
         cmd = ["scripts/compile-unit.sh", source, str(output), *profile]
@@ -289,7 +324,8 @@ class Graph:
         for n, native in (("__ehhandler$" + PLAIN, 0x8546F8), ("__ehhandler$" + ENCODED, 0x8546F8),
                           ("__ehhandler$" + LOAD, 0x854E18),
                           ("__ehhandler$" + PALETTE_RAW, 0x854698),
-                          ("__ehhandler$" + SCRIPT_LOAD, 0x854978)):
+                          ("__ehhandler$" + SCRIPT_LOAD, 0x854978),
+                          ("__ehhandler$" + SCRIPT_DTOR, 0x854EB3)):
             require(self.syms[n]["function"], "handler is not code")
             self.roles.append((n, self.syms[n]["address"], native, 1))
         self.exports = {e.name.decode(): self.pe.OPTIONAL_HEADER.ImageBase + e.address
@@ -394,6 +430,14 @@ class Graph:
             ins = self.throw_body(raw, start, self.syms[THROW]["address"])
             self.throw_body(native, va, self.code[THROW])
             normalized, relocs = self.normalize_instructions(raw, start, va, ins)
+        elif name in (SCRIPT_MAP_DTOR, SCRIPT_DEQUE_DTOR, SCRIPT_RANGE_ERASE, SCRIPT_TREE_INC):
+            require(size == {SCRIPT_MAP_DTOR: 5, SCRIPT_DEQUE_DTOR: 5,
+                             SCRIPT_RANGE_ERASE: 199, SCRIPT_TREE_INC: 97}[name], "wrong script SDK extent")
+            start, raw, _, gap = self.body(name, size, exported, closed=False)
+            native = self.native(va, size)
+            ins = self.script_sdk_body(name, raw, start, linked=True)
+            self.script_sdk_body(name, native, va, linked=False)
+            normalized, relocs = self.normalize_instructions(raw, start, va, ins)
         else:
             start, raw, _, gap = self.body(name, size, exported)
             normalized, relocs = self.normalize(raw, start, va)
@@ -405,6 +449,44 @@ class Graph:
                 "same_section_relocations": 0, "external_relocations": len(relocs),
                 "first_differences": differences[:16], "relocations": relocs, "linked_address": start,
                 "following_CC": gap}
+
+    def script_sdk_body(self, name, raw, start, *, linked):
+        # These exact owners have a known tail edge or VC8's skipped loop alignment.
+        tails = {SCRIPT_MAP_DTOR: {0: SCRIPT_TREE_TIDY}, SCRIPT_DEQUE_DTOR: {0: SCRIPT_DEQUE_TIDY},
+                 SCRIPT_TREE_INC: {0x13: "__invalid_parameter_noinfo"}, SCRIPT_RANGE_ERASE: {}}[name]
+        padding = {0x7B: b"\xeb\x03", 0x7D: b"\x8d\x49\x00"} if name == SCRIPT_RANGE_ERASE else {}
+        instructions = list(self.decoder.disasm(raw, start))
+        require(sum(i.size for i in instructions) == len(raw), "incomplete script SDK owner")
+        by_va = {i.address: i for i in instructions}
+        pending, visited, seen_tails = [start], set(), set()
+        while pending:
+            va = pending.pop()
+            if va in visited:
+                continue
+            require(va in by_va, "script SDK CFG leaves owner")
+            i = by_va[va]
+            visited.add(va)
+            if i.group(capstone.CS_GRP_RET):
+                continue
+            require(not i.group(capstone.CS_GRP_INT) and i.mnemonic not in {"hlt", "ud2"},
+                    "unexpected script SDK trap")
+            if i.group(capstone.CS_GRP_JUMP):
+                require(i.operands[0].type == capstone.x86.X86_OP_IMM, "indirect script SDK jump")
+                dest = i.operands[0].imm
+                if dest not in by_va:
+                    off = va - start
+                    require(i.bytes[0] == 0xE9 and i.size == 5 and off in tails, "unexpected script SDK tail")
+                    target = self.syms[tails[off]]["address"] if linked else self.code[tails[off]]
+                    require(dest == target, "wrong script SDK tail binding")
+                    seen_tails.add(off)
+                else:
+                    pending.append(dest)
+                if i.mnemonic == "jmp":
+                    continue
+            pending.append(va + i.size)
+        require(seen_tails == set(tails) and {a - start: i.bytes for a, i in by_va.items() if a not in visited} == padding,
+                "script SDK tail or alignment differs")
+        return instructions
 
     def throw_body(self, raw, start, throw_address):
         ins = list(self.decoder.disasm(raw, start))
@@ -628,6 +710,45 @@ class Graph:
                     struct.pack("<i", native_target - native_site - 5), "wrong factory-map caller")
         require(self.compare(CHAR_COMPARE, 0x405560, 142)["result"] == "exact", "factory-map comparator differs")
 
+    def verify_script_lifecycle(self):
+        _, _, instructions, _ = self.body(SCRIPT_CLEAR_ALL, 170, True)
+        inc = self.syms[SCRIPT_TREE_INC]["address"]
+        require(sum(i.bytes[0] == 0xE8 and i.operands[0].imm == inc for i in instructions) == 1,
+                "clear_commands does not call the actual checked increment")
+        # These two deque owners fold to already credited texture-deque entries.
+        for name, va, size in ((SCRIPT_DEQUE_DTOR, 0x4021C0, 5), (SCRIPT_DEQUE_TIDY, 0x402470, 102)):
+            require(self.compare(name, va, size)["result"] == "exact", "folded script deque provider differs")
+        handler_name = "__ehhandler$" + SCRIPT_DTOR
+        funclets = tuple("__unwindfunclet$" + SCRIPT_DTOR + f"${i}" for i in range(2))
+        require(all(self.syms[s]["owner"] == "module" for s in (handler_name, *funclets)),
+                "wrong script destructor EH owner")
+        handler, raw, _, _ = self.body(handler_name, 27, cil=False, closed=False)
+        info = struct.unpack_from("<I", raw, 18)[0]
+        self.roles.append(("script destructor FuncInfo", info, 0x880CE8, 36))
+        regions = [(handler, raw, 0x854EB3, {13: 0x81FB35, 18: 0x880CE8, 23: 0x81F7F7})]
+        for s, size, va, target in zip(funclets, (8, 11), (0x854EA0, 0x854EA8),
+                                       (SCRIPT_MAP_DTOR, SCRIPT_DEQUE_DTOR), strict=True):
+            a, r, _, _ = self.body(s, size, cil=False, closed=False)
+            regions.append((a, r, va, {size - 4: self.code[target]}))
+        for a, r, va, edges in regions:
+            normalized, relocs = self.normalize_instructions(r, a, va, list(self.decoder.disasm(r, a)))
+            require({x["offset"]: x["target"] for x in relocs} == edges
+                    and normalized == self.native(va, len(r)), "script destructor EH code differs")
+        table = info - 16
+        data = bytearray(self.read(table, 52, True))
+        native = self.native(0x880CD8, 52)
+        refs = {4: (self.syms[funclets[0]]["address"], 0x854EA0),
+                12: (self.syms[funclets[1]]["address"], 0x854EA8), 24: (table, 0x880CD8)}
+        require({a - table for a in self.highlow if table - 3 <= a < table + 52} == set(refs),
+                "script destructor metadata relocations differ")
+        for off, (src, dst) in refs.items():
+            require(struct.unpack_from("<I", data, off)[0] == src and struct.unpack_from("<I", native, off)[0] == dst,
+                    "wrong script destructor unwind binding")
+            struct.pack_into("<I", data, off, dst)
+        require(data == native, "script destructor metadata differs")
+        self.eh[SCRIPT_DTOR] = {"handler": 0x854EB3, "size": 98, "relocations": 8,
+                                "handler_exact": True, "table_and_cleanup_exact": True}
+
     def verify_palette(self):
         require(PALETTE_RAW not in self.exports, "raw palette entry must stay private")
         self.eh_record(PALETTE_RAW, 0x854698)
@@ -642,7 +763,7 @@ class Graph:
 def verify_literals(graph, contract):
     contract = {**contract, **SCRIPT_LITERALS}
     image = common.local(IMAGE)
-    objects = [*(image.with_suffix(p + ".literals.obj") for p in ("", ".list-growth", ".script", ".script-life")),
+    objects = [*(image.with_suffix(p + ".literals.obj") for p in ("", ".list-growth", ".script", ".script-life", ".script-tree")),
                *[image.with_suffix(".sdk") / n for n in ("store.obj", "mode.obj", "node.obj", "critical.obj", "crc32.obj", "csv-operations.obj", "script-compare.obj")]]
     seen = set()
     for obj in objects:
@@ -659,7 +780,7 @@ def verify_literals(graph, contract):
             if name in graph.syms:
                 require(graph.read(graph.syms[name]["address"], len(raw), True) == raw, "actual CIL literal differs")
     require(seen == set(contract), "unused literal contract")
-    cil_owners = {image.with_suffix(owner_suffix(s)).name for s in (PLAIN, LIST_GROWTH, SCRIPT_LOAD, SCRIPT_CLEAR)}
+    cil_owners = {image.with_suffix(owner_suffix(s)).name for s in (PLAIN, LIST_GROWTH, SCRIPT_LOAD, SCRIPT_CLEAR, SCRIPT_TREE_INC)}
     authored = {n for n, s in graph.syms.items() if s["owner"] in cil_owners and
                 n.startswith(("??_C@", "__real@", "__xmm@"))}
     require(authored <= set(contract), "unqualified authored CIL literal")
@@ -686,6 +807,11 @@ def compare_artifact(unit, image, map_text, target):
         require(all(r["result"] == "exact" for n, r in script_graph.items() if n != name),
                 "script caller or private provider differs")
         result = script_graph[name]
+    elif name in SCRIPT_LIFE_UNITS:
+        graph.verify_script_lifecycle()
+        lifecycle = {n: graph.compare(*sig) for n, sig in SCRIPT_LIFE_UNITS.items()}
+        require(all(r["result"] == "exact" for n, r in lifecycle.items() if n != name), "script lifecycle peer differs")
+        result = lifecycle[name]
     else:
         result = graph.compare(*SPEC[name])
     if metadata:
