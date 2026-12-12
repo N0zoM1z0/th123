@@ -1800,3 +1800,6 @@ fighter-native-decrement-timers,0x0046A330,470,470,src/battle/NativeFighterStatu
 fighter-native-update-common-character,0x00463CE0,150,150,src/battle/NativeFighterStatus.cpp,?update_common_character@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-update-recovery-window,0x00463890,350,350,src/battle/NativeFighterRecovery.cpp,?update_recovery_window@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-update-resources,0x00463AA0,561,561,src/battle/NativeFighterResources.cpp,?update_resources@FighterPhaseObjectView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+battlemanager-native-run-global-action-owned-phase-view,0x004796B0,11,11,src/battle/NativeBattlePhaseLink.cpp,?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+battlemanager-native-run-global-position-status-timer-phase-view,0x004796C0,11,11,src/battle/NativeBattlePhaseLink.cpp,?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-reset-loading-runtime,0x004386F0,35,35,src/battle/StoryLoadRuntime.cpp,?reset_story_loading_runtime@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay

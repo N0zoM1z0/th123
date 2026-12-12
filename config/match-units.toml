@@ -6540,13 +6540,13 @@ symbol = "?initialize_story_slot_two@th123@@YAXXZ"
 target_address = 0x004386C0
 size = 45
 compare_size = 45
-inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/GameMode.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
 
 [units.initialize-story-slot-two.symbols]
 "?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
-"?g_fighter_phase_context@th123@@3PAUStoryFighterPhaseContextView@1@A" = 0x008985DC
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
 "?get_match_setup@th123@@YAPAUMatchSetup@1@XZ" = 0x0043DEB0
-"?initialize_slot_464270@StoryFighterPhaseContextView@th123@@QAEXIPAUSide@MatchSetup@2@_N@Z" = 0x0046EAD0
+"?initialize_slot@NativeFighterSlotContext@th123@@QAEXIPAUSide@MatchSetup@2@_N@Z" = 0x0046EAD0
 "?parse_scenario_event_row_4591d0@BattlePhaseBlock@th123@@QAEXPAX@Z" = 0x00462EA0
 
 [units.apply-story-match-setup]
@@ -34414,3 +34414,48 @@ inputs = ["src/battle/NativeFighterPhaseObject.hpp", "src/battle/FighterPhaseRen
 [units.fighter-native-update-resources.symbols]
 "?g_frame_counter@th123@@3IA" = 0x008985D8
 "?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+
+[units.battlemanager-native-run-global-action-owned-phase-view]
+artifact_kind = "coff"
+source = "src/battle/NativeBattlePhaseLink.cpp"
+object = "build/battle/NativeBattlePhaseLink.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ"
+target_address = 0x004796B0
+size = 11
+compare_size = 11
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp"]
+[units.battlemanager-native-run-global-action-owned-phase-view.symbols]
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?run_action_callbacks@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046DEC0
+
+[units.battlemanager-native-run-global-position-status-timer-phase-view]
+artifact_kind = "coff"
+source = "src/battle/NativeBattlePhaseLink.cpp"
+object = "build/battle/NativeBattlePhaseLink.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ"
+target_address = 0x004796C0
+size = 11
+compare_size = 11
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp"]
+[units.battlemanager-native-run-global-position-status-timer-phase-view.symbols]
+"?commit_physics_status_timers@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E010
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+
+[units.story-native-reset-loading-runtime]
+artifact_kind = "coff"
+source = "src/battle/StoryLoadRuntime.cpp"
+object = "build/battle/StoryLoadRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_story_loading_runtime@th123@@YAXXZ"
+target_address = 0x004386F0
+size = 35
+compare_size = 35
+inputs = ["src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/platform/BattleThreadHandle.hpp", "src/battle/GameMode.hpp", "src/battle/BattleController.hpp"]
+[units.story-native-reset-loading-runtime.symbols]
+"?g_battle_object_manager@th123@@3PAUStoryBattleObjectManagerView@1@A" = 0x008985E0
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?g_scene_renderer@th123@@3PAUStorySceneRendererView@1@A" = 0x008985E4
+"?release_slots_and_signal@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E920
+"?reset_battle_render_state_and_signal_465f70@StoryBattleObjectManagerView@th123@@QAEXXZ" = 0x00470890
