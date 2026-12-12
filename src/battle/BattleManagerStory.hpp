@@ -16,9 +16,9 @@ struct StoryInfoPhaseCounterView {
 // exposed here; the remaining derived extent stays deliberately unnamed.
 struct CBattleManagerStory {
     virtual void slot_00();
-    virtual void slot_04();
+    virtual void slot_04(MatchSetup *setup);
     virtual void slot_08();
-    virtual void slot_0c();
+    virtual int slot_0c();
     virtual int run_scenario_gate_471590();
     virtual int run_countdown_pipeline_4715d0();
     virtual int slot_18();
@@ -26,7 +26,7 @@ struct CBattleManagerStory {
     virtual int run_180_300_pipeline_471740();
     virtual int run_story_pipeline_4717e0();
     virtual int slot_28();
-    virtual void slot_2c();
+    virtual void slot_2c(Fighter *fighter);
     virtual void slot_30();
     virtual void transition_slot_34(int phase);
     virtual void render();

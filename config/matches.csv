@@ -1847,3 +1847,4 @@ story-native-round-resolution,0x004800F0,591,591,src/battle/StoryRoundResolution
 story-native-phase-transition,0x00480370,889,948,src/battle/StoryPhaseTransition.cpp,?transition_slot_34@CBattleManagerStory@th123@@UAEXH@Z,exact,selected cold VC8 SP1 complete function replay
 story-native-roster-transition,0x0047FDE0,337,337,src/battle/StoryRosterTransition.cpp,?prepare_match_roster_470060@CBattleManagerStory@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-info-refresh-roster,0x004815C0,78,78,src/battle/InfoManagerStoryBinding.cpp,?refresh_roster_state_471ec0@CInfoManagerStoryBindingView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-battle-setup,0x0047FBD0,496,496,src/battle/StoryBattleSetup.cpp,?slot_04@CBattleManagerStory@th123@@UAEXPAUMatchSetup@2@@Z,exact,selected cold VC8 SP1 complete function replay
