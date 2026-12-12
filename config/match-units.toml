@@ -3340,7 +3340,7 @@ compare_size = 119
 artifact_kind = "coff"
 source = "src/ui/MenuOverlayWave.cpp"
 object = "build/ui/MenuOverlayWave.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp", "src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update@CMenuConnect@th123@@UAE_NXZ"
 target_address = 0x00449160
@@ -3357,7 +3357,7 @@ compare_size = 224
 artifact_kind = "coff"
 source = "src/ui/MenuOverlayWave.cpp"
 object = "build/ui/MenuOverlayWave.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp", "src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1CMenuConfig@th123@@UAE@XZ"
 target_address = 0x00445960
@@ -3380,7 +3380,7 @@ compare_size = 179
 artifact_kind = "coff"
 source = "src/ui/MenuOverlayWave.cpp"
 object = "build/ui/MenuOverlayWave.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/MenuConnectDispatch.hpp", "src/ui/Menu.hpp", "src/assets/ResourceHandleManager.hpp", "src/config/ConnectConfigIni.hpp", "src/config/GameConfig.hpp", "src/engine/ColorInterface.hpp", "src/engine/SceneBase.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/input/Input.hpp", "src/input/InputSelection.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuConnectStateRuntime.hpp", "src/ui/MenuCursor.hpp", "src/ui/MenuSelect.hpp", "src/ui/Tile.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/ProfileUiInfrastructure.hpp", "src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1CMenuBattle@th123@@UAE@XZ"
 target_address = 0x00445260
@@ -8023,7 +8023,7 @@ compare_size = 27
 artifact_kind = "coff"
 source = "src/ui/MenuPracticeRuntime.cpp"
 object = "build/ui/MenuPracticeRuntime.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/TextureHandleValue.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??1CMenuPractice@th123@@UAE@XZ"
 target_address = 0x0044AD70
@@ -32021,3 +32021,36 @@ xdata_size = 44
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.string-prefix-cstr-operator-plus.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.cmenupractice-configure-subcursor]
+artifact_kind = "coff"
+source = "src/ui/MenuPracticeRuntime.cpp"
+object = "build/ui/MenuPracticeRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?configure_subcursor@CMenuPractice@th123@@QAEXH@Z"
+target_address = 0x0044A3A0
+size = 283
+compare_size = 283
+inputs = ["src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp"]
+[units.cmenupractice-configure-subcursor.symbols]
+"?bind_horizontal@MenuCursorState@th123@@QAEXPAVCInputManager@@HH@Z" = 0x00420420
+"_g_active_menu_input" = 0x0089A394
+
+[units.cmenupractice-update]
+artifact_kind = "coff"
+source = "src/ui/MenuPracticeUpdate.cpp"
+object = "build/ui/MenuPracticeUpdate.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update@CMenuPractice@th123@@UAE_NXZ"
+target_address = 0x0044A4C0
+size = 592
+compare_size = 592
+inputs = ["src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp"]
+[units.cmenupractice-update.symbols]
+"?configure_subcursor@CMenuPractice@th123@@QAEXH@Z" = 0x0044A3A0
+"?update@GuideOverlay@th123@@QAEXXZ" = 0x00443220
+"?update@MenuCursorState@th123@@QAE_NXZ" = 0x0041FBF0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"_dispatch_indexed_event" = 0x0043E1E0
+"_g_active_menu_input" = 0x0089A394
+"_is_menu_initial_press" = 0x0043DE30

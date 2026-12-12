@@ -13,8 +13,8 @@
 namespace th123 {
 
 struct PracticeBattleSettingsView {
-    unsigned char unknown_000[0x0c];
-    int category_value_00c[8];
+    unsigned char unknown_000[0x28];
+    int category_value_028[8];
 };
 
 struct PracticeOwnerView {
@@ -23,7 +23,7 @@ struct PracticeOwnerView {
 };
 
 // Current RTTI owns a 0x288 CMenuPractice.  Constructor/destructor xrefs and
-// the already exact render close every member boundary below.  Keep this as
+// the observed render close every member boundary below.  Keep this as
 // the shared source layout instead of reintroducing offset-only facades.
 class CMenuPractice : public Menu {
 public:

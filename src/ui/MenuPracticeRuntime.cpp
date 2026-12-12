@@ -21,23 +21,24 @@ static inline void bind_practice_horizontal_cursor(
 
 void CMenuPractice::configure_subcursor(int category)
 {
-    MenuCursorState &cursor = cursors_25c[1];
     switch (category) {
     default:
         if (groups_1bc[category].size()) {
-            bind_practice_horizontal_cursor(
-                &cursor,
-                g_active_menu_input,
-                static_cast<int>(groups_1bc[category].size()));
-            cursor.selection = settings_004->category_value_00c[category];
+            cursors_25c[1].bind_horizontal(g_active_menu_input,
+                static_cast<int>(groups_1bc[category].size()), 0);
+            cursors_25c[1].selection = settings_004->category_value_028[category];
         } else {
-            bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 1);
+            cursors_25c[1].bind_horizontal(g_active_menu_input, 1, 0);
         }
-        break;
+        return;
+    case 4:
+        bind_practice_horizontal_cursor(&cursors_25c[1], g_active_menu_input, 17);
+        cursors_25c[1].selection = settings_004->category_value_028[4];
+        return;
     case 1:
-        bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 15);
-        cursor.selection = settings_004->category_value_00c[1];
-        break;
+        bind_practice_horizontal_cursor(&cursors_25c[1], g_active_menu_input, 20);
+        cursors_25c[1].selection = settings_004->category_value_028[1];
+        return;
     }
 }
 
