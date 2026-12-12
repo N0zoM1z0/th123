@@ -83,6 +83,9 @@ def backend(name):
     if unit.get("linked_contract") == "select-vector-v1":
         import select_vector_pe
         return select_vector_pe
+    if unit.get("linked_contract") == "hud-update-v1":
+        import hud_update_pe
+        return hud_update_pe
     require("linked_contract" not in unit, "unsupported linked contract")
     from types import SimpleNamespace
     return SimpleNamespace(build=build, compare_unit=compare_unit)

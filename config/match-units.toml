@@ -25548,3 +25548,15 @@ target_address = 0x00406420
 size = 97
 compare_size = 97
 provider_source_lock = "config/file-loading-inputs.json"
+
+[units.battle-info-record-update-runtime]
+artifact_kind = "linked-pe"
+linked_contract = "hud-update-v1"
+source = "src/battle/BattleInfoRecordUpdate.cpp"
+object = "build/battle/BattleInfoRecordUpdate.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_runtime_46ff30@BattleInfoRecordF8@th123@@QAEXXZ"
+target_address = 0x0047F280
+size = 2005
+compare_size = 2005
+inputs = ["src/assets/String28.hpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectManager.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/InfoManagerResources.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp", "src/characters/TObjectManagerBase.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiPrimitives.hpp"]
