@@ -15,6 +15,12 @@ struct PreResetFighterView {
     PracticeInputLink *link_750;
     void update_scripted_input_state_462e20();
 };
+struct PracticeSceneView {
+    unsigned char prefix_00[0xc];
+    PreResetFighterView *fighters_0c[2];
+};
+extern PracticeSceneView *g_scene_renderer;
+
 struct PracticeInputState {
     int unknown_00;
     int position_mode_04;

@@ -17,11 +17,6 @@ extern int g_current_weather_id;
 struct PairEmbeddedModeView {
     void select_pair_mode(int,int);
 };
-struct PracticeSceneView {
-    unsigned char prefix_00[0xc];
-    PreResetFighterView *fighters_0c[2];
-};
-extern PracticeSceneView *g_scene_renderer;
 
 #define PRESS(k) is_menu_initial_press(static_cast<unsigned char>(k),false,false,false)
 #define SECOND g_scene_renderer->fighters_0c[1]
