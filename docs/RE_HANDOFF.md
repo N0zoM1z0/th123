@@ -859,3 +859,80 @@ Pending natural C++ experiments in .analysis/gpt-web-deck-ctor/:
   SpellRecordCopyShort value_1e/value_3c emit 1527/1528/1530 B.
   No improvement over earlier 1525 B with two unequal bytes.
 No full cold replay, whole-product link, or central Factory acceptance.
+
+## gpt-web: connect, result and profile menu closure (2026-12-12)
+
+Base: 11a41c1. Four implementation commits add 22 complete local exact
+owners, 7,611 callable bytes / 7,736 payload bytes:
+1664 -> 1686 owners, 1,144,949 -> 1,152,560 callable bytes,
+25.21% -> 25.37% of the target text. All matching uses natural C++
+and the pinned VC8 toolchain; no byte masks or new verifier exceptions.
+
+* f5a598e: 445E20 connect render (752 callable, 768 payload) and
+  446D60 host state (322). Shared 0x118C CMenuConnect layout now used
+  by constructor, address list, render and dispatch. State signed char,
+  address-list cursor +3E4; session completion +3AC. Native cursor y+5.
+  Preserve struct CNetworkBase forward declaration (mangling).
+  26 affected units replayed.
+* 72fef00: 44C120 result active update (619), 44C410 dtor (256),
+  44C730 deleting dtor (30), 44BBA0 render (270), 44BCB0 refresh
+  (342). Result menu is 0x1674, with twenty 0x108 ResultList members,
+  initialized flags +1568, design +157C, selector +15B0, result
+  cursor +15B8 and guide +15CC. CProfileMenu allocated at 0xD9C,
+  with actual ProfileMenuBaseDataLifetime (0x7EC) +4, not the old
+  0x33C method-only layout. Native result cursor x is selection x+64.0,
+  not +128.0; literal verification caught and corrected the difference.
+  Match preparation uses (7,1). All 26 affected units passed across
+  the initial replay and the corrected literal replay.
+* f69a9b8: CProfileMenu ctor 453390/496, dtor 4531E0/422,
+  deleting dtor 453580/30, render 451C20/223, update 4530E0/227
+  (256 payload), primary 451B00/256 (284 payload), state one
+  452890/446 (464), two 451D00/236, three 451DF0/248, four
+  452A60/371 (388), five 452BF0/371 (388). Complete EH association
+  code/data and native Japanese CP932 literals checked. All eleven
+  passed. State six and the four commit helpers are still outstanding.
+* 6c52b55: full ResultList::populate 44C750/1133, plus native
+  deque<int> index 44BE10/100, growmap 44BE80/344 and push_back
+  44BFE0/117. ResultList now derives from actual CFileList with
+  character id +B4, string deque +B8, int deques +CC/+E0 and short
+  deque +F4. Direct friend member access in result update preserves
+  codegen. Population uses records_1a4, initial loaded character 20,
+  difficulty letters E/N/H/L, native masked empty row text and
+  native %03d/%03d time format. Preserved observed clear sequence
+  (rows, indices, labels, metadata; not values). Actual 0x20 resource
+  group and checked deque providers. 34 primary relocations,
+  EH 84FC2F section 125, xdata 87AFF4/76, all validated.
+  11 affected units replayed, including seven existing result owners.
+
+Remaining work and private candidates:
+- CMenuResult ctor 44C510/543 is not exact. Existing public body was
+  updated for actual layout/character availability (15 always,
+  conditional 16/17) and remains uncredited. New private candidate
+  .analysis/gpt-web-connect-close/result-vector/MenuResult.cpp and its
+  ResultMenu.hpp use std::vector<SelectCharacterKey>, actual
+  data/menu/result/result.dat and explicit VC8 push_back/erase provider
+  declarations. ResultVector.obj ctor is 542 B but differs in stack
+  homes and register allocation; dtor is structurally identical 256 B.
+  Do not register constructor or conflate close length with a match.
+- Actual ResultList destructor 44C0E0 and deleting destructor 44C390
+  are not exact yet. Typed implicit destructor COFF emits 139 B EH
+  body, versus native shorter body. The real typed ctor remains exact.
+  Native scalar deleting dtor inlines four _Tidy calls and CFileList
+  destructor. Need real compiler context, not manual padding/assembly.
+- ProfileMenuStateSix.cpp / ProfileMenuStateSix4.cpp under
+  .analysis/gpt-web-connect-close: rename-state attempts add actual
+  controller set_mode(0) on empty name, unchanged name, confirmation
+  and cancel paths. Candidate 828 B versus 860 B including switch
+  table, with VC8 merging the equality-return path; second comparison
+  local variant 700 B, not accepted. Keep private. Commit helpers
+  451F20, 452190, 452520, 452670 not registered. Other state bodies
+  reference those unresolved native entry points.
+- Inspected old fighter reset, collision/balloon and audio handoff
+  candidates; did not produce a new verified battle/audio root this
+  session. Main large root closed this turn was result population.
+- Some existing legacy views and unresolved external names still
+  require whole-product linkage unification. Local receipts only;
+  no full cold replay, whole-product link or central Factory acceptance.
+
+Target SHA256 verified, tracking and progress checks passed. Worktree clean
+after implementation commits. Local logs in .analysis/gpt-web-connect-close.
