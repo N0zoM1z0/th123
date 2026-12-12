@@ -28,6 +28,39 @@ Snapshot at `fe7de71`: **1,383 exact functions**, **1,059,205 callable bytes**,
 of original source functions. The metrics include library code and do not
 establish authored-only or runnable coverage.
 
+## Background workstream (2026-12-12)
+
+At `a6c6e78`: **1,421 exact functions**, **1,069,759 callable B**,
+**1,110,009 payload B**; 23.55% of target .text callable-byte coverage.
+Four source checkpoints since `1174778` add 24 owners and 5,649 callable B:
+
+- `133588e`: complete stage dispatch `470E40` (1,415 callable / 1,559
+  payload B), including switch tables and 26 unwind funclets, plus the
+  102-byte three-argument BGCommon constructor with associated EH.
+- `acfcc49`: BG04, BG12, and BG16 resource constructors (336, 514,
+  869 B), including full EH. Independently verified the new stage layouts.
+- `e364616`: stage movement, BG12 bird rendering, ten distinct deleting
+  destructors, and two shared phase/render owners. Do not count folded
+  BG36/BG37 movement or the other folded virtual slots again. 33 affected
+  units passed cold replay.
+- `a6c6e78`: complete BG33 scrolling and reflected-overlay renderer
+  `473620/1218`, with 59 named relocations and literals verified.
+
+The remaining background initialization and transition owners are not exact.
+Private candidates and rejected controls are in
+`.analysis/gpt-web-background-next/` with compiled objects in `build/gpt-web/`.
+The common initialization owner `46FE40/1013` emits 1,022 bytes in the
+initial candidate; separate-loop/name/return/width variants have not closed
+the owner. The transition setter `4654F0` (407 callable / 424 payload B)
+still has a 12-byte stack-home residual; do not treat it as exact.
+BG02 and BG36/BG37/BG38 constructor candidates have matching extents but
+instruction or relocation differences. BG33 constructor `473AF0/1056`
+now has a complete natural source candidate using the 24-tile grid,
+two overlay textures, and checked vector operations. The initial body
+emits 1,085 B; explicit erase, insert, fill and shared local variants
+emit 1,085–1,094 B and remain rejected. Preserve these as investigation
+inputs, not accepted owners. No whole-product replay was run.
+
 ## First workstream: select/design resources
 
 Evidence index: `.analysis/select-constructor-next/CURRENT.md`. Start with the
