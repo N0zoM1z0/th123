@@ -32820,3 +32820,88 @@ inputs = []
 "?find@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
 "?g_bootstrap_bgms@th123@@3V?$map@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@@std@@A" = 0x008998CC
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-card-reward-probability]
+artifact_kind = "coff"
+source = "src/config/ScoreArcadeRewards.cpp"
+object = "build/config/ScoreArcadeRewards.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?roll_card_reward@ScoreArcadeView@th123@@QAE_NC@Z"
+target_address = 0x0042EEB0
+size = 100
+compare_size = 120
+inputs = ["src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/battle/SpellData.hpp"]
+[units.arcade-card-reward-probability.symbols]
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+
+[units.arcade-unlock-common-character-card]
+artifact_kind = "coff"
+source = "src/config/ScoreArcadeRewards.cpp"
+object = "build/config/ScoreArcadeRewards.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?unlock_common_character_card@ScoreArcadeView@th123@@QAE_NI@Z"
+target_address = 0x00432470
+size = 260
+compare_size = 260
+inputs = ["src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/battle/SpellData.hpp"]
+[units.arcade-unlock-common-character-card.symbols]
+"??0ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431D40
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAEXXZ" = 0x0042F220
+"?g_common_spell_tree@th123@@3USpellTree@1@A" = 0x008971B4
+"?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z" = 0x00430450
+"___security_cookie" = 0x008943B8
+"__ehhandler$?unlock_common_character_card@ScoreArcadeView@th123@@QAE_NI@Z" = 0x0084E058
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-unlock-common-character-card.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E058
+handler_size = 35
+xdata_address = 0x008799F8
+xdata_size = 44
+[units.arcade-unlock-common-character-card.coff_eh.symbols]
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.arcade-unlock-common-character-card.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+
+[units.arcade-unlock-deck-cards]
+artifact_kind = "coff"
+source = "src/config/ScoreArcadeRewards.cpp"
+object = "build/config/ScoreArcadeRewards.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?unlock_deck_cards@ScoreArcadeView@th123@@QAE_NHPAV?$deque@FV?$allocator@F@std@@@std@@@Z"
+target_address = 0x00432580
+size = 671
+compare_size = 671
+inputs = ["src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/battle/SpellData.hpp"]
+[units.arcade-unlock-deck-cards.symbols]
+"??0ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431D40
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"?clear_spell_entries@SpellDataOwner@th123@@QAEXXZ" = 0x004373B0
+"?find@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?find@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0042F490
+"?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z" = 0x00430450
+"?load_spell_csv_via_32e20@SpellDataOwner@th123@@QAEEHCE@Z" = 0x00438450
+"?mt19937_next_u32@th123@@YAIXZ" = 0x004098D0
+"?roll_card_reward@ScoreArcadeView@th123@@QAE_NC@Z" = 0x0042EEB0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?unlock_deck_cards@ScoreArcadeView@th123@@QAE_NHPAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x0084E088
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-unlock-deck-cards.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E088
+handler_size = 35
+xdata_address = 0x00879A24
+xdata_size = 44
+[units.arcade-unlock-deck-cards.coff_eh.symbols]
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.arcade-unlock-deck-cards.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
