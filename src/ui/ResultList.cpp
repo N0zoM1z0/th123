@@ -1,40 +1,15 @@
 #include "ResultMenu.hpp"
 
-extern "C" void __fastcall destroy_result_index_deque(void *deque);
-extern "C" void __fastcall release_owned_pointer_buffer(void *buffer);
+extern template void std::deque<std::string>::_Tidy();
+extern template void std::deque<int>::_Tidy();
+extern template void std::deque<short>::_Tidy();
 
 namespace th123 {
-
-ResultStringDeque20::~ResultStringDeque20()
-{
-    destroy_result_index_deque(this);
-}
-
-void ResultStringDeque20::clear()
-{
-    destroy_result_index_deque(this);
-}
-
-ResultIndexDeque20::~ResultIndexDeque20()
-{
-    destroy_result_index_deque(this);
-}
-
-ResultPointerDeque20::~ResultPointerDeque20()
-{
-    release_owned_pointer_buffer(this);
-}
-
-ResultReplayDeque20::~ResultReplayDeque20()
-{
-    release_owned_pointer_buffer(this);
-}
 
 ResultList::ResultList()
 {
     field_ac = 0;
     field_a8 = 0;
 }
-
 
 } // namespace th123

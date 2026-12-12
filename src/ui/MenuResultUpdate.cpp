@@ -24,17 +24,6 @@ void __cdecl push_ui_selection_menu_facade(void *object);
 
 extern MatchSetup *get_match_setup();
 
-// Borrowed view of the result list's three parallel selection containers.
-// Never constructed; the preceding list and string storage are not accessed.
-struct ResultSelectionView {
-    unsigned char prefix_000[0xCC];
-    std::deque<int> labels_cc;
-    std::deque<int> values_e0;
-    std::deque<short> replays_f4;
-};
-typedef char ResultSelectionView_size_must_be_0x108[
-    sizeof(ResultSelectionView) == sizeof(ResultList) ? 1 : -1];
-
 bool CMenuResult::update_active()
 {
     guide_15cc.update();
@@ -51,8 +40,8 @@ bool CMenuResult::update_active()
     }
 
     if (input->buttons[0] == 1) {
-        short *replay = &reinterpret_cast<ResultSelectionView *>(results_0c8)[
-            selected_character_0c4].replays_f4[
+        short *replay = &results_0c8[
+            selected_character_0c4].metadata_f4[
             result_cursor_15b8.selection];
         if (*replay >= 0) {
             dispatch_indexed_event(0x28);
@@ -60,19 +49,19 @@ bool CMenuResult::update_active()
             reinterpret_cast<int *>(get_match_setup())[2] =
                 selected_character_0c4;
             reinterpret_cast<unsigned int *>(get_match_setup())[0] =
-                reinterpret_cast<ResultSelectionView *>(results_0c8)[
+                results_0c8[
                     selected_character_0c4].values_e0[
                     result_cursor_15b8.selection];
             reinterpret_cast<unsigned int *>(get_match_setup())[10] =
-                reinterpret_cast<ResultSelectionView *>(results_0c8)[
+                results_0c8[
                     selected_character_0c4].labels_cc[
                     result_cursor_15b8.selection];
 
             reinterpret_cast<std::deque<short> *>(
                 reinterpret_cast<unsigned char *>(get_match_setup()) + 0x30)
                 ->clear();
-            replay = &reinterpret_cast<ResultSelectionView *>(results_0c8)[
-                selected_character_0c4].replays_f4[
+            replay = &results_0c8[
+                selected_character_0c4].metadata_f4[
                 result_cursor_15b8.selection];
             reinterpret_cast<std::deque<short> *>(
                 reinterpret_cast<unsigned char *>(get_match_setup()) + 0x30)

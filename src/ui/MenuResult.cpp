@@ -59,7 +59,7 @@ CMenuResult::~CMenuResult()
     ResultList *list = results_0c8;
     int count = 20;
     do {
-        list->clear_entries();
+        list->shutdown();
         ++list;
         --count;
     } while (count != 0);
@@ -69,7 +69,7 @@ CMenuResult::~CMenuResult()
 
 bool CMenuResult::update()
 {
-    if (results_0c8[selected_character_0c4].entry_count() == 0)
+    if (results_0c8[selected_character_0c4].item_count() == 0)
         return false;
     return update_active();
 }
@@ -91,7 +91,7 @@ void CMenuResult::render()
     unsigned int row = 0;
     do {
         unsigned int index = result_cursor_15b8.window_start + row;
-        results_0c8[selected_character_0c4].render_row(
+        results_0c8[selected_character_0c4].render_item(
             x,
             static_cast<float>(y + static_cast<float>(row) * 16.0),
             index);

@@ -9213,14 +9213,14 @@ inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/bat
 artifact_kind = "coff"
 source = "src/ui/ResultList.cpp"
 object = "build/ui/ResultList.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/ResultMenu.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/ResultMenu.hpp", "src/ui/FileList.hpp"]
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "??0ResultList@th123@@QAE@XZ"
 target_address = 0x0044C060
 size = 128
 compare_size = 128
 [units.resultlist-ctor.symbols]
-"??0ResultListBase@th123@@QAE@XZ" = 0x0043D110
+"??0CFileList@th123@@QAE@XZ" = 0x0043D110
 "??_7ResultList@th123@@6B@" = 0x00859778
 
 [units.battlebackgroundlayout-place-sprite]
@@ -10415,14 +10415,14 @@ compare_size = 20
 artifact_kind = "coff"
 source = "src/ui/MenuResult.cpp"
 object = "build/ui/MenuResult.obj"
-inputs = ["src/input/InputManager.hpp", "src/ui/ResultMenu.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/ResultMenu.hpp", "src/ui/FileList.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update@CMenuResult@th123@@UAE_NXZ"
 target_address = 0x0044C3E0
 size = 43
 compare_size = 43
 [units.cmenuresult-update.symbols]
-"?entry_count@ResultListBase@th123@@QBEHXZ" = 0x0043C770
+"?item_count@CFileList@th123@@QBEHXZ" = 0x0043C770
 "?update_active@CMenuResult@th123@@AAE_NXZ" = 0x0044C120
 
 [units.packagefileindexnode-dtor]
@@ -31197,7 +31197,7 @@ symbol = "?update_active@CMenuResult@th123@@AAE_NXZ"
 target_address = 0x0044C120
 size = 619
 compare_size = 619
-inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp"]
 [units.cmenuresult-update-active.symbols]
 "??0CProfileMenu@th123@@QAE@XZ" = 0x00453390
 "??2@YAPAXI@Z" = 0x0081FBDC
@@ -31242,7 +31242,7 @@ symbol = "??1CMenuResult@th123@@UAE@XZ"
 target_address = 0x0044C410
 size = 256
 compare_size = 256
-inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp"]
 [units.cmenuresult-dtor.symbols]
 "??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
 "??1ResultList@th123@@UAE@XZ" = 0x0044C0E0
@@ -31291,7 +31291,7 @@ symbol = "??_GCMenuResult@th123@@UAEPAXI@Z"
 target_address = 0x0044C730
 size = 30
 compare_size = 30
-inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp"]
 [units.cmenuresult-deleting-dtor.symbols]
 "??1CMenuResult@th123@@UAE@XZ" = 0x0044C410
 "??3@YAXPAX@Z" = 0x0081F6FA
@@ -31305,11 +31305,11 @@ symbol = "?render@CMenuResult@th123@@UAEXXZ"
 target_address = 0x0044BBA0
 size = 270
 compare_size = 270
-inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp"]
 [units.cmenuresult-render.symbols]
 "?render@GuideOverlay@th123@@QAEXXZ" = 0x00443260
 "?render_menu_cursor@th123@@YAXMMM@Z" = 0x00443A50
-"?render_row@ResultListBase@th123@@QAEXMMI@Z" = 0x0043CBF0
+"?render_item@CFileList@th123@@QAEXMMI@Z" = 0x0043CBF0
 "__real@4030000000000000" = 0x00857978
 "__real@4050000000000000" = 0x00859768
 "__real@44000000" = 0x00857F88
@@ -31325,10 +31325,10 @@ symbol = "?refresh_selected_character@CMenuResult@th123@@AAEXXZ"
 target_address = 0x0044BCB0
 size = 342
 compare_size = 342
-inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp"]
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp"]
 [units.cmenuresult-refresh-character.symbols]
 "??_C@_0BC@CEKEIPIG@data?1stand?1?$CFs?4bmp?$AA@" = 0x00857D68
-"?entry_count@ResultListBase@th123@@QBEHXZ" = 0x0043C770
+"?item_count@CFileList@th123@@QBEHXZ" = 0x0043C770
 "?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
 "?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
 "?load_texture@TextureManager@@QAE?AUDesignTextureHandle@th123@@PBDPAI1@Z" = 0x00405030
@@ -31696,3 +31696,98 @@ xdata_size = 44
 "??_C@_0BC@KJIMHOLA@?5?$IC?p?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BB8
 "??_C@_0BE@FJGJLFNO@?5?$IC?p?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KJ?$IBH?$AA@" = 0x00859BA4
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.resultlist-populate]
+artifact_kind = "coff"
+source = "src/ui/ResultListPopulate.cpp"
+object = "build/ui/ResultListPopulate.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?populate@ResultList@th123@@UAEXXZ"
+target_address = 0x0044C750
+size = 1133
+compare_size = 1133
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/battle/SpellData.hpp", "src/assets/String28.hpp"]
+[units.resultlist-populate.symbols]
+"??0ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431D40
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_C@_0CE@HGEKCJLL@?$CF?946s?5?$CFs?5?5?$CF03d?1?$CF03d?5?5Time?5?$CF02d?4?$CF@" = 0x008597D8
+"??_C@_0DH@IJDNPKDA@?$DMcolor?5808080?$DO?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH@" = 0x008597A0
+"?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z" = 0x00410050
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?_Tidy@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ" = 0x00433A50
+"?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ" = 0x004101B0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?clear_spell_entries@SpellDataOwner@th123@@QAEXXZ" = 0x004373B0
+"?find_local_then_common_spell_record@SpellDataOwner@th123@@QAEPAUSpellRecordView@2@H@Z" = 0x00436620
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?load_spell_csv_via_32e20@SpellDataOwner@th123@@QAEEHCE@Z" = 0x00438450
+"?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
+"?push_back@?$deque@HV?$allocator@H@std@@@std@@QAEXABH@Z" = 0x0044BFE0
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?populate@ResultList@th123@@UAEXXZ" = 0x0084FC2F
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__sprintf_s" = 0x0081FE2A
+[units.resultlist-populate.coff_eh]
+layout = "unwind"
+handler_address = 0x0084FC2F
+handler_size = 125
+xdata_address = 0x0087AFF4
+xdata_size = 76
+[units.resultlist-populate.coff_eh.symbols]
+"??1ProfileDeckResourceGroupNative20@th123@@QAE@XZ" = 0x00431DC0
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??3@YAXPAX0@Z" = 0x0040B170
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.resultlist-populate.coff_eh.literals]
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_0CE@HGEKCJLL@?$CF?946s?5?$CFs?5?5?$CF03d?1?$CF03d?5?5Time?5?$CF02d?4?$CF@" = 0x008597D8
+"??_C@_0DH@IJDNPKDA@?$DMcolor?5808080?$DO?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH@" = 0x008597A0
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.result-deque-int-index]
+artifact_kind = "coff"
+source = "src/ui/ResultDequeInt.cpp"
+object = "build/ui/ResultDequeInt.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??A?$deque@HV?$allocator@H@std@@@std@@QAEAAHI@Z"
+target_address = 0x0044BE10
+size = 100
+compare_size = 100
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/battle/SpellData.hpp", "src/assets/String28.hpp"]
+[units.result-deque-int-index.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.result-deque-int-growmap]
+artifact_kind = "coff"
+source = "src/ui/ResultDequeInt.cpp"
+object = "build/ui/ResultDequeInt.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Growmap@?$deque@HV?$allocator@H@std@@@std@@IAEXI@Z"
+target_address = 0x0044BE80
+size = 344
+compare_size = 344
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/battle/SpellData.hpp", "src/assets/String28.hpp"]
+[units.result-deque-int-growmap.symbols]
+"??$_Allocate@PAH@std@@YAPAPAHIPAPAH@Z" = 0x0044DC00
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Xlen@?$deque@HV?$allocator@H@std@@@std@@KAXXZ" = 0x00479090
+"_memmove_s" = 0x0081FCC1
+
+[units.result-deque-int-push-back]
+artifact_kind = "coff"
+source = "src/ui/ResultDequeInt.cpp"
+object = "build/ui/ResultDequeInt.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?push_back@?$deque@HV?$allocator@H@std@@@std@@QAEXABH@Z"
+target_address = 0x0044BFE0
+size = 117
+compare_size = 117
+inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/FileList.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/battle/SpellData.hpp", "src/assets/String28.hpp"]
+[units.result-deque-int-push-back.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?_Growmap@?$deque@HV?$allocator@H@std@@@std@@IAEXI@Z" = 0x0044BE80
