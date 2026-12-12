@@ -27039,3 +27039,54 @@ inputs = ["src/config/ScoreData.hpp", "src/input/InputSelection.hpp"]
 [units.score-mark-secondary-available.symbols]
 "?get_network_session@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
 "?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+
+[units.fighter-slot-initialize-sync]
+artifact_kind = "coff"
+source = "src/battle/FighterSlotFactory.cpp"
+object = "build/battle/FighterSlotFactory.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_slot_sync_4642f0@FighterPhaseContextRuntimeView@th123@@QAEXIPAUSide@MatchSetup@2@@Z"
+target_address = 0x0046DA40
+size = 1058
+compare_size = 1148
+inputs = ["src/battle/FighterPhaseContextRuntime.hpp","src/battle/GameMode.hpp","src/battle/Collision.hpp","src/config/ScoreData.hpp","src/input/InputSelection.hpp","scripts/coff_eh.py"]
+[units.fighter-slot-initialize-sync.symbols]
+"??0Alice@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x00524850
+"??0Aya@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0067D7E0
+"??0Chirno@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x006FB830
+"??0Iku@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0069C4F0
+"??0Komachi@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x006580C0
+"??0Marisa@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x004D2780
+"??0Meirin@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0072E470
+"??0Namazu@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x007EC4C0
+"??0Patchouli@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x005563C0
+"??0Reimu@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x004AE5F0
+"??0Remilia@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0059BF90
+"??0Sakuya@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x004FF4F0
+"??0Sanae@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0074CA60
+"??0Suika@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x00609D40
+"??0Suwako@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x00784190
+"??0Tenshi@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x006C1330
+"??0Udonge@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x00633E90
+"??0Utsuho@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x007B78C0
+"??0Youmu@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x0057AE70
+"??0Yukari@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x005DEDA0
+"??0Yuyuko@roster_factory@th123@@QAE@PAUSide@MatchSetup@2@@Z" = 0x005B9760
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?initialize_fighter_spell_resources@Fighter@th123@@QAEXXZ" = 0x0046C0B0
+"?mark_secondary_available@ScoreData@th123@@QAEXH@Z" = 0x0042EE80
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_slot_sync_4642f0@FighterPhaseContextRuntimeView@th123@@QAEXIPAUSide@MatchSetup@2@@Z" = 0x00851777
+[units.fighter-slot-initialize-sync.coff_eh]
+layout = "unwind"
+handler_address = 0x00851777
+handler_size = 258
+xdata_address = 0x0087C954
+xdata_size = 204
+[units.fighter-slot-initialize-sync.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.fighter-slot-initialize-sync.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
