@@ -1878,3 +1878,4 @@ attackobject-select-sequence,0x004652A0,202,202,src/characters/AnimationSequence
 attackobject-reset-sequence,0x00465370,154,154,src/characters/AnimationSequenceVirtuals.cpp,?reset_sequence@AnimationSequenceObjectView@th123@@UAEHXZ,exact,selected cold VC8 SP1 whole sequence owner and all relocations verified
 fighter-base-round-reset,0x0046B9A0,1525,1525,src/battle/FighterRoundReset.cpp,?reset_base_round@FighterRoundResetView@th123@@QAEXXZ,exact,selected cold VC8 SP1 full reset and 23 relocations verified
 arcade-native-round-setup,0x00483200,1366,1366,src/battle/BattleManagerArcadeRound.cpp,?prepare_battle_setup_472110@CBattleManagerArcade@th123@@UAEXPAUMatchSetup@2@@Z,exact,selected cold VC8 SP1 full arcade setup and 82 associated EH bytes verified
+cg-vertical-and-horizontal-gage-render,0x0041B500,1010,1010,src/ui/GageRender.cpp,?render@CGage@@UAEXMM@Z,exact,selected cold VC8 SP1 full gage render and all nine relocations verified

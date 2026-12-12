@@ -10,8 +10,7 @@ float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 } // namespace th123
 using namespace th123;
 
-// Three fill directions precede the shared rotated-quad draw. This body
-// is still pending the full byte comparison.
+// Three fill directions precede the shared rotated-quad draw.
 #pragma float_control(except, off, push)
 void CGage::render(float x, float y)
 {
@@ -26,19 +25,19 @@ void CGage::render(float x, float y)
     case 0: {
         float right = x - pivot_x_80 * scale_x_88 + texture_width_78 * scale_x_88 - 0.5f;
         vertices_08[1].x = right;
-        float top = y - pivot_y_84 * scale_y_8c - 0.5f;
-        vertices_08[1].y = top;
+        float edge = y - pivot_y_84 * scale_y_8c - 0.5f;
+        vertices_08[1].y = edge;
         float left = right - texture_width_78 * fraction * scale_x_88;
         vertices_08[0].x = left;
         vertices_08[2].x = left;
-        vertices_08[0].y = top;
-        float bottom = texture_height_7c * scale_y_8c + top;
-        vertices_08[2].y = bottom;
-        vertices_08[3].y = bottom;
+        vertices_08[0].y = edge;
+        edge = texture_height_7c * scale_y_8c + edge;
+        vertices_08[2].y = edge;
+        vertices_08[3].y = edge;
         vertices_08[3].x = right;
-        float u = vertices_08[1].u - fraction * u_span_94;
-        vertices_08[0].u = u;
-        vertices_08[2].u = u;
+        edge = vertices_08[1].u - fraction * u_span_94;
+        vertices_08[0].u = edge;
+        vertices_08[2].u = edge;
         break;
     }
     case 1: {

@@ -35962,6 +35962,25 @@ compare_size = 154
 "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
 "__invalid_parameter_noinfo" = 0x0081FF70
 
+[units.cg-vertical-and-horizontal-gage-render]
+artifact_kind = "coff"
+source = "src/ui/GageRender.cpp"
+object = "build/ui/GageRender.obj"
+inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/RenderModeManager.hpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/Gage.hpp"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT", "/fp:strict"]
+symbol = "?render@CGage@@UAEXMM@Z"
+target_address = 0x0041B500
+size = 1010
+compare_size = 1010
+
+[units.cg-vertical-and-horizontal-gage-render.symbols]
+"?bind@TextureManager@@QAEXUDesignTextureHandle@th123@@H@Z" = 0x00405190
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580
+"__real@3f000000" = 0x008677A8
+
 [units.arcade-native-round-setup]
 artifact_kind = "coff"
 source = "src/battle/BattleManagerArcadeRound.cpp"

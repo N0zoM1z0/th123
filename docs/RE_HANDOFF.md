@@ -1785,3 +1785,16 @@ still agrees. Frame `18h` vs native `14h`, address-dependent branches,
 and x87/call scheduling elsewhere remain unresolved. Explicit ribbon
 or hue tail-sharing probes regress the full function; do not credit
 matching extent alone. See `MeirinIntervals.{shape,stack}`.
+
+## Complete CGage renderer
+
+`41B500/1010` is exact in `src/ui/GageRender.cpp`. Reuse the working
+edge coordinate in horizontal mode for its top, bottom and U edge.
+This preserves its own instructions and recovers the later vertical
+mode's `fld st(3); fmul [esi+7C]` ordering. The TH105 source suggested
+this source form; TH123 slot `87109C+1C`, both RET 8 exits, three call
+bindings, manager/device references and all three half-literal operands
+were checked independently. The entire renderer and all nine relocations
+match. Cold replay was limited to this owner and the one linked consumer
+`design-rectangle-vector-construct`; both passed. No credit for the
+pending Design loader itself or other gauge/tile functions.
