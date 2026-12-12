@@ -1,3 +1,4 @@
+#include "MenuBattle.hpp"
 #include "MenuConnectDispatch.hpp"
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
@@ -16,29 +17,10 @@ namespace th123 {
 
 struct BattleController;
 
+void render_menu_cursor(float,float,float);
 struct ProfileFooterMemberView {
     void render_profile_menu_footer();
 };
-
-class CMenuBattle : public Menu {
-public:
-    explicit CMenuBattle(BattleController *owner);
-    virtual ~CMenuBattle();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
-
-private:
-    signed char state_04;
-    TitleDesignResource design_08;
-    UiDesignObject *items_3c[5];
-    MenuCursorState cursor_50;
-    std::vector<int> menu_entries_64;
-    BattleController *owner_74;
-};
-
-typedef char CMenuBattle_size_must_be_0x78[
-    sizeof(CMenuBattle) == 0x78 ? 1 : -1];
 
 CMenuBattle::~CMenuBattle()
 {
@@ -48,7 +30,7 @@ CMenuBattle::~CMenuBattle()
 void CMenuBattle::render()
 {
     UiDesignObject *item = items_3c[cursor_50.selection];
-    render_cursor(item->x, item->y + 4.0f + 4.0f, 256.0f);
+    render_menu_cursor(item->x, static_cast<float>(item->y+5.0),256.0f);
     design_08.render();
     reinterpret_cast<ProfileFooterMemberView *>(this)
         ->render_profile_menu_footer();
