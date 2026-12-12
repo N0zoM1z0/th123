@@ -569,3 +569,65 @@ Background constructor and large character action candidates remain open;
 this checkpoint prioritized shared battle business logic instead.
 Only modified/new or directly affected exact units were replayed; no full
 cold replay, whole-product link or central Factory acceptance claimed.
+
+## Combo HUD and profile selection checkpoint (gpt-web, 2026-12-12)
+
+Base ca3c657; implementation commits through 06bdb89 add 12 complete
+owners, 3,304 callable B and 3,339 payload B. Local ledger: 1,594 exact
+functions, 1,125,728 callable B, 1,166,274 payload B (24.78% of .text).
+
+- 182c0f1: combo HUD record update 4792E0/572, render 478E30/156, native
+  deque push_back 479270/101 and Growmap 479110/341. Real fighter hit
+  count +4B4, flags +4AD, player +350. Update computes cosine before
+  decrementing timer, double 300.0/-300.0 scaling.
+- 3989dd5: combo value render 478C90/413, resource release 478C40/7,
+  genuine float number adapters 478C70/10 and 478C80/6. Hit count signed
+  clamp at 99, quantity +4B6, rate +4B0 times 100.0, limit +4B8;
+  checked deque traversal advances display position by 12.0.
+- 284d150: player profile name color/texture 434C80/516, real font
+  owner and configuration, signed max(0,(int(length)-16)/2+1)
+  adjustment, grouped white RGB stores before the supplied RGB stores,
+  actual encoded font-name literal. EH 84E19B/57, xdata 879B0C/44.
+- 291fab1: primary menu eight-way dispatch 44CBC0/669 callable,
+  704 payload, including complete native jump table and 82-byte EH
+  section (entry 84FC97, xdata 87B040/76). Corrected actual
+  CProfileCharacterSelect layout from old 0x288 to 0xF14, with 21
+  DesignTextureHandle objects at +13C and 21 CSprite objects at +190,
+  design +DB4, items +DE8, cursors +E3C/+E50, guide +E64,
+  count +F0C and last row +F10. Destructor 44D690/238 (EH section
+  115 B, entry 84FDB8, xdata 87B104/84). Five previous keyconfig and
+  preview owners also replay exact. EH base records initially wrong
+  for these two new units were corrected before commit, then all
+  seven units passed strict replay.
+- 06bdb89: complete character selection render 44D2C0/275, all 21
+  roster icon positions, special return-row cursor, design/player/guide
+  rendering. Native cursor helper 443A50 has three cdecl float arguments
+  (not the old Menu member declaration). Helper itself remains uncredited.
+
+Private experiments are in .analysis/gpt-web-battle-next/. Outstanding:
+- Base fighter round reset 46B9A0 still 1525 B / 1431 of 1433 comparable
+  bytes; new front-int, spell-ref, spell-short, compare-unsigned
+  controls preserve the two exchanged checked-deque memory operands.
+  mode-first regresses to 1519 B. No new credit. Previous best unchanged.
+- BG34 constructor 474F70/2020: real initial scroll value is 1200.0f
+  (85AE90), not zero. Corrected private candidate remains 1998 B;
+  not accepted. Do not confuse length with a matching body.
+- Combo resource load 478EF0/413: typed candidates 427/437 B, delete
+  form 403 B. Native retains object in EDI rather than extra EBP/interior
+  pointer; loader unresolved.
+- Character selection constructor 44D780/820: complete natural private
+  candidate ProfileCharacterSelectConstructor.cpp 801 B. branches,
+  count, index, iconfirst variants 808/808/809/808 B; none exact.
+  Native first 0x167 bytes structurally match baseline; remaining
+  count/cursor setup and texture-loading loop scheduling differ.
+  Real roster from secondary_indices_6c, ids 100..120, design
+  data/profile/deck1/deck1.dat, each icon path
+  data/profile/deck1/%02da_%s.bmp. Do not register before complete
+  body and associated exception metadata match.
+- Character selection update 44D4A0/488 and native deck editor
+  construction 450880/2214 remain open. Native update allocates
+  0x840 bytes; old CProfileDeckEdit layout 0x6B0 is stale, and no
+  fake allocation-size view should be used to claim this owner.
+
+Only selected changed/new and directly affected owners replayed.
+No full cold replay, whole-program link, or central Factory acceptance.
