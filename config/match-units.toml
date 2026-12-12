@@ -33487,3 +33487,27 @@ inputs = ["src/characters/FighterInputPolicy.hpp", "src/battle/CommonFighterActi
 "?g_current_weather_id@th123@@3HA" = 0x008971C0
 "?g_secondary_event_effect_id@th123@@3HA" = 0x008971C4
 "?trigger_secondary_event_effect@EventSubobject130@th123@@QAEXH@Z" = 0x004388E0
+
+[units.practice-native-input-controls]
+artifact_kind = "coff"
+source = "src/battle/PracticeInputControl.cpp"
+object = "build/battle/PracticeInputControl.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_local_practice_battle_controls_427190@PracticeInputState@th123@@QAEXXZ"
+target_address = 0x0042A5E0
+size = 662
+compare_size = 662
+inputs = ["src/battle/PracticeInputState.hpp", "src/battle/GameMode.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/ui/MenuPractice.hpp", "src/input/InputManager.hpp", "src/battle/SpellData.hpp", "src/battle/SpellRuntime.hpp"]
+[units.practice-native-input-controls.symbols]
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?advance_resource_sequence@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468D10
+"?draw_card@FighterCardRuntimeView@th123@@QAEXXZ" = 0x00469990
+"?g_current_weather_id@th123@@3HA" = 0x008971C0
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"?g_scene_renderer@th123@@3PAUPracticeSceneView@1@A" = 0x008985E4
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_network_session@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
+"?is_in_hitstun@FighterObjectQueryView@th123@@QAEHXZ" = 0x00469EF0
+"?is_menu_initial_press@th123@@YA_NE_N00@Z" = 0x0043DE30
+"?select_pair_mode@PairEmbeddedModeView@th123@@QAEXHH@Z" = 0x00439770
+"?set_sequence_mode@SpellDataOwner@th123@@QAEXE@Z" = 0x00435D80

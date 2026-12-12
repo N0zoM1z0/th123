@@ -1751,3 +1751,4 @@ battlemanager-native-win-scenario,0x00481AF0,959,959,src/battle/BattleWinScenari
 battlemanager-native-phase-transition,0x00481EB0,648,692,src/battle/BattleManagerTransition.cpp,?transition_slot_34@CBattleManager@th123@@UAEXH@Z,exact,selected cold VC8 SP1 complete function replay
 fighter-native-weather-timer-reduction,0x00483CE0,126,126,src/characters/FighterWeatherCycle.cpp,?update_skill_state@FighterInputPolicyView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 fighter-native-cycle-pending-weather,0x00483DB0,314,396,src/characters/FighterWeatherCycle.cpp,?call_483db0@CommonActionEntryView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+practice-native-input-controls,0x0042A5E0,662,662,src/battle/PracticeInputControl.cpp,?update_local_practice_battle_controls_427190@PracticeInputState@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
