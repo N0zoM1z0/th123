@@ -1810,3 +1810,5 @@ battle-native-reset-fighter-fields-6b4-728,0x004797A0,222,222,src/battle/NativeB
 battleobjectmanager-native-background-update,0x004709E0,1108,1108,src/battle/BattleObjectManagerRuntime.cpp,?update_background_runtime_466f40@BattleObjectManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 battle-native-shared-render-sequence,0x0047A8D0,209,209,src/battle/SharedBattlePhase.cpp,?run_shared_battle_phase_sequence@SharedBattlePhaseController@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 battlemanager-native-shared-pre-phase,0x0047A9B0,39,39,src/battle/SharedBattlePhase.cpp,?run_shared_pre_phase_46bf00@CBattleManager@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+score-native-mark-stage-available,0x00430C60,58,58,src/config/ScoreStageAvailability.cpp,?mark_stage_available@ScoreStageAvailabilityView@th123@@QAEXH@Z,exact,selected cold VC8 SP1 complete function replay
+battleobjectmanager-native-publish-stage,0x00471500,140,140,src/battle/BattleObjectStage.cpp,?publish_stage@BattleObjectManager@th123@@QAEXHH_N@Z,exact,selected cold VC8 SP1 complete function replay
