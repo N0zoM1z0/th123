@@ -11,11 +11,12 @@ struct ScenarioBalloonEntry {
     int type_098;
     int age_09c, resize_timer_0a0;
     int slot_0a4;
-    unsigned char unknown_0a8[8];
+    unsigned text_width_0a8, text_height_0ac;
     float x_0b0, y_0b4;
     unsigned char alpha_0b8;
     unsigned char unknown_0b9[3];
     int target_width_0bc, width_0c0;
+    __forceinline ScenarioBalloonEntry() { texture_000 = 0; }
     ~ScenarioBalloonEntry();
 };
 struct ScenarioSpriteLayerOwner {
