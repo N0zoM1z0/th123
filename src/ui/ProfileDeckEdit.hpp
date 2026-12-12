@@ -47,7 +47,8 @@ public:
     virtual void render();
 
     void import_deck_counts(const ProfileDeckKeyDeque &source, ProfileDeckCountMap *destination);
-    void export_deck_counts(ProfileDeckKeyDeque *destination);
+    void export_deck_counts(ProfileDeckKeyDeque *destination, ProfileDeckCountMap *counts);
+    void select_deck(int index);
     int count_cards(ProfileDeckCountMap *counts);
     void select_filter(signed char category);
     void show_record(SpellRecordView *record);

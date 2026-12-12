@@ -30287,3 +30287,33 @@ compare_size = 69
 inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp"]
 [units.deck-sort-map-allocate-node.symbols]
 "??2@YAPAXI@Z" = 0x0081FBDC
+
+[units.profile-deck-export-counts]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckExport.cpp"
+object = "build/ui/ProfileDeckExport.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?export_deck_counts@CProfileDeckEdit@th123@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@PAV?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@4@@Z"
+target_address = 0x0044F820
+size = 155
+compare_size = 155
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-export-counts.symbols]
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0042EF50
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CF90
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.profile-deck-select-deck]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckExport.cpp"
+object = "build/ui/ProfileDeckExport.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?select_deck@CProfileDeckEdit@th123@@QAEXH@Z"
+target_address = 0x00450050
+size = 48
+compare_size = 48
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py"]
+[units.profile-deck-select-deck.symbols]
+"?count_cards@CProfileDeckEdit@th123@@QAEHPAV?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@@Z" = 0x0044E230
+"?select_filter@CProfileDeckEdit@th123@@QAEXC@Z" = 0x0044F930
