@@ -30317,3 +30317,41 @@ inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp"
 [units.profile-deck-select-deck.symbols]
 "?count_cards@CProfileDeckEdit@th123@@QAEHPAV?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@@Z" = 0x0044E230
 "?select_filter@CProfileDeckEdit@th123@@QAEXC@Z" = 0x0044F930
+
+[units.profile-deck-native-update]
+artifact_kind = "coff"
+source = "src/ui/ProfileDeckUpdate.cpp"
+object = "build/ui/ProfileDeckUpdate.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update@CProfileDeckEdit@th123@@UAE_NXZ"
+target_address = 0x00450080
+size = 1691
+compare_size = 1691
+inputs = ["src/ui/ProfileDeckEdit.hpp", "src/ui/ProfileDeckResourceLifetime.hpp", "src/ui/Menu.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Title.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp", "src/battle/SpellData.hpp", "scripts/coff_eh.py", "src/ui/PlayerSlotDeckAccess.hpp", "src/ui/ProfileMenu.hpp", "src/input/InputManager.hpp", "src/ui/UiPrimitives.hpp", "src/ui/MenuSelect.hpp"]
+[units.profile-deck-native-update.symbols]
+"??9const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QBE_NABV012@@Z" = 0x0044DAE0
+"??A?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@std@@@3@@std@@QAEAAViterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th123@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th123@@@std@@@4@$0A@@std@@@1@I@Z" = 0x00433C90
+"??Citerator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QBEPAU?$pair@$$CBFC@2@XZ" = 0x004565E0
+"??_C@_0BL@BAOBEPHK@?$IDf?$IDb?$IDL?$IC?$KK20?$JG?$IH?$IC?E?$IC?M?$IC?$KA?$IC?h?$IC?$NM?$IC?$LJ?$IC?q?$AA@" = 0x00859960
+"??_C@_0CN@BNOPHOAM@?$IN?2?$JCz?$IC?p?$IPI?$JH?$LJ?$IC?$LF?$IC?$NM?$IC?$LH?$IBB?$JF?R?$IPW?$JD?$OA?$JHe?$IC?p?$IDZ?$IB?$FL@" = 0x00859930
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0042EF50
+"?available_count_for_index_448df0@CProfileDeckEdit@th123@@QAEHH@Z" = 0x0044E0C0
+"?count_cards@CProfileDeckEdit@th123@@QAEHPAV?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@@Z" = 0x0044E230
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?export_deck_counts@CProfileDeckEdit@th123@@QAEXPAV?$deque@FV?$allocator@F@std@@@std@@PAV?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@4@@Z" = 0x0044F820
+"?find@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABF@Z" = 0x0044E050
+"?get_deck@PlayerSlotDeckAccess@th123@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@HC@Z" = 0x004356A0
+"?insert@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBFC@2@@Z" = 0x0044F3E0
+"?is_menu_initial_press@th123@@YA_NE_N00@Z" = 0x0043DE30
+"?refresh_selected_record@CProfileDeckEdit@th123@@QAEXXZ" = 0x0044E330
+"?save_to_profile@ProfileMenuBaseData@th123@@QAE_NPBD@Z" = 0x00434FB0
+"?select_deck@CProfileDeckEdit@th123@@QAEXH@Z" = 0x00450050
+"?select_filter@CProfileDeckEdit@th123@@QAEXC@Z" = 0x0044F930
+"?show_profile_message@Menu@th123@@IAEXPBD_N@Z" = 0x00443730
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"?update@GuideOverlay@th123@@QAEXXZ" = 0x00443220
+"?update@MenuCursorState@th123@@QAE_NXZ" = 0x0041FBF0
+"?update_confirmation@DeckDialogView@th123@@QAEHXZ" = 0x00443960
+"?update_message@DeckDialogView@th123@@QAEHXZ" = 0x004437D0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"_g_active_menu_input" = 0x0089A394
