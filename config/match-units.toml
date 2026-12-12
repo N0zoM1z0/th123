@@ -27804,3 +27804,54 @@ inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseCont
 [units.fighter-native-release-list-append.symbols]
 "?_Buynode@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@2@PAU342@0ABQAUFighterPhaseObjectView@th123@@@Z" = 0x006FB680
 "?_Incsize@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
+
+[units.scenario-native-configure]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeReset.cpp"
+object = "build/battle/ScenarioNativeReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?configure@ScenarioNativeLifetime@th123@@UAEXPAVCInputManager@@@Z"
+target_address = 0x0045C6B0
+size = 90
+compare_size = 90
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp"]
+[units.scenario-native-configure.symbols]
+"?configure@TextFontOwner194@th123@@QAEXPBUTextFontConfig128@2@@Z" = 0x00411840
+"?reset@ScenarioResultResource@th123@@QAEXXZ" = 0x0045C030
+
+[units.scenario-native-clear-runtime]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeReset.cpp"
+object = "build/battle/ScenarioNativeReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?clear_runtime@ScenarioNativeLifetime@th123@@UAEXXZ"
+target_address = 0x0045FF70
+size = 61
+compare_size = 61
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp"]
+[units.scenario-native-clear-runtime.symbols]
+"?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@2@@Z" = 0x0045E370
+"?release_all_tracked_objects@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEXXZ" = 0x0045F210
+
+[units.scenario-native-reset-runtime]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeReset.cpp"
+object = "build/battle/ScenarioNativeReset.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_runtime@ScenarioNativeLifetime@th123@@QAEXXZ"
+target_address = 0x0045FFB0
+size = 399
+compare_size = 399
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp"]
+[units.scenario-native-reset-runtime.symbols]
+"??_C@_00CNPNBAHC@?$AA@" = 0x00871030
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x0045C870
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?clear@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@QAEXXZ" = 0x0045CEB0
+"?clear_entries@ScenarioSpriteLayerOwner@th123@@QAEXXZ" = 0x0045BA60
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?release_all_tracked_objects@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEXXZ" = 0x0045F210
+"?release_slot@NativeFighterSlotContext@th123@@QAEXI@Z" = 0x0046EA50
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@41000000" = 0x00867810
+"__real@43c40000" = 0x00858ED0

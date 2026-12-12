@@ -30,7 +30,9 @@ struct ScenarioNativeLifetime {
     TextFontOwner194 font_068;
     TextFontConfig128 config_1fc;
     int field_324;
-    unsigned char unknown_328[0x14];
+    float window_x_328, window_y_32c;
+    int window_width_330, window_state_334;
+    unsigned window_color_338;
     std::map<std::string,ScenarioTextEntryDC> text_entries_33c;
     std::list<ScenarioRenderEntry9C> render_entries_348;
     std::list<ScenarioRenderEntry9C> render_entries_354;
@@ -39,7 +41,10 @@ struct ScenarioNativeLifetime {
     ScenarioResultResource result_3a0;
     ScenarioSpriteLayerOwner layers_4c8;
     std::string string_7e8,string_804,string_820;
-    unsigned char unknown_83c[0x1c];
+    unsigned char unknown_83c[4];
+    unsigned char state_840, state_841, state_842, state_843, state_844, state_845;
+    unsigned char unknown_846[2];
+    int field_848,field_84c,field_850,field_854;
     ScenarioPendingOwner pending_858;
 };
 typedef char CheckScenarioMap[offsetof(ScenarioNativeLifetime,text_entries_33c)==0x33c?1:-1];

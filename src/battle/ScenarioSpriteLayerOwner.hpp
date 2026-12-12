@@ -15,7 +15,8 @@ struct ScenarioSpriteLayerOwner {
     CSprite sprites_14[5];
     unsigned left_width_2f8, right_width_2fc, center_width_300, loop_height_304;
     std::list<ScenarioBalloonEntry> entries_308;
-    unsigned char unknown_314[0xc];
+    int field_314;
+    unsigned char unknown_318[8];
     ScenarioSpriteLayerOwner();
     ~ScenarioSpriteLayerOwner();
     void initialize();
