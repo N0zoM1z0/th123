@@ -15,3 +15,5 @@ template std::string &std::string::assign(
     const std::string &, std::string::size_type, std::string::size_type);
 template std::string &std::string::append(
     const std::string &, std::string::size_type, std::string::size_type);
+
+template std::string std::operator+(const char *,const std::string &);

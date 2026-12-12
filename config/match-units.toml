@@ -31991,3 +31991,33 @@ xdata_size = 52
 "??_C@_0N@OJMCOI@?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596E0
 "??_C@_0BD@DGKJOMLO@?$JG?$LM?$JBO?$IC?p?$JF?O?$INX?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B7C
 "??_C@_0BJ@ENDLJDEC@?$JG?$LM?$JBO?$IC?L?$JF?O?$INX?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B60
+
+[units.string-prefix-cstr-operator-plus]
+artifact_kind = "coff"
+source = "src/assets/String28Operations.cpp"
+object = "build/assets/String28Operations.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z"
+target_address = 0x0042BEA0
+size = 179
+compare_size = 179
+inputs = ["src/assets/String28.hpp","scripts/coff_eh.py"]
+[units.string-prefix-cstr-operator-plus.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004087B0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"___security_cookie" = 0x008943B8
+"__ehhandler$??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x00854918
+[units.string-prefix-cstr-operator-plus.coff_eh]
+layout = "unwind"
+handler_address = 0x00854918
+handler_size = 35
+xdata_address = 0x008805D0
+xdata_size = 44
+[units.string-prefix-cstr-operator-plus.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.string-prefix-cstr-operator-plus.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
