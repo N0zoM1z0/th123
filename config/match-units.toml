@@ -25310,3 +25310,42 @@ compare_size = 13
 inputs = ["src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp"]
 [units.texture-handle-guard-dtor.symbols]
 "__imp__LeaveCriticalSection@4" = 0x00857118
+
+[units.secondary-animation-point-deque-front]
+artifact_kind = "coff"
+source = "src/library/SecondaryAnimationDeque.cpp"
+inputs = ["src/battle/SecondaryAnimationRender.hpp","src/battle/EffectSprite.hpp"]
+object = "build/library/SecondaryAnimationDeque.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?front@?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th123@@XZ"
+target_address = 0x00433A00
+size = 70
+compare_size = 70
+[units.secondary-animation-point-deque-front.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.secondary-animation-point-deque-subscript]
+artifact_kind = "coff"
+source = "src/library/SecondaryAnimationDeque.cpp"
+inputs = ["src/battle/SecondaryAnimationRender.hpp","src/battle/EffectSprite.hpp"]
+object = "build/library/SecondaryAnimationDeque.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??A?$deque@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@@std@@QAEAAUSecondaryAnimationPoint@th123@@I@Z"
+target_address = 0x00433C90
+size = 99
+compare_size = 99
+[units.secondary-animation-point-deque-subscript.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.secondary-animation-point-iterator-subtract]
+artifact_kind = "coff"
+source = "src/library/SecondaryAnimationDeque.cpp"
+inputs = ["src/battle/SecondaryAnimationRender.hpp","src/battle/EffectSprite.hpp"]
+object = "build/library/SecondaryAnimationDeque.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "??G?$_Deque_iterator@USecondaryAnimationPoint@th123@@V?$allocator@USecondaryAnimationPoint@th123@@@std@@$00@std@@QBE?AV01@H@Z"
+target_address = 0x00433BE0
+size = 69
+compare_size = 69
+[units.secondary-animation-point-iterator-subtract.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
