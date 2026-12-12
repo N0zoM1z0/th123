@@ -412,3 +412,51 @@ Bounded local replay only: see update-replay.log, text-replay.log,
 create-replay.log and slot-init-replay.log for selected affected units.
 No full-repository replay, whole-product link or central Factory
 acceptance claimed.
+
+## Timeline runtime follow-up (gpt-web, 2026-12-12)
+
+Base 3809835, four implementation/verification commits through 91c30ec:
+15 new exact owners, 4,258 callable bytes and 4,304 payload bytes.
+The local ledger is now 1,549 exact owners, 1,111,860 callable bytes and
+1,152,371 payload bytes.
+
+- c10374f: genuine VC8 timeline container providers (10 owners / 1,874 B):
+  typed handle deque back 436550/95 and growth 4177D0/344,
+  sprite deque back 456CE0/87, push 458120/94 and growth 457DD0/341,
+  event tree insert 457F30/107, internal insertion 457690/509,
+  node allocation 456610/87, render record list push 45A620/50
+  and growth 4575F0/160. The two EH owners and literals were verified.
+  The folded handle append 417510 already has credit, not counted again.
+  No public RenderTimeline layout change was made in this checkpoint.
+- a4502aa: complete 45A110/760 registry with all 19 commands and 57
+  relocations. Native command IDs are bpm=0, pic=1, rect=2, bgm=3,
+  play=4, x/y/u/v=5..8, r/g/b/alpha=9..12, sx/sy/angle=13..15,
+  interval=16, notify=17, end=18.
+- 950191d: complete scene timeline update 457890/794 callable/840
+  payload, 49 relocations (12 internal, 37 external). Correct native
+  BGM load/play timing, checked iterator calls, interpolation switch
+  and frame quotient. Const iterator dereference in the interpolation
+  calls and ordinary SDK iterator increment (not an extern-template
+  increment) are needed. Expose actual end-time at +0C; unchanged
+  easing and float interpolation passed local replay.
+- 91c30ec: full 41EE40/695 event-tree erase (inventory 640 is too short),
+  associated 35-byte EH handler and 44-byte xdata, 41EBC0/99 increment,
+  4565E0/36 dereference. All three providers and the timeline update
+  replayed exact.
+
+Private candidates retained in .analysis/gpt-web-scenario-close/.
+TimelineLoader-typed.cpp is complete first-pass natural source for the
+2,098-byte 45A660 callable, 2,228-byte owned payload; emits 2,208 B.
+Unsigned baseline 2,244 B, by-value CSpriteEx handle 2,252 B,
+find-order and event-write controls 2,240 B, scoped named temporaries
+2,264 B. None is exact; stack homes, blank sprite argument passing and
+temporary lifetime sequencing differ. The full loader is not credited.
+The 45EDC0/201 system-effect prune candidate matches all but five
+non-relocation bytes (SDK list erase register order); derived-pointer
+and iterator temporary variants are neutral. The previous 45EF50
+scenario install and 45B0D0 balloon-render candidates remain unaccepted,
+as does the 460900/6692 complete scenario command owner. This checkpoint
+did not solve their residuals or the large per-character action owners.
+The byte interpolator 456180, BGM 43FE10/43FF10 and full nominal
+scene/texture type unification remain open. No full product link,
+full cold replay or central Factory acceptance has been claimed.
