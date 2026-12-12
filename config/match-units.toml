@@ -27747,3 +27747,60 @@ xdata_size = 44
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.scenario-render-list-clear.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.fighter-native-rebuild-active-slots]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotRebuild.cpp"
+object = "build/battle/NativeFighterSlotRebuild.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?rebuild_active_slots@NativeFighterSlotContext@th123@@QAEXXZ"
+target_address = 0x0046E9E0
+size = 103
+compare_size = 103
+inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
+[units.fighter-native-rebuild-active-slots.symbols]
+"?erase@?$vector@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@2@V32@0@Z" = 0x00464EE0
+"?push_back@?$vector@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAEXABQAUFighterPhaseObjectView@th123@@@Z" = 0x007EBDF0
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.fighter-native-release-slot]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotMethods.cpp"
+object = "build/battle/NativeFighterSlotMethods.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?release_slot@NativeFighterSlotContext@th123@@QAEXI@Z"
+target_address = 0x0046EA50
+size = 69
+compare_size = 69
+inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
+[units.fighter-native-release-slot.symbols]
+"?push_back@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAEXABQAUFighterPhaseObjectView@th123@@@Z" = 0x0046E7F0
+"?rebuild_active_slots@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E9E0
+"__imp__SetEvent@4" = 0x00857040
+
+[units.fighter-native-activate-slot]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotMethods.cpp"
+object = "build/battle/NativeFighterSlotMethods.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?activate_slot@NativeFighterSlotContext@th123@@QAE_NI@Z"
+target_address = 0x0046EAA0
+size = 38
+compare_size = 38
+inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
+[units.fighter-native-activate-slot.symbols]
+"?rebuild_active_slots@NativeFighterSlotContext@th123@@QAEXXZ" = 0x0046E9E0
+
+[units.fighter-native-release-list-append]
+artifact_kind = "coff"
+source = "src/battle/NativeFighterSlotRebuild.cpp"
+object = "build/battle/NativeFighterSlotRebuild.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?push_back@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@QAEXABQAUFighterPhaseObjectView@th123@@@Z"
+target_address = 0x0046E7F0
+size = 50
+compare_size = 50
+inputs = ["src/battle/NativeFighterSlotContext.hpp","src/battle/FighterPhaseContext.hpp"]
+[units.fighter-native-release-list-append.symbols]
+"?_Buynode@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@2@PAU342@0ABQAUFighterPhaseObjectView@th123@@@Z" = 0x006FB680
+"?_Incsize@?$list@PAUFighterPhaseObjectView@th123@@V?$allocator@PAUFighterPhaseObjectView@th123@@@std@@@std@@IAEXI@Z" = 0x0047D030
