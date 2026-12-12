@@ -25349,3 +25349,19 @@ size = 69
 compare_size = 69
 [units.secondary-animation-point-iterator-subtract.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.spelldataowner-set-sequence-mode]
+artifact_kind = "coff"
+source = "src/battle/SpellDataInputSetup.cpp"
+object = "build/battle/SpellDataInputSetup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_sequence_mode@SpellDataOwner@th123@@QAEXE@Z"
+target_address = 0x00435D80
+size = 387
+compare_size = 387
+inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/characters/CharacterSpellResource.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/ProfileDeckResourceLifetime.hpp"]
+[units.spelldataowner-set-sequence-mode.symbols]
+"??4?$deque@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z" = 0x0042DBB0
+"?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
+"?shuffle_selection@SpellDataOwner@th123@@QAEXXZ" = 0x00435C70
+"__invalid_parameter_noinfo" = 0x0081FF70

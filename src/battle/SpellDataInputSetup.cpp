@@ -24,8 +24,28 @@ void CharacterSpellResources::initialize_side_payload(
 void SpellDataOwner::set_sequence_mode(unsigned char value)
 {
     selection_ids_34 = loaded_spell_ids_20;
-    if (value != 0)
-        shuffle_selection();
+    if (value == 0)
+        return;
+
+    // TH123 checks the twenty-card deck before entering the shuffle path.
+    if (selection_ids_34.size() != 20) {
+        selection_ids_34.clear();
+        goto shuffle;
+    }
+    for (int i = 0; i < 20; ++i) {
+        int repeats = 0;
+        for (int j = 0; j < 20; ++j) {
+            if (selection_ids_34[i] == selection_ids_34[j])
+                ++repeats;
+        }
+        if (repeats >= 5) {
+            selection_ids_34.clear();
+            goto shuffle;
+        }
+    }
+
+shuffle:
+    shuffle_selection();
 }
 
 } // namespace th123
