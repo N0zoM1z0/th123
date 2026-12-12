@@ -32741,3 +32741,82 @@ size = 190
 compare_size = 190
 [units.arcade-character-deque-copy-forward-range.symbols]
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-native-prepare-transition]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerArcadeTransitions.cpp"
+object = "build/battle/BattleManagerArcadeTransitions.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?prepare_arcade_transition@CBattleManagerArcade@th123@@QAEXXZ"
+target_address = 0x00482D10
+size = 189
+compare_size = 189
+inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
+[units.arcade-native-prepare-transition.symbols]
+"??_C@_0BE@KBOJKDGH@data?1bgm?1st?$CF02d?4ogg?$AA@" = 0x00858AF4
+"?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0057A500
+"?g_battle_object_manager@th123@@3PAUBattleObjectManager@1@A" = 0x008985E0
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?get_match_setup@th123@@YAPAUMatchSetup@1@XZ" = 0x0043DEB0
+"?initialize_battle_fighter_pair_46a490@ArcadePairSetupView@th123@@QAEXXZ" = 0x00479520
+"?release_slot@NativeFighterSlotContext@th123@@QAEXI@Z" = 0x0046EA50
+"?reset_battle_render_state_and_signal_465f70@BattleObjectManagerResetView@th123@@QAEXXZ" = 0x00470890
+"?set_stage_music_433860@BattleAudioSetupView@th123@@QAEXHH@Z" = 0x00438880
+"?swap_slots@NativeFighterSlotContext@th123@@QAEXII@Z" = 0x0046DA00
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__imp__wsprintfA" = 0x008571D8
+"_load_bgm_source" = 0x0043FE10
+
+[units.arcade-native-info-phase]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerArcadeTransitions.cpp"
+object = "build/battle/BattleManagerArcadeTransitions.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_info_phase_pipeline_472f10@CBattleManagerArcade@th123@@UAEHXZ"
+target_address = 0x00483770
+size = 220
+compare_size = 220
+inputs = ["src/battle/BattleManagerArcade.hpp", "src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/GameMode.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/ui/SceneTransitionState.hpp", "src/audio/BgmTransition.hpp"]
+[units.arcade-native-info-phase.symbols]
+"?fade_bgm@th123@@YAXHH@Z" = 0x0043E180
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?get_async_scene_load_request@th123@@YAHXZ" = 0x0043DDC0
+"?is_scene_fade_in_progress@th123@@YAHXZ" = 0x0043E300
+"?prepare_arcade_transition@CBattleManagerArcade@th123@@QAEXXZ" = 0x00482D10
+"?reset_fighter_fields_6b4_728_view@ArcadeSharedPhaseView@th123@@QAEXXZ" = 0x004797A0
+"?run_global_action_owned_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796B0
+"?run_global_position_status_timer_phase_view@CBattleManager@th123@@QAEXXZ" = 0x004796C0
+"?run_post_update_callbacks_view@ArcadeSharedPhaseView@th123@@QAEXXZ" = 0x004796D0
+"?start_scene_fade_in@th123@@YAXIH@Z" = 0x0043E2C0
+"?start_scene_fade_out@th123@@YAXIH@Z" = 0x0043E280
+
+[units.arcade-character-stage-lookup]
+artifact_kind = "coff"
+source = "src/battle/CharacterStageBgmLookup.cpp"
+object = "build/battle/CharacterStageBgmLookup.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?get_stage_for_character@th123@@YAEH@Z"
+target_address = 0x0043F520
+size = 72
+compare_size = 72
+inputs = []
+[units.arcade-character-stage-lookup.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?g_bootstrap_stages@th123@@3V?$map@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@@std@@A" = 0x008998B4
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.arcade-character-bgm-lookup]
+artifact_kind = "coff"
+source = "src/battle/CharacterStageBgmLookup.cpp"
+object = "build/battle/CharacterStageBgmLookup.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?get_bgm_for_character@th123@@YAEH@Z"
+target_address = 0x0043F570
+size = 72
+compare_size = 72
+inputs = []
+[units.arcade-character-bgm-lookup.symbols]
+"?find@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z" = 0x0043F2F0
+"?g_bootstrap_bgms@th123@@3V?$map@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@@std@@A" = 0x008998CC
+"__invalid_parameter_noinfo" = 0x0081FF70
