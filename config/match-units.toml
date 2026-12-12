@@ -25365,3 +25365,46 @@ inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/characters
 "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ" = 0x00433A50
 "?shuffle_selection@SpellDataOwner@th123@@QAEXXZ" = 0x00435C70
 "__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.playerslotrecord-load-profile]
+artifact_kind = "coff"
+source = "src/ui/PlayerSlotProfileLoad.cpp"
+object = "build/ui/PlayerSlotProfileLoad.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?load_profile@PlayerSlotRecord@th123@@QAE_NPBD@Z"
+target_address = 0x00435300
+size = 751
+compare_size = 751
+inputs = ["src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/MenuSelect.hpp", "src/input/InputManager.hpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "scripts/coff_eh.py"]
+[units.playerslotrecord-load-profile.symbols]
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CFileReader@@6B@" = 0x0085823C
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ" = 0x00433A50
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?normalize_profile_name@ProfileMenuBaseData@th123@@AAEXXZ" = 0x00434E90
+"?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z" = 0x0042CF90
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?load_profile@PlayerSlotRecord@th123@@QAE_NPBD@Z" = 0x0084E258
+"__imp__CloseHandle@4" = 0x008570A4
+"__imp__CreateFileA@28" = 0x0085709C
+"__imp__ReadFile@20" = 0x00857098
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.playerslotrecord-load-profile.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E258
+handler_size = 64
+xdata_address = 0x00879BA0
+xdata_size = 60
+[units.playerslotrecord-load-profile.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1CFileReader@@UAE@XZ" = 0x0040D120
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.playerslotrecord-load-profile.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
