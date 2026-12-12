@@ -1693,3 +1693,4 @@ string-prefix-cstr-operator-plus,0x0042BEA0,179,179,src/assets/String28Operation
 cmenupractice-configure-subcursor,0x0044A3A0,283,283,src/ui/MenuPracticeRuntime.cpp,?configure_subcursor@CMenuPractice@th123@@QAEXH@Z,exact,complete native practice settings update and subcursor binding
 cmenupractice-update,0x0044A4C0,592,592,src/ui/MenuPracticeUpdate.cpp,?update@CMenuPractice@th123@@UAE_NXZ,exact,complete native practice settings update and subcursor binding
 music-list-populate,0x00449F00,883,883,src/ui/MusicListPopulate.cpp,?populate@MusicList@th123@@UAEXXZ,exact,complete native music catalog CSV selection and locked label population with full unwind
+cmenupractice-constructor,0x0044A990,979,979,src/ui/MenuPracticeConstructor.cpp,??0CMenuPractice@th123@@QAE@PAUPracticeOwnerView@1@@Z,exact,"complete native practice menu construction with checked design lookup, updated counts and genuine texture handle return, full unwind"

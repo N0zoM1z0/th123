@@ -32103,3 +32103,58 @@ xdata_size = 92
 "??_C@_0CH@FHBNAFPJ@?$DMcolor?5808080?$DO?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$IBH?$DM?1@" = 0x008595A8
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0BC@KBDMBKEH@deque?$DMT?$DO?5too?5long?$AA@" = 0x00870FDC
+
+[units.cmenupractice-constructor]
+artifact_kind = "coff"
+source = "src/ui/MenuPracticeConstructor.cpp"
+object = "build/ui/MenuPracticeConstructor.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0CMenuPractice@th123@@QAE@PAUPracticeOwnerView@1@@Z"
+target_address = 0x0044A990
+size = 979
+compare_size = 979
+inputs = ["src/ui/MenuPractice.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/assets/TextureManagerLifetime.hpp", "src/engine/TextureHandleValue.hpp", "src/input/InputManager.hpp", "scripts/coff_eh.py"]
+[units.cmenupractice-constructor.symbols]
+"??0?$vector@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE@XZ" = 0x00440610
+"??0CDesignBase@th123@@QAE@XZ" = 0x00422B20
+"??0GuideOverlay@th123@@QAE@XZ" = 0x004432B0
+"??1?$vector@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??_7CMenuPractice@th123@@6B@" = 0x00859680
+"??_7CTile@@6B@" = 0x0085775C
+"??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@" = 0x0085965C
+"??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@" = 0x00859638
+"??_L@YGXPAXIHP6EX0@Z1@Z" = 0x0082008B
+"?bind_object_alt@CDesignBase@th123@@QAEXPAPAUUiDesignObject@2@H@Z" = 0x0044E2B0
+"?find@?$_Tree@V?$_Tmap_traits@IPAUUiDesignObject@th123@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUUiDesignObject@th123@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z" = 0x0040D010
+"?g_practice_settings@th123@@3PAUPracticeBattleSettingsView@1@A" = 0x008971C8
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?insert@?$vector@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@2@V32@ABQAUUiDesignObject@th123@@@Z" = 0x0044A900
+"?load@GuideOverlay@th123@@QAEXH@Z" = 0x00443160
+"?load_texture@TextureManager@@QAE?AUDesignTextureHandle@th123@@PBDPAI1@Z" = 0x00405030
+"?set_texture@CTile@@QAEXIHHHH@Z" = 0x00409CB0
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0CMenuPractice@th123@@QAE@PAUPracticeOwnerView@1@@Z" = 0x0084F8F7
+"__invalid_parameter_noinfo" = 0x0081FF70
+"_g_active_menu_input" = 0x0089A394
+"_g_scene_mode" = 0x00882A94
+[units.cmenupractice-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084F8F7
+handler_size = 98
+xdata_address = 0x0087ADEC
+xdata_size = 76
+[units.cmenupractice-constructor.coff_eh.symbols]
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??1CTile@@UAE@XZ" = 0x0040AF50
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1?$vector@PAUUiDesignObject@th123@@V?$allocator@PAUUiDesignObject@th123@@@std@@@std@@QAE@XZ" = 0x005B8F20
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cmenupractice-constructor.coff_eh.literals]
+"??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@" = 0x0085965C
+"??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@" = 0x00859638
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
