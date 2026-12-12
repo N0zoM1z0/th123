@@ -9922,6 +9922,8 @@ symbol = "??1ScenarioRenderEntry9C@th123@@QAE@XZ"
 target_address = 0x0045C3F0
 size = 85
 compare_size = 85
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp"]
+
 [units.scenariorenderentry9c-dtor.symbols]
 "??_7IColor@@6B@" = 0x00857658
 "?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
@@ -27727,7 +27729,7 @@ symbol = "?clear@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRend
 target_address = 0x0045CEB0
 size = 145
 compare_size = 145
-inputs = ["src/battle/ScenarioData.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py"]
+inputs = ["src/battle/ScenarioData.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "src/battle/ScenarioNativeLifetime.hpp"]
 [units.scenario-render-list-clear.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "??_7IColor@@6B@" = 0x00857658
@@ -27936,7 +27938,7 @@ symbol = "?erase@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRend
 target_address = 0x0045CE40
 size = 102
 compare_size = 102
-inputs = ["src/battle/ScenarioData.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py"]
+inputs = ["src/battle/ScenarioData.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp", "scripts/coff_eh.py", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "src/battle/ScenarioNativeLifetime.hpp"]
 [units.scenario-render-list-erase.symbols]
 "??1ScenarioRenderEntry9C@th123@@QAE@XZ" = 0x0045C3F0
 "??3@YAXPAX@Z" = 0x0081F6FA
@@ -28005,3 +28007,103 @@ inputs = ["src/battle/ScenarioData.hpp", "src/ui/Tile.hpp"]
 "?set_entry_level@ScenarioResultResource@th123@@QAEXHH@Z" = 0x0045BFA0
 "__real@4084000000000000" = 0x008579A0
 "__real@c084000000000000" = 0x00859F30
+
+[units.scenario-native-select-label]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeLabel.cpp"
+object = "build/battle/ScenarioNativeLabel.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?select_label@ScenarioNativeLifetime@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045CD20
+size = 276
+compare_size = 276
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp"]
+[units.scenario-native-select-label.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?compare@?$char_traits@D@std@@SAHPBD0I@Z" = 0x00405560
+"?next_command@CScript@@QAEPAVCCommandBase@@XZ" = 0x00405AC0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?select_label@ScenarioNativeLifetime@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850B38
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.scenario-native-select-label.coff_eh]
+layout = "unwind"
+handler_address = 0x00850B38
+handler_size = 35
+xdata_address = 0x0087BCD0
+xdata_size = 44
+[units.scenario-native-select-label.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenario-native-select-label.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.scenario-native-trim-text-layers]
+artifact_kind = "coff"
+source = "src/battle/ScenarioRenderEntryFade.cpp"
+object = "build/battle/ScenarioRenderEntryFade.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?trim_text_layers@ScenarioNativeLifetime@th123@@QAEXXZ"
+target_address = 0x0045D720
+size = 242
+compare_size = 242
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp"]
+[units.scenario-native-trim-text-layers.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7IColor@@6B@" = 0x00857658
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$?trim_text_layers@ScenarioNativeLifetime@th123@@QAEXXZ" = 0x00850BCB
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.scenario-native-trim-text-layers.coff_eh]
+layout = "unwind"
+handler_address = 0x00850BCB
+handler_size = 38
+xdata_address = 0x0087BD54
+xdata_size = 44
+[units.scenario-native-trim-text-layers.coff_eh.symbols]
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenario-native-trim-text-layers.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.scenario-native-rebuild-text]
+artifact_kind = "coff"
+source = "src/battle/ScenarioRenderEntryFade.cpp"
+object = "build/battle/ScenarioRenderEntryFade.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?rebuild_text@ScenarioNativeLifetime@th123@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+target_address = 0x0045E5D0
+size = 659
+compare_size = 659
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "scripts/coff_eh.py", "src/battle/ScenarioNativeLifetime.hpp", "src/ui/Title.hpp", "src/engine/Sprite.hpp"]
+[units.scenario-native-rebuild-text.symbols]
+"??1ScenarioRenderEntry9C@th123@@QAE@XZ" = 0x0045C3F0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7CSprite@@6B@" = 0x008576AC
+"??_7IColor@@6B@" = 0x00857658
+"?_Buynode@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@2@PAU342@0ABUScenarioRenderEntry9C@th123@@@Z" = 0x0045D630
+"?_Incsize@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@IAEXI@Z" = 0x0045D8A0
+"?clear@?$list@UScenarioRenderEntry9C@th123@@V?$allocator@UScenarioRenderEntry9C@th123@@@std@@@std@@QAEXXZ" = 0x0045CEB0
+"?create_balloon@ScenarioSpriteLayerOwner@th123@@QAEXPBDPAUTextFontOwner194@2@HHMM@Z" = 0x0045BB50
+"?create_text_texture@TitleResourceManager@th123@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z" = 0x004050A0
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$?rebuild_text@ScenarioNativeLifetime@th123@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00850CB9
+"__invalid_parameter_noinfo" = 0x0081FF70
+[units.scenario-native-rebuild-text.coff_eh]
+layout = "unwind"
+handler_address = 0x00850CB9
+handler_size = 58
+xdata_address = 0x0087BE38
+xdata_size = 52
+[units.scenario-native-rebuild-text.coff_eh.symbols]
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"??1ScenarioRenderEntry9C@th123@@QAE@XZ" = 0x0045C3F0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenario-native-rebuild-text.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C

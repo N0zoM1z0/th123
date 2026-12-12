@@ -4,6 +4,7 @@
 #include <list>
 
 namespace th123 {
+struct TextFontOwner194;
 struct ScenarioBalloonEntry {
     DesignTextureHandle texture_000;
     CSprite sprite_004;
@@ -23,12 +24,13 @@ struct ScenarioSpriteLayerOwner {
     unsigned left_width_2f8, right_width_2fc, center_width_300, loop_height_304;
     std::list<ScenarioBalloonEntry> entries_308;
     int field_314;
-    unsigned char unknown_318[8];
+    float balloon_x_318, balloon_y_31c;
     ScenarioSpriteLayerOwner();
     ~ScenarioSpriteLayerOwner();
     void initialize();
     void render();
     void update();
+    void create_balloon(const char *text, TextFontOwner194 *font, int type, int slot, float x, float y);
     void render_entry(ScenarioBalloonEntry *entry);
     void release_all();
     void clear_entries();

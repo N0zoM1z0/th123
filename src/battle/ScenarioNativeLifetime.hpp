@@ -20,6 +20,9 @@ struct ScenarioNativeLifetime {
     ~ScenarioNativeLifetime();
     bool load_page(const char *path);
     void reset_runtime();
+    unsigned char select_label(std::string label);
+    void trim_text_layers();
+    void rebuild_text(std::string *text);
     void update_list(std::list<ScenarioRenderEntry9C> *entries);
     virtual void configure(CInputManager *);
     virtual void clear_runtime();
@@ -42,7 +45,7 @@ struct ScenarioNativeLifetime {
     ScenarioResultResource result_3a0;
     ScenarioSpriteLayerOwner layers_4c8;
     std::string string_7e8,string_804,string_820;
-    unsigned char unknown_83c[4];
+    int balloon_slot_83c;
     unsigned char state_840, state_841, state_842, state_843, state_844, state_845;
     unsigned char unknown_846[2];
     int field_848,field_84c,field_850,field_854;
