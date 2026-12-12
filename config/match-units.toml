@@ -29285,3 +29285,21 @@ size = 528
 compare_size = 528
 [units.fighter-common-round-reset.symbols]
 "?reset_base_round@FighterRoundResetView@th123@@QAEXXZ" = 0x0046B9A0
+
+[units.fighter-stage-surface-landing-transition]
+artifact_kind = "coff"
+source = "src/battle/FighterLandingTransition.cpp"
+object = "build/battle/FighterLandingTransition.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?resolve_stage_surface_landing_transition@FighterLandingTransitionView@th123@@QAEEXZ"
+target_address = 0x00487CA0
+size = 493
+compare_size = 493
+inputs = ["src/battle/Collision.hpp"]
+[units.fighter-stage-surface-landing-transition.symbols]
+"?is_y_at_or_below_stage_surface@th123@@YIHPAUFighter@1@@Z" = 0x00439850
+"?stage_surface_height_at_x@th123@@YIMPAUFighter@1@@Z" = 0x004397F0
+"__real@3f000000" = 0x008677A8
+"__real@4014000000000000" = 0x00858210
+"__real@41200000" = 0x0086782C
+"__real@c1200000" = 0x0085B908
