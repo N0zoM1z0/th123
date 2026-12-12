@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tomllib
@@ -45,7 +46,7 @@ def main() -> int:
 
     out = ROOT / ".analysis/exact"
     out.mkdir(parents=True, exist_ok=True)
-    built: set[tuple[str, str, tuple[str, ...]]] = set()
+    built: set[tuple[str, str, tuple[str, ...], bool]] = set()
     results = []
     linked = None
 
@@ -62,7 +63,17 @@ def main() -> int:
         # independent of which source file owns the selected root.
         build_source = (unit["linked_contract"] if getattr(handler, "BUILD_ONCE_PER_IMAGE", False)
                         else str(unit["source"]))
-        recipe = (build_source, str(unit["object"]), profile)
+        boost_headers = unit.get("boost_regex_headers", False)
+        if type(boost_headers) is not bool or (boost_headers and kind != "coff"):
+            raise ValueError("Boost headers require explicit COFF unit opt-in")
+        boost_inputs = []
+        compile_env = None
+        if boost_headers:
+            boost = load_module("boost_regex_headers", "boost_regex_headers.py")
+            boost_inputs = [boost.LOCK, "scripts/boost_regex_headers.py",
+                            *[str(p.relative_to(ROOT)) for p in boost.verified_sources()]]
+            compile_env = dict(os.environ, TH123_EXTRA_INCLUDE_DIRS=str(ROOT / boost.FOLDER))
+        recipe = (build_source, str(unit["object"]), profile, boost_headers)
         if recipe not in built:
             if kind == "linked-pe":
                 handler.build(name)
@@ -75,6 +86,7 @@ def main() -> int:
                     done = subprocess.run(
                         [str(ROOT / "scripts/compile-unit.sh"), unit["source"], unit["object"], *profile],
                         cwd=ROOT,
+                        env=compile_env,
                         stdout=log,
                         stderr=subprocess.STDOUT,
                         timeout=180,
@@ -97,6 +109,7 @@ def main() -> int:
             "config/match-units.toml",
             "scripts/replay-exact-units.py",
         ]
+        provenance_files += boost_inputs
         if "coff_eh" in unit:
             provenance_files.append("scripts/coff_eh.py")
         if kind == "linked-pe":

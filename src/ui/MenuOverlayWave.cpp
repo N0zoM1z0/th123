@@ -1,3 +1,4 @@
+#include "MenuConnectDispatch.hpp"
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
 #include "MenuPractice.hpp"
@@ -122,25 +123,7 @@ void CMenuPractice::render()
     field<GuideOverlay>(0x08).render();
 }
 
-class CMenuConnect : public Menu {
-public:
-    virtual ~CMenuConnect();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
 
-private:
-    template <typename T> T &field(unsigned offset)
-    {
-        return *reinterpret_cast<T *>(
-            reinterpret_cast<unsigned char *>(this) + offset);
-    }
-
-    bool update_state_zero();
-    bool update_state_one();
-    bool update_state_middle();
-    bool update_state_six();
-};
 
 extern UiDesignObject *g_profile_message_main;
 void CMenuConnect::unknown_menu_method()
