@@ -23,3 +23,6 @@ void CScenarioData::trim_render_entries_and_begin_fade_455cd0()
 }
 
 } // namespace th123
+
+// The native scene teardown uses this complete checked-SDK specialization.
+template void std::list<th123::ScenarioRenderEntry9C>::clear();
