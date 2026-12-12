@@ -1190,3 +1190,56 @@ Total: 1734 exact functions, 1168985 callable B, 1209848 payload B;
 were cold replayed; no full replay, whole-product link, runtime
 validation or central Factory acceptance. Large setup, phase dispatch,
 and result update are committed source candidates, not exact claims.
+
+## Native base battle manager, rewards and weather checkpoint
+
+Base: 4c7923d. Local baseline: 1734 exact functions, 1168985
+callable B, 1209848 payload B. All implementations use native
+C++ and the pinned VC8 toolchain; no assembly bodies, explicit
+padding, masked comparisons, or synthetic exact credit.
+
+- ae10463: base manager frame pipelines 482860/133, 4828F0/111,
+  482960/102. Native completion byte is 577, phase-5 threshold
+  is 360 frames, and terminal phase numbers are 6/7.
+- ed38b2f: base round resolution 481980/277, phase object
+  callback 481AC0/44, shared constant-one slot 483760/6.
+  Native round state is at +904, fighter terminal fields +573..577.
+- 6cf207f: complete secondary fighter deck reward selection
+  432820/443, including EH and literal verification. The native
+  per-card probability is selector_random_roll(existing_count+3)==0;
+  recovered primary/secondary score reward methods now have
+  separately exact implementations.
+- 9b65f09: weather timer 4823C0/329 (368 B with jump table),
+  secondary weather effect 4388E0/67, weather mode selection
+  439770/119. Native sentinel 21 replaces old TH105 sentinel 16;
+  weather 19 randomly selects from 0..18. Corrected timer slot to
+  void; rechecked all affected manager units.
+- 670d81d: complete dispatcher 482530/569 (604 B payload),
+  34 relocations and EH 852056/49, xdata 87D194/52. Native
+  menu constructors, replay speed 0/1/2/4/8/16, readiness gate,
+  and seven actual phase callbacks in the eight-entry switch.
+  BattleInputReady.hpp shares the previously exact input view.
+- 3923512: complete base setup 481810/334, phase object forward
+  481960/17. Native input save/load, stage/BGM, two fighter slots,
+  score reset, signed-byte random reward count +2 with a positive
+  countdown, and scenario input initialization. The countdown form
+  closes the previous two-byte extent difference. Corrected the
+  phase object slot-00 parameter; affected manager units replayed.
+- Final transition checkpoint: exact fighter round resource reset
+  46B420/43, with typed word offsets 49E,4A0,4A2,4A4,740.
+  Complete natural C++ base transition candidate at 481EB0 is now
+  in BattleManagerTransition.cpp. Native owner 648 B, 692 B payload;
+  current 664 B candidate shares repeated unlock-deck tails in
+  the nested game-mode switch. Explicit exit/default/goto variants
+  in .analysis/gpt-web-base-next failed to close this discrepancy.
+  The transition candidate has zero ledger credit, and its
+  next-round scenario callee 481AF0 remains unimplemented.
+  Earlier arcade setup and arcade phase-dispatch residuals also
+  remain open. Existing nominal receiver views and global
+  definitions still require whole-product linkage reconciliation.
+
+Local end: 1748 exact functions, 1171579 callable B, 1212516
+payload B, +14 functions/+2594 callable B/+2668 payload B.
+Selected affected-unit cold replays and tracking checks passed.
+No full cold replay, whole-product link/runtime validation, or
+central Factory acceptance was attempted.

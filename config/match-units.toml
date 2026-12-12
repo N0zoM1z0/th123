@@ -33356,3 +33356,15 @@ size = 17
 compare_size = 17
 inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/battle/FighterPhaseContextRuntime.hpp", "src/battle/GameMode.hpp", "src/config/ScoreArcadeRewards.hpp", "src/config/ScoreData.hpp"]
 [units.battlemanager-native-phase-object-update.symbols]
+
+[units.fighter-native-reset-round-counters]
+artifact_kind = "coff"
+source = "src/battle/FighterRoundCounters.cpp"
+object = "build/battle/FighterRoundCounters.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?reset_round_counters@NativeTransitionFighter@th123@@QAEXXZ"
+target_address = 0x0046B420
+size = 43
+compare_size = 43
+inputs = ["src/battle/NativeTransitionFighter.hpp"]
+[units.fighter-native-reset-round-counters.symbols]
