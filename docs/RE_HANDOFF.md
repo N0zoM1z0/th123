@@ -329,10 +329,37 @@ below are historical diagnostics of the named candidate, not acceptance.
 | Tenshi update `6C3950` | `.analysis/tenshi-object-next/CURRENT.md`; `work/reviewed.cpp` and `work/TenshiObjectUpdate.hpp`. Whole 58,412-byte owner, 27 differing bytes in actions 817/820, all 1,894 relocations and 1,086 literal sites checked. Read the narrow compiler observations before repeating variants. |
 | Patchouli update `558DF0` | `.analysis/patchouli-object-next/`; preserve `work/positive_fades.cpp`, its geometry header and the frozen reviewed baseline. Pass the geometry header explicitly to the private comparator; older generators omit later work. |
 | Sakuya update `501BE0` | `.analysis/sakuya-object-next/`; retain `work/blend_correct.cpp` and its header. Packet-hoisting and float-facing controls were rejected. |
-| Marisa update `4D5200` | `.analysis/wip/characters/MarisaObjectUpdate.{cpp,hpp}` and `.analysis/wip/marisa-audit-20261202/README.md`. The old 99.76% figure was a length ratio, not an exact percentage. |
+| Marisa update `4D5200` | `src/characters/MarisaObjectUpdate.{cpp,hpp}`; two differing bytes in the complete 60,756-byte owner after all 1,620 relocations. See the tail audit below. Not registered. |
 | Score load `433330` | `.analysis/score-load-next/CURRENT.md`; full 1,672 bytes, six remaining SIB encodings. Keep the canonical reader/header pair; the inventory's early `delete[]` call is not the owner boundary. |
 | Collision prep `465E10` | `src/battle/CollisionPreparation.cpp` has the complete 2,138-byte candidate with 90 differences and 40 verified relocations; `.analysis/attack-transition-next/CURRENT.md` has the evidence. Collision debug renderer `46A780/3049` is independently exact. |
 | Per-character `F+28` ActionState switches (`dispatch_action_state_vslot28`, 21 owners, about 36% of `.text`) | Yukari `5CA930` is now exact; see the complete owner audit below. Other TH105 ports in `.analysis/actionstate-port/HANDOFF.md` (Komachi `6448B0`, Udonge `61D570`, Remilia `5879A0`, Suika `5EE620`, Yuyuko `5A5800`, Iku `687970`) remain nonexact. Their old semantic scores are not byte evidence. |
+
+### Marisa object update: one unresolved tail jump
+
+The checked-in candidate passes the complete extent check (59,624 callable /
+60,756 owned bytes). Fresh VC8 compilation and the normal COFF comparator
+compare 60,754 identical bytes, including all 1,132 trailing table bytes.
+The 1,620 relocations include 250 same-section and 1,370 external sites;
+890 literal uses were verified. The candidate is **not exact**.
+
+- Case 861 phase 0: binding the old rotation as a `double` before adding the
+  angular rate restores the native x87 operand order.
+- Cases 862 and 910: `grow_scale` reuses one rounded `float` for the new
+  scale and the next growth rate. The whole-receiver inline form matches both
+  uses; the reference-parameter form perturbs the 910 operand order. The
+  successful alpha paths in 869 phase 10 and 970 also finish directly.
+- At `0x004E355E`, the case 970 final JMP goes to `0x004E0D8A` (the fade in
+  869 phases 1/3/5) instead of `0x004E1297` (the identical fade in 869 phase
+  10). The two displacement bytes at owner offsets `+0xE35F` and `+0xE360`
+  differ. The explicit goto to phase 10 hoisted the fade into 970 and changed
+  other blocks. An explicit common retire label at the case 800 burst can
+  select the correct fade host, but changes unrelated case layouts; it is not
+  a replacement for the current candidate.
+- Reproduction: `.analysis/marisa-bindings-20261202/tracked-probe-unit.toml`
+  and `tracked-strict.json`. The immutable probes and related diagnostics are
+  under `.analysis/marisa-bindings-20261202/orbit-and-exits/`. Keep the whole
+  owner and compare the real jump destination; a normalized instruction diff
+  alone misses this residual.
 
 Additional parked investigations: `.analysis/{score-progress-next,attackobject-destructor-next,collision-gates-refine-next,aya-work,utsuho-work,suwako-entry-next,string-row-range-next}/`.
 `CharacterObject` normal destruction `4ADAA0/145` is already accepted; the
