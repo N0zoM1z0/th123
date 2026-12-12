@@ -74,6 +74,9 @@ def backend(name):
     if unit.get("linked_contract") == "texture-manager-lifetime-v1":
         import texture_manager_lifetime_pe
         return texture_manager_lifetime_pe
+    if unit.get("linked_contract") == "font-owner-v1":
+        import font_owner_pe
+        return font_owner_pe
     if unit.get("linked_contract") == "font-markup-v1":
         import font_markup_pe
         return font_markup_pe

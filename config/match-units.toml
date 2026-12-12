@@ -27370,3 +27370,51 @@ xdata_size = 44
 "??_C@_0CG@MEPPPLLO@data?1scenario?1effect?1windowCente@" = 0x00859E60
 "??_C@_0CH@KNIKECJK@data?1scenario?1effect?1windowCente@" = 0x00859E38
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.text-font-owner-ctor]
+artifact_kind = "linked-pe"
+linked_contract = "font-owner-v1"
+source = "src/assets/TextFontOwner.cpp"
+object = "build/assets/TextFontOwner.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0TextFontOwner194@th123@@QAE@XZ"
+target_address = 0x004116D0
+size = 138
+compare_size = 138
+inputs = ["config/texture-query-inputs.json", "src/assets/TextFontOwner.hpp"]
+
+[units.text-font-owner-dtor]
+artifact_kind = "linked-pe"
+linked_contract = "font-owner-v1"
+source = "src/assets/TextFontOwner.cpp"
+object = "build/assets/TextFontOwner.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1TextFontOwner194@th123@@QAE@XZ"
+target_address = 0x00411760
+size = 210
+compare_size = 210
+inputs = ["config/texture-query-inputs.json", "src/assets/TextFontOwner.hpp"]
+
+[units.text-font-owner-configure]
+artifact_kind = "linked-pe"
+linked_contract = "font-owner-v1"
+source = "src/assets/TextFontOwner.cpp"
+object = "build/assets/TextFontOwner.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?configure@TextFontOwner194@th123@@QAEXPBUTextFontConfig128@2@@Z"
+target_address = 0x00411840
+size = 439
+compare_size = 439
+inputs = ["config/texture-query-inputs.json", "src/assets/TextFontOwner.hpp"]
+
+[units.text-font-color-list-tidy]
+artifact_kind = "linked-pe"
+linked_contract = "font-owner-v1"
+source = "src/assets/TextFontOwner.cpp"
+object = "build/assets/TextFontOwner.dll"
+profile = ["/O2", "/GL", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Tidy@?$list@PAIV?$allocator@PAI@std@@@std@@IAEXXZ"
+target_address = 0x004085D0
+size = 71
+compare_size = 71
+inputs = ["config/texture-query-inputs.json", "src/assets/TextFontOwner.hpp"]
