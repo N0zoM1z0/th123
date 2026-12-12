@@ -8,8 +8,10 @@ namespace th123 {
 // The TH123 native scene has an additional 0x320-byte sprite/list owner
 // before its three strings, and its command registry starts at 0x36c.
 struct ScenarioPendingOwner {
-    unsigned char unknown_00[8];
+    int character_key_00;
+    unsigned char fighter_option_04, fighter_option_05, fighter_category_06, unknown_07;
     std::deque<short> pending_08;
+    void *transition_link_1c;
     ~ScenarioPendingOwner();
 };
 
@@ -23,6 +25,7 @@ struct ScenarioNativeLifetime {
     unsigned char select_label(std::string label);
     void trim_text_layers();
     void rebuild_text(std::string *text);
+    void install_character(std::string name, std::string text, int slot, int x, int y, unsigned char red, unsigned char green, unsigned char blue);
     void update_list(std::list<ScenarioRenderEntry9C> *entries);
     virtual void configure(CInputManager *);
     virtual void clear_runtime();
@@ -58,6 +61,6 @@ typedef char CheckScenarioLayer[offsetof(ScenarioNativeLifetime,layers_4c8)==0x4
 typedef char CheckScenarioString[offsetof(ScenarioNativeLifetime,string_7e8)==0x7e8?1:-1];
 typedef char CheckScenarioPending[offsetof(ScenarioNativeLifetime,pending_858)==0x858?1:-1];
 
-typedef char CheckScenarioExtent[sizeof(ScenarioNativeLifetime)==0x874?1:-1];
+typedef char CheckScenarioExtent[sizeof(ScenarioNativeLifetime)==0x878?1:-1];
 
 }
