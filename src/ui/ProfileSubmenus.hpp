@@ -25,12 +25,15 @@ private:
     int character_a0;
     unsigned field_a4;
     CSprite portrait_a8;
-    CDesignBase design_13c;
-    UiDesignObject *items_170[17];
-    MenuCursorState column_1b4;
-    MenuCursorState row_1c8;
-    GuideOverlay guide_1dc;
-    int item_count_284;
+    DesignTextureHandle icon_handles_13c[21];
+    CSprite icons_190[21];
+    CDesignBase design_db4;
+    UiDesignObject *items_de8[21];
+    MenuCursorState column_e3c;
+    MenuCursorState row_e50;
+    GuideOverlay guide_e64;
+    int item_count_f0c;
+    int last_full_row_f10;
 };
 
 class CProfileKeyConfig : public Menu {
@@ -59,8 +62,8 @@ private:
     int input_slot_32c;
 };
 
-typedef char CProfileCharacterSelect_size_must_be_0x288[
-    sizeof(CProfileCharacterSelect) == 0x288 ? 1 : -1];
+typedef char CProfileCharacterSelect_size_must_be_0xf14[
+    sizeof(CProfileCharacterSelect) == 0xf14 ? 1 : -1];
 typedef char CProfileKeyConfig_size_must_be_0x330[
     sizeof(CProfileKeyConfig) == 0x330 ? 1 : -1];
 

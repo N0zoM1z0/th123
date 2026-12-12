@@ -4,8 +4,10 @@ namespace th123 {
 
 CProfileCharacterSelect::~CProfileCharacterSelect()
 {
+    for(int i=0;i<item_count_f0c;++i)
+        g_title_resource_manager.release_title_resource_handle(icon_handles_13c[i]);
     g_title_resource_manager.release_title_resource_handle(texture_04);
-    design_13c.virtual_cleanup();
+    design_db4.virtual_cleanup();
 }
 
 CProfileKeyConfig::~CProfileKeyConfig()

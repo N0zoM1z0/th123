@@ -1681,7 +1681,7 @@ compare_size = 463
 artifact_kind = "coff"
 source = "src/ui/ProfileKeyConfigRuntime.cpp"
 object = "build/ui/ProfileKeyConfigRuntime.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/ProfileSubmenus.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??0CProfileKeyConfig@th123@@QAE@PAUPlayerSlotRecord@1@H@Z"
 target_address = 0x004518A0
@@ -1712,7 +1712,7 @@ compare_size = 567
 artifact_kind = "coff"
 source = "src/ui/ProfileKeyConfigRuntime.cpp"
 object = "build/ui/ProfileKeyConfigRuntime.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/ProfileSubmenus.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?update@CProfileKeyConfig@th123@@UAE_NXZ"
 target_address = 0x00451670
@@ -1993,7 +1993,7 @@ compare_size = 808
 artifact_kind = "coff"
 source = "src/ui/ProfileKeyCapture.cpp"
 object = "build/ui/ProfileKeyCapture.obj"
-inputs = ["src/input/InputManager.hpp"]
+inputs = ["src/input/InputManager.hpp", "src/ui/ProfileSubmenus.hpp"]
 profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "?capture_key_input@CProfileKeyConfig@th123@@AAE_NXZ"
 target_address = 0x00451350
@@ -7972,6 +7972,8 @@ symbol = "??1CProfileKeyConfig@th123@@UAE@XZ"
 target_address = 0x004517E0
 size = 188
 compare_size = 188
+inputs = ["src/ui/ProfileSubmenus.hpp"]
+
 [units.cprofilekeyconfig-dtor.symbols]
 "??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
 "??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
@@ -8208,6 +8210,8 @@ symbol = "?refresh_character_preview@CProfileCharacterSelect@th123@@AAEXXZ"
 target_address = 0x0044D3E0
 size = 178
 compare_size = 178
+inputs = ["src/ui/ProfileSubmenus.hpp"]
+
 [units.cprofilecharacterselect-refresh-character-preview.symbols]
 "?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
 "?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
@@ -29486,3 +29490,81 @@ xdata_size = 44
 [units.player-slot-set-profile-color.coff_eh.literals]
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
 "??_C@_0O@LAEHDGPN@?$ICl?$ICr?5?$IDS?$IDV?$IDb?$IDN?$AA@" = 0x00858764
+
+[units.cprofilecharacterselect-native-dtor]
+artifact_kind = "coff"
+source = "src/ui/ProfileSubmenuLifetime.cpp"
+object = "build/ui/ProfileSubmenuLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1CProfileCharacterSelect@th123@@UAE@XZ"
+target_address = 0x0044D690
+size = 238
+compare_size = 238
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/Menu.hpp", "src/ui/Title.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/engine/Sprite.hpp", "src/ui/Tile.hpp", "scripts/coff_eh.py"]
+[units.cprofilecharacterselect-native-dtor.symbols]
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"??_7CProfileCharacterSelect@th123@@6B@" = 0x00859870
+"??_7IColor@@6B@" = 0x00857658
+"??_7Menu@th123@@6B@" = 0x00859068
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
+"?release_title_resource_handle@TitleResourceManager@th123@@QAEEUDesignTextureHandle@2@@Z" = 0x00405110
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1CProfileCharacterSelect@th123@@UAE@XZ" = 0x0084FDB8
+"_g_scene_mode" = 0x00882A94
+[units.cprofilecharacterselect-native-dtor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084FDB8
+handler_size = 115
+xdata_address = 0x0087B104
+xdata_size = 84
+[units.cprofilecharacterselect-native-dtor.coff_eh.symbols]
+"??1Menu@th123@@UAE@XZ" = 0x00444B00
+"??1CSprite@@UAE@XZ" = 0x0040AF50
+"??_M@YGXPAXIHP6EX0@Z@Z" = 0x00820028
+"??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
+"??1GuideOverlay@th123@@QAE@XZ" = 0x00443100
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cprofilecharacterselect-native-dtor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BM@PAPJHAGI@invalid?5map?1set?$DMT?$DO?5iterator?$AA@" = 0x00871014
+
+[units.cmenuselect-primary-selection]
+artifact_kind = "coff"
+source = "src/ui/MenuSelectPrimary.cpp"
+object = "build/ui/MenuSelectPrimary.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?update_primary_selection@CMenuSelect@th123@@AAE_NXZ"
+target_address = 0x0044CBC0
+size = 669
+compare_size = 704
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/Menu.hpp", "src/ui/Title.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuCursor.hpp", "src/ui/DesignBaseLifetime.hpp", "src/engine/Sprite.hpp", "src/ui/Tile.hpp", "scripts/coff_eh.py", "src/ui/MenuSelect.hpp", "src/battle/GameMode.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp"]
+[units.cmenuselect-primary-selection.symbols]
+"??0CProfileCharacterSelect@th123@@QAE@PAUPlayerSlotRecord@1@@Z" = 0x0044D780
+"??0CProfileKeyConfig@th123@@QAE@PAUPlayerSlotRecord@1@H@Z" = 0x004518A0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_player_slot_record@th123@@YAPAUPlayerSlotRecord@1@I@Z" = 0x0043E010
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?is_menu_initial_press@th123@@YA_NE_N00@Z" = 0x0043DE30
+"?update@MenuCursorState@th123@@QAE_NXZ" = 0x0041FBF0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?update_primary_selection@CMenuSelect@th123@@AAE_NXZ" = 0x0084FC97
+"_g_active_menu_input" = 0x0089A394
+"_g_scene_mode" = 0x00882A94
+[units.cmenuselect-primary-selection.coff_eh]
+layout = "unwind"
+handler_address = 0x0084FC97
+handler_size = 82
+xdata_address = 0x0087B040
+xdata_size = 76
+[units.cmenuselect-primary-selection.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.cmenuselect-primary-selection.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
