@@ -35609,3 +35609,40 @@ compare_size = 11
 inputs = ["src/battle/InfoManagerResources.hpp", "src/engine/RenderModeManager.hpp"]
 [units.story-native-info-refresh-card.symbols]
 "?bind_story_values_471a80@BattleInfoRecordF8@th123@@QAEXXZ" = 0x00481180
+
+[units.story-native-battle-dispatch]
+artifact_kind = "coff"
+source = "src/battle/StoryBattleDispatch.cpp"
+object = "build/battle/StoryBattleDispatch.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_0c@CBattleManagerStory@th123@@UAEHXZ"
+target_address = 0x00480E00
+size = 513
+compare_size = 548
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/BattleInputReady.hpp", "src/input/InputManager.hpp", "src/ui/MenuBattle.hpp", "src/ui/UiSelectionState.hpp", "src/ui/DesignBaseLifetime.hpp", "scripts/coff_eh.py"]
+[units.story-native-battle-dispatch.symbols]
+"??0CMenuBattle@th123@@QAE@PAUBattleController@1@@Z" = 0x00444F40
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ" = 0x0043E050
+"?get_player2_input@th123@@YAPAUBattleInputGate@1@XZ" = 0x0043E090
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?is_menu_initial_press@th123@@YA_NE_N00@Z" = 0x0043DE30
+"?is_ready_4712b0@BattleInputReadyView@th123@@QAEEXZ" = 0x00480860
+"?run_interlude_pipeline@CBattleManagerStory@th123@@QAEHXZ" = 0x00480AD0
+"___security_cookie" = 0x008943B8
+"__ehhandler$?slot_0c@CBattleManagerStory@th123@@UAEHXZ" = 0x0084CDAB
+"_has_ui_selection_state_changed" = 0x0043E740
+[units.story-native-battle-dispatch.coff_eh]
+layout = "unwind"
+handler_address = 0x0084CDAB
+handler_size = 38
+xdata_address = 0x00878AA0
+xdata_size = 44
+[units.story-native-battle-dispatch.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.story-native-battle-dispatch.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
