@@ -4,9 +4,6 @@
 #include "battle/GameMode.hpp"
 #include "config/ScoreData.hpp"
 
-extern "C" const char menu_continue_design_path[];
-extern "C" const char menu_end_design_path[];
-
 namespace th123 {
 
 struct ContinueOwnerView {
@@ -15,8 +12,8 @@ struct ContinueOwnerView {
 };
 
 struct ContinueGameConfigView {
-    unsigned char unknown_000[0x71];
-    unsigned char continue_flag_71;
+    unsigned char unknown_000[0x73];
+    unsigned char replay_save_mode_73;
 };
 
 ContinueGameConfigView *get_game_config_for_continue();
@@ -42,12 +39,14 @@ private:
 
 CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
 {
-    design_08.load(menu_continue_design_path);
+    design_08.load("data/menu/continue/continue.dat");
     ContinueOwnerView *owner_view = static_cast<ContinueOwnerView *>(owner);
     if (owner_view->active_a4 == 0) {
-        if (get_game_config_for_continue()->continue_flag_71 != 0)
+        if (get_game_config_for_continue()->replay_save_mode_73 == 0 ||
+            get_game_config_for_continue()->replay_save_mode_73 == 1)
             refresh_continue_network_state();
-        else {
+        else if (get_game_config_for_continue()->replay_save_mode_73 != 2 &&
+                 get_game_config_for_continue()->replay_save_mode_73 != 3) {
             state_04 = 0;
             return;
         }
@@ -59,8 +58,6 @@ CMenuContinue::~CMenuContinue()
 {
     design_08.virtual_cleanup();
 }
-
-
 
 CMenuEnd::CMenuEnd(void *owner) : owner_3c(owner)
 {

@@ -1151,3 +1151,42 @@ Checkpoint total: 1729 exact functions, 1168325 callable B,
 1209188 payload B; +16 functions, +4077 callable B, +4097 payload B.
 All selected cold replays passed. No full replay, whole-product
 link or central Factory acceptance.
+
+## Native result/continue menus and arcade integration checkpoint
+
+Base e6242a7: 1729 exact functions, 1168325 callable B, 1209188
+payload B. Five implementation checkpoints:
+
+- 2be0713: real CMenuEnd constructor 449740/195 and deleting
+  destructor 449890/30, with constructor EH and actual result.dat
+  resource. Mode 7 clears the score record and result counter;
+  both branches hide the profile message.
+- 55adf2c: compatible stage selection 482B70/212 now exact;
+  distinct checked begin/end expressions reproduce the native
+  deck traversal. Next-opponent setup also replayed.
+- d605e3e: native CMenuEnd declaration shared by the constructor,
+  update, and actual caller; 0x44 allocation extent. Updated replay
+  save policy at offset 73. The full 4495C0 update is a 340 B
+  candidate against 342 B native payload, not exact.
+- d026af8: integrated full natural arcade setup 483200/1366 and
+  phase dispatch 482E50/331 in BattleManagerArcadeRound.cpp and
+  BattleManagerArcadeTransitions.cpp. Setup object has 1366 B and
+  agrees on 1176/1178 comparable bytes: +1E7 and +3C7 checked erase
+  return-slot displacements remain 38 vs 44. Multiple real iterator,
+  range, and loop-expression variants failed to remove these two
+  residuals. Phase dispatch emits 352 B; actual score reward calls
+  and real end-menu construction are integrated, but it is nonexact.
+  Neither owner was added to the exact ledger.
+- Final continue-menu checkpoint: CMenuContinue constructor
+  449450/193 and deleting destructor 4495A0/30 exact. Native policy
+  0/1 refreshes the network state, 2/3 skips refresh, other values
+  choose state 0 when the owner is inactive. Verified continue.dat
+  literal at 8594B4 in the shared TU's EH literal inventory, including
+  the already matched result-menu constructor. All six lifetime
+  units replayed together.
+
+Total: 1734 exact functions, 1168985 callable B, 1209848 payload B;
++5 functions and +660 B in each byte metric. Only affected units
+were cold replayed; no full replay, whole-product link, runtime
+validation or central Factory acceptance. Large setup, phase dispatch,
+and result update are committed source candidates, not exact claims.
