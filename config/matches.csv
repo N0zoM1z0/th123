@@ -1851,3 +1851,6 @@ story-native-battle-setup,0x0047FBD0,496,496,src/battle/StoryBattleSetup.cpp,?sl
 story-native-slot-08,0x0047FDC0,20,20,src/battle/StoryBattleCallbacks.cpp,?slot_08@CBattleManagerStory@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
 story-native-slot-2c,0x00480080,107,107,src/battle/StoryBattleCallbacks.cpp,?slot_2c@CBattleManagerStory@th123@@UAEXPAUFighter@2@@Z,exact,selected cold VC8 SP1 complete function replay
 story-native-battle-render,0x00480340,46,46,src/battle/StoryBattleCallbacks.cpp,?render@CBattleManagerStory@th123@@UAEXXZ,exact,selected cold VC8 SP1 complete function replay
+battleinfo-native-bind-fighter,0x0047EDE0,648,648,src/battle/BattleInfoGaugeRuntime.cpp,?bind_fighter_46fa90@BattleInfoRecordF8@th123@@QAEXPAUFighter@2@@Z,exact,selected cold VC8 SP1 complete function replay
+story-native-bind-hud-values,0x00481180,351,351,src/battle/BattleInfoGaugeRuntime.cpp,?bind_story_values_471a80@BattleInfoRecordF8@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-update-hud-record,0x00481030,323,323,src/battle/StoryInfoRecordUpdate.cpp,?update_story_471930@BattleInfoRecordF8@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay

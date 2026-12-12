@@ -35528,3 +35528,53 @@ inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleManagerVirtuals
 "?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
 "?render_scenario@BattlePhaseBlock@th123@@QAEXXZ" = 0x004629D0
 "?run_shared_pre_phase_46bf00@CBattleManager@th123@@QAEXXZ" = 0x0047A9B0
+
+[units.battleinfo-native-bind-fighter]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoGaugeRuntime.cpp"
+object = "build/battle/BattleInfoGaugeRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_fighter_46fa90@BattleInfoRecordF8@th123@@QAEXPAUFighter@2@@Z"
+target_address = 0x0047EDE0
+size = 648
+compare_size = 648
+inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/EffectManager.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
+[units.battleinfo-native-bind-fighter.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$TGageValue@PAF@th123@@6B@" = 0x0085B578
+"??_7?$TGageValue@PAH@th123@@6B@" = 0x0085B570
+"__real@0000000000000000" = 0x008677B0
+"__real@4069000000000000" = 0x00857948
+"__real@407f400000000000" = 0x0085B580
+"__real@40b2c00000000000" = 0x0085B588
+
+[units.story-native-bind-hud-values]
+artifact_kind = "coff"
+source = "src/battle/BattleInfoGaugeRuntime.cpp"
+object = "build/battle/BattleInfoGaugeRuntime.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?bind_story_values_471a80@BattleInfoRecordF8@th123@@QAEXXZ"
+target_address = 0x00481180
+size = 351
+compare_size = 351
+inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/EffectManager.hpp", "src/ui/CNumberRuntime.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "src/engine/Sprite.hpp"]
+[units.story-native-bind-hud-values.symbols]
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7?$TGageValue@PAH@th123@@6B@" = 0x0085B570
+"??_7?$TNumberValue@PAM@th123@@6B@" = 0x0085B2AC
+"__real@0000000000000000" = 0x008677B0
+
+[units.story-native-update-hud-record]
+artifact_kind = "coff"
+source = "src/battle/StoryInfoRecordUpdate.cpp"
+object = "build/battle/StoryInfoRecordUpdate.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?update_story_471930@BattleInfoRecordF8@th123@@QAEXXZ"
+target_address = 0x00481030
+size = 323
+compare_size = 323
+inputs = ["src/battle/InfoManagerResources.hpp", "src/battle/FighterCardRuntime.hpp", "src/battle/NativeTransitionFighter.hpp", "src/ui/UiPrimitives.hpp", "src/battle/SpellRuntime.hpp"]
+[units.story-native-update-hud-record.symbols]
+"__real@404e000000000000" = 0x00858EF0
