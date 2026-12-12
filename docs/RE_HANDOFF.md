@@ -1821,3 +1821,19 @@ emitted by this root. The complete owner SHA-256 is
 `6df52d13f03c627857ea7c08efc4d5dd0e79b1612ca7b75b600354d05e1a6d5d`.
 Rebuild only `--unit yukari-fighter-action-state`; this does not
 credit any other fighter dispatcher or unmatched dependency.
+
+## Komachi fighter dispatcher: native frame, control flow still open
+
+The next large root is `6448B0`, 72,012 callable / 73,104 owned bytes.
+Native actions 505/506 reuse each 811 spawn's three-word parameter
+array for its 817 ring. Passing that existing array to the ring helper
+removes two extra 12-byte allocations: frame `508h` becomes native
+`4F0h`, the COMDAT grows from 73,088 to the native 73,104 bytes, and
+all structurally aligned ESP operands checked in the per-case report
+now agree. The full structural probe still differs; this is not credit.
+The 530/531 exit hosts and 550/551 phase-completion merge must be fixed
+before rechecking the 601/604 loop alignment and replaying all 2,095
+relocations. See `.analysis/komachi-f28-next/CURRENT.md` for the current
+candidate and raw packet-home evidence. Yukari-style live field bindings
+in Aya 810 were neutral for phase/owner and regressed for sequence; the
+original 23,456-byte Aya candidate and its 141 differences still stand.
