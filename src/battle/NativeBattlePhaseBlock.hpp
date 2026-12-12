@@ -21,6 +21,7 @@ struct NativeBattlePhaseBlock {
     std::list<int> destination_values_8f8;
     NativeBattlePhaseBlock();
     ~NativeBattlePhaseBlock();
+    void finish_story();
 };
 
 typedef char NativeBlockReaderOffset[offsetof(NativeBattlePhaseBlock,reader_038)==0x38?1:-1];

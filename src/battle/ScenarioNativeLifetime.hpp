@@ -22,6 +22,7 @@ struct ScenarioNativeLifetime {
     ~ScenarioNativeLifetime();
     bool load_page(const char *path);
     void reset_runtime();
+    signed char advance_until_ready_454f10();
     unsigned char select_label(std::string label);
     void trim_text_layers();
     void rebuild_text(std::string *text);

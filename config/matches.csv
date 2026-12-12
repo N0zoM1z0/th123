@@ -663,7 +663,7 @@ has-ui-selection-state-changed,0x0043E740,24,24,src/ui/UiSelectionState.cpp,_has
 criticalsectionwrapper-ctor,0x0040AEC0,23,23,src/engine/CriticalSectionWrapper.cpp,??0CriticalSectionWrapper@th123@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 23/23 B
 initialize-collision-list,0x0046B750,22,22,src/battle/CollisionListInit.cpp,?initialize_collision_list@th123@@YIPAUCollisionList@1@PAU21@@Z,exact,replay-exact-units.py cold VC8 SP1 exact 22/22 B
 cloadingwatch-on-scene-enter,0x004289F0,21,21,src/ui/Title.cpp,?on_scene_enter@CLoadingWatch@th123@@UAEXH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 21/21 B
-cscenariodata-advance-until-ready,0x0045C5C0,18,18,src/battle/ScenarioAdvance.cpp,?advance_until_ready_454f10@CScenarioData@th123@@QAECXZ,exact,replay-exact-units.py cold VC8 SP1 exact 18/18 B
+cscenariodata-advance-until-ready,0x0045C5C0,18,18,src/battle/ScenarioAdvance.cpp,?advance_until_ready_454f10@ScenarioNativeLifetime@th123@@QAECXZ,exact,replay-exact-units.py cold VC8 SP1 exact 18/18 B
 effectobject-initialize-action,0x006D7400,2806,3120,src/battle/EffectObjectActionEntry.cpp,?initialize_action@EffectObjectEntryView@th123@@QAEXXZ,exact,replay-exact-units.py cold VC8 SP1 exact 3120/3120 B
 cselectobject-chandlemanagerex-ctor,0x00422A20,130,130,src/characters/CHandleManagerEx.cpp,??0?$CHandleManagerEx@VCSelectObject@@@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 130/130 B (RTTI .?AV?$CHandleManagerEx@VCSelectObject@@@@)
 weathereffectobject-chandlemanagerex-ctor,0x0043A3A0,130,130,src/characters/CHandleManagerEx.cpp,??0?$CHandleManagerEx@VWeatherEffectObject@@@@QAE@XZ,exact,replay-exact-units.py cold VC8 SP1 exact 130/130 B (RTTI .?AV?$CHandleManagerEx@VWeatherEffectObject@@@@)
@@ -1821,3 +1821,9 @@ battlemanager-native-arcade-constructor,0x004399C0,103,103,src/battle/BattleMana
 battle-native-initialize-normal-scene-managers,0x00439680,166,166,src/ui/SceneManagerBootstrap.cpp,?initialize_normal_scene_managers@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
 battle-native-initialize-arcade-scene-managers,0x00439D10,166,166,src/ui/SceneManagerBootstrap.cpp,?initialize_arcade_scene_managers@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
 battle-native-initialize-story-scene-managers,0x0043C580,211,211,src/ui/SceneManagerBootstrap.cpp,?initialize_story_scene_managers@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-step,0x004629C0,11,11,src/battle/NativeStoryPhaseRuntime.cpp,?run_scenario_step@BattlePhaseBlock@th123@@QAECXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-render,0x004629D0,11,11,src/battle/NativeStoryPhaseRuntime.cpp,?render_scenario@BattlePhaseBlock@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-advance-page,0x004629E0,118,118,src/battle/NativeStoryPhaseRuntime.cpp,?advance_scenario_script_page_458d10@BattlePhaseBlock@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-consume-transition-code,0x00462A60,58,58,src/battle/NativeStoryPhaseRuntime.cpp,?consume_transition_code_458d90@ScenarioTransitionView@th123@@QAEHXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-finish,0x00462AA0,162,162,src/battle/NativeStoryPhaseRuntime.cpp,?finish_story@NativeBattlePhaseBlock@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+story-native-initialize,0x00462BE0,312,312,src/battle/NativeStoryPhaseRuntime.cpp,?initialize_character_story_script_458f10@BattlePhaseBlock@th123@@QAEXHPAXH@Z,exact,selected cold VC8 SP1 complete function replay

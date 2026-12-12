@@ -9194,10 +9194,11 @@ symbol = "?dispatch_owned_string_458e80@ScenarioTransitionView@th123@@QAEEV?$bas
 target_address = 0x00462B50
 size = 130
 compare_size = 130
+inputs = ["src/battle/ScenarioTransition.hpp","src/battle/NativeBattlePhaseBlock.hpp","src/battle/ScenarioNativeLifetime.hpp"]
 [units.scenariotransitionview-dispatch-owned-string-458e80.symbols]
 "??3@YAXPAX@Z" = 0x0081F6FA
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
-"?select_label@CScenarioData@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0045CD20
+"?select_label@ScenarioNativeLifetime@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0045CD20
 "___security_cookie" = 0x008943B8
 "__ehhandler$?dispatch_owned_string_458e80@ScenarioTransitionView@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00851028
 
@@ -10785,10 +10786,11 @@ artifact_kind = "coff"
 source = "src/battle/ScenarioAdvance.cpp"
 object = "build/battle/ScenarioAdvance.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
-symbol = "?advance_until_ready_454f10@CScenarioData@th123@@QAECXZ"
+symbol = "?advance_until_ready_454f10@ScenarioNativeLifetime@th123@@QAECXZ"
 target_address = 0x0045C5C0
 size = 18
 compare_size = 18
+inputs = ["src/battle/ScenarioNativeLifetime.hpp"]
 
 [units.effectobject-initialize-action]
 artifact_kind = "coff"
@@ -34870,4 +34872,123 @@ xdata_size = 60
 "@__security_check_cookie@4" = 0x0081FB35
 "___CxxFrameHandler3" = 0x0081F7F7
 [units.battle-native-initialize-story-scene-managers.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.story-native-step]
+artifact_kind = "coff"
+source = "src/battle/NativeStoryPhaseRuntime.cpp"
+object = "build/battle/NativeStoryPhaseRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_scenario_step@BattlePhaseBlock@th123@@QAECXZ"
+target_address = 0x004629C0
+size = 11
+compare_size = 11
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreData.hpp"]
+[units.story-native-step.symbols]
+
+[units.story-native-render]
+artifact_kind = "coff"
+source = "src/battle/NativeStoryPhaseRuntime.cpp"
+object = "build/battle/NativeStoryPhaseRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?render_scenario@BattlePhaseBlock@th123@@QAEXXZ"
+target_address = 0x004629D0
+size = 11
+compare_size = 11
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreData.hpp"]
+[units.story-native-render.symbols]
+
+[units.story-native-advance-page]
+artifact_kind = "coff"
+source = "src/battle/NativeStoryPhaseRuntime.cpp"
+object = "build/battle/NativeStoryPhaseRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?advance_scenario_script_page_458d10@BattlePhaseBlock@th123@@QAEXXZ"
+target_address = 0x004629E0
+size = 118
+compare_size = 118
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreData.hpp"]
+[units.story-native-advance-page.symbols]
+"??_C@_0BK@KCHCCFBD@data?1scenario?1?$CFs?1?$CF03d?4txt?$AA@" = 0x0085A1E8
+"?advance_until_ready_454f10@ScenarioNativeLifetime@th123@@QAECXZ" = 0x0045C5C0
+"?load_page@ScenarioNativeLifetime@th123@@QAE_NPBD@Z" = 0x004608A0
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__imp__wsprintfA" = 0x008571D8
+
+[units.story-native-consume-transition-code]
+artifact_kind = "coff"
+source = "src/battle/NativeStoryPhaseRuntime.cpp"
+object = "build/battle/NativeStoryPhaseRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?consume_transition_code_458d90@ScenarioTransitionView@th123@@QAEHXZ"
+target_address = 0x00462A60
+size = 58
+compare_size = 58
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreData.hpp"]
+[units.story-native-consume-transition-code.symbols]
+"?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z" = 0x0057A500
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.story-native-finish]
+artifact_kind = "coff"
+source = "src/battle/NativeStoryPhaseRuntime.cpp"
+object = "build/battle/NativeStoryPhaseRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?finish_story@NativeBattlePhaseBlock@th123@@QAEXXZ"
+target_address = 0x00462AA0
+size = 162
+compare_size = 162
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreData.hpp"]
+[units.story-native-finish.symbols]
+"??_C@_0BI@KDNOPKBB@data?1scenario?1?$CFs?1ed?4txt?$AA@" = 0x0085A204
+"?advance_until_ready_454f10@ScenarioNativeLifetime@th123@@QAECXZ" = 0x0045C5C0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?load_page@ScenarioNativeLifetime@th123@@QAE_NPBD@Z" = 0x004608A0
+"?record_story_event@ScoreData@th123@@QAEXHH@Z" = 0x00431C20
+"?resolve_scenario_event_name@th123@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0043F440
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__imp__wsprintfA" = 0x008571D8
+
+[units.story-native-initialize]
+artifact_kind = "coff"
+source = "src/battle/NativeStoryPhaseRuntime.cpp"
+object = "build/battle/NativeStoryPhaseRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?initialize_character_story_script_458f10@BattlePhaseBlock@th123@@QAEXHPAXH@Z"
+target_address = 0x00462BE0
+size = 312
+compare_size = 312
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+[units.story-native-initialize.symbols]
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_C@_09JJDIOHNM@data?1csv?1?$AA@" = 0x00858718
+"??_C@_0L@BHIMHHKN@?1story?4csv?$AA@" = 0x0085870C
+"?advance_row@CsvReader@th123@@QAE_NXZ" = 0x0040F8A0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
+"?load@CsvReader@th123@@QAE_NPBD@Z" = 0x0040F370
+"?next_int@CsvReader@th123@@QAEHXZ" = 0x0040F6A0
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?initialize_character_story_script_458f10@BattlePhaseBlock@th123@@QAEXHPAXH@Z" = 0x00851060
+[units.story-native-initialize.coff_eh]
+layout = "unwind"
+handler_address = 0x00851060
+handler_size = 56
+xdata_address = 0x0087C104
+xdata_size = 60
+[units.story-native-initialize.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.story-native-initialize.coff_eh.literals]
+"??_C@_09JJDIOHNM@data?1csv?1?$AA@" = 0x00858718
+"??_C@_0BI@KDNOPKBB@data?1scenario?1?$CFs?1ed?4txt?$AA@" = 0x0085A204
+"??_C@_0BK@KCHCCFBD@data?1scenario?1?$CFs?1?$CF03d?4txt?$AA@" = 0x0085A1E8
+"??_C@_0L@BHIMHHKN@?1story?4csv?$AA@" = 0x0085870C
 "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
