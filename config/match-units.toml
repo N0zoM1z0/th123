@@ -33911,3 +33911,123 @@ size = 46
 compare_size = 46
 inputs = []
 [units.weather-row-vector-uninitialized-fill.symbols]
+
+[units.weather-stage-tree-insert]
+artifact_kind = "coff"
+source = "src/library/WeatherStageTree.cpp"
+object = "build/library/WeatherStageTree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?insert@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@@Z"
+target_address = 0x004787C0
+size = 185
+compare_size = 185
+inputs = []
+[units.weather-stage-tree-insert.symbols]
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@QAEXXZ" = 0x00477650
+"?_Insert@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@@Z" = 0x004785C0
+
+[units.weather-stage-tree-decrement]
+artifact_kind = "coff"
+source = "src/library/WeatherStageTree.cpp"
+object = "build/library/WeatherStageTree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@QAEXXZ"
+target_address = 0x00477650
+size = 137
+compare_size = 137
+inputs = []
+[units.weather-stage-tree-decrement.symbols]
+"__invalid_parameter_noinfo" = 0x0081FF70
+
+[units.weather-stage-tree-insert-node]
+artifact_kind = "coff"
+source = "src/library/WeatherStageTree.cpp"
+object = "build/library/WeatherStageTree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Insert@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@@Z"
+target_address = 0x004785C0
+size = 509
+compare_size = 509
+inputs = ["scripts/coff_eh.py"]
+[units.weather-stage-tree-insert-node.symbols]
+"??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z" = 0x00401670
+"??_7length_error@std@@6B@" = 0x00857A00
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"?_Buynode@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@D@Z" = 0x00478430
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@@Z" = 0x004394C0
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@@Z" = 0x00439550
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"__CxxThrowException@8" = 0x0081FF80
+"__TI3?AVlength_error@std@@" = 0x0087FC00
+"___security_cookie" = 0x008943B8
+"__ehhandler$?_Insert@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@@Z" = 0x008532B8
+[units.weather-stage-tree-insert-node.coff_eh]
+layout = "unwind"
+handler_address = 0x008532B8
+handler_size = 35
+xdata_address = 0x0087E9AC
+xdata_size = 44
+[units.weather-stage-tree-insert-node.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.weather-stage-tree-insert-node.coff_eh.literals]
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.weather-stage-tree-buy-node]
+artifact_kind = "coff"
+source = "src/library/WeatherStageTree.cpp"
+object = "build/library/WeatherStageTree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@D@Z"
+target_address = 0x00478430
+size = 167
+compare_size = 167
+inputs = ["scripts/coff_eh.py"]
+[units.weather-stage-tree-buy-node.symbols]
+"??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z" = 0x004782E0
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??3@YAXPAX@Z" = 0x0081F6FA
+"__CxxThrowException@8" = 0x0081FF80
+"___security_cookie" = 0x008943B8
+"__ehhandler$?_Buynode@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@D@Z" = 0x00851C31
+[units.weather-stage-tree-buy-node.coff_eh]
+layout = "inline-catch-unwind"
+handler_address = 0x00851C31
+handler_size = 44
+xdata_address = 0x0087CE2C
+xdata_size = 96
+[units.weather-stage-tree-buy-node.coff_eh.symbols]
+"??3@YAXPAX0@Z" = 0x0040B170
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.weather-stage-tree-buy-node.coff_eh.literals]
+"??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@" = 0x00870F98
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.weather-stage-tree-rotate-left]
+artifact_kind = "coff"
+source = "src/library/WeatherStageTree.cpp"
+object = "build/library/WeatherStageTree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Lrotate@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@@Z"
+target_address = 0x004394C0
+size = 78
+compare_size = 78
+inputs = []
+[units.weather-stage-tree-rotate-left.symbols]
+
+[units.weather-stage-tree-rotate-right]
+artifact_kind = "coff"
+source = "src/library/WeatherStageTree.cpp"
+object = "build/library/WeatherStageTree.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?_Rrotate@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@@Z"
+target_address = 0x00439550
+size = 82
+compare_size = 82
+inputs = []
+[units.weather-stage-tree-rotate-right.symbols]
