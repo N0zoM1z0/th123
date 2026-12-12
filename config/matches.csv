@@ -1815,3 +1815,5 @@ battleobjectmanager-native-publish-stage,0x00471500,140,140,src/battle/BattleObj
 battle-native-render-debug-overlay,0x0043E320,109,109,src/battle/BattleDebugOverlay.cpp,?render_battle_debug_overlay@th123@@YAXXZ,exact,selected cold VC8 SP1 complete function replay
 battleobjectmanager-native-battle-object-render-worker-proc-4678d0,0x00471590,32,32,src/battle/BattleObjectManagerRuntime.cpp,?battle_object_render_worker_proc_4678d0@th123@@YGKPAX@Z,exact,selected cold VC8 SP1 complete function replay
 battleobjectmanager-native-battle-object-manager-worker-proc-466cf0,0x00470870,32,32,src/battle/BattleObjectManagerRuntime.cpp,?battle_object_manager_worker_proc_466cf0@th123@@YGKPAX@Z,exact,selected cold VC8 SP1 complete function replay
+battle-native-phase-block-constructor,0x0043C4C0,183,183,src/battle/NativeBattlePhaseBlock.cpp,??0NativeBattlePhaseBlock@th123@@QAE@XZ,exact,selected cold VC8 SP1 complete function replay
+battle-native-phase-block-destructor,0x0043C170,185,185,src/battle/NativeBattlePhaseBlock.cpp,??1NativeBattlePhaseBlock@th123@@QAE@XZ,exact,selected cold VC8 SP1 complete function replay

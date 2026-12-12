@@ -34678,3 +34678,67 @@ inputs = ["src/battle/BattleObjectManagerRuntime.hpp", "src/platform/BattleThrea
 "?manager_worker_loop_466c70@BattleObjectManager@th123@@QAEXXZ" = 0x004707F0
 "__imp__CoInitialize@4" = 0x008572C4
 "__imp__CoUninitialize@0" = 0x008572C8
+
+[units.battle-native-phase-block-constructor]
+artifact_kind = "coff"
+source = "src/battle/NativeBattlePhaseBlock.cpp"
+object = "build/battle/NativeBattlePhaseBlock.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??0NativeBattlePhaseBlock@th123@@QAE@XZ"
+target_address = 0x0043C4C0
+size = 183
+compare_size = 183
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "scripts/coff_eh.py"]
+[units.battle-native-phase-block-constructor.symbols]
+"??0ScenarioNativeLifetime@th123@@QAE@XZ" = 0x00462330
+"?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ" = 0x00609410
+"___security_cookie" = 0x008943B8
+"__ehhandler$??0NativeBattlePhaseBlock@th123@@QAE@XZ" = 0x0084E9D7
+[units.battle-native-phase-block-constructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E9D7
+handler_size = 82
+xdata_address = 0x0087A1BC
+xdata_size = 76
+[units.battle-native-phase-block-constructor.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1CsvReader@th123@@QAE@XZ" = 0x00431E40
+"??1ScenarioNativeLifetime@th123@@QAE@XZ" = 0x004606C0
+"??1?$list@HV?$allocator@H@std@@@std@@QAE@XZ" = 0x004233D0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battle-native-phase-block-constructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+
+[units.battle-native-phase-block-destructor]
+artifact_kind = "coff"
+source = "src/battle/NativeBattlePhaseBlock.cpp"
+object = "build/battle/NativeBattlePhaseBlock.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1NativeBattlePhaseBlock@th123@@QAE@XZ"
+target_address = 0x0043C170
+size = 185
+compare_size = 185
+inputs = ["src/battle/NativeBattlePhaseBlock.hpp", "src/assets/CsvReader.hpp", "src/assets/String28.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/assets/TextFontOwner.hpp", "scripts/coff_eh.py"]
+[units.battle-native-phase-block-destructor.symbols]
+"??1ScenarioNativeLifetime@th123@@QAE@XZ" = 0x004606C0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ" = 0x0040FFD0
+"?_Tidy@?$list@HV?$allocator@H@std@@@std@@IAEXXZ" = 0x0072DB10
+"___security_cookie" = 0x008943B8
+"__ehhandler$??1NativeBattlePhaseBlock@th123@@QAE@XZ" = 0x0084E915
+[units.battle-native-phase-block-destructor.coff_eh]
+layout = "unwind"
+handler_address = 0x0084E915
+handler_size = 96
+xdata_address = 0x0087A124
+xdata_size = 84
+[units.battle-native-phase-block-destructor.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1CsvReader@th123@@QAE@XZ" = 0x00431E40
+"??1ScenarioNativeLifetime@th123@@QAE@XZ" = 0x004606C0
+"??1?$list@HV?$allocator@H@std@@@std@@QAE@XZ" = 0x004233D0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battle-native-phase-block-destructor.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
