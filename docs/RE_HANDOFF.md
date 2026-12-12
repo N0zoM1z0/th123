@@ -519,3 +519,53 @@ Private evidence under .analysis/gpt-web-timeline-finish/, including
 copy-replay.log and the candidate sources. Only selected/new affected
 units replayed; no full cold replay, product link, or central Factory
 acceptance claimed.
+
+## Shared movement and round-reset checkpoint (gpt-web, 2026-12-12)
+
+Base ba46556; implementation, verification and repair commits through
+c910916 add 11 complete owners / 4,067 callable and payload bytes.
+Local ledger: 1,582 functions, 1,122,424 callable B, 1,162,935 payload B.
+
+- 2ccfd57: native scenario event row parser 462EA0/543 and checked list
+  assignment 462E40/94. Verified real CsvReader at +38, selected column
+  +8E4, source/destination lists +8EC/+8F8, destination short deque +8.
+  Parser unwind handler 8510B8 and xdata 87C198 also compare exactly.
+- 6135096: six complete shared movement gates, total 2,129 B: 489E90/528,
+  48A0A0/383, 48A220/349, 48A380/234, 48A470/234, 48A560/401.
+  Unsigned input compare >0 (first five) versus >=1 (flight), native
+  100.0 double height threshold, unordered-aware predicate
+  !(velocity_y <= 0.0f) && !(y > 100.0), and actual direction angles
+  are essential for the compiler matches. All six replayed exact.
+- 47ff466: complete common derived fighter reset 48B000/528, typed state
+  stores and call to the still-unaccepted base reset 46B9A0.
+- 30085ea: native landing transition 487CA0/493; actual surface gate +4C4,
+  response fields +1A4/+1A8, scale resets +11C/+120 and actions 71/704/9.
+  The explicit unsigned-char narrowing on both operands of the bitwise
+  condition avoids the extraneous XOR. Replayed stage surface providers
+  and existing 12,379-byte common action-state owner.
+- e3c0bc2: repaired an accidental replacement of three pre-existing
+  landing helper definitions. All three registered owners from that
+  translation unit replayed exact after restoration; no new owner credit.
+- c910916: genuine SDK list range insertion 462D20/280, including its
+  inline rollback catch; 14 primary relocations, handler 851090/27,
+  xdata 87C140/88. Parser and list assignment re-replayed exact.
+
+Priority near-match: .analysis/gpt-web-combat-restore/FighterRoundReset-id-int.cpp
+compiles with /O2 /GS- /GR /EHsc /MT to exactly 1,525 bytes for 46B9A0.
+1431/1433 comparable bytes agree; offsets 0x55A and 0x55D alone differ.
+The third checked-deque dereference has swapped loads of head/count:
+native 46BEF8 mov edx,[edi+0xc]; add edx,[edi+0x10], versus the reverse.
+This is NOT exact and the candidate has not been registered. Correctly
+uses checked begin()+0 rather than front()/operator[], int record ID
+locals, eight-iteration paired counter reset loops at +4DC/+4FC,
+weather assignment before field_19c zero, actual card resource limit
+from selection_ids_34.size() low byte, and mode 2 opening hand setup.
+Existing variants reuse/ref/iteradd/constiter/rightadd/mutable-id/shared-tail/
+local-id-compare/iter-index/card-view all retain the same two differences.
+Reversing branches or using short IDs regresses. Do not repeat the same
+variant grid without new type/context evidence. Private gates.c contains
+pinned-target decompilation evidence for both reset functions and gates.
+Background constructor and large character action candidates remain open;
+this checkpoint prioritized shared battle business logic instead.
+Only modified/new or directly affected exact units were replayed; no full
+cold replay, whole-product link or central Factory acceptance claimed.
