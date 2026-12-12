@@ -31791,3 +31791,203 @@ inputs = ["src/ui/ResultMenu.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenu
 [units.result-deque-int-push-back.symbols]
 "??2@YAPAXI@Z" = 0x0081FBDC
 "?_Growmap@?$deque@HV?$allocator@H@std@@@std@@IAEXI@Z" = 0x0044BE80
+
+[units.profile-menu-commit-create]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuCommit.cpp"
+object = "build/ui/ProfileMenuCommit.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?commit_state_one@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00451F20
+size = 621
+compare_size = 621
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/MenuSelect.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "scripts/coff_eh.py"]
+[units.profile-menu-commit-create.symbols]
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
+"??0ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F880
+"??1ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F940
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_C@_0BA@LFFMFHJF@?5?$IC?p?$IN?l?$JA?$KM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B20
+"??_C@_0BG@BFIMBMPO@?5?$IC?L?$IN?l?$JA?$KM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B08
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?initialize_defaults@ProfileMenuBaseDataLifetime@th123@@QAEXXZ" = 0x004358C0
+"?initialize_profile_menu@Menu@th123@@IAEXXZ" = 0x00443EA0
+"?save_to_profile@ProfileMenuBaseData@th123@@QAE_NPBD@Z" = 0x00434FB0
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?commit_state_one@CProfileMenu@th123@@AAE_NXZ" = 0x00850227
+"__mbschr" = 0x008204C9
+[units.profile-menu-commit-create.coff_eh]
+layout = "unwind"
+handler_address = 0x00850227
+handler_size = 101
+xdata_address = 0x0087B3D8
+xdata_size = 76
+[units.profile-menu-commit-create.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1ProfileMenuBaseDataLifetime@th123@@QAE@XZ" = 0x0042F940
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.profile-menu-commit-create.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BA@LFFMFHJF@?5?$IC?p?$IN?l?$JA?$KM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B20
+"??_C@_0BG@BFIMBMPO@?5?$IC?L?$IN?l?$JA?$KM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B08
+"??_C@_01IDAFKMJL@_?$AA@" = 0x00859B5C
+"??_C@_03PJAAFMJP@?4pf?$AA@" = 0x00859B58
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_0BF@HFHECFGH@?$IDR?$IDs?$IB?$FL?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B40
+"??_C@_0P@PGMMHBBD@?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B30
+"??_C@_0BD@HLODOOBH@?$IN?m?$IP?$JM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596CC
+"??_C@_0N@OJMCOI@?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596E0
+"??_C@_0BD@DGKJOMLO@?$JG?$LM?$JBO?$IC?p?$JF?O?$INX?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B7C
+"??_C@_0BJ@ENDLJDEC@?$JG?$LM?$JBO?$IC?L?$JF?O?$INX?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B60
+
+[units.profile-menu-commit-copy]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuCommit.cpp"
+object = "build/ui/ProfileMenuCommit.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?commit_state_four@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00452190
+size = 908
+compare_size = 908
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/MenuSelect.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "scripts/coff_eh.py"]
+[units.profile-menu-commit-copy.symbols]
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z" = 0x004088B0
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_C@_01IDAFKMJL@_?$AA@" = 0x00859B5C
+"??_C@_03PJAAFMJP@?4pf?$AA@" = 0x00859B58
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_0BF@HFHECFGH@?$IDR?$IDs?$IB?$FL?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B40
+"??_C@_0P@PGMMHBBD@?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B30
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00408620
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?initialize_profile_menu@Menu@th123@@IAEXXZ" = 0x00443EA0
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?commit_state_four@CProfileMenu@th123@@AAE_NXZ" = 0x008502A9
+"__imp__CopyFileA@12" = 0x00857048
+[units.profile-menu-commit-copy.coff_eh]
+layout = "unwind"
+handler_address = 0x008502A9
+handler_size = 119
+xdata_address = 0x0087B424
+xdata_size = 100
+[units.profile-menu-commit-copy.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.profile-menu-commit-copy.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BA@LFFMFHJF@?5?$IC?p?$IN?l?$JA?$KM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B20
+"??_C@_0BG@BFIMBMPO@?5?$IC?L?$IN?l?$JA?$KM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B08
+"??_C@_01IDAFKMJL@_?$AA@" = 0x00859B5C
+"??_C@_03PJAAFMJP@?4pf?$AA@" = 0x00859B58
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_0BF@HFHECFGH@?$IDR?$IDs?$IB?$FL?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B40
+"??_C@_0P@PGMMHBBD@?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B30
+"??_C@_0BD@HLODOOBH@?$IN?m?$IP?$JM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596CC
+"??_C@_0N@OJMCOI@?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596E0
+"??_C@_0BD@DGKJOMLO@?$JG?$LM?$JBO?$IC?p?$JF?O?$INX?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B7C
+"??_C@_0BJ@ENDLJDEC@?$JG?$LM?$JBO?$IC?L?$JF?O?$INX?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B60
+
+[units.profile-menu-commit-delete]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuCommit.cpp"
+object = "build/ui/ProfileMenuCommit.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?commit_state_five@CProfileMenu@th123@@AAE_NXZ"
+target_address = 0x00452520
+size = 324
+compare_size = 324
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/MenuSelect.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "scripts/coff_eh.py"]
+[units.profile-menu-commit-delete.symbols]
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_0BD@HLODOOBH@?$IN?m?$IP?$JM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596CC
+"??_C@_0N@OJMCOI@?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596E0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?initialize_profile_menu@Menu@th123@@IAEXXZ" = 0x00443EA0
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?commit_state_five@CProfileMenu@th123@@AAE_NXZ" = 0x008502F0
+"__imp__DeleteFileA@4" = 0x0085704C
+[units.profile-menu-commit-delete.coff_eh]
+layout = "unwind"
+handler_address = 0x008502F0
+handler_size = 56
+xdata_address = 0x0087B488
+xdata_size = 52
+[units.profile-menu-commit-delete.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.profile-menu-commit-delete.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BA@LFFMFHJF@?5?$IC?p?$IN?l?$JA?$KM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B20
+"??_C@_0BG@BFIMBMPO@?5?$IC?L?$IN?l?$JA?$KM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B08
+"??_C@_01IDAFKMJL@_?$AA@" = 0x00859B5C
+"??_C@_03PJAAFMJP@?4pf?$AA@" = 0x00859B58
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_0BF@HFHECFGH@?$IDR?$IDs?$IB?$FL?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B40
+"??_C@_0P@PGMMHBBD@?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B30
+"??_C@_0BD@HLODOOBH@?$IN?m?$IP?$JM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596CC
+"??_C@_0N@OJMCOI@?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596E0
+"??_C@_0BD@DGKJOMLO@?$JG?$LM?$JBO?$IC?p?$JF?O?$INX?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B7C
+"??_C@_0BJ@ENDLJDEC@?$JG?$LM?$JBO?$IC?L?$JF?O?$INX?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B60
+
+[units.profile-menu-commit-rename]
+artifact_kind = "coff"
+source = "src/ui/ProfileMenuCommit.cpp"
+object = "build/ui/ProfileMenuCommit.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?commit_profile_change@CProfileMenu@th123@@AAECXZ"
+target_address = 0x00452670
+size = 529
+compare_size = 529
+inputs = ["src/ui/ProfileSubmenus.hpp", "src/ui/ProfileMenu.hpp", "src/ui/ProfileMenuBaseDataLifetime.hpp", "src/ui/Menu.hpp", "src/ui/MenuCursor.hpp", "src/ui/GuideOverlay.hpp", "src/ui/SelectScenario.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/engine/Sprite.hpp", "src/input/InputManager.hpp", "src/config/ScoreData.hpp", "src/assets/TextureManagerLifetime.hpp", "src/ui/MenuSelect.hpp", "src/assets/String28Operations.hpp", "src/assets/String28.hpp", "scripts/coff_eh.py"]
+[units.profile-menu-commit-rename.symbols]
+"??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z" = 0x0042BEA0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_0BD@DGKJOMLO@?$JG?$LM?$JBO?$IC?p?$JF?O?$INX?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B7C
+"??_C@_0BJ@ENDLJDEC@?$JG?$LM?$JBO?$IC?L?$JF?O?$INX?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B60
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?initialize_profile_menu@Menu@th123@@IAEXXZ" = 0x00443EA0
+"?show_profile_result@Menu@th123@@IAEXPBD@Z" = 0x00443900
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?commit_profile_change@CProfileMenu@th123@@AAECXZ" = 0x00850330
+"__imp__DeleteFileA@4" = 0x0085704C
+"__imp__MoveFileA@8" = 0x00857044
+"__mbschr" = 0x008204C9
+[units.profile-menu-commit-rename.coff_eh]
+layout = "unwind"
+handler_address = 0x00850330
+handler_size = 56
+xdata_address = 0x0087B4BC
+xdata_size = 52
+[units.profile-menu-commit-rename.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.profile-menu-commit-rename.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BA@LFFMFHJF@?5?$IC?p?$IN?l?$JA?$KM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B20
+"??_C@_0BG@BFIMBMPO@?5?$IC?L?$IN?l?$JA?$KM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B08
+"??_C@_01IDAFKMJL@_?$AA@" = 0x00859B5C
+"??_C@_03PJAAFMJP@?4pf?$AA@" = 0x00859B58
+"??_C@_08BNKBACAD@profile?1?$AA@" = 0x008587B8
+"??_C@_0BF@HFHECFGH@?$IDR?$IDs?$IB?$FL?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B40
+"??_C@_0P@PGMMHBBD@?$IDR?$IDs?$IB?$FL?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B30
+"??_C@_0BD@HLODOOBH@?$IN?m?$IP?$JM?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596CC
+"??_C@_0N@OJMCOI@?$IN?m?$IP?$JM?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x008596E0
+"??_C@_0BD@DGKJOMLO@?$JG?$LM?$JBO?$IC?p?$JF?O?$INX?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B7C
+"??_C@_0BJ@ENDLJDEC@?$JG?$LM?$JBO?$IC?L?$JF?O?$INX?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF?$IC?$LN?$AA@" = 0x00859B60

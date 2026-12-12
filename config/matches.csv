@@ -1685,3 +1685,7 @@ resultlist-populate,0x0044C750,1133,1133,src/ui/ResultListPopulate.cpp,?populate
 result-deque-int-index,0x0044BE10,100,100,src/ui/ResultDequeInt.cpp,??A?$deque@HV?$allocator@H@std@@@std@@QAEAAHI@Z,exact,complete native result row construction or checked int deque provider
 result-deque-int-growmap,0x0044BE80,344,344,src/ui/ResultDequeInt.cpp,?_Growmap@?$deque@HV?$allocator@H@std@@@std@@IAEXI@Z,exact,complete native result row construction or checked int deque provider
 result-deque-int-push-back,0x0044BFE0,117,117,src/ui/ResultDequeInt.cpp,?push_back@?$deque@HV?$allocator@H@std@@@std@@QAEXABH@Z,exact,complete native result row construction or checked int deque provider
+profile-menu-commit-create,0x00451F20,621,621,src/ui/ProfileMenuCommit.cpp,?commit_state_one@CProfileMenu@th123@@AAE_NXZ,exact,complete native profile commit operation with genuine VC8 string operators and full unwind
+profile-menu-commit-copy,0x00452190,908,908,src/ui/ProfileMenuCommit.cpp,?commit_state_four@CProfileMenu@th123@@AAE_NXZ,exact,complete native profile commit operation with genuine VC8 string operators and full unwind
+profile-menu-commit-delete,0x00452520,324,324,src/ui/ProfileMenuCommit.cpp,?commit_state_five@CProfileMenu@th123@@AAE_NXZ,exact,complete native profile commit operation with genuine VC8 string operators and full unwind
+profile-menu-commit-rename,0x00452670,529,529,src/ui/ProfileMenuCommit.cpp,?commit_profile_change@CProfileMenu@th123@@AAECXZ,exact,complete native profile commit operation with genuine VC8 string operators and full unwind
