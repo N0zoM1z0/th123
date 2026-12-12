@@ -936,3 +936,80 @@ Remaining work and private candidates:
 
 Target SHA256 verified, tracking and progress checks passed. Worktree clean
 after implementation commits. Local logs in .analysis/gpt-web-connect-close.
+
+## Profile commits, music catalog and native practice menu checkpoint
+
+Base 628d30f; six implementation/verification commits through 5dab453
+add 12 complete local exact owners and 5,722 callable/payload bytes.
+Local ledger: 1,698 exact functions, 1,158,282 callable B,
+1,199,066 payload B (25.50% of target .text).
+
+- cb90e32: complete profile file operation bodies: create
+  451F20/621, copy 452190/908, delete 452520/324 and rename
+  452670/529. Real std::string plus the pinned VC8 operator+ and
+  assign/append providers; real ProfileMenuBaseDataLifetime allocation
+  size 0x7EC. Full CP932 literals, 112 primary relocations, all
+  associated EH verified. EH entries/section sizes/xdata sizes:
+  850227/101/76, 8502A9/119/100, 8502F0/56/52, 850330/56/52.
+  Preserve native rename file-call ordering; no behavioral cleanup
+  was claimed. The existing nominal save receiver still requires
+  whole-product type unification.
+- 811fdd2: real VC8 prefix string concatenation 42BEA0/179, full
+  unwind handler 854918 and xdata 8805D0/44. Genuine explicit
+  std::operator+(const char *, const std::string &) instantiation in
+  String28Operations.cpp, all nine same-source units replay exact.
+- 5a08d6e: practice menu update 44A4C0/592 (Ghidra incorrectly
+  separates 24-byte entry and 568-byte continuation), subcursor
+  configuration 44A3A0/283. Corrected settings array to +28 rather
+  than old TH105 +0C. Category 1 has 20 choices and category 4 has 17.
+  For category 4, value 16 disables the dependent design option and
+  dims its label. The default subcursor path calls real horizontal
+  binder; cases 1 and 4 inline it. Early returns and direct member
+  receiver recover 283 bytes exactly. All six then-affected
+  MenuPractice/MenuOverlayWave units replayed.
+- a6ca349: full MusicList::populate 449F00/883, 31 relocations.
+  Actual CsvReader and std::string lifetimes, selects
+  data/csv/system/music_limit.csv when replay-header variant is true,
+  otherwise data/csv/system/music.csv. Explicit if/else calls are
+  necessary; ternary path regresses to 882 B. Locked track label
+  literal verified, EH entry 84F878/150, xdata 87AD90/92. Native
+  placement delete during deque rollback bound to 40B170.
+- c3b1bbc: full practice constructor 44A990/979, 29 relocations,
+  EH entry 84F8F7/98, xdata 87ADEC/76. Real group counts
+  {0,1,7,4,2,5,2,4,0,0}, resource lookups and checked vector append.
+  Use genuine TextureManager::load_texture returning
+  DesignTextureHandle by value, rather than an explicit output-pointer
+  adapter: this resolves all 28 remaining nonrelocation differences.
+  A local inline helper performs the actual checked map lookup,
+  avoiding duplicate public CDesignBase::find_object definitions.
+- 5dab453: practice render 44A280/273, vector constructor 440610/14,
+  checked vector insert 44A900/137. Correct cursor y+5.0 double,
+  weather category4 dependent object's base_x_04 = setting * 16.0,
+  design rendering and weather tile at x+18.0 using category1 index.
+  All seven affected owners replayed exact. CTile renderer 409DF0
+  remains unresolved; this is a call binding, not acceptance of its body.
+  Practice constructor/update/render/configure and previously exact
+  destructor now recovered; scalar deleting destructor still uncredited.
+
+Outstanding candidate work in .analysis/gpt-web-profile-finish/:
+- Profile rename state machine 452D80/839 callable/860 payload:
+  StateSix variants using controller type, local comparison/result
+  types and nonzero branch did not improve old 828-byte candidate.
+  Native uses _stricmp result register for substate byte and mode
+  argument, and a distinct epilogue. Do not count these experiments.
+- BGM stream link_with 4032A0/806: BgmStreamLinkRuntime.cpp uses
+  real DirectSoundBuffer8 methods, OggDataSource and typed 0x1378
+  stream, checked ring cursor offsets; natural VC8 candidate emits
+  808 B. Primary register allocation and native LTCG receiver on
+  buffer clear 4187B0 differ. OggPcmRuntime.cpp emits 251 B against
+  418D10/252; plain/precise/except versions emit 243 B. Peer uses
+  real LTCG, so future work should use genuine linked providers and
+  their original compiler context rather than synthetic register ABI.
+  All are compiled experiments only, no match ledger credit.
+- Earlier deck constructors, character selection constructor, base
+  fighter reset (two bytes), large score and character functions
+  remain open; this turn prioritized profile and practice business
+  paths and music population.
+
+Verification remained selected cold replay of new and affected units.
+No full cold replay, whole-product link, or central Factory acceptance.
