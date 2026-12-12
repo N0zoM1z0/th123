@@ -9205,7 +9205,7 @@ symbol = "?is_ready_4712b0@BattleInputReadyView@th123@@QAEEXZ"
 target_address = 0x00480860
 size = 129
 compare_size = 129
-inputs = ["src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
+inputs = ["src/battle/BattleInputReady.hpp", "src/assets/String28.hpp", "src/battle/BattleController.hpp", "src/battle/SpellData.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/TextureHandleValue.hpp", "src/ui/UiSelectionState.hpp"]
 
 [units.battleinputgate-is-synchronized-input-ready.symbols]
 "?enter@CriticalSectionWrapper@th123@@QAEXXZ" = 0x0040AF30
@@ -33269,3 +33269,42 @@ inputs = ["src/battle/EventSubobject130.hpp", "src/battle/InfoEffectEmitter.hpp"
 "?trigger_global_effect@EventSubobject130@th123@@QAEXH@Z" = 0x00438930
 "__real@42000000" = 0x00867888
 "__real@43a00000" = 0x00858978
+
+[units.battlemanager-native-frame-dispatch]
+artifact_kind = "coff"
+source = "src/battle/BattleManagerDispatcher.cpp"
+object = "build/battle/BattleManagerDispatcher.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?dispatch_battle_state_frame_472b20@CBattleManager@th123@@UAEHXZ"
+target_address = 0x00482530
+size = 569
+compare_size = 604
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/BattleInputReady.hpp", "src/engine/CriticalSectionWrapper.hpp", "src/input/Input.hpp", "src/input/InputManager.hpp", "src/input/InputSelection.hpp", "src/ui/MenuPractice.hpp", "src/ui/MenuBattle.hpp", "src/ui/UiSelectionState.hpp", "src/ui/Menu.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/GuideOverlay.hpp", "src/ui/MenuCursor.hpp", "src/ui/Title.hpp", "src/ui/UiPrimitives.hpp", "src/ui/Tile.hpp", "scripts/coff_eh.py"]
+[units.battlemanager-native-frame-dispatch.symbols]
+"??0CMenuBattle@th123@@QAE@PAUBattleController@1@@Z" = 0x00444F40
+"??0CMenuPractice@th123@@QAE@PAUPracticeOwnerView@1@@Z" = 0x0044A990
+"??2@YAPAXI@Z" = 0x0081FBDC
+"?dispatch_indexed_event@th123@@YAXI@Z" = 0x0043E1E0
+"?get_combined_menu_input@th123@@YAPAUMenuInput@1@XZ" = 0x0043E050
+"?get_game_mode@th123@@YA?AW4GameMode@1@XZ" = 0x0043DEA0
+"?get_network_session@th123@@YAPAUCNetworkBase@1@XZ" = 0x0043E0C0
+"?get_player2_input@th123@@YAPAUPlayerInput@1@XZ" = 0x0043E090
+"?get_session_setup_option@th123@@YAIXZ" = 0x0043E0A0
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?is_menu_initial_press@th123@@YA_NE_N00@Z" = 0x0043DE30
+"?is_ready_4712b0@BattleInputReadyView@th123@@QAEEXZ" = 0x00480860
+"___security_cookie" = 0x008943B8
+"__ehhandler$?dispatch_battle_state_frame_472b20@CBattleManager@th123@@UAEHXZ" = 0x00852056
+"_has_ui_selection_state_changed" = 0x0043E740
+[units.battlemanager-native-frame-dispatch.coff_eh]
+layout = "unwind"
+handler_address = 0x00852056
+handler_size = 49
+xdata_address = 0x0087D194
+xdata_size = 52
+[units.battlemanager-native-frame-dispatch.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battlemanager-native-frame-dispatch.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
