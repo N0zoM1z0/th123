@@ -1,4 +1,4 @@
-"""VC8 rectangle vector construction in the real design-file caller graph."""
+"""Verify private VC8 helpers in the real design-file loader graph."""
 import json
 import os
 from pathlib import Path
@@ -15,7 +15,9 @@ import texture_file_pe as bitmap
 from linked_pe import require
 
 UNIT = 'design-rectangle-vector-construct'
+GAGE_UNIT = 'design-native-gage-initialize'
 CONTRACT = 'design-loader-v1'
+BUILD_ONCE_PER_IMAGE = True
 IMAGE = Path('build/ui/DesignLoader.dll')
 SOURCE = 'src/ui/DesignBaseLoad.cpp'
 RECT_SOURCE = 'src/library/DesignRectangleVector.cpp'
@@ -25,6 +27,9 @@ SPRITE = [*NORMAL, '/fp:strict']
 CIL = PROFILE[:-1]
 COFF = [flag for flag in CIL if flag != '/GL']
 LOADER = '?load@CDesignBase@th123@@UAEXPBD@Z'
+GAGE = '?initialize_design_gage@th123@@YGXPAVCGage@@HUDesignTextureHandle@1@HH@Z'
+SIZE_QUERY = '?get_texture_size@TextureManager@@QAEXIPAI0@Z'
+TEXTURE_MANAGER = '?g_texture_manager@@3UTextureManager@@A'
 RECT = 'UDesignTextureRectangle@th123@@'
 VEC = '?$vector@' + RECT + 'V?$allocator@' + RECT + '@std@@@std@@'
 CTOR = '?_Construct_n@' + VEC + 'QAEXIABUDesignTextureRectangle@th123@@@Z'
@@ -38,9 +43,11 @@ FILL = ('??$_Uninit_fill_n@PA' + RECT + 'IU12@V?$allocator@' + RECT + '@std@@@st
         'U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z')
 EXPORTS = (*number.EXPORTS, *bitmap.EXPORTS, LOADER,
            '?load_texture@TextureManager@@QAE?AUDesignTextureHandle@th123@@PBDPAI1@Z',
-           '?get_texture_size@TextureManager@@QAEXIPAI0@Z')
+           SIZE_QUERY)
 ADDRESS, SIZE = 0x40C920, 163
 CATCH_VA, HANDLER_VA, XDATA_VA = 0x40C9C3, 0x8548C0, 0x88054C
+GAGE_VA, GAGE_SIZE, GAGE_CALL = 0x41B390, 360, 0x40BA3B
+ROOTS = {UNIT: (CTOR, ADDRESS, SIZE), GAGE_UNIT: (GAGE, GAGE_VA, GAGE_SIZE)}
 PROVIDERS = [*number.PROVIDERS, (bitmap.SOURCE, bitmap.file.PROFILE),
              *((s, COFF) for s in bitmap.COFF_SOURCES if s not in {p for p, _ in number.PROVIDERS}),
              (SOURCE, PROFILE), ('src/assets/TextureManagerFileLoad.cpp', CIL),
@@ -69,15 +76,16 @@ def source_inputs():
     return sorted((seen | set(bitmap.inputs()) | set(number.INPUTS)) - {SOURCE})
 
 
-def unit_contract():
+def unit_contract(name=UNIT):
+    symbol, va, size = ROOTS[name]
     return {'artifact_kind': 'linked-pe', 'linked_contract': CONTRACT, 'source': SOURCE, 'object': str(IMAGE),
-            'profile': PROFILE, 'symbol': CTOR, 'target_address': ADDRESS, 'size': SIZE, 'compare_size': SIZE,
+            'profile': PROFILE, 'symbol': symbol, 'target_address': va, 'size': size, 'compare_size': size,
             'provider_source_lock': bitmap.LOCK, 'inputs': source_inputs()}
 
 
 def validate(name):
     units = {n: u for n, u in common.units().items() if u['object'] == str(IMAGE)}
-    require(name == UNIT and units == {UNIT: unit_contract()}, 'unreviewed design loader recipe')
+    require(name in ROOTS and units == {n: unit_contract(n) for n in ROOTS}, 'unreviewed design loader recipe')
 
 
 def layout():
@@ -223,6 +231,44 @@ class Graph:
             struct.pack_into('<i', actual, i, native-(native_addr+i+4))
         require(actual == expected, f'{native_addr:x}: design byte mismatch')
 
+    def loader_call(self, callee, native_callee, site):
+        loader = self.symbol(LOADER, owner(SOURCE))
+        end = min(v['address'] for v in self.syms.values() if v['function'] and v['address'] > loader)
+        calls = []
+        # The loader is caller context. Do not mistake its switch data for code.
+        for ins in self.decoder.disasm(self.read(loader, end-loader), loader):
+            if ins.mnemonic == 'ret':
+                require(ins.bytes == b'\xc2\x04\0', 'wrong design loader epilogue')
+                break
+            if ins.size == 5 and ins.bytes[0] == 0xe8 and ins.operands[0].imm == callee:
+                calls.append(ins.address)
+        else:
+            raise ValueError('missing design loader epilogue')
+        require(len(calls) == 1 and self.native(site, 5) == b'\xe8' + struct.pack('<i', native_callee-site-5)
+                and self.native(0x857A40, 4) == struct.pack('<I', 0x40B310), 'design caller or vtable binding differs')
+        return calls[0]
+
+    def gage(self):
+        cil = 'module'
+        start = self.symbol(GAGE, cil)
+        end = min(v['address'] for v in self.syms.values() if v['function'] and v['address'] > start)
+        gap = end - start - GAGE_SIZE
+        require(0 <= gap <= 15 and (not gap or self.read(start+GAGE_SIZE, gap) == b'\xcc'*gap)
+                and self.native(GAGE_VA+GAGE_SIZE, 8) == b'\xcc'*8, 'unexpected gauge initializer extent')
+        uint_to_float = self.symbol('__real@4f800000', cil, False)
+        half = self.symbol('__real@3f000000', cil, False)
+        for linked, native in ((uint_to_float, 0x871554), (half, 0x8677A8)):
+            require(self.read(linked, 4, False) == self.native(native, 4), 'gauge initializer literal differs')
+        manager = self.symbol(TEXTURE_MANAGER, owner('src/assets/TextureManagerLifetime.cpp'), False)
+        absolute = {0x24: (manager, 0x89FF08), 0x134: (half, 0x8677A8)}
+        absolute.update({off: (uint_to_float, 0x871554) for off in (0x56, 0x79, 0x99, 0xBC, 0xDF, 0x10C)})
+        query = self.symbol(SIZE_QUERY, owner('src/assets/TextureManagerSizeQuery.cpp'))
+        self.compare(start, GAGE_VA, GAGE_SIZE, absolute, {0x3A: (query, 0x405200)})
+        caller = self.loader_call(start, GAGE_VA, GAGE_CALL)
+        return {'result': 'exact', 'compared_size': GAGE_SIZE, 'matched_compared_bytes': GAGE_SIZE,
+                'relocation_count': 9, 'same_section_relocations': 0, 'external_relocations': 9,
+                'linked_caller': hex(caller), 'native_caller': hex(GAGE_CALL), 'literal_count': 2}
+
     def rectangle(self):
         caller_owner = owner(SOURCE)
         provider = owner(RECT_SOURCE)
@@ -250,27 +296,15 @@ class Graph:
         self.compare(uw, XDATA_VA, 88,
                      {28: (catch, CATCH_VA), 48: (hc, 0x88055C), 60: (uw, XDATA_VA), 68: (tr, 0x88056C)}, code=False)
 
-        loader = self.symbol(LOADER, caller_owner)
-        # The caller is context. Disassemble only to its epilogue, never its switch payload.
-        end = min(v['address'] for v in self.syms.values() if v['function'] and v['address'] > loader)
-        calls = []
-        for ins in self.decoder.disasm(self.read(loader, end-loader), loader):
-            if ins.mnemonic == 'ret':
-                require(ins.bytes == b'\xc2\x04\0', 'wrong design loader epilogue')
-                break
-            if ins.size == 5 and ins.bytes[0] == 0xe8 and ins.operands[0].imm == ctor:
-                calls.append(ins.address)
-        else:
-            raise ValueError('missing design loader epilogue')
-        require(len(calls) == 1 and self.native(0x40B3F3, 5) == b'\xe8' + struct.pack('<i', ADDRESS-0x40B3F8)
-                and self.native(0x857A40, 4) == struct.pack('<I', 0x40B310), 'design caller or vtable binding differs')
+        caller = self.loader_call(ctor, ADDRESS, 0x40B3F3)
         return {'result': 'exact', 'matched_compared_bytes': SIZE, 'compared_size': SIZE, 'relocation_count': 5,
                 'same_section_relocations': 0, 'external_relocations': 5, 'eh_code_bytes': 45,
-                'eh_data_bytes': 88, 'eh_relocations': 9, 'linked_caller': hex(calls[0]), 'native_caller': '0x40b3f3'}
+                'eh_data_bytes': 88, 'eh_relocations': 9, 'linked_caller': hex(caller), 'native_caller': '0x40b3f3'}
 
 
-def compare_artifact(image, map_text, target):
-    return Graph(image, map_text, target).rectangle()
+def compare_artifact(image, map_text, target, name=UNIT):
+    graph = Graph(image, map_text, target)
+    return {UNIT: graph.rectangle, GAGE_UNIT: graph.gage}[name]()
 
 
 def compare_unit(name):
@@ -281,4 +315,4 @@ def compare_unit(name):
             and receipt['sha256'] == fingerprints(paths)
             and receipt['parsers'] == {'capstone': capstone.__version__, 'pefile': pefile.__version__},
             'stale design loader receipt')
-    return compare_artifact(image.read_bytes(), image.with_suffix('.map').read_text(), common.coff().verified_target())
+    return compare_artifact(image.read_bytes(), image.with_suffix('.map').read_text(), common.coff().verified_target(), name)

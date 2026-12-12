@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mutation tests for the rectangle constructor and its associated EH."""
+"""Mutation tests for the rectangle constructor and private gauge initializer."""
 import struct
 import unittest
 
@@ -23,10 +23,10 @@ class DesignRectangleProof(unittest.TestCase):
         off = self.graph.pe.get_offset_from_rva(addr - self.graph.base)
         return self.image[:off] + data + self.image[off+len(data):]
 
-    def reject(self, image=None, map_text=None):
+    def reject(self, image=None, map_text=None, name=d.UNIT):
         with self.assertRaises(ValueError):
             d.compare_artifact(self.image if image is None else image,
-                               self.map_text if map_text is None else map_text, self.target)
+                               self.map_text if map_text is None else map_text, self.target, name)
 
     def test_exact_constructor_and_eh(self):
         result = d.compare_artifact(self.image, self.map_text, self.target)
@@ -57,6 +57,25 @@ class DesignRectangleProof(unittest.TestCase):
     def test_reject_missing_real_caller(self):
         result = self.graph.rectangle()
         self.reject(self.replace(int(result['linked_caller'], 16), b'\x90'*5))
+
+    def test_exact_private_gage(self):
+        r = d.compare_artifact(self.image, self.map_text, self.target, d.GAGE_UNIT)
+        self.assertEqual((r['result'], r['compared_size'], r['relocation_count'], r['literal_count']),
+                         ('exact', 360, 9, 2))
+
+    def test_reject_wrong_gage_stack_home(self):
+        self.reject(self.replace(self.va(d.GAGE) + 0xD6, b'\x08'), name=d.GAGE_UNIT)
+
+    def test_reject_wrong_gage_size_query(self):
+        slot = self.va(d.GAGE) + 0x3A
+        self.reject(self.replace(slot, struct.pack('<i', self.va(d.LOADER) - slot - 4)), name=d.GAGE_UNIT)
+
+    def test_reject_wrong_gage_literal_bytes(self):
+        self.reject(self.replace(self.va('__real@4f800000'), struct.pack('<f', 1.0)), name=d.GAGE_UNIT)
+
+    def test_reject_missing_gage_caller(self):
+        r = self.graph.gage()
+        self.reject(self.replace(int(r['linked_caller'], 16), b'\x90'*5), name=d.GAGE_UNIT)
 
 
 if __name__ == '__main__':

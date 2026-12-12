@@ -1,5 +1,5 @@
-// TH123 JP 1.10a design-file loader. Only the separately reviewed
-// compiler-generated lifetime entry is currently byte-exact.
+// TH123 JP 1.10a design-file loader. The gauge initializer and rectangle
+// vector construction are exact; the loader itself remains context.
 #include "DesignBaseLifetime.hpp"
 #include "DesignObjects.hpp"
 #include "DesignTextureRectangle.hpp"
@@ -22,7 +22,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...
 #pragma float_control(except, off, push)
 
 namespace th123 {
-namespace {
 
 static void __stdcall initialize_design_gage(CGage *gage,
     int mode, DesignTextureHandle handle, int width, int height)
@@ -33,15 +32,15 @@ static void __stdcall initialize_design_gage(CGage *gage,
     gage->pivot_x_80 = 0;
     gage->pivot_y_84 = 0;
     gage->value_04 = handle;
-    unsigned int texture_height;
-    g_texture_manager.get_texture_size(handle, &handle.value, &texture_height);
-    gage->u_span_94 = static_cast<float>(width) / handle.value;
+    unsigned int texture_width, texture_height;
+    g_texture_manager.get_texture_size(handle, &texture_width, &texture_height);
+    gage->u_span_94 = static_cast<float>(width) / texture_width;
     gage->v_span_98 = static_cast<float>(height) / texture_height;
-    float left = 0.0f / handle.value;
+    float left = 0.0f / texture_width;
     gage->vertices_08[0].u = left;
     float top = 0.0f / texture_height;
     gage->vertices_08[0].v = top;
-    float right = static_cast<float>(width) / handle.value;
+    float right = static_cast<float>(width) / texture_width;
     gage->vertices_08[1].u = right;
     gage->vertices_08[1].v = top;
     gage->vertices_08[2].u = left;
@@ -58,8 +57,6 @@ static void __stdcall initialize_design_gage(CGage *gage,
     gage->scale_x_88 = gage->scale_y_8c = 1;
     gage->angle_90 = 0;
 }
-
-} // namespace
 
 void CDesignBase::load(const char *path)
 {
