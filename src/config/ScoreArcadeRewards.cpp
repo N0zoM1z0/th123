@@ -82,4 +82,18 @@ bool ScoreArcadeView::award_random_card()
     record_keys_198.insert(candidates[selector_random_roll(candidates.size())]);
     return true;
 }
+bool ScoreArcadeView::unlock_secondary_deck_cards(int character, std::deque<short> *deck)
+{
+    ProfileDeckResourceGroupNative20 resources;
+    reinterpret_cast<SpellDataOwner *>(&resources)->load_spell_csv_via_32e20(character,0,0);
+    for (std::deque<short>::iterator it=deck->begin();it!=deck->end();++it) {
+        int key=*it;
+        std::map<int,int> &counts=character_counts_a8[character];
+        std::map<int,int>::iterator count=counts.find(key);
+        if (count!=counts.end() && selector_random_roll(count->second+3)==0)
+            record_keys_198.insert(static_cast<unsigned>(*it | (character<<16)));
+    }
+    reinterpret_cast<SpellDataOwner *>(&resources)->clear_spell_entries();
+    return true;
+}
 }
