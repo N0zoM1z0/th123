@@ -26643,3 +26643,18 @@ inputs = ["src/characters/FighterInputPolicy.hpp","src/battle/CommonFighterActio
 "?entry_at_checked@FighterSequenceController@th123@@QAEPAUFighterSequenceSlot@2@H@Z" = 0x00456C80
 "?refresh_scalar_modifiers@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468B50
 "__real@4059000000000000" = 0x00857B20
+
+[units.fighter-card-weather-adjustment]
+artifact_kind = "coff"
+source = "src/characters/FighterCardWeather.cpp"
+object = "build/characters/FighterCardWeather.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?call_483d60@CommonActionEntryView@th123@@QAEXXZ"
+target_address = 0x00483D60
+size = 76
+compare_size = 76
+inputs = ["src/battle/CommonFighterActionInitialization.hpp", "src/battle/CollisionPhaseRuntime.hpp"]
+[units.fighter-card-weather-adjustment.symbols]
+"?g_info_mode_value_6fa88c@th123@@3FA" = 0x008971CC
+"__ftol2_sse" = 0x00820230
+"__real@3fe8000000000000" = 0x00858820
