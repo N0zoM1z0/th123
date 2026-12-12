@@ -1864,3 +1864,4 @@ effect-native-release-tracked-objects,0x0047E1D0,122,122,src/battle/EffectObject
 battleinfo-native-normal-update,0x0047D6F0,168,168,src/battle/InfoManagerRuntime.cpp,?update_normal_46e5a0@InfoManagerResourceView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 battleinfo-native-normal-render,0x0047D7A0,1221,1221,src/battle/InfoManagerNormalRender.cpp,?render_normal_46e650@CInfoManagerNormalRenderView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
 infoeffect-native-initialize-action,0x006DCB70,266,626,src/battle/InfoEffectVisual.cpp,?initialize_action@InfoEffectVisualView@th123@@QAEXXZ,exact,selected cold VC8 SP1 complete function replay
+fighter-native-story-card-advance,0x00468F10,346,346,src/battle/StoryCardAdvance.cpp,?advance_story_card@FighterCardRuntimeView@th123@@QAE_NXZ,exact,selected cold VC8 SP1 complete function replay

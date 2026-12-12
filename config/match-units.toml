@@ -35790,3 +35790,22 @@ inputs = ["src/battle/AnimationSpriteState.hpp", "src/engine/Sprite.hpp", "src/e
 "__real@41a00000" = 0x0085AE94
 "__real@bf800000" = 0x0087150C
 "__real@c2040000" = 0x0085E890
+
+[units.fighter-native-story-card-advance]
+artifact_kind = "coff"
+source = "src/battle/StoryCardAdvance.cpp"
+object = "build/battle/StoryCardAdvance.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?advance_story_card@FighterCardRuntimeView@th123@@QAE_NXZ"
+target_address = 0x00468F10
+size = 346
+compare_size = 346
+inputs = ["src/battle/FighterCardRuntime.hpp", "src/battle/FighterNativeInput.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/SpellRuntime.hpp", "src/battle/SpellData.hpp", "src/config/ScoreData.hpp"]
+[units.fighter-native-story-card-advance.symbols]
+"??A?$deque@UFighterSequenceSlot@th123@@V?$allocator@UFighterSequenceSlot@th123@@@std@@@std@@QAEAAUFighterSequenceSlot@th123@@I@Z" = 0x00456C80
+"?advance_resource_sequence@PhaseFighter@collision_phase@th123@@QAEXXZ" = 0x00468D10
+"?find_local_then_common_spell_record@SpellDataOwner@th123@@QAEPAUSpellRecordView@2@H@Z" = 0x00436620
+"?g_info_manager@th123@@3PAUInfoManager@1@A" = 0x008985E8
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?invoke_indexed_record@PlayerIndexedCallbackView@th123@@QAEXHH@Z" = 0x004366E0
+"?update_observed_record_statistics@ScoreData@th123@@QAEXHHHH@Z" = 0x0042F680
