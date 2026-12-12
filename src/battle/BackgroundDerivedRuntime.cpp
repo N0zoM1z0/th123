@@ -12,6 +12,12 @@ BG02::~BG02() {}
 BG04::~BG04() {}
 BG16::~BG16() {}
 BGCommon::~BGCommon() {}
+BG12::~BG12() {}
+BG33::~BG33() {}
+BG34::~BG34() {}
+BG36::~BG36() {}
+BG37::~BG37() {}
+BG38::~BG38() {}
 
 void BG02::slot_04() { ++state_64; }
 void BG04::slot_04() { ++state_64; }

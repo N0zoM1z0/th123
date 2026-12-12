@@ -1401,3 +1401,21 @@ bgcommon-constructor,0x00477550,102,102,src/battle/BackgroundDerivedRuntime.cpp,
 bg04-constructor,0x00472230,336,336,src/battle/BG04Constructor.cpp,??0BG04@th123@@QAE@XZ,exact,complete 336 B resource constructor with EH and literal verification
 bg12-constructor,0x00472640,514,514,src/battle/BG12Constructor.cpp,??0BG12@th123@@QAE@XZ,exact,complete 514 B resource constructor with EH and literal verification
 bg16-constructor,0x00473270,869,869,src/battle/BG16Constructor.cpp,??0BG16@th123@@QAE@XZ,exact,complete 869 B resource constructor with EH and literal verification
+bg02-scalar-deleting-destructor,0x00471FF0,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG02@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg04-scalar-deleting-destructor,0x00472380,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG04@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg12-scalar-deleting-destructor,0x00472850,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG12@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg16-scalar-deleting-destructor,0x004735E0,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG16@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg33-scalar-deleting-destructor,0x00473F10,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG33@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg34-scalar-deleting-destructor,0x00475760,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG34@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg36-scalar-deleting-destructor,0x00476230,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG36@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg37-scalar-deleting-destructor,0x00476C60,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG37@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg38-scalar-deleting-destructor,0x00477520,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBG38@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bgcommon-scalar-deleting-destructor,0x004775C0,36,36,src/battle/BackgroundDerivedRuntime.cpp,??_GBGCommon@th123@@UAEPAXI@Z,exact,cold VC8 SP1 complete 36 B verified native vtable owner and relocations
+bg12-slot-04,0x004723B0,54,54,src/battle/BackgroundStageMotion.cpp,?slot_04@BG12@th123@@UAEXXZ,exact,cold VC8 SP1 complete 54 B verified native vtable owner and relocations
+bg12-slot-10,0x004723F0,589,589,src/battle/BackgroundStageMotion.cpp,?slot_10@BG12@th123@@UAEXXZ,exact,cold VC8 SP1 complete 589 B verified native vtable owner and relocations
+bg33-slot-04,0x00473610,15,15,src/battle/BackgroundStageMotion.cpp,?slot_04@BG33@th123@@UAEXXZ,exact,cold VC8 SP1 complete 15 B verified native vtable owner and relocations
+bg34-slot-04,0x00473F40,5,5,src/battle/BackgroundStageMotion.cpp,?slot_04@BG34@th123@@UAEXXZ,exact,cold VC8 SP1 complete 5 B verified native vtable owner and relocations
+bg36-slot-04,0x00476260,85,85,src/battle/BackgroundStageMotion.cpp,?slot_04@BG36@th123@@UAEXXZ,exact,cold VC8 SP1 complete 85 B verified native vtable owner and relocations
+bg38-slot-04,0x00476C90,81,81,src/battle/BackgroundStageMotion.cpp,?slot_04@BG38@th123@@UAEXXZ,exact,cold VC8 SP1 complete 81 B verified native vtable owner and relocations
+bgcommon-empty-phase,0x00475790,1,1,src/battle/BackgroundDerivedRuntime.cpp,?slot_04@BGCommon@th123@@UAEXXZ,exact,cold VC8 SP1 complete 1 B verified native vtable owner and relocations
+bgcommon-render-forwarder,0x004775F0,5,5,src/battle/BackgroundDerivedRuntime.cpp,?slot_10@BGCommon@th123@@UAEXXZ,exact,cold VC8 SP1 complete 5 B verified native vtable owner and relocations

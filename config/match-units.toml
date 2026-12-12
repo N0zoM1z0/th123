@@ -25766,3 +25766,271 @@ xdata_size = 52
 "??_C@_0BO@KFCILOBH@data?1background?1BG16?10001?4bmp?$AA@" = 0x0085AD78
 "??_C@_0BO@OIOABPBM@data?1background?1BG16?10003?4bmp?$AA@" = 0x0085AD38
 "??_C@_0BO@PFOFCPKE@data?1background?1BG16?10004?4bmp?$AA@" = 0x0085AD18
+
+[units.bg02-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG02@th123@@UAEPAXI@Z"
+target_address = 0x00471FF0
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg02-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG02@th123@@6B@" = 0x0085ABAC
+
+[units.bg04-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG04@th123@@UAEPAXI@Z"
+target_address = 0x00472380
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg04-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG04@th123@@6B@" = 0x0085AC14
+
+[units.bg12-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG12@th123@@UAEPAXI@Z"
+target_address = 0x00472850
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg12-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG12@th123@@6B@" = 0x0085AC9C
+
+[units.bg16-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG16@th123@@UAEPAXI@Z"
+target_address = 0x004735E0
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg16-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG16@th123@@6B@" = 0x0085AD9C
+
+[units.bg33-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG33@th123@@UAEPAXI@Z"
+target_address = 0x00473F10
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg33-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG33@th123@@6B@" = 0x0085AE44
+
+[units.bg34-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG34@th123@@UAEPAXI@Z"
+target_address = 0x00475760
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg34-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG34@th123@@6B@" = 0x0085AFA4
+
+[units.bg36-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG36@th123@@UAEPAXI@Z"
+target_address = 0x00476230
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg36-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG36@th123@@6B@" = 0x0085B094
+
+[units.bg37-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG37@th123@@UAEPAXI@Z"
+target_address = 0x00476C60
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg37-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG37@th123@@6B@" = 0x0085B138
+
+[units.bg38-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBG38@th123@@UAEPAXI@Z"
+target_address = 0x00477520
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bg38-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BG38@th123@@6B@" = 0x0085B1BC
+
+[units.bgcommon-scalar-deleting-destructor]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??_GBGCommon@th123@@UAEPAXI@Z"
+target_address = 0x004775C0
+size = 36
+compare_size = 36
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bgcommon-scalar-deleting-destructor.symbols]
+"??1BackgroundBase@th123@@UAE@XZ" = 0x0046F7B0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"??_7BGCommon@th123@@6B@" = 0x0085B1F8
+
+[units.bg12-slot-04]
+artifact_kind = "coff"
+source = "src/battle/BackgroundStageMotion.cpp"
+object = "build/battle/BackgroundStageMotion.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_04@BG12@th123@@UAEXXZ"
+target_address = 0x004723B0
+size = 54
+compare_size = 54
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+[units.bg12-slot-04.symbols]
+"?g_current_weather_id@th123@@3HA" = 0x008971C0
+
+[units.bg12-slot-10]
+artifact_kind = "coff"
+source = "src/battle/BackgroundStageMotion.cpp"
+object = "build/battle/BackgroundStageMotion.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_10@BG12@th123@@UAEXXZ"
+target_address = 0x004723F0
+size = 589
+compare_size = 589
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+[units.bg12-slot-10.symbols]
+"?g_battle_background_layout@th123@@3UBattleBackgroundLayoutView@1@A" = 0x00898600
+"?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
+"?place_sprite@BattleBackgroundLayoutView@th123@@QAEXPAVCSpriteEx@@MM@Z" = 0x00429440
+"?render_base_sprites_4659e0@BackgroundBase@th123@@QAEXXZ" = 0x0046F380
+"?render_rgb@SpriteRenderEffectView@th123@@QAEXMMM@Z" = 0x007FB080
+"?reset_transform@CSpriteEx@@QAEXXZ" = 0x00406EA0
+"?rotate_xyz@CSpriteEx@@QAEXMMMMMM@Z" = 0x00407180
+"?set_mode@RenderModeManager@th123@@QAEXH@Z" = 0x00404AF0
+"?translate@CSpriteEx@@QAEXMMM@Z" = 0x00406EE0
+"__invalid_parameter_noinfo" = 0x0081FF70
+"__real@43f60000" = 0x0085AC4C
+"__real@c1000000" = 0x0085AC54
+"__real@c3c88000" = 0x0085AC50
+
+[units.bg33-slot-04]
+artifact_kind = "coff"
+source = "src/battle/BackgroundStageMotion.cpp"
+object = "build/battle/BackgroundStageMotion.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_04@BG33@th123@@UAEXXZ"
+target_address = 0x00473610
+size = 15
+compare_size = 15
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+
+[units.bg34-slot-04]
+artifact_kind = "coff"
+source = "src/battle/BackgroundStageMotion.cpp"
+object = "build/battle/BackgroundStageMotion.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_04@BG34@th123@@UAEXXZ"
+target_address = 0x00473F40
+size = 5
+compare_size = 5
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+
+[units.bg36-slot-04]
+artifact_kind = "coff"
+source = "src/battle/BackgroundStageMotion.cpp"
+object = "build/battle/BackgroundStageMotion.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_04@BG36@th123@@UAEXXZ"
+target_address = 0x00476260
+size = 85
+compare_size = 85
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+[units.bg36-slot-04.symbols]
+"__real@3ff0000000000000" = 0x008677C8
+"__real@3ff8000000000000" = 0x008581B8
+"__real@44480000" = 0x0085AFE8
+"__real@c089000000000000" = 0x0085AFE0
+"__real@c4960000" = 0x0085AFEC
+
+[units.bg38-slot-04]
+artifact_kind = "coff"
+source = "src/battle/BackgroundStageMotion.cpp"
+object = "build/battle/BackgroundStageMotion.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_04@BG38@th123@@UAEXXZ"
+target_address = 0x00476C90
+size = 81
+compare_size = 81
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp", "src/battle/BattleBackgroundLayout.hpp", "src/battle/AnimationRenderVirtuals.hpp", "src/engine/RenderModeManager.hpp"]
+[units.bg38-slot-04.symbols]
+"__real@3ff0000000000000" = 0x008677C8
+"__real@3ff8000000000000" = 0x008581B8
+"__real@44480000" = 0x0085AFE8
+"__real@c089000000000000" = 0x0085AFE0
+"__real@c4960000" = 0x0085AFEC
+
+[units.bgcommon-empty-phase]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_04@BGCommon@th123@@UAEXXZ"
+target_address = 0x00475790
+size = 1
+compare_size = 1
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+
+[units.bgcommon-render-forwarder]
+artifact_kind = "coff"
+source = "src/battle/BackgroundDerivedRuntime.cpp"
+object = "build/battle/BackgroundDerivedRuntime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?slot_10@BGCommon@th123@@UAEXXZ"
+target_address = 0x004775F0
+size = 5
+compare_size = 5
+inputs = ["src/battle/BackgroundDerived.hpp", "src/battle/BackgroundBase.hpp", "src/battle/EffectSprite.hpp", "src/engine/Sprite.hpp"]
+[units.bgcommon-render-forwarder.symbols]
+"?render_base_sprites_4659e0@BackgroundBase@th123@@QAEXXZ" = 0x0046F380

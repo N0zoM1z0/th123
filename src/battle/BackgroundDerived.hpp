@@ -48,7 +48,7 @@ struct BG12 : BackgroundBase {
 typedef char bg12_size_must_be_0x68[(sizeof(BG12) == 0x68) ? 1 : -1];
 
 struct BG33 : BackgroundBase {
-    unsigned char unknown_64[4];
+    int state_64;
     BG33();
     virtual ~BG33();
     TH123_BG_OVERRIDES();
@@ -56,7 +56,8 @@ struct BG33 : BackgroundBase {
 typedef char bg33_size_must_be_0x68[(sizeof(BG33) == 0x68) ? 1 : -1];
 
 struct BG34 : BackgroundBase {
-    unsigned char unknown_64[12];
+    int state_64;
+    unsigned char unknown_68[8];
     BG34();
     virtual ~BG34();
     TH123_BG_OVERRIDES();
@@ -64,7 +65,9 @@ struct BG34 : BackgroundBase {
 typedef char bg34_size_must_be_0x70[(sizeof(BG34) == 0x70) ? 1 : -1];
 
 struct BG36 : BackgroundBase {
-    unsigned char unknown_64[12];
+    int state_64;
+    float scroll_x_68;
+    float scroll_y_6c;
     BG36();
     virtual ~BG36();
     TH123_BG_OVERRIDES();
@@ -72,7 +75,9 @@ struct BG36 : BackgroundBase {
 typedef char bg36_size_must_be_0x70[(sizeof(BG36) == 0x70) ? 1 : -1];
 
 struct BG37 : BackgroundBase {
-    unsigned char unknown_64[12];
+    int state_64;
+    float scroll_x_68;
+    float scroll_y_6c;
     BG37();
     virtual ~BG37();
     TH123_BG_OVERRIDES();
@@ -80,7 +85,9 @@ struct BG37 : BackgroundBase {
 typedef char bg37_size_must_be_0x70[(sizeof(BG37) == 0x70) ? 1 : -1];
 
 struct BG38 : BackgroundBase {
-    unsigned char unknown_64[12];
+    int state_64;
+    float scroll_x_68;
+    float scroll_y_6c;
     BG38();
     virtual ~BG38();
     TH123_BG_OVERRIDES();
