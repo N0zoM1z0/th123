@@ -6446,7 +6446,7 @@ symbol = "??1CMenuEnd@th123@@UAE@XZ"
 target_address = 0x00449810
 size = 120
 compare_size = 120
-inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/ui/MenuContinue.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
 [units.cmenuend-dtor.symbols]
 "??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
 "??_7CMenuEnd@th123@@6B@" = 0x00859528
@@ -6465,7 +6465,7 @@ symbol = "??1CMenuContinue@th123@@UAE@XZ"
 target_address = 0x00449520
 size = 114
 compare_size = 114
-inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
+inputs = ["src/ui/MenuContinue.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp"]
 [units.cmenucontinue-dtor.symbols]
 "??1CDesignBase@th123@@UAE@XZ" = 0x00422BC0
 "??_7CMenuContinue@th123@@6B@" = 0x008594D8
@@ -32973,7 +32973,7 @@ symbol = "??0CMenuEnd@th123@@QAE@PAX@Z"
 target_address = 0x00449740
 size = 195
 compare_size = 195
-inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuContinue.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
 [units.cmenuend-native-constructor.symbols]
 "??0CDesignBase@th123@@QAE@XZ" = 0x00422B20
 "??_7CMenuEnd@th123@@6B@" = 0x00859528
@@ -33016,7 +33016,7 @@ symbol = "??_GCMenuEnd@th123@@UAEPAXI@Z"
 target_address = 0x00449890
 size = 30
 compare_size = 30
-inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuContinue.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
 [units.cmenuend-native-deleting-dtor.symbols]
 "??1CMenuEnd@th123@@UAE@XZ" = 0x00449810
 "??3@YAXPAX@Z" = 0x0081F6FA
@@ -33044,7 +33044,7 @@ symbol = "??0CMenuContinue@th123@@QAE@PAX@Z"
 target_address = 0x00449450
 size = 193
 compare_size = 193
-inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuContinue.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
 [units.cmenucontinue-native-constructor.symbols]
 "??0CDesignBase@th123@@QAE@XZ" = 0x00422B20
 "??_7CMenuContinue@th123@@6B@" = 0x008594D8
@@ -33081,7 +33081,7 @@ symbol = "??_GCMenuContinue@th123@@UAEPAXI@Z"
 target_address = 0x004495A0
 size = 30
 compare_size = 30
-inputs = ["src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
+inputs = ["src/ui/MenuContinue.hpp", "src/ui/MenuEnd.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "src/battle/GameMode.hpp", "src/config/ScoreData.hpp", "scripts/coff_eh.py"]
 [units.cmenucontinue-native-deleting-dtor.symbols]
 "??1CMenuContinue@th123@@UAE@XZ" = 0x00449520
 "??3@YAXPAX@Z" = 0x0081F6FA
@@ -35343,3 +35343,55 @@ inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp"
 "?refresh_story_card@StoryCardInfoView@th123@@QAEXXZ" = 0x00481400
 "?select_front_card@FighterCardRuntimeView@th123@@QAEXH@Z" = 0x00468DE0
 "?unlock_common_character_card@ScoreArcadeView@th123@@QAE_NI@Z" = 0x00432470
+
+[units.story-native-phase-transition]
+artifact_kind = "coff"
+source = "src/battle/StoryPhaseTransition.cpp"
+object = "build/battle/StoryPhaseTransition.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?transition_slot_34@CBattleManagerStory@th123@@UAEXH@Z"
+target_address = 0x00480370
+size = 889
+compare_size = 948
+inputs = ["src/battle/BattleManagerStory.hpp", "src/battle/BattleController.hpp", "src/battle/CollisionPhaseRuntime.hpp", "src/battle/NativeTransitionFighter.hpp", "src/battle/NativeBattlePhaseBlock.hpp", "src/battle/PostSequenceTransition.hpp", "src/battle/ScenarioTransition.hpp", "src/config/ScoreArcadeRewards.hpp", "src/ui/MenuEnd.hpp", "src/ui/MenuContinue.hpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/Menu.hpp", "scripts/coff_eh.py"]
+[units.story-native-phase-transition.symbols]
+"??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z" = 0x00401DC0
+"??0CMenuContinue@th123@@QAE@PAX@Z" = 0x00449450
+"??0CMenuEnd@th123@@QAE@PAX@Z" = 0x00449740
+"??2@YAPAXI@Z" = 0x0081FBDC
+"??_C@_03DEBJKBHO@Win?$AA@" = 0x0085B5B0
+"??_C@_04IJKGBDBE@Lose?$AA@" = 0x0085B5B4
+"??_C@_07MKALMBDJ@Timeout?$AA@" = 0x0085B5BC
+"??_C@_0P@EEOAFMPH@Intermission?$CFd?$AA@" = 0x0085B5C4
+"?dispatch_owned_string_458e80@ScenarioTransitionView@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x00462B50
+"?g_battle_phase_block@th123@@3PAUBattlePhaseBlock@1@A" = 0x008985F4
+"?g_battle_transition_mode@th123@@3EA" = 0x008971CE
+"?get_score_data@th123@@YAPAUScoreData@1@XZ" = 0x0043DF50
+"?install_menu_object@th123@@YAXPAX@Z" = 0x0043E130
+"?publish_transition_effect_46e040@PostSequenceTransitionView@th123@@QAEHH@Z" = 0x0047DD30
+"?publish_transition_effect_at_46e130@PostSequenceTransitionView@th123@@QAEXM@Z" = 0x0047DE20
+"?reset_round_counters@NativeTransitionFighter@th123@@QAEXXZ" = 0x0046B420
+"?start_async_engine_scene_load@th123@@YAEH@Z" = 0x0043E8F0
+"?unlock_deck_cards@ScoreArcadeView@th123@@QAE_NHPAV?$deque@FV?$allocator@F@std@@@std@@@Z" = 0x00432580
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?transition_slot_34@CBattleManagerStory@th123@@UAEXH@Z" = 0x00851F56
+"__imp__wsprintfA" = 0x008571D8
+"__real@43f00000" = 0x008575A8
+[units.story-native-phase-transition.coff_eh]
+layout = "unwind"
+handler_address = 0x00851F56
+handler_size = 62
+xdata_address = 0x0087D0CC
+xdata_size = 52
+[units.story-native-phase-transition.coff_eh.symbols]
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.story-native-phase-transition.coff_eh.literals]
+"??_C@_03DEBJKBHO@Win?$AA@" = 0x0085B5B0
+"??_C@_04IJKGBDBE@Lose?$AA@" = 0x0085B5B4
+"??_C@_07MKALMBDJ@Timeout?$AA@" = 0x0085B5BC
+"??_C@_0P@EEOAFMPH@Intermission?$CFd?$AA@" = 0x0085B5C4
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"__real@43f00000" = 0x008575A8

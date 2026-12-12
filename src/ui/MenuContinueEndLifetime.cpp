@@ -1,3 +1,4 @@
+#include "MenuContinue.hpp"
 #include "DesignBaseLifetime.hpp"
 #include "Menu.hpp"
 #include "MenuEnd.hpp"
@@ -22,20 +23,6 @@ struct CNetworkBase;
 CNetworkBase *get_network_session_for_menu_end();
 extern unsigned char g_menu_end_flag;
 extern int g_result_menu_counter;
-
-class CMenuContinue : public Menu {
-public:
-    explicit CMenuContinue(void *owner);
-    virtual ~CMenuContinue();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
-
-private:
-    unsigned char state_04;
-    CDesignBase design_08;
-    void *owner_3c;
-};
 
 CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
 {

@@ -43,6 +43,8 @@ struct CBattleManagerStory {
     signed char mode_90;
     unsigned char outcome_latched_91;
     int outcome_band_94, tally_second_98, tally_third_9c;
+    int continue_count_a0;
+    unsigned char continue_active_a4;
 
     // Caller-backed member views of independently recovered target bodies.
     void reset_fighter_fields_6b4_728_view();
