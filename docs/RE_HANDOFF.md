@@ -352,9 +352,23 @@ The 1,620 relocations include 250 same-section and 1,370 external sites;
   869 phases 1/3/5) instead of `0x004E1297` (the identical fade in 869 phase
   10). The two displacement bytes at owner offsets `+0xE35F` and `+0xE360`
   differ. The explicit goto to phase 10 hoisted the fade into 970 and changed
-  other blocks. An explicit common retire label at the case 800 burst can
-  select the correct fade host, but changes unrelated case layouts; it is not
-  a replacement for the current candidate.
+  other blocks.
+- Read-only `c2` watchpoints (`trace-baseline.jsonl`, `trace-positive.jsonl`)
+  show the case 970 condition removed at `0x10BF0BDA` by a four-tuple
+  `TryTailMerge`. The current candidate chooses the 869 phases 1/3/5 terminal;
+  the shifted case-800-burst-retire probe chooses phase 10. An earlier five-tuple
+  merge of 970's `FINISH()` into case 802 is present in the current trace but not
+  the burst-retire trace. At the observed four-tuple merge the baseline's
+  predecessor list contains only the phases 1/3/5 terminal. In the bounds-retire
+  variant it contains phase 10 first and phases 1/3/5 second. Phase 10 must stay
+  on the right continuation through the merge, not just appear in the right
+  position in the final disassembly. Merely using `break` in 970 or inverting
+  the case 802 finish guard does not change the final jump.
+- `host-bounds-break-break` shares the retire path at case 800's bounds check.
+  It emits the native JMP from 970 to 869 phase 10 at the correct offset, but
+  the phase-10 low-alpha branch then goes to `0x004D66D6` instead of
+  `0x004D55A0`. It also changes x87 operand ordering (60 different bytes
+  overall). The tracked two-byte-residual candidate remains the baseline.
 - Reproduction: `.analysis/marisa-bindings-20261202/tracked-probe-unit.toml`
   and `tracked-strict.json`. The immutable probes and related diagnostics are
   under `.analysis/marisa-bindings-20261202/orbit-and-exits/`. Keep the whole
