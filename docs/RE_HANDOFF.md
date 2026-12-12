@@ -1428,3 +1428,50 @@ product link/runtime test, or central Factory acceptance.
 
 End: 1816 exact functions, 1188642 callable B, 1229723 payload B;
 +12 functions/+2484 B in both metrics. No ASM or artificial padding.
+
+## Native story lifetimes, page flow, and fighter movement checkpoint
+
+Base afd9c35: 1816 exact functions, 1188642 callable B,
+1229723 payload B. Starting worktree clean.
+
+- e83f0df: native standalone story phase block constructor 43C4C0/183
+  and destructor 43C170/185, full EH replay. Native allocation is
+  0x904, with real strings, CSV reader, scenario owner at +68 and
+  source/destination lists at +8EC/+8F8.
+- a0ca06c: native arcade scene constructor 4399C0/103 and normal,
+  arcade, story scene allocation at 439680/166, 439D10/166 and
+  43C580/211. Native normal allocation 0x908, arcade 0x920; real
+  ScenarioNativeLifetime embedded at +8C. Old constructor and
+  destructor units migrated and replayed, plus scene selection
+  and teardown. Remaining InfoManager/global aliases not unified.
+- eba8400: native story step 4629C0/11, render 4629D0/11, page
+  advance 4629E0/118, transition code consume 462A60/58, ending
+  462AA0/162, initialization 462BE0/312. Character story CSV and
+  scenario paths, input binding, event record, list consumption.
+  Existing advance/string-dispatch migrated to actual scenario
+  owner; all 40 related exact scenario units replayed.
+- c767c51: full grounded movement action dispatch 4636D0/442.
+  Native surface flags, sequence gate, facing and vertical/
+  horizontal action transitions. Ten relocations verified.
+- 428c5f5: verify existing natural C++ fighter trail accessors and
+  VC8 list providers 4630C0/10, 4630D0/10, 4630E0/29,
+  463250/60, 463290/101, 463350/80, 4633A0/160 with EH.
+  These seven existing emitted functions newly proven exact.
+- 4371c7e: nonexact source candidates. Descriptor overlap
+  47A110/1179 now has native two point checks and sixteen edge
+  crossings; emits 1032 B. Segment helper 479F90/161 emits 157 B,
+  with declaration order experiments yielding 157/167/171 B.
+  System effect pool acquire 45EB10/499 emits 498 B, restores
+  allocation/reuse/lock/generation behavior using real containers.
+  All three compile, no exact ledger credit. Existing three
+  HitGeometry exact units replayed. Experimental variants and
+  target disassembly retained under .analysis/gpt-web-dec-next/.
+
+CSV advance row 40F8A0 remains 169/167 B; pre-reset 482170 remains
+586/585 B after more input-packing variants. Scenario install
+45EF50, background constructor 4715B0, practice-state and arcade
+candidates remain unresolved. No full cold replay, whole-product
+link or runtime test, or central Factory acceptance.
+
+End: 1836 exact functions, 1191220 callable B, 1232301 payload B;
++20 functions/+2578 B in both metrics. No ASM or artificial padding.
