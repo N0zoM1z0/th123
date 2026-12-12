@@ -27004,3 +27004,24 @@ compare_size = 16
 inputs = ["src/assets/String28.hpp", "src/battle/SpellData.hpp", "src/engine/TextureHandleValue.hpp"]
 [units.spelldataowner-return-spell-record-id.symbols]
 "?push_front@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z" = 0x0042CA80
+
+[units.fighter-body-collision]
+artifact_kind = "coff"
+source = "src/battle/BodyCollision.cpp"
+object = "build/battle/BodyCollision.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?resolve_fighter_body_collision@BodyCollisionContext@th123@@QAEXXZ"
+target_address = 0x0047B840
+size = 1862
+compare_size = 1862
+inputs = ["src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp"]
+[units.fighter-body-collision.symbols]
+"?classify_fighter_x_boundary@Fighter@th123@@QAECXZ" = 0x004393B0
+"?g_body_collision_edge_owner_a@th123@@3CA" = 0x00883CC8
+"?g_body_collision_edge_owner_b@th123@@3CA" = 0x00883CC9
+"?reset_collision_extents@CollisionContext@th123@@QAEXXZ" = 0x00479D20
+"?test_and_accumulate_float_aabb_overlap@CollisionContext@th123@@QAEHPAUWorldAabb@2@0@Z" = 0x00479DA0
+"?test_proposed_x_against_stage_height@Fighter@th123@@QAEHM@Z" = 0x004393F0
+"?transform_local_aabb_to_world@CollisionContext@th123@@QAEXPBUActorPosition@2@PBULocalAabb@2@PAUWorldAabb@2@@Z" = 0x00479D40
+"__real@3fe0000000000000" = 0x008677A0
+"__real@3ff0000000000000" = 0x008677C8
