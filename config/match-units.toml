@@ -33368,3 +33368,51 @@ size = 43
 compare_size = 43
 inputs = ["src/battle/NativeTransitionFighter.hpp"]
 [units.fighter-native-reset-round-counters.symbols]
+
+[units.battlemanager-native-win-scenario]
+artifact_kind = "coff"
+source = "src/battle/BattleWinScenario.cpp"
+object = "build/battle/BattleWinScenario.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?run_transition_phase_5_4724e0@CBattleManager@th123@@QAEXXZ"
+target_address = 0x00481AF0
+size = 959
+compare_size = 959
+inputs = ["src/battle/BattleManagerVirtuals.hpp", "src/battle/Collision.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "src/battle/SystemEffectManager.hpp", "src/assets/TextFontOwner.hpp", "scripts/coff_eh.py"]
+[units.battlemanager-native-win-scenario.symbols]
+"??_C@_03JECLAOEA@win?$AA@" = 0x0085B734
+"??_C@_04EIGHDMBA@lose?$AA@" = 0x0085B72C
+"??_C@_05PNFCFGC@?$CFs?$CF?$CFd?$AA@" = 0x0085B714
+"??_C@_06CKKIHMMK@?$CFsU?$CF?$CFd?$AA@" = 0x0085B71C
+"??_C@_06JIIIKANK@?$CFsR?$CF?$CFd?$AA@" = 0x0085B724
+"??_C@_09HDKLPPMH@common?$CF?$CFd?$AA@" = 0x0085B708
+"??_C@_0BJ@EADOIOLG@data?1scenario?1?$CFs?1win?4txt?$AA@" = 0x0085B738
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+"?character_key_to_name@th123@@YAPBDH@Z" = 0x0043F3F0
+"?install_character@ScenarioNativeLifetime@th123@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HHHEEE@Z" = 0x0045EF50
+"?load_page@ScenarioNativeLifetime@th123@@QAE_NPBD@Z" = 0x004608A0
+"?select_label@ScenarioNativeLifetime@th123@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0045CD20
+"?selector_random_roll@th123@@YAHH@Z" = 0x004099F0
+"@__security_check_cookie@4" = 0x0081FB35
+"___security_cookie" = 0x008943B8
+"__ehhandler$?run_transition_phase_5_4724e0@CBattleManager@th123@@QAEXXZ" = 0x00851FD6
+"__imp__wsprintfA" = 0x008571D8
+[units.battlemanager-native-win-scenario.coff_eh]
+layout = "unwind"
+handler_address = 0x00851FD6
+handler_size = 68
+xdata_address = 0x0087D134
+xdata_size = 52
+[units.battlemanager-native-win-scenario.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.battlemanager-native-win-scenario.coff_eh.literals]
+"??_C@_03JECLAOEA@win?$AA@" = 0x0085B734
+"??_C@_04EIGHDMBA@lose?$AA@" = 0x0085B72C
+"??_C@_05PNFCFGC@?$CFs?$CF?$CFd?$AA@" = 0x0085B714
+"??_C@_06CKKIHMMK@?$CFsU?$CF?$CFd?$AA@" = 0x0085B71C
+"??_C@_06JIIIKANK@?$CFsR?$CF?$CFd?$AA@" = 0x0085B724
+"??_C@_09HDKLPPMH@common?$CF?$CFd?$AA@" = 0x0085B708
+"??_C@_0BJ@EADOIOLG@data?1scenario?1?$CFs?1win?4txt?$AA@" = 0x0085B738
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C

@@ -11,10 +11,6 @@ struct NativeTransitionState {
     signed char round_904;
 };
 
-struct RoundTransitionView {
-    void prepare_next_round();
-};
-
 void install_menu_object(void *);
 
 #define FIRST reinterpret_cast<NativeTransitionFighter *>(fighter_0c)
@@ -92,7 +88,7 @@ void CBattleManager::transition_slot_34(int phase)
             }
             break;
         }
-        reinterpret_cast<RoundTransitionView *>(this)->prepare_next_round();
+        run_transition_phase_5_4724e0();
         break;
     case 7:
         install_menu_object(new CMenuEnd(this));
