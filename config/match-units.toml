@@ -27956,6 +27956,19 @@ inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScriptCommandRegistry.hpp",
 "__real@4020000000000000" = 0x00858EB8
 "__real@4044000000000000" = 0x00858990
 
+[units.scenario-control-event-dtor]
+artifact_kind = "coff"
+source = "src/battle/ScenarioNativeUpdate.cpp"
+object = "build/battle/ScenarioNativeUpdate.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "??1ScenarioEventHandle@th123@@QAE@XZ"
+target_address = 0x004281F0
+size = 10
+compare_size = 10
+inputs = ["src/battle/ScenarioNativeLifetime.hpp", "src/battle/ScenarioData.hpp", "src/battle/ScenarioSpriteLayerOwner.hpp", "src/battle/BattleController.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/Collision.hpp", "src/battle/FighterPhaseContext.hpp", "src/characters/AnimationSequenceVirtuals.hpp", "src/ui/Title.hpp", "src/input/InputManager.hpp", "src/audio/BgmTransition.hpp"]
+[units.scenario-control-event-dtor.symbols]
+"__imp__CloseHandle@4" = 0x008570A4
+
 [units.scenario-layer-render]
 artifact_kind = "coff"
 source = "src/battle/ScenarioLayerRender.cpp"

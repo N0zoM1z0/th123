@@ -493,6 +493,9 @@ all 13 defined literals. The owner is **not exact**. `tracked.probe.toml`,
   Neither is an address binding; all four encodings must be recovered without
   masking. Private probes in `deque-read-and-pop.py`, `native-queue-position.py`,
   and `last-checked-window.py` did not improve the checked-in candidate.
+- The event-handle destructor `4281F0/10` emitted by the scene's unwind graph
+  is independently exact, including the `CloseHandle` IAT relocation. The story
+  pipeline that uses the same folded owner also replayed; it is counted once.
 
 ## Timeline runtime follow-up (gpt-web, 2026-12-12)
 
