@@ -18,7 +18,8 @@ game data, downloaded tools, Wine prefixes, databases, and native build artifact
 | `.analysis/title-capture/` | Retained image provenance, scripts and final screenshot evidence |
 | `.analysis/handoff-20261202/` | Earlier cleanup manifest and historical input digests |
 | `.analysis/handoff-20261203/` | Earlier cleanup manifest and historical input digests |
-| `.analysis/handoff-20261203-agent-transfer/` | Latest reviewed deletion plan, protected hashes and Git packing audit |
+| `.analysis/handoff-20261203-agent-transfer/` | Historical deletion plan, protected hashes and Git packing audit |
+| `.analysis/handoff-20261213/` | Current cleanup manifest, duplicate restore map and read-only comparison results |
 | `build/probes/` | Retained private candidate objects and linked witnesses; source recipes live under `.analysis/` |
 | `build/assets/` and other subsystem directories | Current accepted objects, linked artifacts and receipts |
 
@@ -129,7 +130,7 @@ reclaiming another **45.30 MiB** at measurement. All 3,258 pre-cleanup object ID
 and refs compared equal; `git fsck --full --no-progress` passed. Combined
 savings were about **57.95 MiB** before writing the handoff manifests/commit.
 
-The latest private manifest is
+The manifest for that cleanup is
 `.analysis/handoff-20261203-agent-transfer/storage-cleanup.json`. Its
 `retained-inputs.json` is a pre-documentation snapshot, not a verifier receipt.
 Do not rerun the one-shot cleanup against a later checkout. Future cleanups
@@ -140,3 +141,45 @@ Target and toolchain verification, ledger/progress checks, and basic CI passed.
 Five retained artifact units were re-compared read-only (lock guard, release,
 binder, design cleanup and rectangle constructor); all were exact. No full
 or scoped cold rebuild was needed for the handoff-only documentation edits.
+
+## Handoff cleanup at `b3d3902` (2026-12-13)
+
+Reclaimed **37,883,904 allocated bytes (36.13 MiB)** before writing the cleanup
+manifests. The cleanup was limited to ignored, reproducible diagnostics and
+caches:
+
+- Removed 77 byte-identical copies of Marisa's generated
+  `candidate.relocated.bin`. Each had a retained identical representative;
+  complete comparison summaries, COFF objects, recipes and source variants
+  remain in place. These images are compiler comparison outputs, not the
+  target executable or analyzer dumps.
+- Losslessly compressed 42 historical Tenshi compiler-side owner reports and
+  candidate disassemblies. Verified decompressed bytes before deleting each
+  uncompressed copy. Tracked/active and frozen reference witnesses, strict
+  results, native disassembly, decompiler evidence, and the COFF objects
+  were kept.
+- Deleted 32 Python bytecode cache files with retained source. Before/after
+  hashes matched for 18,859 untouched files across analysis, build, Ghidra,
+  resources, scripts, source and config. The compiler/toolchain and Wine prefix
+  were not changed. No scratch build, original asset, decompiler dump, or
+  analyzer database was deleted.
+
+For a private transfer, keep the sources, headers, build recipes, raw native
+boundary evidence and strict results named in [RE_HANDOFF.md](RE_HANDOFF.md).
+Keep `build/` witnesses required by an active private recipe; a registered
+exact unit can be rebuilt locally with selected replay. A clone alone does not
+include `.analysis/`, the game, the compiler or its Wine prefix. Preserve the
+handoff manifest if transferring compressed or deduplicated private files.
+
+Restore a historical Tenshi report only if needed:
+
+```bash
+gzip -dk .analysis/tenshi-object-next/orbit-level-promoted.owner-audit.json.gz
+```
+
+For a removed Marisa image, look up the original `path` in
+`.analysis/handoff-20261213/storage-cleanup.json` and copy its `retained` path
+back to it. The manifest records the original size and SHA-256 for verification.
+The deletion plan is a historical record, not a reusable cleanup command.
+No cold rebuild ran; `artifact-recompare.json` distinguishes the retained COFF
+checks from the linked receipts that need regeneration.
