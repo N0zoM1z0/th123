@@ -464,7 +464,7 @@ acceptance claimed.
 ### Scene command dispatcher: repaired call boundaries and unwind
 
 Continue `460900` from `src/battle/ScenarioNativeUpdate.cpp`. The full compare
-matches **6,686 of 6,692 bytes** (6,578 of 6,584 callable bytes). All 307 body
+matches **6,687 of 6,692 bytes** (6,579 of 6,584 callable bytes). All 307 body
 relocation fields agree at their native sites, including the dispatcher and
 all 27 jump entries. The handler/cleanup `[850EC0,850F4E)` (entry `850F20`) and
 FuncInfo/unwind at `87BFE0/108` match with all 23 associated relocations and
@@ -486,15 +486,14 @@ are in `.analysis/scenario-command-owner-next/`.
   paths, and the native EBX scene receiver. Doing only one leaves unrelated
   register or EH changes. The backdrop delta clamp at 1 takes the inclusive
   arm. The wait erase checks both endpoints, while the continuation erase
-  uses two SDK `end()` iterators. Reading the wait erase's first endpoint
-  through the const string view, and constructing only the pending-character
-  pop's checked iterator from the mutable deque, restore the wait LEA at
-  `+A5B` without changing any other bytes.
-- The six unequal bytes are the opposite load/add operand associations of
-  three checked deque upper bounds (`+2C6/+2C9`, `+584/+587`, `+605/+608`).
-  These are field displacements, not relocation sites. `native-input-view.py`,
-  `sdk-front-context.py`, and `queue-source-context.py` preserve the original
-  checked SDK behavior for reading and mutation but do not close these sites.
+  uses two SDK `end()` iterators. Both pop callers now share the actual mutable
+  SDK iterator's checked dereference. This fixes the result pop's load/add at
+  `+605/+608` but reopens the wait erase's LEA at `+A5B`.
+- The five unequal bytes are two checked deque upper bounds (`+2C6/+2C9`
+  and `+584/+587`) and the wait erase's base/index encoding (`+A5B`). These
+  are not relocation sites. Reading the wait erase's bounds through the const
+  view matches that LEA but exchanges the continuation's two operands at
+  `+B10/+B12`. See `result-pop-and-suffix.log` and `checked-end-base.log`.
 - The event-handle destructor `4281F0/10` emitted by the scene's unwind graph
   is independently exact, including the `CloseHandle` IAT relocation. The story
   pipeline that uses the same folded owner also replayed; it is counted once.
@@ -507,8 +506,8 @@ are in `.analysis/scenario-command-owner-next/`.
   and elides the address reload for `insert`. The compiler-generated converting
   constructor and mutable-pair destructor were also checked in full against
   the folded owners at `45D6A0` and `45CCB0`, with no duplicate ledger credit.
-  See `.analysis/scenario-install-next/{cold.log,pair-aliases.json}`. This does
-  not change the dispatcher's six unequal bytes.
+  See `.analysis/scenario-install-next/{cold.log,pair-aliases.json}`. This
+  dependency is exact independently of the dispatcher.
 
 ### Native balloon draw (`45B0D0`)
 

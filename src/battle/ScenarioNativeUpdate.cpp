@@ -17,6 +17,8 @@
 // The inlined peeks and pops use the SDK's checked iterator dereference.
 template __forceinline const short &
     std::deque<short>::const_iterator::operator*() const;
+template __forceinline short &
+    std::deque<short>::iterator::operator*() const;
 
 // Keep the unchanged bound and the iterator copy inline in each erase caller.
 template __forceinline std::string::iterator std::string::end();
@@ -132,24 +134,8 @@ static __forceinline void scenario_pop_inline()
     ScenarioControlDeque &queue =
         reinterpret_cast<ScenarioControlDeque &>(state.controls_3c);
     if (state.controls_3c.live_count_10 != 0) {
-        const ScenarioControlDeque &read_queue = queue;
-        const ScenarioControlDeque::const_iterator first = read_queue.begin();
+        const ScenarioControlDeque::iterator first = queue.begin();
         // Keep the checked read before mutation; this caller discards the word.
-        static_cast<void>(*first);
-        queue.pop_front();
-    }
-    input->lock_124.leave();
-}
-
-static __forceinline void scenario_pop_pending_character()
-{
-    BattleInputGate *input = get_player2_input();
-    input->lock_124.enter();
-    SynchronizedInputState &state = *input->input_104;
-    ScenarioControlDeque &queue =
-        reinterpret_cast<ScenarioControlDeque &>(state.controls_3c);
-    if (state.controls_3c.live_count_10 != 0) {
-        const ScenarioControlDeque::const_iterator first = queue.begin();
         static_cast<void>(*first);
         queue.pop_front();
     }
@@ -319,7 +305,7 @@ signed char ScenarioNativeLifetime::update()
                     if (static_cast<unsigned short>(g_frame_counter) !=
                         scenario_peek_inline())
                         goto keep_running;
-                    scenario_pop_pending_character();
+                    scenario_pop_inline();
                     if (!native_context()->slot_active(
                             scenario_text_entry(it).flag_0d4)) {
                         ScenarioEventHandle event;
