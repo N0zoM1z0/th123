@@ -1,6 +1,6 @@
 #include <math.h>
 
-#pragma function(fabs, cos)
+#pragma function(cos)
 #pragma float_control(except, off, push)
 
 namespace th123 {
@@ -25,21 +25,6 @@ MathStartup::MathStartup()
 }
 MathStartup g_math_startup;
 
-float __cdecl lookup_orientation_sine_quantized_abs(float phase)
-{
-    const float scaled = phase * 10.0f - 900.0f;
-    const float magnitude = static_cast<float>(fabs(static_cast<double>(scaled)));
-    int index = static_cast<int>(magnitude + 0.5f);
-    return g_orientation_cosine_table[index % 3600];
-}
-
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase)
-{
-    const float scaled = phase * 10.0f;
-    const float magnitude = static_cast<float>(fabs(static_cast<double>(scaled)));
-    int index = static_cast<int>(magnitude + 0.5f);
-    return g_orientation_cosine_table[index % 3600];
-}
-}
+} // namespace th123
 
 #pragma float_control(pop)

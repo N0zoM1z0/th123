@@ -15,19 +15,39 @@ from linked_pe import require
 
 SOURCE = 'src/ui/DesignNumberRender.cpp'
 ANGLE = 'src/engine/AngleLookup.cpp'
+FLOAT_ANGLE = 'src/engine/FloatAngleLookup.cpp'
 TILE_SOURCE = 'src/ui/UiTileRender.cpp'
 INTEGER_SOURCE = 'src/ui/CNumberIntegerRender.cpp'
+BATTLE_SOURCE = 'src/battle/BattleObjectRenderTail.cpp'
+PRIMITIVE_SOURCE = 'src/engine/PrimitiveSubmission.cpp'
+SIZE_QUERY_SOURCE = 'src/assets/TextureManagerSizeQuery.cpp'
 MT = 'src/engine/Mt19937.cpp'
 IMAGE = 'build/ui/DesignNumberRender.dll'
 STRICT = ['/O2', '/GL', '/GS-', '/GR', '/EHsc', '/MT', '/fp:strict']
 NORMAL = ['/O2', '/GS-', '/GR', '/EHsc', '/MT']
+FLOAT_ANGLE_PROFILE = [*NORMAL, '/fp:strict', '/fp:except-']
+BUILD_ONCE_PER_IMAGE = True
 LEGACY = [p for p in texture.PROFILE if p != '/GL']
 PROVIDERS = [(s, texture.PROFILE if cil else LEGACY) for s, _, cil in texture.PROVIDERS] + [
     ('src/engine/RenderModeManager.cpp', texture.PROFILE), ('src/engine/RenderModeSamplers.cpp', texture.PROFILE),
     ('src/engine/RenderPairState.cpp', texture.PROFILE), ('src/engine/RenderStatePolicy.cpp', texture.PROFILE),
-    (ANGLE, STRICT), (TILE_SOURCE, STRICT), (SOURCE, STRICT), (INTEGER_SOURCE, NORMAL), (MT, texture.PROFILE),
+    (ANGLE, STRICT), (FLOAT_ANGLE, FLOAT_ANGLE_PROFILE), (TILE_SOURCE, STRICT),
+    (SOURCE, STRICT), (INTEGER_SOURCE, NORMAL), (MT, texture.PROFILE),
+    # The inlined tile stage no longer calls the public binder. Keep the real
+    # battle effect's stage-0 and stage-1 calls in the LTCG context instead.
+    (BATTLE_SOURCE, texture.PROFILE), (PRIMITIVE_SOURCE, texture.PROFILE),
+    (SIZE_QUERY_SOURCE, texture.PROFILE),
 ]
-INPUTS = sorted(({s for s, _ in PROVIDERS} | set(texture.INPUTS) | {'src/engine/RenderModeManager.hpp'}) - {SOURCE})
+BATTLE_INPUTS = {
+    'src/audio/DirectSound.hpp', 'src/battle/BackgroundBase.hpp',
+    'src/battle/BattleObjectManagerRuntime.hpp', 'src/battle/BattleRenderHelpers.hpp',
+    'src/battle/Collision.hpp', 'src/battle/CollisionList.hpp', 'src/battle/D3DXEffectInterface.hpp',
+    'src/battle/EffectSprite.hpp', 'src/battle/EventSubobject130.hpp',
+    'src/battle/FighterInputSnapshot.hpp', 'src/battle/GameMode.hpp', 'src/battle/PatResourceContracts.hpp',
+    'src/platform/BattleThreadHandle.hpp',
+}
+INPUTS = sorted(({s for s, _ in PROVIDERS} | set(texture.INPUTS) | BATTLE_INPUTS |
+                 {'src/engine/RenderModeManager.hpp'}) - {SOURCE})
 RENDER = '?render@CDesignNumber@@UAEXXZ'
 OFFSET = '?render_offset@CDesignNumber@@UAEXMM@Z'
 BOUND = '?render_bound@th123@@YGXPAVCNumber@1@MM@Z'
@@ -35,38 +55,51 @@ FLOAT = '?render_floating@th123@@YGXPAVCNumber@1@MMMHHD@Z'
 INTEGER = '?render@CNumber@th123@@QAEXHMMHD@Z'
 TILE = '?render@CTile@@QAEXMMHH@Z'
 BIND = '?bind@TextureManager@@QAEXUDesignTextureHandle@th123@@H@Z'
+RENDER_MODE = '?g_render_mode_manager@th123@@3URenderModeManager@1@A'
+BATTLE_RENDER = '?render_tail_4666a0@BattleObjectManager@th123@@QAEXXZ'
 MATH_CTOR = '??0MathStartup@th123@@QAE@XZ'
 MATH_INIT = '??__Eg_math_startup@th123@@YAXXZ'
 MATH_OBJECT = '?g_math_startup@th123@@3UMathStartup@1@A'
 TABLE = '?g_orientation_cosine_table@th123@@3PAMA'
 MT_STATE = '?g_mt19937_state@th123@@3PAIA'
 MT_INDEX = '?g_mt19937_index@th123@@3HA'
+SINE = '?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z'
+COSINE = '?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z'
+ANGLE_BODIES = {SINE: (0x409580, 100, 6), COSINE: (0x4095F0, 94, 5)}
 SPEC = {
     'design-number-render': (RENDER, 0x40B280, 55, 1),
     'design-number-render-offset': (OFFSET, 0x40B2C0, 63, 1),
     'number-render-bound-value': (BOUND, 0x4148E0, 95, 2),
     'number-render-fractional': (FLOAT, 0x414A80, 581, 9),
+    'tile-render': (TILE, 0x409DF0, 756, 12),
     'orientation-math-startup-ctor': (MATH_CTOR, 0x4097D0, 177, 15),
     'orientation-math-static-init': (MATH_INIT, 0x8551F0, 5, 1),
     'texture-manager-bind': (BIND, 0x405190, 107, 4),
 }
 CODE = {s: a for s, a, _, _ in SPEC.values()} | {
-    INTEGER: 0x414940, TILE: 0x409DF0, texture.LOOKUP: 0x405400,
-    '_cos': 0x821BA0, '_fmod': 0x8214D0, '__ftol2_sse': 0x820230,
+    INTEGER: 0x414940, texture.LOOKUP: 0x405400,
+    **{name: a for name, (a, _, _) in ANGLE_BODIES.items()},
+    '_cos': 0x821BA0, '_fabs': 0x821ABD, '_fmod': 0x8214D0, '__ftol2_sse': 0x820230,
 }
-EXPORTS = (RENDER, OFFSET, TILE, BIND, texture.RELEASE, texture.CLEANUP)
+EXPORTS = (RENDER, OFFSET, TILE, BIND, texture.RELEASE, texture.CLEANUP, BATTLE_RENDER)
 LITERALS = texture.LITERALS | {s: {'address': a, 'size': size} for s, a, size in (
     ('__real@3f000000', 0x8677A8, 4), ('__real@41200000', 0x86782C, 4), ('__real@44610000', 0x87154C, 4),
     ('__real@bf800000', 0x87150C, 4), ('__real@4066800000000000', 0x871510, 8),
     ('__real@400921fb54411744', 0x871518, 8), ('__real@4024000000000000', 0x871520, 8),
     ('__real@3ea8f5c3', 0x871558, 4), ('__real@3ff0000000000000', 0x8677C8, 8),
+    ('??_C@_06EELLHCJD@v4Arg0?$AA@', 0x85AAE0, 7),
+    ('??_C@_06FNKAEDNC@v4Arg1?$AA@', 0x85AAD8, 7),
+    ('__real@407e000000000000', 0x8581C0, 8), ('__real@4084000000000000', 0x8579A0, 8),
+    ('__real@4f800000', 0x871554, 4),
 )}
 
 
 def unit_contract(name):
     sym, va, size, _ = SPEC[name]
-    return {'artifact_kind': 'linked-pe', 'linked_contract': 'number-render-v1', 'source': SOURCE,
-            'object': IMAGE, 'profile': STRICT, 'inputs': INPUTS, 'symbol': sym, 'target_address': va,
+    source = TILE_SOURCE if sym == TILE else SOURCE
+    inputs = sorted((set(INPUTS) | {SOURCE}) - {source})
+    return {'artifact_kind': 'linked-pe', 'linked_contract': 'number-render-v1', 'source': source,
+            'object': IMAGE, 'profile': STRICT, 'inputs': inputs, 'symbol': sym, 'target_address': va,
             'size': size, 'compare_size': size, 'literals': LITERALS}
 
 
@@ -147,13 +180,22 @@ class Graph(file.Graph):
         for s in (RENDER, OFFSET, BOUND, FLOAT):
             self.owner(s, SOURCE)
         for s, src in ((INTEGER, INTEGER_SOURCE), (TILE, TILE_SOURCE), (BIND, texture.RELEASE_SOURCE),
-                       (texture.LOOKUP, texture.RELEASE_SOURCE), (MATH_CTOR, ANGLE)):
+                       (texture.LOOKUP, texture.RELEASE_SOURCE), (MATH_CTOR, ANGLE),
+                       (BATTLE_RENDER, BATTLE_SOURCE)):
             self.owner(s, src)
+        for s in ANGLE_BODIES:
+            self.owner(s, FLOAT_ANGLE)
         self.owner(texture.BACKEND, texture.PROVIDERS[0][0], function=False)
-        for n, lib in (('_cos', 'cos.obj'), ('_fmod', '87fmod.obj'), ('__ftol2_sse', 'ftol2.obj')):
+        self.owner(texture.STORAGE, texture.SOURCE, function=False)
+        self.owner(RENDER_MODE, 'src/engine/RenderModeManager.cpp', function=False)
+        for n, lib in (('_cos', 'cos.obj'), ('_fabs', 'fabs.obj'), ('_fmod', '87fmod.obj'),
+                       ('__ftol2_sse', 'ftol2.obj')):
             require(self.syms[n]['function'] and self.syms[n]['owner'] == 'libcmt:' + lib, 'wrong number render CRT provider')
         require(self.syms[MATH_INIT]['function'] and self.syms[MATH_INIT]['owner'] == 'module', 'not a compiler initializer')
-        self.code, self.roles = CODE, [(texture.BACKEND, self.va(texture.BACKEND), 0x8A0E10, 0x1AC)]
+        self.code, self.roles = CODE, [(texture.BACKEND, self.va(texture.BACKEND), 0x8A0E10, 0x1AC),
+            (texture.STORAGE, self.va(texture.STORAGE), 0x89FF08, 1),  # handle manager receiver
+            (texture.STORAGE, self.va(texture.STORAGE) + 0x64, 0x89FF6C, 4),  # stage 0 cache
+            (RENDER_MODE, self.va(RENDER_MODE) + 4, 0x896B50, 4)]  # real draw device
         self.verify_storage()
         objects = {object_for(s).name for s, _ in PROVIDERS}
         authored = {n for n, v in self.syms.items() if v['owner'] in objects | {'module'} and
@@ -220,6 +262,10 @@ def compare_artifact(name, image, map_text, target):
     graph = Graph(image, map_text, target)
     context = graph.verify_body(INTEGER, CODE[INTEGER], 312)
     require(context['result'] == 'exact' and context['relocation_count'] == 3, 'linked integer render provider differs')
+    for symbol, (address, size, count) in ANGLE_BODIES.items():
+        checked = graph.verify_body(symbol, address, size)
+        require(checked['result'] == 'exact' and checked['relocation_count'] == count,
+                'linked float angle provider differs: ' + symbol)
     result = None
     for n, (s, a, size, count) in SPEC.items():
         checked = graph.verify_body(s, a, size)

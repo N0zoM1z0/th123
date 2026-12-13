@@ -51,7 +51,7 @@ ROOTS = {UNIT: (CTOR, ADDRESS, SIZE), GAGE_UNIT: (GAGE, GAGE_VA, GAGE_SIZE)}
 PROVIDERS = [*number.PROVIDERS, (bitmap.SOURCE, bitmap.file.PROFILE),
              *((s, COFF) for s in bitmap.COFF_SOURCES if s not in {p for p, _ in number.PROVIDERS}),
              (SOURCE, PROFILE), ('src/assets/TextureManagerFileLoad.cpp', CIL),
-             ('src/assets/TextureManagerSizeQuery.cpp', CIL), ('src/ui/GageRender.cpp', PROFILE),
+             ('src/ui/GageRender.cpp', PROFILE),
              ('src/ui/CNumberRuntime.cpp', PROFILE), ('src/ui/SpriteRender.cpp', SPRITE),
              ('src/ui/SpriteTextureOptions.cpp', SPRITE), ('src/battle/SpriteRectangleRender.cpp', SPRITE),
              ('src/ui/DesignObjectColors.cpp', NORMAL), ('src/ui/DesignGageLifetime.cpp', NORMAL),

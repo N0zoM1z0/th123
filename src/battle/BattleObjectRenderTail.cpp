@@ -1,6 +1,6 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
 #include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
+#include "assets/TextureManagerLifetime.hpp"
 #include "battle/D3DXEffectInterface.hpp"
 
 namespace th123 {
@@ -15,7 +15,7 @@ void BattleObjectManager::render_tail_4666a0()
 
     unsigned width;
     unsigned height;
-    g_title_resource_manager.get_texture_size(texture_a_d8, &width, &height);
+    g_texture_manager.get_texture_size(texture_a_d8, &width, &height);
 
     vertices_48[0].x_14 = drift_e0;
     const float top = drift_e8;
@@ -31,7 +31,7 @@ void BattleObjectManager::render_tail_4666a0()
 
     if (texture_b_dc == 0)
         texture_b_dc = texture_a_d8;
-    g_title_resource_manager.get_texture_size(texture_b_dc, &width, &height);
+    g_texture_manager.get_texture_size(texture_b_dc, &width, &height);
 
     const float u_right = static_cast<float>(640.0 / static_cast<float>(width) + drift_e4);
     vertices_48[0].u_1c = u_right;
@@ -46,8 +46,8 @@ void BattleObjectManager::render_tail_4666a0()
     vertices_48[3].v_20 = v_bottom;
     vertices_48[3].u_1c = u_left;
 
-    g_title_resource_manager.bind_texture(texture_a_d8, 0);
-    g_title_resource_manager.bind_texture(texture_b_dc, 1);
+    g_texture_manager.bind(texture_a_d8, 0);
+    g_texture_manager.bind(texture_b_dc, 1);
 
     float arg0[4] = {0.5f, 0.5f, 1.0f, 1.0f};
     D3DXEffectInterface *service = static_cast<D3DXEffectInterface *>(effect_40.effect_04);

@@ -25,18 +25,6 @@ bool present_d3d_frame()
     return true;
 }
 
-D3DHResult RenderModeManager::submit_primitive(
-    unsigned primitive_type,
-    unsigned primitive_count,
-    const void *vertices,
-    unsigned stride,
-    unsigned fvf)
-{
-    device_04->SetFVF(fvf);
-    return device_04->DrawPrimitiveUP(
-        primitive_type, primitive_count, vertices, stride);
-}
-
 D3DHResult RenderModeManager::submit_textured_primitive(
     DesignTextureHandle texture_handle,
     unsigned primitive_type,

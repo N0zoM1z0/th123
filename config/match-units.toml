@@ -2350,10 +2350,10 @@ compare_size = 670
 [units.battleobjectmanager-render-tail.symbols]
 "??_C@_06EELLHCJD@v4Arg0?$AA@" = 0x0085AAE0
 "??_C@_06FNKAEDNC@v4Arg1?$AA@" = 0x0085AAD8
-"?bind_texture@TitleResourceManager@th123@@QAEXUDesignTextureHandle@2@H@Z" = 0x00405190
+"?bind@TextureManager@@QAEXUDesignTextureHandle@th123@@H@Z" = 0x00405190
 "?g_render_mode_manager@th123@@3URenderModeManager@1@A" = 0x00896B4C
-"?g_title_resource_manager@th123@@3UTitleResourceManager@1@A" = 0x0089FF08
-"?get_texture_size@TitleResourceManager@th123@@QAEXIPAI0@Z" = 0x00405200
+"?g_texture_manager@@3UTextureManager@@A" = 0x0089FF08
+"?get_texture_size@TextureManager@@QAEXIPAI0@Z" = 0x00405200
 "?submit_primitive@RenderModeManager@th123@@QAEJIIPBXII@Z" = 0x004010F0
 "__real@3f000000" = 0x008677A8
 "__real@407e000000000000" = 0x008581C0
@@ -4000,8 +4000,8 @@ compare_size = 77
 
 [units.rendermodemanager-submit-primitive]
 artifact_kind = "coff"
-source = "src/engine/RenderPrimitives.cpp"
-object = "build/engine/RenderPrimitives.obj"
+source = "src/engine/PrimitiveSubmission.cpp"
+object = "build/engine/PrimitiveSubmission.obj"
 profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
 symbol = "?submit_primitive@RenderModeManager@th123@@QAEJIIPBXII@Z"
 target_address = 0x004010F0
@@ -24856,11 +24856,31 @@ linked_contract = "number-render-v1"
 source = "src/ui/DesignNumberRender.cpp"
 object = "build/ui/DesignNumberRender.dll"
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp"]
 symbol = "?render@CDesignNumber@@UAEXXZ"
 target_address = 0x0040B280
 size = 55
 compare_size = 55
+[units.design-number-render.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.design-number-render.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.design-number-render.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.design-number-render.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.design-number-render.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
 [units.design-number-render.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
@@ -24898,17 +24918,105 @@ size = 4
 address = 0x008677C8
 size = 8
 
+[units.tile-render]
+artifact_kind = "linked-pe"
+linked_contract = "number-render-v1"
+source = "src/ui/UiTileRender.cpp"
+object = "build/ui/DesignNumberRender.dll"
+profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignNumberRender.cpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp"]
+symbol = "?render@CTile@@QAEXMMHH@Z"
+target_address = 0x00409DF0
+size = 756
+compare_size = 756
+[units.tile-render.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.tile-render.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.tile-render.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.tile-render.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.tile-render.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
+[units.tile-render.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
+address = 0x00870F7C
+size = 15
+[units.tile-render.literals."??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@"]
+address = 0x00870FAC
+size = 28
+[units.tile-render.literals."??_C@_0BB@MOGOBHAF@list?$DMT?$DO?5too?5long?$AA@"]
+address = 0x00870FC8
+size = 17
+[units.tile-render.literals."__real@3f000000"]
+address = 0x008677A8
+size = 4
+[units.tile-render.literals."__real@41200000"]
+address = 0x0086782C
+size = 4
+[units.tile-render.literals."__real@44610000"]
+address = 0x0087154C
+size = 4
+[units.tile-render.literals."__real@bf800000"]
+address = 0x0087150C
+size = 4
+[units.tile-render.literals."__real@4066800000000000"]
+address = 0x00871510
+size = 8
+[units.tile-render.literals."__real@400921fb54411744"]
+address = 0x00871518
+size = 8
+[units.tile-render.literals."__real@4024000000000000"]
+address = 0x00871520
+size = 8
+[units.tile-render.literals."__real@3ea8f5c3"]
+address = 0x00871558
+size = 4
+[units.tile-render.literals."__real@3ff0000000000000"]
+address = 0x008677C8
+size = 8
+
 [units.design-number-render-offset]
 artifact_kind = "linked-pe"
 linked_contract = "number-render-v1"
 source = "src/ui/DesignNumberRender.cpp"
 object = "build/ui/DesignNumberRender.dll"
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp"]
 symbol = "?render_offset@CDesignNumber@@UAEXMM@Z"
 target_address = 0x0040B2C0
 size = 63
 compare_size = 63
+[units.design-number-render-offset.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.design-number-render-offset.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.design-number-render-offset.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.design-number-render-offset.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.design-number-render-offset.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
 [units.design-number-render-offset.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
@@ -24952,11 +25060,31 @@ linked_contract = "number-render-v1"
 source = "src/ui/DesignNumberRender.cpp"
 object = "build/ui/DesignNumberRender.dll"
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp"]
 symbol = "?render_bound@th123@@YGXPAVCNumber@1@MM@Z"
 target_address = 0x004148E0
 size = 95
 compare_size = 95
+[units.number-render-bound-value.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.number-render-bound-value.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.number-render-bound-value.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.number-render-bound-value.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.number-render-bound-value.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
 [units.number-render-bound-value.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
@@ -25000,11 +25128,31 @@ linked_contract = "number-render-v1"
 source = "src/ui/DesignNumberRender.cpp"
 object = "build/ui/DesignNumberRender.dll"
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp"]
 symbol = "?render_floating@th123@@YGXPAVCNumber@1@MMMHHD@Z"
 target_address = 0x00414A80
 size = 581
 compare_size = 581
+[units.number-render-fractional.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.number-render-fractional.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.number-render-fractional.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.number-render-fractional.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.number-render-fractional.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
 [units.number-render-fractional.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
@@ -25048,11 +25196,31 @@ linked_contract = "number-render-v1"
 source = "src/ui/DesignNumberRender.cpp"
 object = "build/ui/DesignNumberRender.dll"
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp"]
 symbol = "??0MathStartup@th123@@QAE@XZ"
 target_address = 0x004097D0
 size = 177
 compare_size = 177
+[units.orientation-math-startup-ctor.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.orientation-math-startup-ctor.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.orientation-math-startup-ctor.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.orientation-math-startup-ctor.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.orientation-math-startup-ctor.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
 [units.orientation-math-startup-ctor.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
@@ -25096,11 +25264,31 @@ linked_contract = "number-render-v1"
 source = "src/ui/DesignNumberRender.cpp"
 object = "build/ui/DesignNumberRender.dll"
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp"]
 symbol = "??__Eg_math_startup@th123@@YAXXZ"
 target_address = 0x008551F0
 size = 5
 compare_size = 5
+[units.orientation-math-static-init.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.orientation-math-static-init.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.orientation-math-static-init.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.orientation-math-static-init.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.orientation-math-static-init.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
 [units.orientation-math-static-init.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
@@ -25144,11 +25332,31 @@ linked_contract = "number-render-v1"
 source = "src/ui/DesignNumberRender.cpp"
 object = "build/ui/DesignNumberRender.dll"
 profile = ["/O2", "/GL", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict"]
-inputs = ["config/texture-query-inputs.json", "src/assets/ResourceHandleManager.hpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignObjects.hpp", "src/ui/Gage.hpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp"]
+inputs = ["config/texture-query-inputs.json","src/assets/ResourceHandleManager.hpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberRuntime.hpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignObjects.hpp","src/ui/Gage.hpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp"]
 symbol = "?bind@TextureManager@@QAEXUDesignTextureHandle@th123@@H@Z"
 target_address = 0x00405190
 size = 107
 compare_size = 107
+[units.texture-manager-bind.literals."??_C@_06EELLHCJD@v4Arg0?$AA@"]
+address = 0x0085AAE0
+size = 7
+
+[units.texture-manager-bind.literals."??_C@_06FNKAEDNC@v4Arg1?$AA@"]
+address = 0x0085AAD8
+size = 7
+
+[units.texture-manager-bind.literals."__real@407e000000000000"]
+address = 0x008581C0
+size = 8
+
+[units.texture-manager-bind.literals."__real@4084000000000000"]
+address = 0x008579A0
+size = 8
+
+[units.texture-manager-bind.literals."__real@4f800000"]
+address = 0x00871554
+size = 4
+
 [units.texture-manager-bind.literals."??_C@_0P@GHFPNOJB@bad?5allocation?$AA@"]
 address = 0x00870F7C
 size = 15
@@ -25375,7 +25583,7 @@ target_address = 0x0040C920
 size = 163
 compare_size = 163
 provider_source_lock = "config/texture-file-inputs.json"
-inputs = ["config/file-loading-inputs.json", "config/texture-file-inputs.json", "config/texture-query-inputs.json", "config/zlib-source-lock.json", "src/assets/BitmapTextureLoading.cpp", "src/assets/CBitmapData.hpp", "src/assets/CBitmapDataRuntime.cpp", "src/assets/CBitmapFileLoad.cpp", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/CsvStringOperations.cpp", "src/assets/CsvStringOperations.hpp", "src/assets/DdsTextureLoading.cpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileLoadingContext.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/PaletteDataRuntime.cpp", "src/assets/PaletteDataRuntime.hpp", "src/assets/Png125Runtime.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/String28.hpp", "src/assets/TextureFileLoading.hpp", "src/assets/TextureFileLoadingContext.cpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerFileLoad.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/assets/TextureManagerSizeQuery.cpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EffectSpriteColors.cpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpriteRectangleRender.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/DesignRectangleVector.cpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/platform/BootstrapMode.cpp", "src/platform/BootstrapMode.hpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberLifetime.cpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/CNumberTileTextureOptions.cpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignBaseRender.cpp", "src/ui/DesignGageLifetime.cpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignNumberRender.cpp", "src/ui/DesignObjectColors.cpp", "src/ui/DesignObjects.hpp", "src/ui/DesignTextureRectangle.hpp", "src/ui/Gage.hpp", "src/ui/GageDesignRender.cpp", "src/ui/GageRender.cpp", "src/ui/SpriteRender.cpp", "src/ui/SpriteTextureOptions.cpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/texture-query-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/ResourceHandleManager.hpp","src/assets/String28.hpp","src/assets/TextureFileLoading.hpp","src/assets/TextureFileLoadingContext.cpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerFileLoad.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EffectSpriteColors.cpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/battle/SpriteRectangleRender.cpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/DesignRectangleVector.cpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberLifetime.cpp","src/ui/CNumberLifetime.hpp","src/ui/CNumberRuntime.cpp","src/ui/CNumberRuntime.hpp","src/ui/CNumberTileTextureOptions.cpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignBaseRender.cpp","src/ui/DesignGageLifetime.cpp","src/ui/DesignNumberConstructor.cpp","src/ui/DesignNumberRender.cpp","src/ui/DesignObjectColors.cpp","src/ui/DesignObjects.hpp","src/ui/DesignTextureRectangle.hpp","src/ui/Gage.hpp","src/ui/GageDesignRender.cpp","src/ui/GageRender.cpp","src/ui/SpriteRender.cpp","src/ui/SpriteTextureOptions.cpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
 
 [units.design-native-gage-initialize]
 artifact_kind = "linked-pe"
@@ -25388,7 +25596,7 @@ target_address = 0x0041B390
 size = 360
 compare_size = 360
 provider_source_lock = "config/texture-file-inputs.json"
-inputs = ["config/file-loading-inputs.json", "config/texture-file-inputs.json", "config/texture-query-inputs.json", "config/zlib-source-lock.json", "src/assets/BitmapTextureLoading.cpp", "src/assets/CBitmapData.hpp", "src/assets/CBitmapDataRuntime.cpp", "src/assets/CBitmapFileLoad.cpp", "src/assets/CaseInsensitivePathHash.cpp", "src/assets/CsvFileLoading.cpp", "src/assets/CsvReader.hpp", "src/assets/CsvStringOperations.cpp", "src/assets/CsvStringOperations.hpp", "src/assets/DdsTextureLoading.cpp", "src/assets/FileBuffer.hpp", "src/assets/FileBufferLoading.cpp", "src/assets/FileLoadingContext.cpp", "src/assets/FileReader.cpp", "src/assets/FileReader.hpp", "src/assets/FileReaderInline.hpp", "src/assets/PackageArchiveStore.cpp", "src/assets/PackageArchiveStore.hpp", "src/assets/PackageFileEntry.cpp", "src/assets/PackageFileIndexNode.cpp", "src/assets/PackageFileIndexNode.hpp", "src/assets/PaletteDataRuntime.cpp", "src/assets/PaletteDataRuntime.hpp", "src/assets/Png125Runtime.hpp", "src/assets/ResourceHandleManager.hpp", "src/assets/String28.hpp", "src/assets/TextureFileLoading.hpp", "src/assets/TextureFileLoadingContext.cpp", "src/assets/TextureHandleLock.cpp", "src/assets/TextureHandleLock.hpp", "src/assets/TextureManagerDestructor.cpp", "src/assets/TextureManagerFileLoad.cpp", "src/assets/TextureManagerLifetime.cpp", "src/assets/TextureManagerLifetime.hpp", "src/assets/TextureManagerRelease.cpp", "src/assets/TextureManagerSizeQuery.cpp", "src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EffectSprite.hpp", "src/battle/EffectSpriteColors.cpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp", "src/battle/SpriteRectangleRender.cpp", "src/engine/AngleLookup.cpp", "src/engine/ColorInterface.hpp", "src/engine/CriticalSectionWrapper.cpp", "src/engine/CriticalSectionWrapper.hpp", "src/engine/D3DBackend.hpp", "src/engine/D3DBackendLifetime.cpp", "src/engine/D3DBackendShutdown.cpp", "src/engine/D3DTextureQuery.hpp", "src/engine/Mt19937.cpp", "src/engine/RenderModeManager.cpp", "src/engine/RenderModeManager.hpp", "src/engine/RenderModeSamplers.cpp", "src/engine/RenderPairState.cpp", "src/engine/RenderStatePolicy.cpp", "src/engine/Sprite.hpp", "src/engine/TextureHandleValue.hpp", "src/library/DesignRectangleVector.cpp", "src/library/ResourceHandleList.cpp", "src/library/TextureGenerationVector.cpp", "src/library/TextureHandleList.cpp", "src/platform/BootstrapMode.cpp", "src/platform/BootstrapMode.hpp", "src/ui/CNumberIntegerRender.cpp", "src/ui/CNumberLifetime.cpp", "src/ui/CNumberLifetime.hpp", "src/ui/CNumberRuntime.cpp", "src/ui/CNumberRuntime.hpp", "src/ui/CNumberTileTextureOptions.cpp", "src/ui/DesignBaseCleanup.cpp", "src/ui/DesignBaseLifetime.hpp", "src/ui/DesignBaseRender.cpp", "src/ui/DesignGageLifetime.cpp", "src/ui/DesignNumberConstructor.cpp", "src/ui/DesignNumberRender.cpp", "src/ui/DesignObjectColors.cpp", "src/ui/DesignObjects.hpp", "src/ui/DesignTextureRectangle.hpp", "src/ui/Gage.hpp", "src/ui/GageDesignRender.cpp", "src/ui/GageRender.cpp", "src/ui/SpriteRender.cpp", "src/ui/SpriteTextureOptions.cpp", "src/ui/Tile.hpp", "src/ui/UiPrimitives.hpp", "src/ui/UiTileRender.cpp", "third_party/zlib-1.2.3/crc32.c", "third_party/zlib-1.2.3/crc32.h", "third_party/zlib-1.2.3/zconf.h", "third_party/zlib-1.2.3/zlib.h"]
+inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/texture-query-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/ResourceHandleManager.hpp","src/assets/String28.hpp","src/assets/TextureFileLoading.hpp","src/assets/TextureFileLoadingContext.cpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerFileLoad.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EffectSpriteColors.cpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/battle/SpriteRectangleRender.cpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/DesignRectangleVector.cpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberLifetime.cpp","src/ui/CNumberLifetime.hpp","src/ui/CNumberRuntime.cpp","src/ui/CNumberRuntime.hpp","src/ui/CNumberTileTextureOptions.cpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignBaseRender.cpp","src/ui/DesignGageLifetime.cpp","src/ui/DesignNumberConstructor.cpp","src/ui/DesignNumberRender.cpp","src/ui/DesignObjectColors.cpp","src/ui/DesignObjects.hpp","src/ui/DesignTextureRectangle.hpp","src/ui/Gage.hpp","src/ui/GageDesignRender.cpp","src/ui/GageRender.cpp","src/ui/SpriteRender.cpp","src/ui/SpriteTextureOptions.cpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
 
 [units.script-next-command]
 artifact_kind = "linked-pe"

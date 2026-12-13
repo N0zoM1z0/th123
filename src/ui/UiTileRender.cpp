@@ -69,7 +69,15 @@ void CTile::render(float x, float y, int column, int row)
         vertices_08[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
     }
 
-    g_texture_manager.bind(value_04, 0);
+    unsigned handle = value_04;
+    if (handle == 0) {
+        g_d3d_backend.device_020->SetTexture(0, 0);
+        g_texture_manager.cached_handles[0] = handle;
+    } else if (handle != g_texture_manager.cached_handles[0]) {
+        IDirect3DTexture9 **texture = g_texture_manager.handles.lookup(handle);
+        g_d3d_backend.device_020->SetTexture(0, *texture);
+        g_texture_manager.cached_handles[0] = handle;
+    }
     g_render_mode_manager.device_04->SetFVF(0x144);
     g_render_mode_manager.device_04->DrawPrimitiveUP(
         5, 2, vertices_08, sizeof(SpriteVertex28));

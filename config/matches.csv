@@ -10,6 +10,7 @@ selector-random-roll,0x004099F0,27,27,src/engine/Mt19937.cpp,?selector_random_ro
 absolute-scalar-float,0x00409520,46,46,src/engine/FloatAngleLookup.cpp,?absolute_scalar_float@th123@@YAMM@Z,exact,complete strict-FP scalar magnitude via the SDK fabsf overload
 lookup-orientation-sine-quantized-abs,0x00409580,100,100,src/engine/FloatAngleLookup.cpp,?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z,exact,complete strict-FP quantized sine and all call/table/literal relocations
 lookup-orientation-cosine-quantized-abs,0x004095F0,94,94,src/engine/FloatAngleLookup.cpp,?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z,exact,complete strict-FP quantized cosine and all call/table/literal relocations
+tile-render,0x00409DF0,756,756,src/ui/UiTileRender.cpp,?render@CTile@@QAEXMMHH@Z,exact,complete native CTile render in the number graph with inline stage-0 binding and all 12 relocations
 lookup-orientation-tangent,0x00409650,69,69,src/engine/AngleMath.cpp,?lookup_orientation_tangent@th123@@YAMM@Z,exact,replay-exact-units.py cold VC8 SP1 exact 69/69 B
 lookup-orientation-sine,0x004096A0,34,34,src/engine/AngleMath.cpp,?lookup_orientation_sine@th123@@YAMH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 34/34 B
 lookup-orientation-cosine,0x004096D0,30,30,src/engine/AngleMath.cpp,?lookup_orientation_cosine@th123@@YAMH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 30/30 B
@@ -235,7 +236,7 @@ auxiliarysprite-render-auxiliary,0x004389D0,441,441,src/battle/AnimationAuxiliar
 rendermodemanager-set-mode,0x00404AF0,137,137,src/engine/RenderModeSamplers.cpp,?set_mode@RenderModeManager@th123@@QAEXH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 137/137 B
 present-d3d-frame,0x00401060,81,81,src/engine/RenderPrimitives.cpp,?present_d3d_frame@th123@@YA_NXZ,exact,replay-exact-units.py cold VC8 SP1 exact 81/81 B
 rendermodemanager-submit-textured-primitive,0x00401130,77,77,src/engine/RenderPrimitives.cpp,?submit_textured_primitive@RenderModeManager@th123@@QAEJUDesignTextureHandle@2@IIPBXII@Z,exact,replay-exact-units.py cold VC8 SP1 exact 77/77 B
-rendermodemanager-submit-primitive,0x004010F0,60,60,src/engine/RenderPrimitives.cpp,?submit_primitive@RenderModeManager@th123@@QAEJIIPBXII@Z,exact,replay-exact-units.py cold VC8 SP1 exact 60/60 B
+rendermodemanager-submit-primitive,0x004010F0,60,60,src/engine/PrimitiveSubmission.cpp,?submit_primitive@RenderModeManager@th123@@QAEJIIPBXII@Z,exact,replay-exact-units.py cold VC8 SP1 exact 60/60 B
 rendermodemanager-draw-rect-int,0x00401260,51,51,src/engine/RenderPrimitives.cpp,?draw_rect_int@RenderModeManager@th123@@QAEHPBHIE@Z,exact,replay-exact-units.py cold VC8 SP1 exact 51/51 B
 rendermodemanager-set-sampler-state,0x00404AD0,32,32,src/engine/RenderPrimitives.cpp,?set_sampler_state@RenderModeManager@th123@@QAEJIII@Z,exact,replay-exact-units.py cold VC8 SP1 exact 32/32 B
 directsoundresource-initialize,0x00418320,253,253,src/audio/DirectSoundResourceLifetime.cpp,?initialize@DirectSoundResourceLifetime@th123@@UAE_NPBXI@Z,exact,replay-exact-units.py cold VC8 SP1 exact 253/253 B

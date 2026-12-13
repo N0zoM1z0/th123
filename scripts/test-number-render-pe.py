@@ -45,6 +45,21 @@ class NumberRenderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'number renderer dependency differs'):
             self.compare('number-render-bound-value', mutant)
 
+    def test_tile_cannot_swap_orientation_providers(self):
+        result = self.compare('tile-render', self.image)
+        field = next(r['offset'] for r in result['relocations'] if r['symbol'] == number.COSINE)
+        site = result['linked_address'] + field
+        mutant = self.patch(site, struct.pack('<i', self.va(number.SINE) - site - 4))
+        self.assertEqual(self.compare('tile-render', mutant)['result'], 'different')
+        with self.assertRaisesRegex(ValueError, 'number renderer dependency differs: tile-render'):
+            self.compare('design-number-render', mutant)
+
+    def test_linked_angle_body_is_verified(self):
+        # Replace the signed divide's divisor with another immediate of the same size.
+        mutant = self.patch(self.va(number.SINE) + 0x53, struct.pack('<I', 3601))
+        with self.assertRaisesRegex(ValueError, 'linked float angle provider differs'):
+            self.compare('tile-render', mutant)
+
     def test_binder_verifies_current_device_reload(self):
         name = 'texture-manager-bind'
         result = self.compare(name, self.image)
