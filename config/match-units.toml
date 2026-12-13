@@ -22062,6 +22062,32 @@ inputs = ["src/assets/String28.hpp"]
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z" = 0x004024E0
 "_memcpy_s" = 0x0081FC46
 
+[units.string28-append-c-string]
+artifact_kind = "coff"
+object = "build/assets/String28CStringCalls.obj"
+symbol = "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+target_address = 0x00408560
+size = 39
+compare_size = 39
+source = "src/assets/String28CStringCalls.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-append-c-string.symbols]
+"?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00408620
+
+[units.string28-assign-c-string]
+artifact_kind = "coff"
+object = "build/assets/String28CStringCalls.obj"
+symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+target_address = 0x0040D4A0
+size = 39
+compare_size = 39
+source = "src/assets/String28CStringCalls.cpp"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+inputs = ["src/assets/String28.hpp"]
+[units.string28-assign-c-string.symbols]
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z" = 0x00402200
+
 [units.score-import-legacy]
 artifact_kind = "coff"
 object = "build/config/ScoreLegacyImport.obj"
