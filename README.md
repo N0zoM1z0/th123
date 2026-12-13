@@ -44,12 +44,12 @@ section and exact functions relative to the Ghidra candidate inventory. These
 measures include library code and unreviewed candidate boundaries; they do not
 establish authored-only coverage or a runnable reconstructed product.
 
-Accepted units live in `src/`; headers can be partial views for particular
-functions, so check their ledger scope before reusing a layout. `src/` also
-contains real caller/provider code used as comparison context. Only ledger
-entries are exact; other candidates and analysis evidence remain private.
-See [ORACLES.md](docs/ORACLES.md) for the acceptance boundary and
-[RE_WORKFLOW.md](docs/RE_WORKFLOW.md) for the exact loop.
+`src/` contains accepted functions, real comparison context, and some complete
+but nonexact candidates. Only `config/matches.csv` grants exact credit. Headers
+may be partial views for specific functions; check the registered scope before
+reusing a layout. Analysis evidence and unpromoted private experiments do not
+come with a clone. See [RE_HANDOFF.md](docs/RE_HANDOFF.md) for the active
+candidates and [ORACLES.md](docs/ORACLES.md) for the acceptance boundary.
 
 ## Local setup and verification
 
@@ -113,7 +113,7 @@ evidence. Reference repositories are read-only.
 - [config/origins.csv](config/origins.csv) — origin classifications and open review.
 - [config/matches.csv](config/matches.csv) — accepted exact units and extents.
 - [config/match-units.toml](config/match-units.toml) — build recipes and symbol bindings.
-- [src/](src/) — accepted reconstruction sources, grouped by subsystem.
+- [src/](src/) — reconstruction sources and comparison context, grouped by subsystem.
 - [docs/PROGRESS.md](docs/PROGRESS.md) — generated exact counts and unit list.
 - [docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) — current candidates and resume evidence.
 - [docs/RE_REFERENCE.md](docs/RE_REFERENCE.md) — roster matrix and layout caveats.

@@ -25,21 +25,27 @@ project must still be TH123's own. Run captures in separate ignored runtime
 state, never in the compiler prefix.
 
 `compile-unit.sh SOURCE OUTPUT.obj [MSVC_FLAG...]` takes positional paths.
-Passing any flags replaces the entire default profile. For a private WIP include
-root, use `TH123_EXTRA_INCLUDE_DIRS` without changing the baseline flags:
+Passing any flags replaces the entire default profile. To build the current
+nonexact Marisa candidate with that default profile:
 
 ```bash
-TH123_EXTRA_INCLUDE_DIRS="$PWD/.analysis/wip" \
-  scripts/compile-unit.sh .analysis/wip/characters/MarisaObjectUpdate.cpp \
-  .analysis/MarisaObjectUpdate.obj
+nice -n 10 scripts/compile-unit.sh src/characters/MarisaObjectUpdate.cpp \
+  build/probes/MarisaObjectUpdate.new.obj
 ```
+
+For an older private candidate with repository-relative includes outside `src/`,
+set `TH123_EXTRA_INCLUDE_DIRS` to its real include root, e.g. `$PWD/.analysis/wip`.
+Do not overwrite the baseline object referenced by a private manifest.
 
 Python 3.11+ and Git suffice for `scripts/ci.py`, `scripts/validate-tracking.py`,
 and progress generation. Native exact checks additionally need the private target,
 pinned tools, and Wine. See [RE_ARTIFACTS.md](RE_ARTIFACTS.md) for retained state.
 
-Linked-PE checks also use Python `capstone` and `pefile`. The bounded codec
-builder records their versions in its receipt, pins the additional static CRT,
+Linked-PE checks also use Python `capstone` and `pefile`. A retained witness
+may be rejected if its recorded parser versions or input hashes differ from the
+current environment; regenerate it via selected cold replay, not by editing
+its receipt. The bounded codec builder records parser versions in its receipt,
+pins the additional static CRT,
 legacy-name and Kernel32 libraries in `tools.lock.toml`, and hashes all consumed
 system header trees. `scripts/build-linked-unit.py --unit NAME` performs a cold
 linked build; normal selected replay builds and compares the group together.

@@ -60,15 +60,15 @@ uniquely establish the original nominal parameter types.
 | `Youmu` | `0x0056CBE0` (49,959B) | EXACT (2,330B) | EXACT (8,264B) | EXACT (16,541B) | `0x0057D0B0` (33,899B) | EXACT (7,472B) |
 | `Remilia` | `0x005879A0` (75,288B) | EXACT (2,836B) | EXACT (8,096B) | EXACT (16,541B) | **EXACT (23,316B)** | EXACT (6,232B) |
 | `Yuyuko` | `0x005A5800` (73,286B) | EXACT (3,102B) | EXACT (8,980B) | EXACT (16,541B) | **EXACT (45,724B)** | EXACT (14,063B) |
-| `Yukari` | `0x005CA930` (70,138B) | EXACT (4,737B) | EXACT (10,320B) | EXACT (16,541B) | **EXACT (41,644B)** | EXACT (10,008B) |
+| `Yukari` | `0x005CA930` **EXACT (71,416B)** | EXACT (4,737B) | EXACT (10,320B) | EXACT (16,541B) | **EXACT (41,644B)** | EXACT (10,008B) |
 | `Suika` | `0x005EE620` (101,293B) | EXACT (3,439B) | EXACT (9,268B) | EXACT (16,541B) | **EXACT (57,980B)** | EXACT (11,120B) |
 | `Udonge` | `0x0061D570` (81,058B) | EXACT (5,314B) | EXACT (9,292B) | EXACT (16,541B) | `0x00636360` (44,079B) | EXACT (12,552B) |
 | `Komachi` | `0x006448B0` (72,012B) | EXACT (2,656B) | EXACT (8,052B) | EXACT (16,541B) | **EXACT (35,720B)** | EXACT (7,692B) |
 | `Aya` | `0x00665160` (74,884B) | EXACT (2,843B) | EXACT (10,380B) | EXACT (16,661B) | `0x006800F0` (22,930B, WIP; not exact) | EXACT (5,999B) |
 | `Iku` | `0x00687970` (74,973B) | EXACT (3,360B) | EXACT (9,208B) | EXACT (16,541B) | **EXACT (41,156B)** | EXACT (8,515B) |
-| `Tenshi` | `0x006AB320` (62,695B) | EXACT (3,899B) | EXACT (9,620B) | EXACT (16,541B) | `0x006C3950` (57,285B) | EXACT (10,898B) |
+| `Tenshi` | `0x006AB320` (62,695B) | EXACT (3,899B) | EXACT (9,620B) | EXACT (16,541B) | `0x006C3950` (57,285B, WIP; not exact) | EXACT (10,898B) |
 | `Chirno` | `0x006E31A0` (74,523B) | EXACT (3,188B) | EXACT (10,046B) | EXACT (16,907B) | `0x006FDFF0` (80,537B) | `0x007120D0` (31,345B) |
-| `Meirin` | `0x0071A5E0` (72,397B) | EXACT (2,590B) | EXACT (8,148B) | EXACT (16,907B) | `0x007304D0` (34,486B) | `0x00738F70` (10,566B) |
+| `Meirin` | `0x0071A5E0` (72,397B) | EXACT (2,590B) | EXACT (8,148B) | EXACT (16,907B) | `0x007304D0` (34,486B) | `0x00738F70` (10,566B, WIP; not exact) |
 | `Sanae` | `0x0073C1B0` (59,101B) | EXACT (2,862B) | EXACT (9,900B) | EXACT (16,907B) | `0x0074F190` (71,594B) | `0x00760E10` (16,172B) |
 | `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
 | `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B, WIP; not exact) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
@@ -91,6 +91,9 @@ uniquely establish the original nominal parameter types.
 | `WeatherEffectActionEntry` | `0x006E2870` | 1,832 | 2,139 | `src/battle/WeatherEffectActionEntry.cpp` |
 
 Additional notes:
+- **Yukari is the only exact roster fighter action-state owner (`F+28`)**
+  at `0x005CA930`, 70,138 callable B and 71,416 B with nine tables. The
+  separate shared battle action-state owner is listed above.
 - **All 21 fighter input policies (`+0x50`) are exact.** Each primary RTTI vtable
   slot resolves to its complete accepted owner, including Namazu at `0x007EC540`.
   Namazu passed 7,956 B with all three jump tables, 231 relocations and literals.
@@ -178,9 +181,11 @@ Additional notes:
 
 ## Verified TH105 -> TH123 Struct Layout Shifts
 
-Confirmed across exact-matched `FighterCommonActionState.cpp`, `SuikaObjectUpdate.hpp`,
-`KomachiObjectUpdate.hpp`, `YukariObjectUpdate.hpp`, `IkuObjectUpdate.hpp`,
-`YuyukoObjectUpdate.hpp`, `CpuActionPolicies.hpp`, and `MarisaObjectUpdate.hpp`:
+These are observed TH123 offsets, not a uniform version-wide shift. They come
+from target accesses cross-checked with accepted common/roster views and with
+private or nonexact candidates. In particular, `MarisaObjectUpdate.hpp` is
+part of a nonexact owner and retains some legacy field names. Check the actual
+member offset and the caller's versioned layout, not the offset in a name.
 
 ### `CharacterObject` / `AttackObject` (`O+28` / `O+3C`)
 
