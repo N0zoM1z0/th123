@@ -364,6 +364,13 @@ The 1,620 relocations include 250 same-section and 1,370 external sites;
   on the right continuation through the merge, not just appear in the right
   position in the final disassembly. Merely using `break` in 970 or inverting
   the case 802 finish guard does not change the final jump.
+- `trace-late-terminal.jsonl` confirms that phase 10 also loses its five-tuple
+  `FINISH()` to case 802. During the next shared-store attempt its terminal is
+  still on the broader predecessor list. The 970 alpha store then merges into
+  case 851 phase 3, without the same removal at phase 10. The later four-tuple
+  merge operates on a narrower list without phase 10. Rewriting the 851 guard
+  with a sampled byte, explicit `break`, or early advance does not improve the
+  strict result.
 - `host-bounds-break-break` shares the retire path at case 800's bounds check.
   It emits the native JMP from 970 to 869 phase 10 at the correct offset, but
   the phase-10 low-alpha branch then goes to `0x004D66D6` instead of
