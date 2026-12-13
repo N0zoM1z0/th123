@@ -510,6 +510,29 @@ are in `.analysis/scenario-command-owner-next/`.
   See `.analysis/scenario-install-next/{cold.log,pair-aliases.json}`. This does
   not change the dispatcher's six unequal bytes.
 
+### Native balloon draw (`45B0D0`)
+
+Continue from `src/battle/ScenarioBalloonRender.cpp`. The candidate emits 1,333
+bytes against the complete 1,329-byte body `[45B0D0,45B601)` with
+`/O2 /GS- /GR /EHsc /MT`; it is **not exact**. All 26 relocated operands
+resolve to the corresponding native symbols or literal contents, but some
+sites have shifted. The 355/366 aligned instruction mnemonic/length pairs
+are a diagnostic, not a byte count. The only selected exact replay was the
+caller `scenario-layer-render` (76/76 B, four relocations).
+
+- Separating the inline pivot/scale writes from the virtual draw preserves
+  each piece's native height reload, argument packet and virtual call order.
+  Keep the initial pivot height as a named float, the X pivot as a double,
+  and the signed half-width correction converted to float; the last change
+  restores the native `fisub` rather than `fild; fsubp`.
+- Remaining differences include the EBX entry/EDI center-sprite allocation,
+  x87 pops at the left/right clamp join, direct versus spilled height
+  conversion in both anchor modes, and the Y/scale stack homes. Naming the
+  two limit branches and putting the Y sum in each anchor arm retain the
+  native height on the x87 stack at the common successor. See
+  `.analysis/balloon-render-next/{tracked-site-audit.json,affected-replay.log}`
+  and the private `native-arithmetic.py` and `vertical-storage.py` controls.
+
 ## Timeline runtime follow-up (gpt-web, 2026-12-12)
 
 Base 3809835, four implementation/verification commits through 91c30ec:
