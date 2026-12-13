@@ -141,6 +141,21 @@ static __forceinline void scenario_pop_inline()
     input->lock_124.leave();
 }
 
+static __forceinline void scenario_pop_pending_character()
+{
+    BattleInputGate *input = get_player2_input();
+    input->lock_124.enter();
+    SynchronizedInputState &state = *input->input_104;
+    ScenarioControlDeque &queue =
+        reinterpret_cast<ScenarioControlDeque &>(state.controls_3c);
+    if (state.controls_3c.live_count_10 != 0) {
+        const ScenarioControlDeque::const_iterator first = queue.begin();
+        static_cast<void>(*first);
+        queue.pop_front();
+    }
+    input->lock_124.leave();
+}
+
 typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 : -1];
 typedef char ScenarioConstStringIterator_size[
     sizeof(std::string::const_iterator) == 8 ? 1 : -1];
@@ -249,6 +264,19 @@ static __forceinline std::string::iterator scenario_checked_suffix_end(std::stri
 #endif
 }
 
+static __forceinline std::string::iterator scenario_checked_erase_begin(std::string &text)
+{
+#if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
+    const std::string &source = text;
+    char *const cursor = const_cast<char *>(source.data() + source.size());
+    _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
+        reinterpret_cast<size_t>(cursor) <= text.size() + reinterpret_cast<size_t>(text.data()));
+    return scenario_adopt_suffix_end(text, cursor);
+#else
+    return text.end();
+#endif
+}
+
 signed char ScenarioNativeLifetime::update()
 {
     ScenarioNativeLifetime &s = *this;
@@ -291,7 +319,7 @@ signed char ScenarioNativeLifetime::update()
                     if (static_cast<unsigned short>(g_frame_counter) !=
                         scenario_peek_inline())
                         goto keep_running;
-                    scenario_pop_inline();
+                    scenario_pop_pending_character();
                     if (!native_context()->slot_active(
                             scenario_text_entry(it).flag_0d4)) {
                         ScenarioEventHandle event;
@@ -430,7 +458,7 @@ signed char ScenarioNativeLifetime::update()
                 continuation = slash - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
             if (wait) {
                 const std::string::iterator end = scenario_checked_suffix_end(s.string_7e8);
-                s.string_7e8.erase(scenario_checked_suffix_end(s.string_7e8) - 1, end);
+                s.string_7e8.erase(scenario_checked_erase_begin(s.string_7e8) - 1, end);
                 s.rebuild_text(&s.string_7e8);
                 s.string_7e8.append("<br>", 4);
                 s.state_840 = 1;

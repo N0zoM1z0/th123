@@ -464,13 +464,13 @@ acceptance claimed.
 ### Scene command dispatcher: repaired call boundaries and unwind
 
 Continue `460900` from `src/battle/ScenarioNativeUpdate.cpp`. The full compare
-matches **6,685 of 6,692 bytes** (6,577 of 6,584 callable bytes). All 307 body
+matches **6,686 of 6,692 bytes** (6,578 of 6,584 callable bytes). All 307 body
 relocation fields agree at their native sites, including the dispatcher and
 all 27 jump entries. The handler/cleanup `[850EC0,850F4E)` (entry `850F20`) and
 FuncInfo/unwind at `87BFE0/108` match with all 23 associated relocations and
-all 13 defined literals. The owner is **not exact**. `tracked.probe.toml`,
-`tracked.full-probe.json`, and `tracked-site-audit.json` are in
-`.analysis/scenario-command-owner-next/`.
+all 13 defined literals. The owner is **not exact**. `ScenarioNativeUpdate.probe.toml`,
+`ScenarioNativeUpdate.full-probe.json`, and `ScenarioNativeUpdate.site-audit.json`
+are in `.analysis/scenario-command-owner-next/`.
 
 - Commands 3/4 call the existing three-byte color setter at `45C570`; they do
   not inline font configuration. Stand command 3 also sets `balloon_slot_83c`
@@ -486,13 +486,15 @@ all 13 defined literals. The owner is **not exact**. `tracked.probe.toml`,
   paths, and the native EBX scene receiver. Doing only one leaves unrelated
   register or EH changes. The backdrop delta clamp at 1 takes the inclusive
   arm. The wait erase checks both endpoints, while the continuation erase
-  uses two SDK `end()` iterators.
-- The seven unequal bytes are the opposite load/add operand association of
-  three checked deque upper bounds (`+2C6/+2C9`, `+584/+587`, `+605/+608`),
-  and the base/index encoding of the wait string endpoint LEA (`+A5B`).
-  Neither is an address binding; all four encodings must be recovered without
-  masking. Private probes in `deque-read-and-pop.py`, `native-queue-position.py`,
-  and `last-checked-window.py` did not improve the checked-in candidate.
+  uses two SDK `end()` iterators. Reading the wait erase's first endpoint
+  through the const string view, and constructing only the pending-character
+  pop's checked iterator from the mutable deque, restore the wait LEA at
+  `+A5B` without changing any other bytes.
+- The six unequal bytes are the opposite load/add operand associations of
+  three checked deque upper bounds (`+2C6/+2C9`, `+584/+587`, `+605/+608`).
+  These are field displacements, not relocation sites. `native-input-view.py`,
+  `sdk-front-context.py`, and `queue-source-context.py` preserve the original
+  checked SDK behavior for reading and mutation but do not close these sites.
 - The event-handle destructor `4281F0/10` emitted by the scene's unwind graph
   is independently exact, including the `CloseHandle` IAT relocation. The story
   pipeline that uses the same folded owner also replayed; it is counted once.
