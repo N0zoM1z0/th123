@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mutation tests for the rectangle constructor and private gauge initializer."""
+"""Mutation tests for the rectangle, gauge, and texture assignment owners."""
 import struct
 import unittest
 
@@ -76,6 +76,19 @@ class DesignRectangleProof(unittest.TestCase):
     def test_reject_missing_gage_caller(self):
         r = self.graph.gage()
         self.reject(self.replace(int(r['linked_caller'], 16), b'\x90'*5), name=d.GAGE_UNIT)
+
+    def test_exact_texture_count_assignment(self):
+        r = d.compare_artifact(self.image, self.map_text, self.target, d.ASSIGN_UNIT)
+        self.assertEqual((r['result'], r['compared_size'], r['relocation_count']), ('exact', 105, 5))
+
+    def test_reject_texture_assign_wrong_sdk_fill(self):
+        field = self.va(d.ASSIGN) + 0x5C
+        self.reject(self.replace(field, struct.pack('<i', self.va(d.ERASE_HANDLES) - field - 4)),
+                    name=d.ASSIGN_UNIT)
+
+    def test_reject_texture_assign_missing_real_caller(self):
+        r = self.graph.assign_texture_handles()
+        self.reject(self.replace(int(r['linked_caller'], 16), b'\x90'*5), name=d.ASSIGN_UNIT)
 
 
 if __name__ == '__main__':

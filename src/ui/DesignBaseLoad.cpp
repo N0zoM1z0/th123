@@ -10,6 +10,9 @@
 #include <string.h>
 
 // The checked SDK providers are shared, out-of-line instantiations.
+typedef std::vector<th123::DesignTextureHandle> DesignTextureVector;
+extern template void DesignTextureVector::_Assign_n(DesignTextureVector::size_type,
+    const th123::DesignTextureHandle &);
 extern template th123::DesignTextureRectangle *std::_Allocate<th123::DesignTextureRectangle>(
     std::size_t, th123::DesignTextureRectangle *);
 extern template void std::_Uninit_fill_n(th123::DesignTextureRectangle *, unsigned,

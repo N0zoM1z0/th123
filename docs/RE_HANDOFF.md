@@ -286,7 +286,7 @@ bytes through `425818`), then its real dependencies rather than arbitrary leaves
 | Open owner | Current evidence / next constraint |
 | --- | --- |
 | `CDesignBase::load` `40B310` | `src/ui/DesignBaseLoad.cpp`. Native body 2,666 B, two alignment bytes and seven jump-table entries; full range `[40B310,40BD98)`. The checked-in loader is context only. Its private rectangle-vector constructor `40C920/163` **is exact** with catch, trap, handler and xdata in `design-loader-v1`; do not count its folded allocation/fill/tidy providers again. |
-| Texture file wrapper `405030/99`, allocator `4026A0/364` | `src/assets/TextureManagerFileLoad.cpp`. Wrapper still differs in ESI/EDI and entry scheduling. Check native callers `401B0E`, `405043`, `4050B2`, and inlined caller `40B4A0` before changing the allocator ABI. Texture-handle vector assignment `40C5F0/105`, fill insertion `40CB60/628`, tree insert `40C470/224` and placement `40C6E0/562` are open. |
+| Texture file wrapper `405030/99`, allocator `4026A0/364` | `src/assets/TextureManagerFileLoad.cpp`. Wrapper still differs in ESI/EDI and entry scheduling. Check native callers `401B0E`, `405043`, `4050B2`, and inlined caller `40B4A0` before changing the allocator ABI. Texture-handle vector assignment `40C5F0/105` is exact; fill insertion `40CB60/628`, tree insert `40C470/224` and placement `40C6E0/562` are open. |
 | Texture lookup `405400/196`, stable slots `4046C0/95` | Lookup is uncredited even though release `405110/115`, binder `405190/107`, size query `405200/148`, and the COFF lock guard destructor `401870/13` are exact. The guard is now shared by typed lookup and acquire; its presence does not make their CIL bodies or unwind exact. `4046C0` has seven native direct callers (see the private index), not just `4027E4` and `405481`. |
 | Gauge and tile drawing | Gauge init `41B390/360`, gauge render `41B500/1010`, and tile render `409DF0/756` are exact. The three strict-FP angle/magnitude providers, number dispatcher, fractional draw, orientation startup, sprite draws and several sprite/gauge/number lifetime providers are also exact. |
 | Bitmap loading | DDS `409150/696`, PNG `41AA20/703` and CV2 `41ADB0/448` are exact. BMP `41A100` (full payload 2,277 B), fallback `408CF0/1106`, upload `41AF70` (full payload 1,041 B) and BMP palette `419B70/1047` remain open. The BMP palette's five differing bytes are a real instruction-order difference, not padding; the BMP and upload have native table payloads. Use `.analysis/bitmap-reader-next/` and `.analysis/large-resource-roots-next/`. |
@@ -2033,6 +2033,23 @@ texture manager storage and seven literal references all verify. The
 rectangle constructor and sprite deleting destructor also passed the
 same scoped replay. All 13 linked verifier mutation/identity tests
 passed. The enclosing design loader remains nonexact.
+
+### Outlined texture-count assignment in the design loader
+
+`40C5F0/105` now matches in `design-loader-v1` with all five relative
+relocations. Keep `_Assign_n` in CIL, bind the real checked erase and fill
+as ordinary COFF instantiations, and retain the native loader call at
+`40B415`. An all-CIL vector provider changes the receiver/argument order;
+a standalone COFF assign emits 101 B with the wrong frame. The actual loader
+context restores the aligned frame while preserving the ordinary erase and
+fill ABI. The linked erase is also verified at `40C580/99`, already credited
+under fighter PAT. The fill `40CB60` remains context only.
+
+The loader now calls the outlined SDK assignment rather than inlining its
+erase/insert loop; it still emits 2,624 B versus the complete 2,696-byte
+owner and has no exact credit. Only the new assignment, gauge initializer
+and rectangle constructor were cold-replayed. See
+`.analysis/design-loader-front-next/design-assignment-cold.log`.
 
 ## Collision geometry: real preparation caller context
 

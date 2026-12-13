@@ -16,11 +16,14 @@ from linked_pe import require
 
 UNIT = 'design-rectangle-vector-construct'
 GAGE_UNIT = 'design-native-gage-initialize'
+ASSIGN_UNIT = 'design-texture-vector-assign-count'
 CONTRACT = 'design-loader-v1'
 BUILD_ONCE_PER_IMAGE = True
 IMAGE = Path('build/ui/DesignLoader.dll')
 SOURCE = 'src/ui/DesignBaseLoad.cpp'
 RECT_SOURCE = 'src/library/DesignRectangleVector.cpp'
+ASSIGN_SOURCE = 'src/library/DesignTextureVectorAssign.cpp'
+HANDLE_OPS = 'src/library/DesignTextureVectorOperations.cpp'
 PROFILE = ['/O2', '/GL', '/GS', '/GR', '/EHsc', '/MT', '/fp:strict']
 NORMAL = number.NORMAL
 SPRITE = [*NORMAL, '/fp:strict']
@@ -41,13 +44,23 @@ ALLOC = '??$_Allocate@' + RECT + '@std@@YAPAUDesignTextureRectangle@th123@@IPAU1
 FILL = ('??$_Uninit_fill_n@PA' + RECT + 'IU12@V?$allocator@' + RECT + '@std@@@std@@'
         'YAXPAUDesignTextureRectangle@th123@@IABU12@AAV?$allocator@UDesignTextureRectangle@th123@@@0@'
         'U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z')
-EXPORTS = (*number.EXPORTS, *bitmap.EXPORTS, LOADER,
+HANDLE = 'UDesignTextureHandle@th123@@'
+HANDLE_VEC = '?$vector@' + HANDLE + 'V?$allocator@' + HANDLE + '@std@@@std@@'
+HANDLE_ITER = '?$_Vector_iterator@' + HANDLE + 'V?$allocator@' + HANDLE + '@std@@'
+ASSIGN = '?_Assign_n@' + HANDLE_VEC + 'IAEXIAB' + HANDLE + '@Z'
+ERASE_HANDLES = '?erase@' + HANDLE_VEC + 'QAE?AV' + HANDLE_ITER + '@2@V32@0@Z'
+INSERT_HANDLES = '?_Insert_n@' + HANDLE_VEC + 'IAEXV' + HANDLE_ITER + '@2@IAB' + HANDLE + '@Z'
+HANDLE_OPS_LITERALS = {'??_C@_0P@GHFPNOJB@bad?5allocation?$AA@': 0x870F7C,
+                       '??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@': 0x870F98}
+EXPORTS = (*number.EXPORTS, *bitmap.EXPORTS, LOADER, ASSIGN,
            '?load_texture@TextureManager@@QAE?AUDesignTextureHandle@th123@@PBDPAI1@Z',
            SIZE_QUERY)
 ADDRESS, SIZE = 0x40C920, 163
 CATCH_VA, HANDLER_VA, XDATA_VA = 0x40C9C3, 0x8548C0, 0x88054C
 GAGE_VA, GAGE_SIZE, GAGE_CALL = 0x41B390, 360, 0x40BA3B
-ROOTS = {UNIT: (CTOR, ADDRESS, SIZE), GAGE_UNIT: (GAGE, GAGE_VA, GAGE_SIZE)}
+ASSIGN_VA, ASSIGN_SIZE, ASSIGN_CALL = 0x40C5F0, 105, 0x40B415
+ROOTS = {UNIT: (CTOR, ADDRESS, SIZE), GAGE_UNIT: (GAGE, GAGE_VA, GAGE_SIZE),
+         ASSIGN_UNIT: (ASSIGN, ASSIGN_VA, ASSIGN_SIZE)}
 PROVIDERS = [*number.PROVIDERS, (bitmap.SOURCE, bitmap.file.PROFILE),
              *((s, COFF) for s in bitmap.COFF_SOURCES if s not in {p for p, _ in number.PROVIDERS}),
              (SOURCE, PROFILE), ('src/assets/TextureManagerFileLoad.cpp', CIL),
@@ -57,7 +70,7 @@ PROVIDERS = [*number.PROVIDERS, (bitmap.SOURCE, bitmap.file.PROFILE),
              ('src/ui/DesignObjectColors.cpp', NORMAL), ('src/ui/DesignGageLifetime.cpp', NORMAL),
              ('src/ui/DesignBaseRender.cpp', CIL), ('src/ui/GageDesignRender.cpp', PROFILE),
              ('src/battle/EffectSpriteColors.cpp', NORMAL), ('src/ui/CNumberLifetime.cpp', NORMAL),
-             (RECT_SOURCE, COFF)]
+             (RECT_SOURCE, COFF), (ASSIGN_SOURCE, CIL), (HANDLE_OPS, COFF)]
 
 
 def source_inputs():
@@ -78,9 +91,11 @@ def source_inputs():
 
 def unit_contract(name=UNIT):
     symbol, va, size = ROOTS[name]
-    return {'artifact_kind': 'linked-pe', 'linked_contract': CONTRACT, 'source': SOURCE, 'object': str(IMAGE),
-            'profile': PROFILE, 'symbol': symbol, 'target_address': va, 'size': size, 'compare_size': size,
-            'provider_source_lock': bitmap.LOCK, 'inputs': source_inputs()}
+    source, profile = (ASSIGN_SOURCE, CIL) if name == ASSIGN_UNIT else (SOURCE, PROFILE)
+    inputs = sorted((set(source_inputs()) | {SOURCE}) - {source})
+    return {'artifact_kind': 'linked-pe', 'linked_contract': CONTRACT, 'source': source, 'object': str(IMAGE),
+            'profile': profile, 'symbol': symbol, 'target_address': va, 'size': size, 'compare_size': size,
+            'provider_source_lock': bitmap.LOCK, 'inputs': inputs}
 
 
 def validate(name):
@@ -269,6 +284,26 @@ class Graph:
                 'relocation_count': 9, 'same_section_relocations': 0, 'external_relocations': 9,
                 'linked_caller': hex(caller), 'native_caller': hex(GAGE_CALL), 'literal_count': 2}
 
+    def assign_texture_handles(self):
+        start = self.symbol(ASSIGN, owner(ASSIGN_SOURCE))
+        end = min(v['address'] for v in self.syms.values() if v['function'] and v['address'] > start)
+        gap = end - start - ASSIGN_SIZE
+        require(0 <= gap <= 15 and (not gap or self.read(start+ASSIGN_SIZE, gap) == b'\xcc'*gap)
+                and self.native(ASSIGN_VA+ASSIGN_SIZE, 7) == b'\xcc'*7, 'unexpected texture assign extent')
+        require(not any(n.startswith(('__ehhandler$'+ASSIGN, '__unwindfunclet$'+ASSIGN)) for n in self.syms),
+                'unexpected texture assign unwind')
+        invalid = self.symbol('__invalid_parameter_noinfo', 'libcmt:invarg.obj')
+        erase = self.symbol(ERASE_HANDLES, owner('src/ui/DesignBaseCleanup.cpp'))
+        fill = self.symbol(INSERT_HANDLES, owner(HANDLE_OPS))
+        self.compare(erase, 0x40C580, 99, relative={0x14: (invalid, 0x81FF70)})
+        rels = {off: (invalid, 0x81FF70) for off in (0x20, 0x2D, 0x4A)}
+        rels.update({0x3D: (erase, 0x40C580), 0x5C: (fill, 0x40CB60)})
+        self.compare(start, ASSIGN_VA, ASSIGN_SIZE, relative=rels)
+        caller = self.loader_call(start, ASSIGN_VA, ASSIGN_CALL)
+        return {'result': 'exact', 'compared_size': ASSIGN_SIZE, 'matched_compared_bytes': ASSIGN_SIZE,
+                'relocation_count': len(rels), 'same_section_relocations': 0, 'external_relocations': len(rels),
+                'linked_caller': hex(caller), 'native_caller': hex(ASSIGN_CALL)}
+
     def rectangle(self):
         caller_owner = owner(SOURCE)
         provider = owner(RECT_SOURCE)
@@ -304,7 +339,8 @@ class Graph:
 
 def compare_artifact(image, map_text, target, name=UNIT):
     graph = Graph(image, map_text, target)
-    return {UNIT: graph.rectangle, GAGE_UNIT: graph.gage}[name]()
+    return {UNIT: graph.rectangle, GAGE_UNIT: graph.gage,
+            ASSIGN_UNIT: graph.assign_texture_handles}[name]()
 
 
 def compare_unit(name):
@@ -315,4 +351,13 @@ def compare_unit(name):
             and receipt['sha256'] == fingerprints(paths)
             and receipt['parsers'] == {'capstone': capstone.__version__, 'pefile': pefile.__version__},
             'stale design loader receipt')
-    return compare_artifact(image.read_bytes(), image.with_suffix('.map').read_text(), common.coff().verified_target(), name)
+    coff = common.coff()
+    target = coff.verified_target()
+    if name == ASSIGN_UNIT:
+        data, sections, symbols = coff.coff_object(image.with_suffix('.' + Path(HANDLE_OPS).stem + '.obj'))
+        literals = [s for s in symbols.values() if s['section'] > 0 and
+                    s['name'].startswith(('??_C@', '__real@', '__xmm@'))]
+        require({s['name'] for s in literals} == set(HANDLE_OPS_LITERALS), 'unexpected texture vector literals')
+        for symbol in literals:
+            coff.verify_literal_symbol(target, data, sections, symbol, HANDLE_OPS_LITERALS[symbol['name']], 0)
+    return compare_artifact(image.read_bytes(), image.with_suffix('.map').read_text(), target, name)
