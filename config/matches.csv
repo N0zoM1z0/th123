@@ -7,6 +7,9 @@ aya-cpu-action-policy,0x00677A70,16032,16661,src/characters/AyaCpuActionPolicy.c
 mt19937-seed-u32,0x00409890,61,61,src/engine/Mt19937.cpp,?mt19937_seed_u32@th123@@YAXI@Z,exact,replay-exact-units.py cold VC8 SP1 exact 61/61 B
 mt19937-next-u32,0x004098D0,279,279,src/engine/Mt19937.cpp,?mt19937_next_u32@th123@@YAIXZ,exact,replay-exact-units.py cold VC8 SP1 exact 279/279 B
 selector-random-roll,0x004099F0,27,27,src/engine/Mt19937.cpp,?selector_random_roll@th123@@YAHH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 27/27 B
+absolute-scalar-float,0x00409520,46,46,src/engine/FloatAngleLookup.cpp,?absolute_scalar_float@th123@@YAMM@Z,exact,complete strict-FP scalar magnitude via the SDK fabsf overload
+lookup-orientation-sine-quantized-abs,0x00409580,100,100,src/engine/FloatAngleLookup.cpp,?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z,exact,complete strict-FP quantized sine and all call/table/literal relocations
+lookup-orientation-cosine-quantized-abs,0x004095F0,94,94,src/engine/FloatAngleLookup.cpp,?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z,exact,complete strict-FP quantized cosine and all call/table/literal relocations
 lookup-orientation-tangent,0x00409650,69,69,src/engine/AngleMath.cpp,?lookup_orientation_tangent@th123@@YAMM@Z,exact,replay-exact-units.py cold VC8 SP1 exact 69/69 B
 lookup-orientation-sine,0x004096A0,34,34,src/engine/AngleMath.cpp,?lookup_orientation_sine@th123@@YAMH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 34/34 B
 lookup-orientation-cosine,0x004096D0,30,30,src/engine/AngleMath.cpp,?lookup_orientation_cosine@th123@@YAMH@Z,exact,replay-exact-units.py cold VC8 SP1 exact 30/30 B

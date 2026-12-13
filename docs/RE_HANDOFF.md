@@ -288,7 +288,7 @@ bytes through `425818`), then its real dependencies rather than arbitrary leaves
 | `CDesignBase::load` `40B310` | `src/ui/DesignBaseLoad.cpp`. Native body 2,666 B, two alignment bytes and seven jump-table entries; full range `[40B310,40BD98)`. The checked-in loader is context only. Its private rectangle-vector constructor `40C920/163` **is exact** with catch, trap, handler and xdata in `design-loader-v1`; do not count its folded allocation/fill/tidy providers again. |
 | Texture file wrapper `405030/99`, allocator `4026A0/364` | `src/assets/TextureManagerFileLoad.cpp`. Wrapper still differs in ESI/EDI and entry scheduling. Check native callers `401B0E`, `405043`, `4050B2`, and inlined caller `40B4A0` before changing the allocator ABI. Texture-handle vector assignment `40C5F0/105`, fill insertion `40CB60/628`, tree insert `40C470/224` and placement `40C6E0/562` are open. |
 | Texture lookup `405400/196`, stable slots `4046C0/95` | Lookup is uncredited even though release `405110/115`, binder `405190/107`, size query `405200/148`, and the COFF lock guard destructor `401870/13` are exact. The guard is now shared by typed lookup and acquire; its presence does not make their CIL bodies or unwind exact. `4046C0` has seven native direct callers (see the private index), not just `4027E4` and `405481`. |
-| Gauge and tile drawing | Gauge init `41B390/360` and gauge render `41B500/1010` are exact. `409DF0` tile rendering and the three float-angle lookup helpers remain context only. The number dispatcher, fractional draw, orientation startup, sprite draws and several sprite/gauge/number lifetime providers are already exact. |
+| Gauge and tile drawing | Gauge init `41B390/360` and gauge render `41B500/1010` are exact. `409DF0` tile rendering remains context only; the three strict-FP angle/magnitude providers now replay exact. The number dispatcher, fractional draw, orientation startup, sprite draws and several sprite/gauge/number lifetime providers are already exact. |
 | Bitmap loading | DDS `409150/696`, PNG `41AA20/703` and CV2 `41ADB0/448` are exact. BMP `41A100` (full payload 2,277 B), fallback `408CF0/1106`, upload `41AF70` (full payload 1,041 B) and BMP palette `419B70/1047` remain open. The BMP palette's five differing bytes are a real instruction-order difference, not padding; the BMP and upload have native table payloads. Use `.analysis/bitmap-reader-next/` and `.analysis/large-resource-roots-next/`. |
 
 Other verified design/select dependencies include `40BE50` cleanup, `40CEC0`
@@ -508,6 +508,21 @@ are in `.analysis/scenario-command-owner-next/`.
   the folded owners at `45D6A0` and `45CCB0`, with no duplicate ledger credit.
   See `.analysis/scenario-install-next/{cold.log,pair-aliases.json}`. This
   dependency is exact independently of the dispatcher.
+
+### Strict-FP magnitude and orientation providers
+
+`409520/46`, `409580/100`, and `4095F0/94` now match independently in
+`src/engine/FloatAngleLookup.cpp`. These are shared by the Tile render graph
+and the large object dispatchers (including Marisa). The native bodies call
+CRT `fabs` at `821ABD` through the SDK float overloads. `fabsf` is needed for
+scalar magnitude: the float `abs` overload adds another round trip. The two
+angle functions use `abs`, strict float rounds, a live aligned integer index,
+and a local divisor, retaining `__ftol2_sse`, `idiv` and `89C020` table access.
+The scalar uses a live aligned input. Native 64-byte frame alignment is checked
+in all three; the source does not reserve an unused buffer. The associated
+integer lookups are unchanged. All 12 relocated operands and three distinct
+literal values verify; only the three added owners and their float tangent
+caller were cold-replayed (`.analysis/angle-alignment-next/cold.log`).
 
 ### Native balloon draw (`45B0D0`)
 

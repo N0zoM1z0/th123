@@ -260,6 +260,51 @@ compare_size = 27
 [units.selector-random-roll.symbols]
 "?mt19937_next_u32@th123@@YAIXZ" = 0x004098D0
 
+[units.absolute-scalar-float]
+artifact_kind = "coff"
+source = "src/engine/FloatAngleLookup.cpp"
+object = "build/engine/FloatAngleLookup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict", "/fp:except-"]
+symbol = "?absolute_scalar_float@th123@@YAMM@Z"
+target_address = 0x00409520
+size = 46
+compare_size = 46
+[units.absolute-scalar-float.symbols]
+"_fabs" = 0x00821ABD
+
+[units.lookup-orientation-sine-quantized-abs]
+artifact_kind = "coff"
+source = "src/engine/FloatAngleLookup.cpp"
+object = "build/engine/FloatAngleLookup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict", "/fp:except-"]
+symbol = "?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z"
+target_address = 0x00409580
+size = 100
+compare_size = 100
+[units.lookup-orientation-sine-quantized-abs.symbols]
+"_fabs" = 0x00821ABD
+"__ftol2_sse" = 0x00820230
+"__real@41200000" = 0x0086782C
+"__real@44610000" = 0x0087154C
+"__real@3f000000" = 0x008677A8
+"?g_orientation_cosine_table@th123@@3PAMA" = 0x0089C020
+
+[units.lookup-orientation-cosine-quantized-abs]
+artifact_kind = "coff"
+source = "src/engine/FloatAngleLookup.cpp"
+object = "build/engine/FloatAngleLookup.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT", "/fp:strict", "/fp:except-"]
+symbol = "?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z"
+target_address = 0x004095F0
+size = 94
+compare_size = 94
+[units.lookup-orientation-cosine-quantized-abs.symbols]
+"_fabs" = 0x00821ABD
+"__ftol2_sse" = 0x00820230
+"__real@41200000" = 0x0086782C
+"__real@3f000000" = 0x008677A8
+"?g_orientation_cosine_table@th123@@3PAMA" = 0x0089C020
+
 [units.lookup-orientation-tangent]
 artifact_kind = "coff"
 source = "src/engine/AngleMath.cpp"
