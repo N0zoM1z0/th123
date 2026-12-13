@@ -2051,6 +2051,22 @@ owner and has no exact credit. Only the new assignment, gauge initializer
 and rectangle constructor were cold-replayed. See
 `.analysis/design-loader-front-next/design-assignment-cold.log`.
 
+The next fill-insertion dependencies are now exact: checked `_Ufill`
+`40CE60/51`, `_Umove` `40CF40/41`, move-backward `40CF70/53`, and the
+allocator loops `40D0C0/37` and `40D0F0/37`. Both wrappers call the verified
+allocator loops. Typed aliases at `402AB0` and `4106E0` are not counted again.
+The ordinary `_Insert_n` probe with those call boundaries still emits 619
+instead of 628 B: native inlines `_Ufill` in the reallocation arm but calls
+it out of line for the spill arm. Preserve that distinction and recover EH
+before crediting the fill owner. The five dependencies passed scoped replay
+(`.analysis/design-loader-front-next/texture-storage-cold.log`).
+
+Changing the real gauge and number constructors to CIL in the loader graph
+inlines both without disturbing the three exact peers. Inlining the number
+field initialization also restores the `CTile::set_texture_options` edge at
+native `40BC92`, but the diagnostic emits 2,716 B and still differs in list
+push-back joins and rectangle lifetime. None of these loader probes is exact.
+
 ## Collision geometry: real preparation caller context
 
 `465E10/2138` is exact in the same TU as the three geometry methods.

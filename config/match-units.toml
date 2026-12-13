@@ -25629,6 +25629,65 @@ compare_size = 105
 provider_source_lock = "config/texture-file-inputs.json"
 inputs = ["config/file-loading-inputs.json","config/texture-file-inputs.json","config/texture-query-inputs.json","config/zlib-source-lock.json","src/assets/BitmapTextureLoading.cpp","src/assets/CBitmapData.hpp","src/assets/CBitmapDataRuntime.cpp","src/assets/CBitmapFileLoad.cpp","src/assets/CaseInsensitivePathHash.cpp","src/assets/CsvFileLoading.cpp","src/assets/CsvReader.hpp","src/assets/CsvStringOperations.cpp","src/assets/CsvStringOperations.hpp","src/assets/DdsTextureLoading.cpp","src/assets/FileBuffer.hpp","src/assets/FileBufferLoading.cpp","src/assets/FileLoadingContext.cpp","src/assets/FileReader.cpp","src/assets/FileReader.hpp","src/assets/FileReaderInline.hpp","src/assets/PackageArchiveStore.cpp","src/assets/PackageArchiveStore.hpp","src/assets/PackageFileEntry.cpp","src/assets/PackageFileIndexNode.cpp","src/assets/PackageFileIndexNode.hpp","src/assets/PaletteDataRuntime.cpp","src/assets/PaletteDataRuntime.hpp","src/assets/Png125Runtime.hpp","src/assets/ResourceHandleManager.hpp","src/assets/String28.hpp","src/assets/TextureFileLoading.hpp","src/assets/TextureFileLoadingContext.cpp","src/assets/TextureHandleLock.cpp","src/assets/TextureHandleLock.hpp","src/assets/TextureManagerDestructor.cpp","src/assets/TextureManagerFileLoad.cpp","src/assets/TextureManagerLifetime.cpp","src/assets/TextureManagerLifetime.hpp","src/assets/TextureManagerRelease.cpp","src/assets/TextureManagerSizeQuery.cpp","src/audio/DirectSound.hpp","src/battle/BackgroundBase.hpp","src/battle/BattleObjectManagerRuntime.hpp","src/battle/BattleObjectRenderTail.cpp","src/battle/BattleRenderHelpers.hpp","src/battle/Collision.hpp","src/battle/CollisionList.hpp","src/battle/D3DXEffectInterface.hpp","src/battle/EffectSprite.hpp","src/battle/EffectSpriteColors.cpp","src/battle/EventSubobject130.hpp","src/battle/FighterInputSnapshot.hpp","src/battle/GameMode.hpp","src/battle/PatResourceContracts.hpp","src/battle/SpriteRectangleRender.cpp","src/engine/AngleLookup.cpp","src/engine/ColorInterface.hpp","src/engine/CriticalSectionWrapper.cpp","src/engine/CriticalSectionWrapper.hpp","src/engine/D3DBackend.hpp","src/engine/D3DBackendLifetime.cpp","src/engine/D3DBackendShutdown.cpp","src/engine/D3DTextureQuery.hpp","src/engine/FloatAngleLookup.cpp","src/engine/Mt19937.cpp","src/engine/PrimitiveSubmission.cpp","src/engine/RenderModeManager.cpp","src/engine/RenderModeManager.hpp","src/engine/RenderModeSamplers.cpp","src/engine/RenderPairState.cpp","src/engine/RenderStatePolicy.cpp","src/engine/Sprite.hpp","src/engine/TextureHandleValue.hpp","src/library/DesignRectangleVector.cpp","src/library/DesignTextureVectorOperations.cpp","src/library/ResourceHandleList.cpp","src/library/TextureGenerationVector.cpp","src/library/TextureHandleList.cpp","src/platform/BattleThreadHandle.hpp","src/platform/BootstrapMode.cpp","src/platform/BootstrapMode.hpp","src/ui/CNumberIntegerRender.cpp","src/ui/CNumberLifetime.cpp","src/ui/CNumberLifetime.hpp","src/ui/CNumberRuntime.cpp","src/ui/CNumberRuntime.hpp","src/ui/CNumberTileTextureOptions.cpp","src/ui/DesignBaseCleanup.cpp","src/ui/DesignBaseLifetime.hpp","src/ui/DesignBaseLoad.cpp","src/ui/DesignBaseRender.cpp","src/ui/DesignGageLifetime.cpp","src/ui/DesignNumberConstructor.cpp","src/ui/DesignNumberRender.cpp","src/ui/DesignObjectColors.cpp","src/ui/DesignObjects.hpp","src/ui/DesignTextureRectangle.hpp","src/ui/Gage.hpp","src/ui/GageDesignRender.cpp","src/ui/GageRender.cpp","src/ui/SpriteRender.cpp","src/ui/SpriteTextureOptions.cpp","src/ui/Tile.hpp","src/ui/UiPrimitives.hpp","src/ui/UiTileRender.cpp","third_party/zlib-1.2.3/crc32.c","third_party/zlib-1.2.3/crc32.h","third_party/zlib-1.2.3/zconf.h","third_party/zlib-1.2.3/zlib.h"]
 
+[units.design-texture-vector-ufill]
+artifact_kind = "coff"
+source = "src/library/DesignTextureVectorStorage.cpp"
+object = "build/library/DesignTextureVectorStorage.obj"
+profile = ["/O2","/GS","/GR","/EHsc","/MT"]
+inputs = ["src/engine/TextureHandleValue.hpp"]
+symbol = "?_Ufill@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@IAEPAUDesignTextureHandle@th123@@PAU34@IABU34@@Z"
+target_address = 0x0040CE60
+size = 51
+compare_size = 51
+[units.design-texture-vector-ufill.symbols]
+"??$_Uninit_fill_n@PAUDesignTextureHandle@th123@@IU12@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@YAXPAUDesignTextureHandle@th123@@IABU12@AAV?$allocator@UDesignTextureHandle@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0040D0C0
+
+[units.design-texture-vector-umove]
+artifact_kind = "coff"
+source = "src/library/DesignTextureVectorStorage.cpp"
+object = "build/library/DesignTextureVectorStorage.obj"
+profile = ["/O2","/GS","/GR","/EHsc","/MT"]
+inputs = ["src/engine/TextureHandleValue.hpp"]
+symbol = "??$_Umove@PAUDesignTextureHandle@th123@@@?$vector@UDesignTextureHandle@th123@@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@IAEPAUDesignTextureHandle@th123@@PAU23@00@Z"
+target_address = 0x0040CF40
+size = 41
+compare_size = 41
+[units.design-texture-vector-umove.symbols]
+"??$_Uninit_copy@PAUDesignTextureHandle@th123@@PAU12@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@YAPAUDesignTextureHandle@th123@@PAU12@00AAV?$allocator@UDesignTextureHandle@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z" = 0x0040D0F0
+
+[units.design-texture-uninitialized-copy]
+artifact_kind = "coff"
+source = "src/library/DesignTextureHandleAlgorithms.cpp"
+object = "build/library/DesignTextureHandleAlgorithms.obj"
+profile = ["/O2","/GS","/GR","/EHsc","/MT"]
+inputs = ["src/engine/TextureHandleValue.hpp"]
+symbol = "??$_Uninit_copy@PAUDesignTextureHandle@th123@@PAU12@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@YAPAUDesignTextureHandle@th123@@PAU12@00AAV?$allocator@UDesignTextureHandle@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0040D0F0
+size = 37
+compare_size = 37
+
+[units.design-texture-uninitialized-fill]
+artifact_kind = "coff"
+source = "src/library/DesignTextureHandleAlgorithms.cpp"
+object = "build/library/DesignTextureHandleAlgorithms.obj"
+profile = ["/O2","/GS","/GR","/EHsc","/MT"]
+inputs = ["src/engine/TextureHandleValue.hpp"]
+symbol = "??$_Uninit_fill_n@PAUDesignTextureHandle@th123@@IU12@V?$allocator@UDesignTextureHandle@th123@@@std@@@std@@YAXPAUDesignTextureHandle@th123@@IABU12@AAV?$allocator@UDesignTextureHandle@th123@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+target_address = 0x0040D0C0
+size = 37
+compare_size = 37
+
+[units.design-texture-unchecked-move-backward]
+artifact_kind = "coff"
+source = "src/library/DesignTextureHandleAlgorithms.cpp"
+object = "build/library/DesignTextureHandleAlgorithms.obj"
+profile = ["/O2","/GS","/GR","/EHsc","/MT"]
+inputs = ["src/engine/TextureHandleValue.hpp"]
+symbol = "??$_Unchecked_move_backward@PAUDesignTextureHandle@th123@@PAU12@@stdext@@YAPAUDesignTextureHandle@th123@@PAU12@00@Z"
+target_address = 0x0040CF70
+size = 53
+compare_size = 53
+
 [units.script-next-command]
 artifact_kind = "linked-pe"
 linked_contract = "script-command-v1"
