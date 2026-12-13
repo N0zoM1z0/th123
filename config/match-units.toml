@@ -444,6 +444,24 @@ compare_size = 1386
 "?lookup_orientation_cosine@th123@@YAMH@Z" = 0x004096D0
 "?lookup_orientation_sine@th123@@YAMH@Z" = 0x004096A0
 "__ftol2_sse" = 0x00820230
+[units.prepare-collision-geometry-from-frame]
+artifact_kind = "coff"
+source = "src/battle/CollisionPreparation.cpp"
+inputs = ["src/battle/Collision.hpp", "src/battle/CollisionList.hpp", "src/battle/EventSubobject130.hpp", "src/battle/FighterInputSnapshot.hpp", "src/battle/GameMode.hpp", "src/battle/PatResourceContracts.hpp"]
+object = "build/battle/CollisionPreparation.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?prepare_collision_geometry_from_frame@th123@@YIXPAX@Z"
+target_address = 0x00465E10
+size = 2138
+compare_size = 2138
+[units.prepare-collision-geometry-from-frame.symbols]
+"?_Xran@?$vector@ULocalAabb@th123@@V?$allocator@ULocalAabb@th123@@@std@@@std@@KAXXZ" = 0x0040C660
+"?build_oriented_box_and_descriptor@CollisionGeometryObject@th123@@QAEXPAHFFF00@Z" = 0x004643C0
+"?transform_box_from_local_frame@CollisionGeometryObject@th123@@QAEXPAULocalAabb@2@0@Z" = 0x004640B0
+"?transform_box_from_local_frame_flipped_y@CollisionGeometryObject@th123@@QAEXPAULocalAabb@2@0@Z" = 0x00464200
+"__ftol2_sse" = 0x00820230
+"__invalid_parameter_noinfo" = 0x0081FF70
+
 [units.secondaryanimationrenderruntimeview-update-secondary]
 artifact_kind = "coff"
 source = "src/battle/SecondaryAnimationRender.cpp"

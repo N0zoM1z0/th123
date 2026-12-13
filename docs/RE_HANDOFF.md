@@ -331,7 +331,7 @@ below are historical diagnostics of the named candidate, not acceptance.
 | Sakuya update `501BE0` | `.analysis/sakuya-object-next/`; retain `work/blend_correct.cpp` and its header. Packet-hoisting and float-facing controls were rejected. |
 | Marisa update `4D5200` | `src/characters/MarisaObjectUpdate.{cpp,hpp}`; two differing bytes in the complete 60,756-byte owner after all 1,620 relocations. See the tail audit below. Not registered. |
 | Score load `433330` | `.analysis/score-load-next/CURRENT.md`; full 1,672 bytes, six remaining SIB encodings. Keep the canonical reader/header pair; the inventory's early `delete[]` call is not the owner boundary. |
-| Collision prep `465E10` | `src/battle/CollisionPreparation.cpp` has the complete 2,138-byte candidate with 90 differences and 40 verified relocations; `.analysis/attack-transition-next/CURRENT.md` has the evidence. Collision debug renderer `46A780/3049` is independently exact. |
+| Collision prep `465E10` | `src/battle/CollisionPreparation.cpp` now matches all 2,138 bytes and 40 relocations. Collision debug renderer `46A780/3049` is independently exact. |
 | Per-character `F+28` ActionState switches (`dispatch_action_state_vslot28`, 21 owners, about 36% of `.text`) | Yukari `5CA930` is now exact; see the complete owner audit below. Other TH105 ports in `.analysis/actionstate-port/HANDOFF.md` (Komachi `6448B0`, Udonge `61D570`, Remilia `5879A0`, Suika `5EE620`, Yuyuko `5A5800`, Iku `687970`) remain nonexact. Their old semantic scores are not byte evidence. |
 
 ### Marisa object update: one unresolved tail jump
@@ -2029,16 +2029,17 @@ passed. The enclosing design loader remains nonexact.
 
 ## Collision geometry: real preparation caller context
 
-`465E10` now has a complete C++ implementation in the same TU as the
-three verified geometry methods. Use the existing `LocalAabb` and
-`ShapeWords` definitions from `src/battle/Collision.hpp`; `FrameGeometry`
-keeps each checked vector at its TH123 offset. Actual same-TU method
-visibility alone reduces the full byte residual from 160 to 90. All 40
-root relocations and the two SDK strings are verified; writeback and group
-B/extension processing now match, with the remaining mismatches confined
-to group A refresh and the first indexed transform. No exact credit for
-the root. Cold replay passed all three geometry methods and the existing
-collision-phase caller. See `.analysis/attack-transition-next/tracked-geometry.diff`.
+`465E10/2138` is exact in the same TU as the three geometry methods.
+Use the existing `LocalAabb` and `ShapeWords` definitions from
+`src/battle/Collision.hpp`; `FrameGeometry` keeps each checked vector at its
+TH123 offset. A reference to the **live frame pointer member** during the
+A refresh restores both the indexed address association and the registers
+through the first checked A transform. A pointer copy, a const frame view,
+and separate input/output locals were neutral. The full owner ends at
+`46666A`; all 40 relocations (including the external `_Xran` tail) and the
+two SDK strings verify. Selected cold replay also passed all three geometry
+methods and the existing `47D0D0` collision-phase caller. See
+`.analysis/attack-transition-next/{prep-native-cold.log,prep-native-cold.diff}`.
 
 Separately, Suika `5EE620` (101,293 callable bytes) still has a nonexact
 port. Sharing the turn block and joining after the chained velocity clear

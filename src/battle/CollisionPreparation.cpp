@@ -244,7 +244,6 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(
     }
 }
 
-// The complete frame-preparation owner is still pending byte acceptance.
 void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
 {
     CollisionGeometryObject *self =
@@ -269,7 +268,8 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
             static_cast<signed char>(self->live_frame_158->group_b_58.size());
 
         for (int i = 0; i < self->prepared_group_a_count_1cb; ++i) {
-            if (self->live_frame_158->group_a_descriptors_78[i] == 0 &&
+            FrameGeometry *&frame = self->live_frame_158;
+            if (frame->group_a_descriptors_78[i] == 0 &&
                 (self->live_frame_158->flags_4c & 0x400000) == 0) {
                 self->prepared_group_a_shape_ptrs_320[i] = 0;
             } else {
