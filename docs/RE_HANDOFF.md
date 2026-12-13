@@ -326,7 +326,7 @@ below are historical diagnostics of the named candidate, not acceptance.
 
 | Native owner | Resume point |
 | --- | --- |
-| Tenshi update `6C3950` | `.analysis/tenshi-object-next/CURRENT.md`; `work/reviewed.cpp` and `work/TenshiObjectUpdate.hpp`. Whole 58,412-byte owner, 27 differing bytes in actions 817/820, all 1,894 relocations and 1,086 literal sites checked. Read the narrow compiler observations before repeating variants. |
+| Tenshi update `6C3950` | `src/characters/TenshiObjectUpdate.{cpp,hpp}` is the complete nonexact candidate. 12 differences in action 817 only, all 1,894 relocations and 1,086 literal sites checked across the 58,412-byte owner. |
 | Patchouli update `558DF0` | `.analysis/patchouli-object-next/`; preserve `work/positive_fades.cpp`, its geometry header and the frozen reviewed baseline. Pass the geometry header explicitly to the private comparator; older generators omit later work. |
 | Sakuya update `501BE0` | `.analysis/sakuya-object-next/`; retain `work/blend_correct.cpp` and its header. Packet-hoisting and float-facing controls were rejected. |
 | Marisa update `4D5200` | `src/characters/MarisaObjectUpdate.{cpp,hpp}`; two differing bytes in the complete 60,756-byte owner after all 1,620 relocations. See the tail audit below. Not registered. |
@@ -1995,10 +1995,17 @@ virtual calls exist before that pass. Rearranging the positive and
 negative charge branches and removing the inherited unused helper
 arguments do not change the owner. The debugger-observed object equals
 the ordinary 73,104-byte candidate with all 2,095 COFF relocation records.
-Tenshi `6C3950` was independently rebuilt against all 58,412 bytes; its
-27 verified mismatches remain. New Y-offset binding restores the early
-load but disturbs the deadline/owner register assignment, and the orbit
-angle value/assignment forms do not recover the x87 order.
+Tenshi `6C3950` now matches 58,400 of 58,412 bytes in the full owner.
+Assign the angle through a live reference to `field_380` at the end of
+820's paired orbit spawns. This restores all 15 angle-add and adjacent
+schedule bytes; binding the reference earlier is neutral. A reference to
+the owner frame's pointer field generally leaves the remaining 12 bytes
+unchanged. They are all in 817 phase zero: the Y/frame load order and
+the first post-contact debris spawn's packet/facing registers. The checked-in
+candidate uses the now-verified `absolute_scalar_float` provider and has the
+same relocated body as the private angle-reference probe. All 30 tables
+and 1,894 relocations (1,086 literal uses) agree. No exact credit yet;
+see `.analysis/tenshi-object-next/{tracked.strict.json,contact-pointer-bindings.log,phase0-anchor-and-packet.log}`.
 
 ## Complete Arcade phase transition
 
