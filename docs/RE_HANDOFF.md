@@ -498,6 +498,17 @@ are in `.analysis/scenario-command-owner-next/`.
 - The event-handle destructor `4281F0/10` emitted by the scene's unwind graph
   is independently exact, including the `CloseHandle` IAT relocation. The story
   pipeline that uses the same folded owner also replayed; it is counted once.
+- The dispatcher's character installation dependency `45EF50/697` is now exact
+  with 20 body relocations, 95 bytes of handler/cleanup, 76 bytes of unwind,
+  15 associated relocations, and four defined literals. Keep the entry
+  constructor in the same TU so VC8 can infer its nonthrowing behavior without
+  changing the declaration. Let map insertion implicitly convert the mutable
+  temporary pair to `value_type`: an explicit conversion swaps the two homes
+  and elides the address reload for `insert`. The compiler-generated converting
+  constructor and mutable-pair destructor were also checked in full against
+  the folded owners at `45D6A0` and `45CCB0`, with no duplicate ledger credit.
+  See `.analysis/scenario-install-next/{cold.log,pair-aliases.json}`. This does
+  not change the dispatcher's six unequal bytes.
 
 ## Timeline runtime follow-up (gpt-web, 2026-12-12)
 

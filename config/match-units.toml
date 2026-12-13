@@ -9669,13 +9669,61 @@ compare_size = 96
 artifact_kind = "coff"
 source = "src/battle/ScenarioTextEntryLifetime.cpp"
 object = "build/battle/ScenarioTextEntryLifetime.obj"
-profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
 symbol = "??0ScenarioTextEntryDC@th123@@QAE@XZ"
 target_address = 0x0045CB60
 size = 95
 compare_size = 95
 [units.scenariotextentrydc-ctor.symbols]
 "??_7CSprite@@6B@" = 0x008576AC
+
+[units.scenario-native-install-character]
+artifact_kind = "coff"
+source = "src/battle/ScenarioTextEntryLifetime.cpp"
+object = "build/battle/ScenarioTextEntryLifetime.obj"
+profile = ["/O2", "/GS", "/GR", "/EHsc", "/MT"]
+symbol = "?install_character@ScenarioNativeLifetime@th123@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HHHEEE@Z"
+target_address = 0x0045EF50
+size = 697
+compare_size = 697
+inputs = ["src/battle/ScenarioData.hpp", "src/battle/ScenarioNativeLifetime.hpp", "src/battle/NativeFighterSlotContext.hpp", "src/battle/FighterPhaseContext.hpp", "src/assets/TextFontOwner.hpp", "scripts/coff_eh.py"]
+[units.scenario-native-install-character.symbols]
+"__ehhandler$?install_character@ScenarioNativeLifetime@th123@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HHHEEE@Z" = 0x00850D41
+"___security_cookie" = 0x008943B8
+"??0ScenarioTextEntryDC@th123@@QAE@XZ" = 0x0045CB60
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z" = 0x004020D0
+"__real@bf800000" = 0x0087150C
+"??0?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABUScenarioTextEntryDC@th123@@@Z" = 0x0045D820
+# Native ICF shares the converting constructor with the const-pair copy.
+"??$?0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@QAE@ABU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@1@@Z" = 0x0045D6A0
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@2@@Z" = 0x0045E900
+"??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@QAE@XZ" = 0x0045CCB0
+"??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@QAE@XZ" = 0x0045CCB0
+"?configure@TextFontOwner194@th123@@QAEXPBUTextFontConfig128@2@@Z" = 0x00411840
+"?resolve_scenario_event_name@th123@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z" = 0x0043F440
+"?g_fighter_phase_context@th123@@3PAUFighterPhaseContext@1@A" = 0x008985DC
+"?initialize_slot@NativeFighterSlotContext@th123@@QAEXIPAUSide@MatchSetup@2@_N@Z" = 0x0046EAD0
+"??1ScenarioTextEntryDC@th123@@QAE@XZ" = 0x0045CBC0
+"??3@YAXPAX@Z" = 0x0081F6FA
+"@__security_check_cookie@4" = 0x0081FB35
+[units.scenario-native-install-character.coff_eh]
+layout = "unwind"
+handler_address = 0x00850D41
+handler_size = 95
+xdata_address = 0x0087BE98
+xdata_size = 76
+[units.scenario-native-install-character.coff_eh.symbols]
+"??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ" = 0x00401E00
+"??1ScenarioTextEntryDC@th123@@QAE@XZ" = 0x0045CBC0
+"??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@QAE@XZ" = 0x0045CCB0
+"??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th123@@@std@@QAE@XZ" = 0x0045CCB0
+"@__security_check_cookie@4" = 0x0081FB35
+"___CxxFrameHandler3" = 0x0081F7F7
+[units.scenario-native-install-character.coff_eh.literals]
+"??_C@_0P@GHFPNOJB@bad?5allocation?$AA@" = 0x00870F7C
+"??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@" = 0x00871084
+"__real@3f800000" = 0x00867828
+"__real@bf800000" = 0x0087150C
 
 [units.update-fighter-facing-from-other-x]
 artifact_kind = "coff"
