@@ -14,11 +14,9 @@
 #include <string.h>
 #include <mbstring.h>
 
-// The inlined peeks and pops use the SDK's checked iterator dereference.
+// The inlined peeks use the SDK's checked iterator dereference.
 template __forceinline const short &
     std::deque<short>::const_iterator::operator*() const;
-template __forceinline short &
-    std::deque<short>::iterator::operator*() const;
 
 // Keep the unchanged bound and the iterator copy inline in each erase caller.
 template __forceinline std::string::iterator std::string::end();
@@ -126,6 +124,26 @@ static __forceinline unsigned short scenario_peek_inline()
     return word;
 }
 
+// Keep the head as a live member through the checked pop. The base iterator
+// supplies the captured offset; dereference checks it against the live range.
+struct ScenarioDequeCursor : ScenarioControlDeque::const_iterator {
+    explicit __forceinline ScenarioDequeCursor(const ScenarioControlDeque::const_iterator &position)
+        : ScenarioControlDeque::const_iterator(position) {}
+
+    __forceinline const short &operator*() const
+    {
+        size_type block = _Myoff / ScenarioControlDeque::_EEN_DS;
+        const size_type item = _Myoff & (ScenarioControlDeque::_EEN_DS - 1);
+        _SCL_SECURE_VALIDATE(this->_Mycont != 0);
+        const ShortDeque8 &controls = *reinterpret_cast<const ShortDeque8 *>(this->_Mycont);
+        const size_type &head = controls.head_0c;
+        _SCL_SECURE_VALIDATE_RANGE(_Myoff < head + controls.live_count_10);
+        if (controls.block_capacity_08 <= block)
+            block -= controls.block_capacity_08;
+        return controls.blocks_04[block][item];
+    }
+};
+
 static __forceinline void scenario_pop_inline()
 {
     BattleInputGate *input = get_player2_input();
@@ -134,7 +152,7 @@ static __forceinline void scenario_pop_inline()
     ScenarioControlDeque &queue =
         reinterpret_cast<ScenarioControlDeque &>(state.controls_3c);
     if (state.controls_3c.live_count_10 != 0) {
-        const ScenarioControlDeque::iterator first = queue.begin();
+        const ScenarioDequeCursor first(queue.begin());
         // Keep the checked read before mutation; this caller discards the word.
         static_cast<void>(*first);
         queue.pop_front();

@@ -493,19 +493,21 @@ are in `.analysis/scenario-command-owner-next/`.
   paths, and the native EBX scene receiver. Doing only one leaves unrelated
   register or EH changes. The backdrop delta clamp at 1 takes the inclusive
   arm. The wait erase checks both endpoints, while the continuation erase
-  uses two SDK `end()` iterators. Both pop callers now share the actual mutable
-  SDK iterator's checked dereference. This fixes the result pop's load/add at
-  `+605/+608` but reopens the wait erase's LEA at `+A5B`.
-- The four remaining unequal bytes are the two checked deque upper bounds
-  (`+2C6/+2C9` and `+584/+587`), not relocation sites. For the wait erase,
-  use the const string view only for the upper bound and retain the original
-  lower check. This restores the LEA at `+A5B` without exchanging the
-  continuation operands at `+B10/+B12`. The tracked owner compares
-  6,688/6,692 B including all 307 relocations, all 27 switch entries, and
-  complete 142 B code / 108 B data EH with 23 associated relocations and
-  13 literals. See `queue-word-and-wait.log` and `tracked-const-upper.strict.json`
-  under `.analysis/scenario-command-owner-next/`. The event destructor passed
-  cold replay from the changed TU. The dispatcher itself has no exact credit.
+  uses two SDK `end()` iterators. For the wait erase, use the const string
+  view only for the upper bound and retain the original lower check. This
+  restores the LEA at `+A5B` without exchanging the continuation operands
+  at `+B10/+B12`.
+- Both pop callers keep `deque::begin()` and `pop_front()` and validate the
+  snapshot offset against the live head lvalue in `ScenarioDequeCursor`.
+  This restores the first pop at `+2C6/+2C9` and preserves the already exact
+  result pop at `+605/+608`. The only remaining unequal bytes are the result
+  **peek** upper bound at `+584/+587`, neither a relocation field. The tracked
+  owner compares 6,690/6,692 B including all 307 relocations, all 27 switch
+  entries, and complete 142 B code / 108 B data EH with 23 associated
+  relocations and 13 literals. See `queue-word-and-wait.log`,
+  `reuse-checked-head.log` and `tracked-live-head.strict.json` under
+  `.analysis/scenario-command-owner-next/`. The event destructor passed cold
+  replay from the changed TU. The dispatcher itself has no exact credit.
 - The event-handle destructor `4281F0/10` emitted by the scene's unwind graph
   is independently exact, including the `CloseHandle` IAT relocation. The story
   pipeline that uses the same folded owner also replayed; it is counted once.
