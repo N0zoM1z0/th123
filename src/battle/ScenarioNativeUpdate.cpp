@@ -1,5 +1,4 @@
 // TH123 JP 1.10a scene command dispatcher at 0x00460900.
-// Full body and unwind are reconstructed; the body is not yet byte-exact.
 #include "battle/ScenarioNativeLifetime.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/NativeFighterSlotContext.hpp"
@@ -143,6 +142,43 @@ struct ScenarioDequeCursor : ScenarioControlDeque::const_iterator {
         return controls.blocks_04[block][item];
     }
 };
+
+// The result reader gets its live head from the locked input state, rather
+// than from the copied iterator owner. begin() still validates the iterator.
+struct ScenarioResultCursor : ScenarioControlDeque::const_iterator {
+    explicit __forceinline ScenarioResultCursor(const ScenarioControlDeque &queue)
+        : ScenarioControlDeque::const_iterator(queue.begin()) {}
+
+    __forceinline const short &read(const size_type &head) const
+    {
+        size_type block = _Myoff / ScenarioControlDeque::_EEN_DS;
+        const size_type item = _Myoff & (ScenarioControlDeque::_EEN_DS - 1);
+        _SCL_SECURE_VALIDATE(this->_Mycont != 0);
+        const ShortDeque8 &controls = *reinterpret_cast<const ShortDeque8 *>(this->_Mycont);
+        _SCL_SECURE_VALIDATE_RANGE(_Myoff < head + controls.live_count_10);
+        if (controls.block_capacity_08 <= block)
+            block -= controls.block_capacity_08;
+        return controls.blocks_04[block][item];
+    }
+};
+
+static __forceinline unsigned short scenario_result_peek_inline()
+{
+    BattleInputGate *input = get_player2_input();
+    input->lock_124.enter();
+    const SynchronizedInputState &state = *input->input_104;
+    const ScenarioControlDeque &queue =
+        reinterpret_cast<const ScenarioControlDeque &>(state.controls_3c);
+    unsigned short word;
+    if (state.controls_3c.live_count_10 != 0) {
+        const ScenarioResultCursor first(queue);
+        word = static_cast<unsigned short>(first.read(state.controls_3c.head_0c));
+    } else {
+        word = 0;
+    }
+    input->lock_124.leave();
+    return word;
+}
 
 static __forceinline void scenario_pop_inline()
 {
@@ -362,7 +398,7 @@ signed char ScenarioNativeLifetime::update()
     if (s.result_3a0.update()) {
         if (get_session_setup_option() == 2) {
             if (static_cast<unsigned short>(g_frame_counter) ==
-                scenario_peek_inline()) {
+                scenario_result_peek_inline()) {
                 scenario_pop_inline();
                 s.result_3a0.enter_phase_three();
             }

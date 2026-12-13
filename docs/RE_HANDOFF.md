@@ -268,9 +268,7 @@ C++ hypothesis at `.analysis/gpt-web-scenario-next/ScenarioBalloonRender.cpp`
 (1,257 bytes, nonexact); height/slot and clamp-expression controls emit
 1,245 or 1,280 bytes and are also nonexact. Its proposed member fields
 and float scheduling are not yet a recovered implementation. The native
-`460900` scene update (inventory 6,584 callable bytes) has been investigated
-against the TH105 source and the local `scenario.c` decompilation; no complete
-new C++ candidate or byte-exact credit for this owner yet. The earlier
+`460900` scene update has since reached full exactness (see below). The
 three-slot and scenario layout views elsewhere remain to be reviewed;
 do not assume a runnable whole-product link. Bounded replay logs and private
 experiments remain in `.analysis/gpt-web-scenario-next/`. No full cold replay
@@ -468,16 +466,15 @@ create-replay.log and slot-init-replay.log for selected affected units.
 No full-repository replay, whole-product link or central Factory
 acceptance claimed.
 
-### Scene command dispatcher: repaired call boundaries and unwind
+### Complete scene command dispatcher
 
-Continue `460900` from `src/battle/ScenarioNativeUpdate.cpp`. The full compare
-matches **6,687 of 6,692 bytes** (6,579 of 6,584 callable bytes). All 307 body
-relocation fields agree at their native sites, including the dispatcher and
-all 27 jump entries. The handler/cleanup `[850EC0,850F4E)` (entry `850F20`) and
-FuncInfo/unwind at `87BFE0/108` match with all 23 associated relocations and
-all 13 defined literals. The owner is **not exact**. `ScenarioNativeUpdate.probe.toml`,
-`ScenarioNativeUpdate.full-probe.json`, and `ScenarioNativeUpdate.site-audit.json`
-are in `.analysis/scenario-command-owner-next/`.
+`scenario-native-command-update` (`460900`) in `src/battle/ScenarioNativeUpdate.cpp`
+is **6,584 callable / 6,692 owned bytes exact**. All 307 body relocation fields
+(28 same-section, 279 external) and all 27 jump entries match, as does the
+vtable slot at `85A0AC`. The handler/cleanup `[850EC0,850F4E)` (entry `850F20`)
+and FuncInfo/unwind at `87BFE0/108` match with all 23 associated relocations
+and all 13 defined literals. See `command-update-closure.json` and
+`command-update-cold.log` in `.analysis/scenario-command-owner-next/`.
 
 - Commands 3/4 call the existing three-byte color setter at `45C570`; they do
   not inline font configuration. Stand command 3 also sets `balloon_slot_83c`
@@ -500,14 +497,16 @@ are in `.analysis/scenario-command-owner-next/`.
 - Both pop callers keep `deque::begin()` and `pop_front()` and validate the
   snapshot offset against the live head lvalue in `ScenarioDequeCursor`.
   This restores the first pop at `+2C6/+2C9` and preserves the already exact
-  result pop at `+605/+608`. The only remaining unequal bytes are the result
-  **peek** upper bound at `+584/+587`, neither a relocation field. The tracked
-  owner compares 6,690/6,692 B including all 307 relocations, all 27 switch
-  entries, and complete 142 B code / 108 B data EH with 23 associated
-  relocations and 13 literals. See `queue-word-and-wait.log`,
-  `reuse-checked-head.log` and `tracked-live-head.strict.json` under
-  `.analysis/scenario-command-owner-next/`. The event destructor passed cold
-  replay from the changed TU. The dispatcher itself has no exact credit.
+  result pop at `+605/+608`. The final two result-peek bytes at `+584/+587`
+  require a different origin for the live head: bind it from the locked input
+  state and pass it to `ScenarioResultCursor::read`, while the cursor itself
+  takes the deque and performs `begin()` in its constructor. Binding the
+  head from the cursor owner left the bound ordered count-first; just passing
+  the state head while constructing the cursor from an iterator fixed that
+  bound but changed three continuation bytes. The passing shape keeps the
+  constructor and live-head boundary together. `result-peek-bound-origin.log`
+  records the complete-owner probes. Cold replay covered this dispatcher and
+  the event destructor from the same TU; no other units were rebuilt.
 - The event-handle destructor `4281F0/10` emitted by the scene's unwind graph
   is independently exact, including the `CloseHandle` IAT relocation. The story
   pipeline that uses the same folded owner also replayed; it is counted once.
