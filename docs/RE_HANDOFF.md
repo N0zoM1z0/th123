@@ -496,11 +496,16 @@ are in `.analysis/scenario-command-owner-next/`.
   uses two SDK `end()` iterators. Both pop callers now share the actual mutable
   SDK iterator's checked dereference. This fixes the result pop's load/add at
   `+605/+608` but reopens the wait erase's LEA at `+A5B`.
-- The five unequal bytes are two checked deque upper bounds (`+2C6/+2C9`
-  and `+584/+587`) and the wait erase's base/index encoding (`+A5B`). These
-  are not relocation sites. Reading the wait erase's bounds through the const
-  view matches that LEA but exchanges the continuation's two operands at
-  `+B10/+B12`. See `result-pop-and-suffix.log` and `checked-end-base.log`.
+- The four remaining unequal bytes are the two checked deque upper bounds
+  (`+2C6/+2C9` and `+584/+587`), not relocation sites. For the wait erase,
+  use the const string view only for the upper bound and retain the original
+  lower check. This restores the LEA at `+A5B` without exchanging the
+  continuation operands at `+B10/+B12`. The tracked owner compares
+  6,688/6,692 B including all 307 relocations, all 27 switch entries, and
+  complete 142 B code / 108 B data EH with 23 associated relocations and
+  13 literals. See `queue-word-and-wait.log` and `tracked-const-upper.strict.json`
+  under `.analysis/scenario-command-owner-next/`. The event destructor passed
+  cold replay from the changed TU. The dispatcher itself has no exact credit.
 - The event-handle destructor `4281F0/10` emitted by the scene's unwind graph
   is independently exact, including the `CloseHandle` IAT relocation. The story
   pipeline that uses the same folded owner also replayed; it is counted once.

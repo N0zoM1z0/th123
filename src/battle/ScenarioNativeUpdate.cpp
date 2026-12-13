@@ -256,7 +256,7 @@ static __forceinline std::string::iterator scenario_checked_erase_begin(std::str
     const std::string &source = text;
     char *const cursor = const_cast<char *>(source.data() + source.size());
     _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
-        reinterpret_cast<size_t>(cursor) <= text.size() + reinterpret_cast<size_t>(text.data()));
+        reinterpret_cast<size_t>(cursor) <= source.size() + reinterpret_cast<size_t>(source.data()));
     return scenario_adopt_suffix_end(text, cursor);
 #else
     return text.end();
