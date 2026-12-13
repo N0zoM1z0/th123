@@ -375,7 +375,14 @@ The 1,620 relocations include 250 same-section and 1,370 external sites;
   It emits the native JMP from 970 to 869 phase 10 at the correct offset, but
   the phase-10 low-alpha branch then goes to `0x004D66D6` instead of
   `0x004D55A0`. It also changes x87 operand ordering (60 different bytes
-  overall). The tracked two-byte-residual candidate remains the baseline.
+  overall). A `double` carrier for the growth rate in `grow_scale` restores
+  13 of those bytes without changing either transfer. Isolating the reach
+  additions in 826/920 with a `double` operand also restores 13, but combining
+  the changes brings back all 60 differences. The x87 changes are not
+  independent local fixes. Making phase 10 retire locally while keeping the
+  bounds exit in 970 changes the owner extent instead of fixing both edges.
+  See `bounds-arithmetic.log` and `bounds-reach.log` in the Marisa probe
+  directory. The tracked two-byte-residual candidate remains the baseline.
 - Reproduction: `.analysis/marisa-bindings-20261202/tracked-probe-unit.toml`
   and `tracked-strict.json`. The immutable probes and related diagnostics are
   under `.analysis/marisa-bindings-20261202/orbit-and-exits/`. Keep the whole
@@ -2004,8 +2011,14 @@ unchanged. They are all in 817 phase zero: the Y/frame load order and
 the first post-contact debris spawn's packet/facing registers. The checked-in
 candidate uses the now-verified `absolute_scalar_float` provider and has the
 same relocated body as the private angle-reference probe. All 30 tables
-and 1,894 relocations (1,086 literal uses) agree. No exact credit yet;
-see `.analysis/tenshi-object-next/{tracked.strict.json,contact-pointer-bindings.log,phase0-anchor-and-packet.log}`.
+and 1,894 relocations (1,086 literal uses) agree. A fresh compile retains
+exactly 12 differences. The loop-local array initializer and the scoped Y
+expression separately add the same 15 differences starting at `+0x5AB4`,
+without helping either 817 site. Keeping the frame reload in the original
+X-frame variable changes the extent to 58,392 B; borrowing the frame or packet
+view does not fix register allocation. See
+`.analysis/tenshi-object-next/{tracked.strict.json,phase0-live-frame-and-packet-init.log}`.
+No exact credit yet.
 
 ## Complete Arcade phase transition
 
