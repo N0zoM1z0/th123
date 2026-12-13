@@ -463,13 +463,14 @@ acceptance claimed.
 
 ### Scene command dispatcher: repaired call boundaries and unwind
 
-Continue `460900` from `.analysis/scenario-command-owner-next/color-close-cstrings.cpp`.
-The complete candidate now emits 6,584 callable bytes plus the 27-entry table
-(6,692 owned bytes, 306 body relocations). The body still differs and has no
-ledger entry. The native handler/cleanup `[850EC0,850F4E)` (entry `850F20`) and
-FuncInfo/unwind at `87BFE0/108` compare byte-for-byte, with all 23 associated
-relocations and all 13 defined literals. `audit-eh.py` uses the normal COFF EH
-oracle. `diff-cases.py` partitions by actual table destinations for navigation.
+Continue `460900` from `src/battle/ScenarioNativeUpdate.cpp`. The full compare
+matches **6,685 of 6,692 bytes** (6,577 of 6,584 callable bytes). All 307 body
+relocation fields agree at their native sites, including the dispatcher and
+all 27 jump entries. The handler/cleanup `[850EC0,850F4E)` (entry `850F20`) and
+FuncInfo/unwind at `87BFE0/108` match with all 23 associated relocations and
+all 13 defined literals. The owner is **not exact**. `tracked.probe.toml`,
+`tracked.full-probe.json`, and `tracked-site-audit.json` are in
+`.analysis/scenario-command-owner-next/`.
 
 - Commands 3/4 call the existing three-byte color setter at `45C570`; they do
   not inline font configuration. Stand command 3 also sets `balloon_slot_83c`
@@ -480,12 +481,18 @@ oracle. `diff-cases.py` partitions by actual table destinations for navigation.
   and `412CA0` to test `End`. Both new string owners are exact, 39 bytes and
   one relocation each; the length-taking providers were cold-replayed with
   them. `cstring-cold.log` records the four-unit scope.
-- Work next on the entry register/iterator homes and case 4's repeated checks.
-  The binder proposes 271 of 278 external sites; it does not bind checked
-  iterator calls to `_invalid_parameter_noinfo`. Two of the remaining sites
-  store the independently verified CSprite vtable `8576AC`. Finish reviewing
-  the true iterator/SDK call boundaries and all body bytes before registering
-  the root; neither matched extent nor matched EH establishes body exactness.
+- Instantiating the actual checked map dereference and list iterator arrow
+  inline together restores command 4's repeated checks, the render-entry
+  paths, and the native EBX scene receiver. Doing only one leaves unrelated
+  register or EH changes. The backdrop delta clamp at 1 takes the inclusive
+  arm. The wait erase checks both endpoints, while the continuation erase
+  uses two SDK `end()` iterators.
+- The seven unequal bytes are the opposite load/add operand association of
+  three checked deque upper bounds (`+2C6/+2C9`, `+584/+587`, `+605/+608`),
+  and the base/index encoding of the wait string endpoint LEA (`+A5B`).
+  Neither is an address binding; all four encodings must be recovered without
+  masking. Private probes in `deque-read-and-pop.py`, `native-queue-position.py`,
+  and `last-checked-window.py` did not improve the checked-in candidate.
 
 ## Timeline runtime follow-up (gpt-web, 2026-12-12)
 
