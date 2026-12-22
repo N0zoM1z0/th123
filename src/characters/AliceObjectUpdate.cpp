@@ -2824,7 +2824,7 @@ case AliceObjectMelee: {
         motion_004.set_components(params_35c[0], 15.0f);
         MOVE();
         break;
-    case 6:case 7:case 8: {
+    case 6:case 7:case 8:case 26: {
         if (owner_398->action_id_13c > FighterLastBeforeHitReaction && owner_398->action_id_13c < FighterStandingGuardFirst &&
             sequence_index_13e <= 7) {
             select_sequence(4);
@@ -2843,9 +2843,13 @@ case AliceObjectMelee: {
                                                 related_39c->x_ec);
                 y_f0 = related_39c->y_f0 + field_37c;
                 field_378 = static_cast<float>(
-                    lookup_orientation_cosine_quantized_abs(params_35c[0]) * 5.0 + field_378);
+                    lookup_orientation_cosine_quantized_abs(params_35c[0]) *
+                        (params_35c[3] * 5.0) +
+                    field_378);
                 field_37c = static_cast<float>(
-                    lookup_orientation_sine_quantized_abs(params_35c[0]) * 15.0 + field_37c);
+                    lookup_orientation_sine_quantized_abs(params_35c[0]) *
+                        (params_35c[3] * 15.0) +
+                    field_37c);
             } else {
                 select_sequence(3);
                 if (x_ec - owner_398->x_ec > 0.0f)
@@ -2886,7 +2890,7 @@ case AliceObjectMelee: {
                 return;
             }
         }
-        if(sequence_index_13e==8) {
+        if (sequence_index_13e == 8 || sequence_index_13e == 26) {
             if (((owner_398->action_id_13c > FighterLastBeforeHitReaction &&
                   owner_398->action_id_13c < FighterStandingGuardFirst) ||
                  owner_398->action_id_13c != FighterAttack6A) &&
@@ -2894,7 +2898,8 @@ case AliceObjectMelee: {
                 set_sequence_frame(2);
                 return;
             }
-            if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0) {
+            if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
+                sequence_index_13e == 8) {
                 byte_194 = 1;
                 field_190 = 0;
                 velocity_x_f4 = 30.0f;
@@ -2908,7 +2913,8 @@ case AliceObjectMelee: {
             x_ec = static_cast<float>(static_cast<double>(110 * facing_104) +
                                             owner_398->x_ec + field_378);
             y_f0 = static_cast<float>(owner_398->y_f0 + 105.0 + field_37c);
-            owner_398->field_190 = field_190;
+            if (frame_index_140 == 1)
+                owner_398->field_190 = field_190;
             if (frame_index_140 == 2 && frame_timer_142 == 10)
                 RETIRE();
         }break;
@@ -2978,7 +2984,8 @@ case AliceObjectMelee: {
             field_378 = 0.0f;
             return;
         }
-        if (owner_398->action_id_13c != FighterAirAttack6A && sequence_index_13e <= 15) {
+        if ((owner_398->action_id_13c != FighterAirAttack6A || owner_398->sequence_index_13e == 1) &&
+            sequence_index_13e <= 15) {
             select_sequence(3);
             field_378 = 0.0f;
             field_37c = 0.0f;
@@ -3036,7 +3043,8 @@ case AliceObjectMelee: {
         if(sequence_index_13e==16) {
             if (((owner_398->action_id_13c > FighterLastBeforeHitReaction &&
                   owner_398->action_id_13c < FighterStandingGuardFirst) ||
-                 owner_398->action_id_13c != FighterAirAttack6A) &&
+                 owner_398->action_id_13c != FighterAirAttack6A ||
+                 owner_398->sequence_index_13e == 1) &&
                 frame_index_140 <= 1) {
                 set_sequence_frame(2);
                 return;
@@ -3055,7 +3063,8 @@ case AliceObjectMelee: {
             x_ec = static_cast<float>(static_cast<double>(50 * facing_104) +
                                             owner_398->x_ec + field_378);
             y_f0 = static_cast<float>(owner_398->y_f0 + 140.0 + field_37c);
-            owner_398->field_190 = field_190;
+            if (owner_398->action_id_13c == FighterAirAttack6A && owner_398->sequence_index_13e == 0)
+                owner_398->field_190 = field_190;
             if (frame_index_140 == 2 && frame_timer_142 == 10)
                 RETIRE();
         }break;
@@ -3175,7 +3184,6 @@ case AliceObjectMelee: {
                     facing_104 = -1;
                 if (x_ec - owner_398->x_ec < 0.0f)
                     facing_104 = 1;
-                field_378 = 0.0f;
                 return;
             }
         }
@@ -3183,8 +3191,11 @@ case AliceObjectMelee: {
             (lookup_orientation_cosine(10 * (18 - time_counter_144)) * 150.0 + 150.0) *
                 static_cast<double>(facing_104) +
             owner_398->x_ec);
-        y_f0 = static_cast<float>(lookup_orientation_sine(10 * (18 - time_counter_144)) * 25.0 +
+        y_f0 = static_cast<float>(lookup_orientation_sine(10 * (18 - time_counter_144)) * 50.0 +
                                         (owner_398->y_f0 + 50.0));
+        scale_x_11c = static_cast<float>(
+            lookup_orientation_sine(10 * (time_counter_144 - 18)) * static_cast<double>(0.15f) + 1.0);
+        scale_y_120 = scale_x_11c;
         if (10 * time_counter_144 >= 180)
             byte_358 = 1;
         if (10 * time_counter_144 == 170) {
@@ -3206,6 +3217,7 @@ case AliceObjectMelee: {
                 RETIRE();
             x_ec = related_39c->x_ec;
             y_f0 = related_39c->y_f0;
+            scale_x_11c = static_cast<float>(related_39c->scale_x_11c * 2.0);
             scale_y_120 = scale_x_11c;
             if (color_a_113 <= 225)
                 color_a_113 += 30;
@@ -3239,7 +3251,6 @@ case AliceObjectMelee: {
                     facing_104 = -1;
                 if (x_ec - owner_398->x_ec < 0.0f)
                     facing_104 = 1;
-                field_378 = 0.0f;
                 return;
             }
         }
@@ -3247,8 +3258,11 @@ case AliceObjectMelee: {
             (lookup_orientation_cosine(10 * (time_counter_144 + 18)) * 150.0 + 150.0) *
                 static_cast<double>(facing_104) +
             owner_398->x_ec);
-        y_f0 = static_cast<float>(lookup_orientation_sine(10 * (time_counter_144 + 18)) * 25.0 +
+        y_f0 = static_cast<float>(lookup_orientation_sine(10 * (time_counter_144 + 18)) * 50.0 +
                                         (owner_398->y_f0 + 50.0));
+        scale_x_11c = static_cast<float>(
+            lookup_orientation_sine(10 * (-18 - time_counter_144)) * static_cast<double>(0.15f) + 1.0);
+        scale_y_120 = scale_x_11c;
         if (10 * time_counter_144 >= 180)
             byte_358 = -1;
         if (10 * time_counter_144 == 170) {
@@ -3269,7 +3283,8 @@ case AliceObjectMelee: {
             field_378 = 0.0f;
             return;
         }
-        if (owner_398->action_id_13c != FighterAirAttack8A && sequence_index_13e <= 24) {
+        if ((owner_398->action_id_13c != FighterAirAttack8A || owner_398->sequence_index_13e == 4) &&
+            sequence_index_13e <= 24) {
             select_sequence(3);
             field_378 = 0.0f;
             field_37c = 0.0f;
@@ -3316,10 +3331,8 @@ case AliceObjectMelee: {
         break;
     }
     }
-    if (sequence_index_13e < 150)
-        advance_frame();
-    else
-        advance_frame(); // TRANSITIONAL: identical arms keep the 16-bit constant 150 live at this join until register allocation (docs/ALICE_OBJECT_UPDATE_2026_10_28.md).
+    if (advance_frame())
+        RETIRE();
     if (sequence_index_13e == 2 && frame_index_140 >= 1 && frame_timer_142 == 0) {
         owner_398->dispatch_indexed_event_member(SystemSoundSwingLight);
         byte_194 = 1;
