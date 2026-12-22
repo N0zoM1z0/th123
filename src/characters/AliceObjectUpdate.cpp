@@ -1210,8 +1210,7 @@ case AliceObjectNingyouMusou: {
     case 0: {
         if (emit_repeated(0, 1, 4))
             RETIRE();
-        if (static_cast<double>(y_f0) + velocity_y_f8 <= stage_surface_height() ||
-            health_184 < 0) {
+        if (static_cast<double>(y_f0) + velocity_y_f8 <= stage_surface_height()) {
             publish_battle_layout_scalar(5.0f);
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
@@ -1221,35 +1220,52 @@ case AliceObjectNingyouMusou: {
             y_f0 = stage_surface_height();
             velocity_y_f8 = -velocity_y_f8;
             velocity_x_f4 *= static_cast<double>(0.2f);
+            field_114 = 1;
             return;
         }
-        if ((x_ec > 1380.0f || x_ec < -100.0f || y_f0 > 1000.0f ||
-             y_f0 < -160.0f))
+        if (health_184 < 0) {
+            next_sequence_block();
+            float packet[3] = {0.0f, 0.0f, 2.0f};
+            spawn_unparented(AliceObjectNingyouMusou, x_ec, y_f0, facing_104, 1,
+                                            packet, 3);
+            velocity_y_f8 = -velocity_y_f8;
+            velocity_x_f4 = static_cast<float>(-velocity_x_f4 * static_cast<double>(0.2f));
+            field_114 = 1;
+            return;
+        }
+        if (field_190 == 1 || field_190 == 7) {
+            field_378 = target_170->x_ec - x_ec;
+            field_37c = target_170->y_f0 - y_f0;
+            select_sequence(6);
+            velocity_x_f4 = 0.0f;
+            velocity_y_f8 = 0.0f;
+            return;
+        }
+        if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -160.0f)
             RETIRE();
         velocity_y_f8 -= 0.5;
-        x_ec = static_cast<float>(static_cast<double>(facing_104) * velocity_x_f4 + x_ec);
-        y_f0 += velocity_y_f8;
+        MOVE();
         break;
     }
     case 1:
+        field_114 = 1;
         rotation_12c += 15.0;
         if (color_a_113 <= 5)
             RETIRE();
         color_a_113 -= 5;
         velocity_y_f8 -= 0.5;
-        x_ec = static_cast<float>(static_cast<double>(facing_104) * velocity_x_f4 + x_ec);
-        y_f0 += velocity_y_f8;
+        MOVE();
         break;
     case 2:
+    case 5:
         advance_six(0);
         scale_x_11c -= static_cast<double>(0.01f);
         scale_y_120 = scale_x_11c;
-        if (color_a_113 > 10) {
-            color_a_113 -= 10;
-            color_g_111 -= 10;
-            color_b_110 -= 10;
-        } else
+        if (color_a_113 <= 10)
             RETIRE();
+        color_a_113 -= 10;
+        color_g_111 -= 10;
+        color_b_110 -= 10;
         break;
     case 3:
         scale_x_11c += static_cast<double>(0.02f);
@@ -1281,6 +1297,23 @@ case AliceObjectNingyouMusou: {
             if (color_a_113 < 25)
                 RETIRE();
             color_a_113 -= 25;
+        }
+        break;
+    case 6:
+        if (emit_repeated(0, 1, 4))
+            RETIRE();
+        x_ec = target_170->x_ec - field_378;
+        y_f0 = target_170->y_f0 - field_37c;
+        if (time_counter_144 >= 120) {
+            publish_battle_layout_scalar(5.0f);
+            select_sequence(1);
+            float packet[3] = {0.0f, 0.0f, 5.0f};
+            spawn_unparented(AliceObjectNingyouMusou, x_ec, y_f0, facing_104, 1,
+                                            packet, 3);
+            owner_398->dispatch_character_wave_handle(6);
+            velocity_y_f8 = static_cast<float>(RF(30) * static_cast<double>(0.1f) + 5.0);
+            velocity_x_f4 = static_cast<float>(5.0 - RF(10));
+            return;
         }
         break;
     }FINISH();

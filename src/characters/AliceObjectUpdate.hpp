@@ -138,7 +138,8 @@ public:
     unsigned char color_g_111;
     unsigned char color_r_112;
     unsigned char color_a_113;
-    unsigned char unknown_114[0x8];
+    unsigned field_114;
+    unsigned char unknown_118[0x4];
     float scale_x_11c;
     float scale_y_120;
     unsigned char unknown_124[0x8];
