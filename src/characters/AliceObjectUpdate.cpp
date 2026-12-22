@@ -2139,65 +2139,79 @@ case DOLL_CHAIN_PROJECTILE: {
 
     switch(sequence_index_13e) {
     case 0:case 3: {
-        if (emit_repeated(0, 3, 5))
-            RETIRE();
-        float trail[3] = {0.0f, 0.0f, 1.0f};
-        spawn_unparented(DOLL_CHAIN_PROJECTILE, x_ec, y_f0,
-                                        facing_104, 1, trail, 3);
-        advance_six(0);
-        short count = owner_398->doll_counters_890[PLACED_DOLL_COUNT];
-        if(count>0) {
-            double dySquared =
-                square_float_value(y_f0 - owner_398->placed_doll_y_8ac[count - 1]);
-            double distance =
-                square_float_value(
-                    x_ec -
-                    owner_398
-                        ->placed_doll_x_89c[owner_398->doll_counters_890[PLACED_DOLL_COUNT] -
-                                        1]) +
-                dySquared;
-            if(static_cast<double>(square_int_value(35))>=distance) {
-                x_ec =
-                    owner_398
-                        ->placed_doll_x_89c[owner_398->doll_counters_890[PLACED_DOLL_COUNT] -
-                                        1];
-                y_f0 =
-                    owner_398
-                        ->placed_doll_y_8ac[owner_398->doll_counters_890[PLACED_DOLL_COUNT] -
-                                        1];
-                owner_398->placed_doll_consumed_8bd
-                    [owner_398->doll_counters_890[PLACED_DOLL_COUNT] - 1] = 1;
-                if (owner_398->doll_counters_890[PLACED_DOLL_COUNT] == 1) {
-                    params_35c[0] =
-                        -atan2_degrees(static_cast<float>(target_170->y_f0 -
-                                                          static_cast<double>(y_f0) + 100.0),
-                                       static_cast<float>((target_170->x_ec -
-                                                           static_cast<double>(x_ec)) *
-                                                          facing_104));
-                } else {
-                    params_35c[0] = -atan2_degrees(
-                        owner_398->placed_doll_y_8ac
-                                [owner_398->doll_counters_890[PLACED_DOLL_COUNT] - 2] -
-                            y_f0,
-                        static_cast<float>(
-                            (owner_398->placed_doll_x_89c
-                                 [owner_398->doll_counters_890[PLACED_DOLL_COUNT] - 2] -
-                             static_cast<double>(x_ec)) *
-                            facing_104));
-                }
-                --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
-                field_190 = 0;
-                byte_194 = 1;
-                float packet[3] = {0.0f, 0.0f, 2.0f};
-                spawn_unparented(DOLL_CHAIN_PROJECTILE, x_ec,
-                                                y_f0, facing_104, 1,
-                                                packet, 3);
-                owner_398->dispatch_character_wave_handle(13);
+        advance_six(2 * owner_398->skill_levels_6a4[11] + 1);
+        if (word_36c == 0) {
+            float trail[3] = {0.0f, 0.0f, 1.0f};
+            spawn_unparented(DOLL_CHAIN_PROJECTILE, x_ec, y_f0,
+                                            facing_104, 1, trail, 3);
+            if (field_190 == 6 || field_190 == 4 || field_190 == 8) {
+                word_36c = 1;
+                byte_194 = 0;
+                return;
             }
+            if (emit_repeated(0, 3, 5))
+                RETIRE();
+            short count = owner_398->doll_counters_890[PLACED_DOLL_COUNT];
+            if(count>0) {
+                double dySquared =
+                    square_float_value(y_f0 - owner_398->placed_doll_y_8ac[count - 1]);
+                double distance =
+                    square_float_value(
+                        x_ec -
+                        owner_398
+                            ->placed_doll_x_89c[owner_398->doll_counters_890[PLACED_DOLL_COUNT] -
+                                            1]) +
+                    dySquared;
+                if(static_cast<double>(square_int_value(35))>=distance) {
+                    x_ec =
+                        owner_398
+                            ->placed_doll_x_89c[owner_398->doll_counters_890[PLACED_DOLL_COUNT] -
+                                            1];
+                    y_f0 =
+                        owner_398
+                            ->placed_doll_y_8ac[owner_398->doll_counters_890[PLACED_DOLL_COUNT] -
+                                            1];
+                    owner_398->placed_doll_consumed_8bd
+                        [owner_398->doll_counters_890[PLACED_DOLL_COUNT] - 1] = 1;
+                    if (owner_398->doll_counters_890[PLACED_DOLL_COUNT] == 1) {
+                        params_35c[0] =
+                            -atan2_degrees(static_cast<float>(target_170->y_f0 -
+                                                              static_cast<double>(y_f0) + 100.0),
+                                           static_cast<float>((target_170->x_ec -
+                                                               static_cast<double>(x_ec)) *
+                                                              facing_104));
+                    } else {
+                        params_35c[0] = -atan2_degrees(
+                            owner_398->placed_doll_y_8ac
+                                    [owner_398->doll_counters_890[PLACED_DOLL_COUNT] - 2] -
+                                y_f0,
+                            static_cast<float>(
+                                (owner_398->placed_doll_x_89c
+                                     [owner_398->doll_counters_890[PLACED_DOLL_COUNT] - 2] -
+                                 static_cast<double>(x_ec)) *
+                                facing_104));
+                    }
+                    --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
+                    field_190 = 0;
+                    byte_194 = 1;
+                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    spawn_unparented(DOLL_CHAIN_PROJECTILE, x_ec,
+                                                    y_f0, facing_104, 1,
+                                                    packet, 3);
+                    owner_398->dispatch_character_wave_handle(13);
+                }
+            }
+            motion_004.set_components(params_35c[0], params_35c[1]);
+        } else {
+            velocity_x_f4 = 0.0f;
+            velocity_y_f8 = 0.0f;
+            scale_x_11c *= static_cast<double>(0.95f);
+            scale_y_120 = scale_x_11c;
+            if (color_a_113 < 15)
+                RETIRE();
+            color_a_113 -= 15;
         }
-        motion_004.set_components(params_35c[0], params_35c[1]);
-        x_ec = static_cast<float>(velocity_x_f4 * static_cast<double>(facing_104) + x_ec);
-        y_f0 = velocity_y_f8 + y_f0;
+        MOVE();
         if (owner_398->doll_counters_890[PLACED_DOLL_COUNT] <= 0 &&
             (x_ec < -100.0f || x_ec > 1380.0f || y_f0 > 1060.0f ||
              y_f0 < -260.0f))
