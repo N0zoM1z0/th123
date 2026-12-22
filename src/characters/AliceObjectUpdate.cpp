@@ -2108,7 +2108,14 @@ case COMMANDED_DOLL: {
     if(sequence_index_13e==4 && update_from_owner_and_target(3)) return;
     if(sequence_index_13e==5) {
         rotation_12c+=25.0;if(!related_39c) RETIRE();
-        if (related_39c->sequence_index_13e == 1) {
+        if (related_39c->sequence_index_13e != 1) {
+            if (color_a_113 < 20)
+                RETIRE();
+            scale_x_11c += static_cast<double>(0.1f);
+            color_a_113 -= 20;
+            color_r_112 -= 20;
+            color_g_111 -= 20;
+        } else {
             x_ec = related_39c->x_ec;
             y_f0 = related_39c->y_f0;
             scale_x_11c += static_cast<double>(0.1f);
@@ -2119,13 +2126,6 @@ case COMMANDED_DOLL: {
                 color_a_113 += 30;
             else
                 color_a_113 = 255;
-        } else {
-            if (color_a_113 < 20)
-                RETIRE();
-            scale_x_11c += static_cast<double>(0.1f);
-            color_a_113 -= 20;
-            color_r_112 -= 20;
-            color_g_111 -= 20;
         }
     }
     if (advance_frame())
