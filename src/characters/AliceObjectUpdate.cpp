@@ -5837,7 +5837,9 @@ case AliceObjectAction861: {
             field_114 = 1;
             select_sequence(6);
             BOMB_BLAST();
-            BOMB_REBOUND(stage_surface_height());
+            velocity_y_f8 = 12.0f;
+            velocity_x_f4 = -10.0f;
+            return;
         }
         if (OFFSTAGE())
             RETIRE();
@@ -5852,7 +5854,9 @@ case AliceObjectAction861: {
             field_114 = 1;
             select_sequence(6);
             BOMB_BLAST();
-            BOMB_REBOUND(stage_surface_height());
+            velocity_y_f8 = 12.0f;
+            velocity_x_f4 = -10.0f;
+            return;
         }
         if (OFFSTAGE())
             RETIRE();
