@@ -6759,13 +6759,11 @@ case AliceObjectAction930: {
     if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
         sequence_index_13e == 9) {
         select_sequence(5);
-        owner_398->story_doll_count_89a -= 1;
         return;
     }
     if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
         sequence_index_13e == 12) {
         select_sequence(5);
-        owner_398->story_doll_count_89a -= 1;
         return;
     }
     if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
