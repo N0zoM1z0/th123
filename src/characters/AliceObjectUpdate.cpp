@@ -136,6 +136,7 @@ enum CollisionResult {
         if (x_ec - owner_398->x_ec < 0.0f) \
             facing_104 = 1;                                      \
     } while (0)
+static __forceinline void accumulate(float &total, float amount) { total += amount; }
 #define RETIRE() do { --lifetime_34c; return; } while (0)
 #define MOVE() do { x_ec = facing_104 * velocity_x_f4 + x_ec; y_f0 = velocity_y_f8 + y_f0; } while (0)
 #define BUNRAKU_MOVE() \
@@ -4432,7 +4433,7 @@ case AliceObjectHollandDoll: {
                     packet, 3);
             }
             if (time_counter_144 <= 300) {
-                field_37c += field_380;
+                accumulate(field_37c, field_380);
                 field_380 += static_cast<double>(0.01f);
             }
             if (time_counter_144 >= 300 || word_36c >= 95) {
