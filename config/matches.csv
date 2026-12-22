@@ -1899,3 +1899,4 @@ arcade-native-round-setup,0x00483200,1366,1366,src/battle/BattleManagerArcadeRou
 cg-vertical-and-horizontal-gage-render,0x0041B500,1010,1010,src/ui/GageRender.cpp,?render@CGage@@UAEXMM@Z,exact,selected cold VC8 SP1 full gage render and all nine relocations verified
 yukari-fighter-action-state,0x005CA930,70138,71416,src/characters/YukariActionState.cpp,?dispatch_action_state_vslot28@YukariActionStateView@th123@@QAEXXZ,exact,cold VC8 SP1 full fighter dispatcher and nine switch tables with all 2139 relocations verified
 tenshi-object-update,0x006C3950,57285,58412,src/characters/TenshiObjectUpdate.cpp,?update_action_state@TenshiObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+marisa-object-update,0x004D5200,59624,60756,src/characters/MarisaObjectUpdate.cpp,?update_action_state@MarisaObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations

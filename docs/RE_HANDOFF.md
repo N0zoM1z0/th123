@@ -44,7 +44,6 @@ finishing whole large owners over adding unrelated small matches.
 
 | Owner | State and source to resume |
 | --- | --- |
-| **Marisa object update** `004D5200`, 59,624 / 60,756 | `src/characters/MarisaObjectUpdate.{cpp,hpp}`; **2 unequal bytes**. `.analysis/marisa-bindings-20261202/{CURRENT.md,tracked-probe-unit.toml,tracked-strict.json}`. |
 | **Komachi fighter action state** `006448B0`, 72,012 / 73,104 | `.analysis/komachi-f28-next/505-506-reuse-packet/KomachiActionState.{cpp,hpp}` and sibling `CURRENT.md`. Frame `0x4F0` and full extent agree; 530/531 exit hosts, 550/551 shared continuation, and 601/604 loop layout remain open. |
 | **Suika fighter action state** `005EE620`, 101,293 / 103,008 | `.analysis/suika-f28-next/CURRENT.md`. The original pair in `.analysis/actionstate-port/work/suika/` is the comparison baseline (emits 103,072 B). `flight-late-label/` is a useful 214/217 source lead, not a replacement (emits 102,800 B). Compare the native `0x6B8` frame and 605 packet/timing paths. |
 | **Aya object update** `006800F0`, 22,930 / 23,456 | `.analysis/wip/characters/AyaObjectActionState.{cpp,hpp}` and `.analysis/aya-constant-next/{CURRENT.md,probe-unit.toml,strict-result.json}`. **141 unequal bytes**, including moved relocation operands; 129 was the structural-only count. |
@@ -55,15 +54,6 @@ finishing whole large owners over adding unrelated small matches.
 
 ### Narrow next decisions
 
-- **Marisa:** case 970's JMP at `004E355E` must go to `004E1297` (869 phase
-  10 fade), not `004E0D8A` (869 phases 1/3/5). All 1,620 relocations,
-  890 literal sites and the complete tables were checked. Both fade bodies
-  already match. Read `trace-late-terminal.jsonl` and the `CURRENT.md`
-  predecessor evidence: the four-tuple merge sees only the 1/3/5 host after
-  the earlier alpha-store partition. The bounds-retire control chooses the
-  right JMP but changes the phase-10 retire target and other x87 operands
-  (60 unequal bytes). Do not retry a direct goto, guard-polarity grid, or
-  normalize away the wrong JMP destination.
 - **Komachi:** the start of 505/506 must reuse the 811 spawn packet for the
   817 ring. Keep that source and its stack-home proof. `trace.jsonl` shows
   ordinary early suffix merging removes 551's next-block tail before
@@ -126,8 +116,8 @@ For comparison-only inspection, `scripts/compare-coff-function.py --unit NAME`
 reads an existing object; `scripts/compare-linked-function.py --unit NAME`
 checks a linked witness and its receipt. Linked receipts may be stale when a
 shared manifest fingerprint or parser version changes. The handoff audit
-recompared six retained COFF owners exactly and reproduced the 2/141
-Marisa/Aya residuals (the Tenshi object update has since closed). Five retained linked checks rejected stale inputs
+recompared six retained COFF owners exactly and reproduced the 141-byte
+Aya residual (the Marisa and Tenshi object updates have since closed). Five retained linked checks rejected stale inputs
 (design loader and number-render fingerprints, file-loading parser versions).
 These are **not new cold-replay failures**: when working on one of those graphs,
 regenerate its selected witness with the registered cold-replay recipe. Do not

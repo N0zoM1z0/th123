@@ -1,5 +1,4 @@
 // TH123 JP 1.10a Marisa object update at 0x004D5200.
-// The 59,624 callable / 60,756 owned bytes still differ at one tail jump.
 #include "characters/MarisaObjectUpdate.hpp"
 namespace th123 {
 static __forceinline void grow_scale(MarisaObjectUpdateView &obj)
@@ -2720,7 +2719,7 @@ case 869: {
             byte_184=0;scale_y_120*=0.99f;scale_x_11c+=0.2f;
             if(color_a_113>5) color_a_113-=5; else RETIRE();
         }
-        break;
+        FINISH();
     case 2:case 4:case 6:
         scale_y_120+=0.2f;scale_x_11c+=0.05f;if(color_a_113>5) color_a_113-=5; else RETIRE();break;
     case 7: {
@@ -2753,7 +2752,7 @@ case 869: {
         x_ec=static_cast<float>(cosine*field_370*facing_104+related_34c->x_ec);
         double sine=lookup_orientation_sine_quantized_abs(-params_340[0]);
         y_f0=static_cast<float>(sine*field_370+related_34c->y_f0);
-        if(word_364==2) {if(color_a_113>10) color_a_113-=10; else RETIRE();}break;
+        if(word_364==2) {if(color_a_113>10) color_a_113-=10; else RETIRE();}FINISH();
     }
     case 10:
         if(related_34c) {x_ec=related_34c->x_ec;y_f0=related_34c->y_f0;}
