@@ -1716,9 +1716,19 @@ case AliceObjectOoedoKarakuriDoll: {
 case AliceObjectNingyouOkisou: {
 
     skill_index_18c = 2;
-    if (sequence_index_13e <= 4 &&
-        (emit_repeated(0, 1, 3) || health_184 <= -500))
-        select_sequence(5);
+    if (sequence_index_13e <= 4) {
+        int limit = 200;
+        if (owner_398->skill_levels_6a4[2] >= 1)
+            limit = 500;
+        if (owner_398->skill_levels_6a4[2] >= 2)
+            limit = 650;
+        if (owner_398->skill_levels_6a4[2] >= 3)
+            limit = 800;
+        if (owner_398->skill_levels_6a4[2] >= 4)
+            limit = 950;
+        if (emit_repeated(0, 1, 3) || health_184 <= -limit)
+            select_sequence(5);
+    }
     if (sequence_index_13e == 0) {
         rotation_12c += 20.0;
         if (time_counter_144 == 18) {
@@ -1730,12 +1740,16 @@ case AliceObjectNingyouOkisou: {
             return;
         }
         velocity_y_f8 -= 0.5;
-        x_ec = static_cast<float>(static_cast<double>(facing_104) * velocity_x_f4 + x_ec);
-        y_f0 += velocity_y_f8;
+        MOVE();
         if (y_f0 < 0.0f)
             y_f0 = 0.0f;
     }
-    if(sequence_index_13e==1 && time_counter_144>=static_cast<short>(static_cast<int>(params_35c[3]+20.0))) {next_sequence_block();return;}
+    if (sequence_index_13e == 1 &&
+        time_counter_144 >= static_cast<short>(params_35c[3]) +
+                                (owner_398->skill_levels_6a4[2] == 0) * 20) {
+        next_sequence_block();
+        return;
+    }
     if(sequence_index_13e==2) {rotation_12c+=40.0;if(time_counter_144>=9) {rotation_12c=0.0f;next_sequence_block();return;}}
     if (sequence_index_13e == 3) {
         if (time_counter_144 == 0) {
@@ -1754,15 +1768,18 @@ case AliceObjectNingyouOkisou: {
             select_sequence(4);
             return;
         }
-        if (time_counter_144 >= 90) {
+        if (word_36c >= 90) {
             next_sequence_block();
             byte_358 = -1;
-            if (x_ec - owner_398->x_ec > 0.0f)
-                facing_104 = -1;
-            if (x_ec - owner_398->x_ec < 0.0f)
-                facing_104 = 1;
+            TURN_TO_OWNER();
             return;
         }
+        if (field_190 != 0 && owner_398->skill_levels_6a4[2] >= 3) {
+            byte_194 = 2;
+            select_sequence(7);
+            return;
+        }
+        ++word_36c;
         MOVE();
     }
     if (sequence_index_13e == 4) {
@@ -1782,13 +1799,39 @@ case AliceObjectNingyouOkisou: {
             velocity_y_f8 = -5.0f;
         velocity_y_f8 -= 0.5;
         x_ec = velocity_x_f4 + x_ec;
-        y_f0 += velocity_y_f8;
+        y_f0 = velocity_y_f8 + y_f0;
         rotation_12c += 15.0;
         if (color_a_113 < 20)
             RETIRE();
         color_a_113 -= 20;
     }
-    if(sequence_index_13e==6 && update_from_owner_and_target(5)) return;FINISH();
+    if(sequence_index_13e==6 && update_from_owner_and_target(5)) return;
+    if (sequence_index_13e == 7) {
+        params_35c[1] -= 5.0;
+        if (params_35c[1] < -0.5f) {
+            params_35c[1] = -0.5f;
+            byte_194 = 0;
+        }
+        motion_004.set_components(params_35c[0], params_35c[1]);
+        advance_six(0);
+        if (field_190 != 0 && ++word_36e >= 5) {
+            word_36e = 0;
+            field_190 = 0;
+        }
+        if (round_damage_188 > 0) {
+            select_sequence(4);
+            return;
+        }
+        if (word_36c >= 90) {
+            select_sequence(4);
+            byte_358 = -1;
+            TURN_TO_OWNER();
+            return;
+        }
+        ++word_36c;
+        MOVE();
+    }
+    FINISH();
 
 }
 case AliceObjectNingyouSensou: {
