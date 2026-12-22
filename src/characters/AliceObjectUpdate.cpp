@@ -128,6 +128,14 @@ enum CollisionResult {
             facing_104 = 1;                                      \
         field_378 = 0.0f;                                 \
     } while (0)
+#define FACE_OWNER()                                         \
+    do {                                                     \
+        byte_358 = -1;                                     \
+        if (x_ec - owner_398->x_ec > 0.0f) \
+            facing_104 = -1;                                     \
+        if (x_ec - owner_398->x_ec < 0.0f) \
+            facing_104 = 1;                                      \
+    } while (0)
 #define RETIRE() do { --lifetime_34c; return; } while (0)
 #define MOVE() do { x_ec = facing_104 * velocity_x_f4 + x_ec; y_f0 = velocity_y_f8 + y_f0; } while (0)
 #define BUNRAKU_MOVE() \
@@ -1031,7 +1039,7 @@ case AliceObjectNingyouSousou: {
             owner_398->frame_index_140 == 0) {
             next_sequence_block();
             byte_358 = -1;
-            TURN_TO_OWNER();
+            FACE_OWNER();
             return;
         }
         motion_004.set_components(params_35c[0], params_35c[1]);
@@ -1070,7 +1078,7 @@ case AliceObjectNingyouSousou: {
              owner_398->frame_index_140 == 0)) {
             next_sequence_block();
             byte_358 = -1;
-            TURN_TO_OWNER();
+            FACE_OWNER();
             return;
         }
     }
@@ -1916,7 +1924,7 @@ case AliceObjectNingyouOkisou: {
         if (word_36c >= 90) {
             next_sequence_block();
             byte_358 = -1;
-            TURN_TO_OWNER();
+            FACE_OWNER();
             return;
         }
         if (field_190 != 0 && owner_398->skill_levels_6a4[2] >= 3) {
@@ -1970,7 +1978,7 @@ case AliceObjectNingyouOkisou: {
         if (word_36c >= 90) {
             select_sequence(4);
             byte_358 = -1;
-            TURN_TO_OWNER();
+            FACE_OWNER();
             return;
         }
         ++word_36c;
@@ -6056,7 +6064,7 @@ case AliceStoryObjectSuicideSquad: {
         }
         if (word_36c >= 90) {
             select_sequence(4);
-            TURN_TO_OWNER();
+            FACE_OWNER();
             return;
         }
         ++word_36c;
