@@ -1411,7 +1411,7 @@ case AliceObjectNingyouMusou: {
         color_a_113 -= 10;
         color_g_111 -= 10;
         color_b_110 -= 10;
-        break;
+        FINISH();
     case 3:
         scale_x_11c += static_cast<double>(0.02f);
         scale_y_120 = scale_x_11c;
@@ -5756,7 +5756,7 @@ case AliceObjectAction861: {
         color_a_113 -= 10;
         color_g_111 -= 10;
         color_b_110 -= 10;
-        break;
+        FINISH();
     case 3:
         scale_x_11c += static_cast<double>(0.02f);
         scale_y_120 = scale_x_11c;
