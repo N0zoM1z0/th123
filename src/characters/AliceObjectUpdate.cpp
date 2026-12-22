@@ -3336,6 +3336,7 @@ case AliceObjectMelee: {
                     facing_104 = -1;
                 if (x_ec - owner_398->x_ec < 0.0f)
                     facing_104 = 1;
+                field_378 = 0.0f;
                 return;
             }
         }
@@ -3403,6 +3404,7 @@ case AliceObjectMelee: {
                     facing_104 = -1;
                 if (x_ec - owner_398->x_ec < 0.0f)
                     facing_104 = 1;
+                field_378 = 0.0f;
                 return;
             }
         }
