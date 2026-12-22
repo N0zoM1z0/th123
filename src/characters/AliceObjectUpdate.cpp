@@ -6223,22 +6223,29 @@ case AliceObjectAction910: {
             owner_398->story_doll_count_89a -= 1;
             return;
         }
+
     }
     if (sequence_index_13e == 1) {
-        if (!related_39c) {
-            select_sequence(5);
-            owner_398->story_doll_count_89a -= 1;
-            return;
-        }
+        if (related_39c) {
         FOLLOW_ORBIT();
         if (related_39c->word_36c == 2) {
             next_sequence_block();
             return;
         }
         params_35c[0] += 1.0;
-    }
+    } else {
+            select_sequence(5);
+            owner_398->story_doll_count_89a -= 1;
+            return;
+        }
+}
     if (sequence_index_13e == 2) {
-        if (related_39c) {
+        if (!related_39c) {
+            select_sequence(5);
+            owner_398->story_doll_count_89a -= 1;
+            return;
+        }
+
             FOLLOW_ORBIT();
             if (related_39c->word_36e == 2) {
                 next_sequence_block();
@@ -6251,19 +6258,11 @@ case AliceObjectAction910: {
             }
             params_35c[0] += 1.0;
             rotation_12c += 40.0;
-        } else {
-            select_sequence(5);
-            owner_398->story_doll_count_89a -= 1;
-            return;
-        }
+        
     }
     if (sequence_index_13e == 3) {
         advance_six(0);
-        if (!related_39c) {
-            select_sequence(5);
-            owner_398->story_doll_count_89a -= 1;
-            return;
-        }
+        if (related_39c) {
         facing_104 = related_39c->facing_104;
         rotation_12c = related_39c->params_35c[0];
         x_ec = static_cast<float>(
@@ -6276,7 +6275,12 @@ case AliceObjectAction910: {
             next_sequence_block();
             return;
         }
-    }
+    } else {
+            select_sequence(5);
+            owner_398->story_doll_count_89a -= 1;
+            return;
+        }
+}
     if (sequence_index_13e == 4) {
         rotation_12c += 20.0;
         if (rotation_12c > 360.0f)
@@ -6286,6 +6290,7 @@ case AliceObjectAction910: {
             owner_398->story_doll_count_89a -= 1;
             return;
         }
+
         FOLLOW_ORBIT();
         if (related_39c->word_36c == 1) {
             select_sequence(2);
