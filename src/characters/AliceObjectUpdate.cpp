@@ -1420,9 +1420,10 @@ case AliceObjectNingyouMusou: {
         advance_six(0);
         scale_x_11c -= static_cast<double>(0.01f);
         scale_y_120 = scale_x_11c;
-        if (color_a_113 <= 10)
+        if (color_a_113 > 10)
+            color_a_113 -= 10;
+        else
             RETIRE();
-        color_a_113 -= 10;
         color_g_111 -= 10;
         color_b_110 -= 10;
         FINISH();
