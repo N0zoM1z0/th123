@@ -7151,6 +7151,111 @@ case AliceObjectAction940: {
     }
     return;
 }
+case AliceObjectAction941: {
+    switch (sequence_index_13e) {
+    case 0:
+        rotation_12c = field_378 + rotation_12c;
+        field_378 *= static_cast<double>(0.98f);
+        scale_x_11c += static_cast<double>(0.03f);
+        scale_y_120 = scale_x_11c;
+        if (color_a_113 < 8)
+            RETIRE();
+        color_a_113 -= 6;
+        motion_004.set_components(params_35c[0], params_35c[1]);
+        velocity_y_f8 *= static_cast<double>(0.15f);
+        break;
+    case 1:
+        scale_x_11c = params_35c[1] + scale_x_11c;
+        params_35c[1] *= static_cast<double>(0.97f);
+        scale_y_120 *= static_cast<double>(0.99f);
+        if (!related_39c)
+            RETIRE();
+        if (related_39c->sequence_index_13e == 11)
+            RETIRE();
+        if (related_39c->sequence_index_13e == 8 && related_39c->frame_index_140 == 2) {
+            float packet[3] = {rotation_12c, 0.0f, 2.0f};
+            if (g_battle_difficulty == DifficultyHard)
+                packet[2] = 3.0f;
+            else if (g_battle_difficulty == DifficultyLunatic)
+                packet[2] = 4.0f;
+            spawn_unparented(AliceObjectAction941, x_ec, y_f0, facing_104, 1, packet, 3);
+            RETIRE();
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+        scale_x_11c += static_cast<double>(0.02f);
+        if (time_counter_144 >= 10) {
+            byte_194 = 0;
+            scale_y_120 *= static_cast<double>(0.98f);
+            if (color_a_113 < 5)
+                RETIRE();
+            color_a_113 -= 5;
+        }
+        break;
+    case 5:
+        if (owner_398->word_888 <= 0)
+            word_36c = 1;
+        if (word_36c == 0 &&
+            (time_counter_144 >= 180 || byte_194 <= 0)) {
+            word_36c = 1;
+            byte_194 = 0;
+        }
+        if (word_36c == 1) {
+            scale_x_11c *= static_cast<double>(0.95f);
+            scale_y_120 = scale_x_11c;
+            if (color_a_113 < 5)
+                RETIRE();
+            color_a_113 -= 5;
+        }
+        break;
+    }
+    MOVE();
+    FINISH();
+}
+case AliceObjectAction942: {
+    switch (sequence_index_13e) {
+    case 2:
+        rotation_12c = field_378 + rotation_12c;
+        field_378 *= static_cast<double>(0.995f);
+        scale_x_11c += static_cast<double>(0.01f);
+        scale_y_120 = scale_x_11c;
+        params_35c[1] *= static_cast<double>(0.97f);
+        if (params_35c[1] <= 1.0f)
+            params_35c[1] = 1.0f;
+        if (color_a_113 < 7)
+            RETIRE();
+        color_a_113 -= 7;
+        color_g_111 -= 7;
+        color_b_110 -= 7;
+        motion_004.set_components(params_35c[0], params_35c[1]);
+        break;
+    case 1:
+        scale_x_11c = params_35c[1] + scale_x_11c;
+        scale_y_120 = scale_x_11c;
+        params_35c[1] = 0.1455f;
+        if (color_a_113 < 6)
+            RETIRE();
+        color_a_113 -= 6;
+        color_g_111 -= 6;
+        color_b_110 -= 6;
+        break;
+    case 0:
+        if (time_counter_144 >= 10) {
+            scale_x_11c *= static_cast<double>(0.98f);
+            scale_y_120 = scale_x_11c;
+            if (color_a_113 < 6)
+                RETIRE();
+            color_a_113 -= 6;
+            color_g_111 -= 6;
+            color_b_110 -= 6;
+        }
+        break;
+    }
+    MOVE();
+    FINISH();
+}
 case FighterObjectParticle: {
 update_ping_pong_motion();FINISH();
 
