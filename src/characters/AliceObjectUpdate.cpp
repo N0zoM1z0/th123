@@ -4118,6 +4118,7 @@ case AliceObjectSeekerDolls: {
          params_35c[1] -= 1.0;
          if (params_35c[1] <= 0.0f) {
              params_35c[1] = 0.0f;
+             facing_104 = -facing_104;
              next_sequence_block();
              return;
          }
@@ -4164,10 +4165,7 @@ case AliceObjectSeekerDolls: {
     }
     if(sequence_index_13e==7 && update_from_owner_and_target(6)) return;
     if(sequence_index_13e==8) {
-        {
-            double r = rotation_12c;
-            rotation_12c = static_cast<float>(r + field_378);
-        }
+        rotation_12c = field_378 + rotation_12c;
         field_378 *= static_cast<double>(0.9f);
         if (field_190 == th123::CollisionClashOverpowered || !related_39c)
             RETIRE();
@@ -4235,6 +4233,7 @@ case AliceObjectHollandDoll: {
                     static_cast<float>(target->y_f0 + 100.0 - y_f0),
                     static_cast<float>((target->x_ec - static_cast<double>(x_ec)) *
                                        facing_104));
+                field_378 = params_35c[3];
                 float packet[3] = {0.0f, 0.0f, 3.0f};
                 spawn_parented(
                     AliceObjectHollandDoll, static_cast<float>(static_cast<double>(40 * facing_104) + x_ec),
@@ -4272,11 +4271,20 @@ case AliceObjectHollandDoll: {
                     static_cast<float>(y_f0 + 5.0), facing_104, -1,
                     packet, 3);
             }
-            if(time_counter_144>=150) {select_sequence(8);field_378=0.0f;return;}
+            if (time_counter_144 <= 300) {
+                field_37c += field_380;
+                field_380 += static_cast<double>(0.01f);
+            }
+            if (time_counter_144 >= 300 || word_36c >= 95) {
+                select_sequence(8);
+                field_378 = 0.0f;
+                return;
+            }
         }motion_004.set_components(params_35c[0],params_35c[1]);MOVE();
     }
     if(sequence_index_13e==2) {
         if(!related_39c) RETIRE();
+        rotation_12c = params_35c[0] + related_39c->field_37c;
         if (word_36c == 0) {
             x_ec =
                 static_cast<float>(static_cast<double>(40 * facing_104) + related_39c->x_ec);
@@ -4295,11 +4303,15 @@ case AliceObjectHollandDoll: {
             }
         }
         if (word_36c == 1) {
+            if (field_190 == 6 && related_39c)
+                ++related_39c->word_36c;
             advance_six(0);
             if (field_190 != 0 && ++word_36e >= 5) {
                 field_190 = 0;
                 byte_194 = 1;
                 word_36e = 0;
+                if (related_39c)
+                    related_39c->word_36c += 5;
             }
             if (!related_39c || related_39c->sequence_index_13e != 1)
                 word_36c = 2;
@@ -4320,12 +4332,16 @@ case AliceObjectHollandDoll: {
             if (field_378 <= 0.75f) {
                 if (field_190 == 0)
                     byte_194 = 1;
+                if (field_190 == 6 && related_39c)
+                    ++related_39c->word_36c;
                 advance_six(0);
                 advance_phase(0);
                 if (field_190 != 0 && ++word_36e >= 5) {
                     field_190 = 0;
                     byte_194 = 1;
                     word_36e = 0;
+                    if (related_39c)
+                        related_39c->word_36c += 5;
                 }
             }
             if (time_counter_144 % 15 == 0) {
