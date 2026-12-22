@@ -84,7 +84,10 @@ public:
     unsigned char unknown_7f6[0x36];
     short story_effect_phase_done_82c;
     short story_effect_resume_requested_82e;
-    unsigned char unknown_830[0x60];
+    unsigned char unknown_830[0x58];
+    short word_888;
+    short word_88a;
+    unsigned char unknown_88c[0x4];
     short doll_counters_890[4];
     short doll_orbit_phase_898;
     short story_doll_count_89a;
