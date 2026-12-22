@@ -6639,7 +6639,8 @@ case AliceObjectAction930: {
             return;
         }
         if (owner_398->word_7d0 != 2) {
-            MOVE();
+            x_ec = velocity_x_f4 + x_ec;
+            y_f0 = velocity_y_f8 + y_f0;
             break;
         }
         select_sequence(9);
@@ -6695,7 +6696,8 @@ case AliceObjectAction930: {
                 return;
             }
         }
-        MOVE();
+        x_ec = velocity_x_f4 + x_ec;
+        y_f0 = velocity_y_f8 + y_f0;
         break;
     }
     case 9:
@@ -6747,7 +6749,8 @@ case AliceObjectAction930: {
                 return;
             }
         }
-        MOVE();
+        x_ec = velocity_x_f4 + x_ec;
+        y_f0 = velocity_y_f8 + y_f0;
         break;
     }
     case 16:
