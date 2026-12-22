@@ -6862,7 +6862,7 @@ case AliceObjectAction931: {
         color_a_113 -= 10;
         color_g_111 -= 10;
         color_b_110 -= 10;
-        x_ec = static_cast<float>(facing_104 * 25 + x_ec);
+        x_ec = static_cast<float>(static_cast<double>(25 * facing_104) + x_ec);
         if (x_ec > 1380.0f || x_ec < -100.0)
             RETIRE();
     }
