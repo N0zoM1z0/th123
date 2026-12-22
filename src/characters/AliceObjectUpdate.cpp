@@ -268,7 +268,7 @@ enum CollisionResult {
             1 - 2 * (lookup_orientation_sine_quantized_abs(-packet[0]) > 0.0f), packet, 3); \
     }
 #define BOSS_SHOWER() \
-    for (int i = 0; i < word_36e; ++i) { \
+    if (word_36e > 0) for (int i = 0; i < word_36e; ++i) { \
         float packet[3] = { \
             static_cast<float>(RF(360)), \
             static_cast<float>(RF(20) * static_cast<double>(0.1f) + 3.0), 5.0f}; \
