@@ -199,8 +199,11 @@ enum CollisionResult {
     y_f0 = static_cast<float>( \
         lookup_orientation_sine_quantized_abs(-params_35c[0]) * params_35c[1] + field_380)
 #define RING_BURST() \
+    float packet[3]; \
     for (float angle = 0.0f; angle < 8.0f; angle += 1.0) { \
-        float packet[3] = {static_cast<float>(angle * 45.0), 8.0f, 16.0f}; \
+        packet[0] = static_cast<float>(angle * 45.0); \
+        packet[1] = 8.0f; \
+        packet[2] = 16.0f; \
         spawn_unparented( \
             AliceObjectAction930, \
             static_cast<float>( \
@@ -210,7 +213,9 @@ enum CollisionResult {
             facing_104, 1, packet, 3); \
     } \
     for (float angle2 = 0.0f; angle2 < 4.0f; angle2 += 1.0) { \
-        float packet[3] = {static_cast<float>(angle2 * 90.0), 4.0f, 16.0f}; \
+        packet[0] = static_cast<float>(angle2 * 90.0); \
+        packet[1] = 4.0f; \
+        packet[2] = 16.0f; \
         spawn_unparented(AliceObjectAction930, x_ec, y_f0, facing_104, 1, packet, 3); \
     }
 #define ROAM_CENTER() \
