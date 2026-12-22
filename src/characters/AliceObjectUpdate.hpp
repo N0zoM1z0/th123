@@ -67,7 +67,9 @@ public:
     short health_184;
     unsigned char unknown_186[0xa];
     int field_190;
-    unsigned char unknown_194[0x510];
+    unsigned char unknown_194[0x314];
+    short word_4a8;
+    unsigned char unknown_4aa[0x1fa];
     signed char skill_levels_6a4[0x20];
     unsigned char unknown_6c4[0x90];
     int input_horizontal_754;
@@ -198,7 +200,8 @@ public:
     signed char byte_358;
     unsigned char unknown_359[0x3];
     float *params_35c;
-    unsigned char unknown_360[0xc];
+    short word_360;
+    unsigned char unknown_362[0xa];
     short word_36c;
     short word_36e;
     short word_370;
@@ -227,6 +230,7 @@ ALICE_CHECK(AliceUpdateFighterView, field_190, 0x190);
 ALICE_CHECK(AliceUpdateFighterView, skill_levels_6a4, 0x6a4);
 ALICE_CHECK(AliceUpdateFighterView, input_horizontal_754, 0x754);
 ALICE_CHECK(AliceUpdateFighterView, word_7d0, 0x7d0);
+ALICE_CHECK(AliceUpdateFighterView, word_4a8, 0x4a8);
 ALICE_CHECK(AliceUpdateFighterView, byte_7f5, 0x7f5);
 ALICE_CHECK(AliceUpdateFighterView, story_effect_phase_done_82c, 0x82c);
 ALICE_CHECK(AliceUpdateFighterView, doll_counters_890, 0x890);

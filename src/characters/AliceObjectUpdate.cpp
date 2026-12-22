@@ -3369,8 +3369,11 @@ case AliceObjectArtfulSacrifice: {
 
     if(field_190==th123::CollisionClashOverpowered) RETIRE();
     if (sequence_index_13e == 0) {
+        if (owner_398->word_4a8 == 0)
+            word_360 = 0;
         rotation_12c += 30.0;
         if (static_cast<double>(y_f0) + velocity_y_f8 <= stage_surface_height()) {
+            field_114 = 1;
             publish_battle_layout_scalar(10.0f);
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
@@ -3464,7 +3467,8 @@ case AliceObjectLittleLegion: {
         word_372 += 4 * facing_104;
         if (word_374 >= 90)
             word_374 = 90;
-        field_384 += 3.0;
+        if (sequence_index_13e == 1)
+            field_384 += 3.0;
         double orbitX = lookup_orientation_cosine_quantized_abs(
             static_cast<float>(params_35c[3] + static_cast<double>(word_372)));
         double elevationX = lookup_orientation_sine_quantized_abs(static_cast<float>(word_374));
@@ -3477,8 +3481,8 @@ case AliceObjectLittleLegion: {
             field_37c);
     }
     if (sequence_index_13e == 0) {
-        byte_194 = 0;
         if (field_380 == 1.0f) {
+            owner_398->dispatch_character_wave_handle(39);
             next_sequence_block();
             byte_358 = 1;
             byte_194 = 1;
