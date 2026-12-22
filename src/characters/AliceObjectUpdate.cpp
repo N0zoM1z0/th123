@@ -5336,14 +5336,17 @@ case AliceObjectFutureBunraku: {
         break;
     case 22:
         if (word_36c == 0) {
-            if (!related_39c || (related_39c->sequence_index_13e != 4 &&
-                                 related_39c->sequence_index_13e != 7))
-                word_36c = 1;
-            else {
+            if (related_39c) {
+                short phase = related_39c->sequence_index_13e;
+                if (phase != 4 && phase != 7)
+                    word_36c = 1;
+                else {
                 facing_104 = related_39c->facing_104;
                 x_ec = related_39c->x_ec;
                 y_f0 = related_39c->y_f0;
-            }
+                }
+            } else
+                word_36c = 1;
         } else {
             scale_y_120 *= static_cast<double>(0.95f);
             if (color_a_113 < 20)
