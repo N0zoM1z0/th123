@@ -1487,6 +1487,7 @@ case AliceObjectOoedoKarakuriDoll: {
             y_f0 < stage_surface_height() || health_184 < 0) {
             publish_battle_layout_scalar(10.0f);
             select_sequence(6);
+            field_114 = 1;
             stage_projection_enabled_135 = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_unparented(AliceObjectOoedoKarakuriDoll, x_ec, y_f0, facing_104, 1,
@@ -1588,6 +1589,7 @@ case AliceObjectOoedoKarakuriDoll: {
             health_184 < 0) {
             publish_battle_layout_scalar(10.0f);
             select_sequence(6);
+            field_114 = 1;
             stage_projection_enabled_135 = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_unparented(AliceObjectOoedoKarakuriDoll, x_ec, y_f0, facing_104, 1,
@@ -1614,6 +1616,7 @@ case AliceObjectOoedoKarakuriDoll: {
             y_f0 < stage_surface_height() || health_184 < 0) {
             publish_battle_layout_scalar(10.0f);
             select_sequence(6);
+            field_114 = 1;
             stage_projection_enabled_135 = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_unparented(AliceObjectOoedoKarakuriDoll, x_ec, y_f0, facing_104, 1,
@@ -1690,6 +1693,7 @@ case AliceObjectOoedoKarakuriDoll: {
             y_f0 < stage_surface_height() || health_184 < 0) {
             publish_battle_layout_scalar(10.0f);
             select_sequence(6);
+            field_114 = 1;
             stage_projection_enabled_135 = 0;
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_unparented(AliceObjectOoedoKarakuriDoll, x_ec, y_f0, facing_104, 1,
