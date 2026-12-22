@@ -87,11 +87,12 @@ public:
     unsigned char unknown_830[0x60];
     short doll_counters_890[4];
     short doll_orbit_phase_898;
-    unsigned char unknown_89a[2];
+    short story_doll_count_89a;
     float placed_doll_x_89c[4];
     float placed_doll_y_8ac[4];
     unsigned char orbit_doll_command_pending_8bc;
     unsigned char placed_doll_consumed_8bd[4];
+    unsigned char check_469ef0();
     void dispatch_character_wave_handle(unsigned index);
     void apply_guard_crush(short amount);
     void dispatch_indexed_event_member(unsigned index);
