@@ -11,6 +11,9 @@ enum AliceUpdateConstants {
     AliceObjectAction910 = 910,
     AliceObjectAction920 = 920,
     AliceObjectAction930 = 930,
+    AliceObjectAction931 = 931,
+    AliceObjectAction932 = 932,
+    AliceObjectAction933 = 933,
     AliceObjectArtfulSacrifice = 850,
     AliceObjectDeployableDollChild = 806,
     AliceObjectDollsWar = 854,
@@ -222,6 +225,17 @@ enum CollisionResult {
                            static_cast<float>(RF(400) + 200.0), static_cast<float>(RF(7))}; \
         spawn_parented(933, x_ec, y_f0, facing_104, 1, packet, 3); \
     }
+#define SNAP_TO_MUZZLE() \
+    facing_104 = related_39c->facing_104; \
+    x_ec = static_cast<float>( \
+        facing_104 * related_39c->frame_data_158->offset_x_98 + related_39c->x_ec); \
+    y_f0 = static_cast<float>(related_39c->y_f0 - related_39c->frame_data_158->offset_y_9c)
+#define ORBIT_XY() \
+    x_ec = static_cast<float>( \
+        lookup_orientation_cosine_quantized_abs(-params_35c[0]) * params_35c[1] * facing_104 + \
+        field_37c); \
+    y_f0 = static_cast<float>( \
+        lookup_orientation_sine_quantized_abs(-params_35c[0]) * params_35c[1] + field_380)
 #define FINISH() do { if (advance_frame()) --lifetime_34c; return; } while (0)
 
 __forceinline bool AliceObjectUpdateView::retire_on_collision5()
@@ -6707,6 +6721,201 @@ case AliceObjectAction930: {
         sequence_index_13e == 16)
         select_sequence(5);
     return;
+}
+case AliceObjectAction931: {
+    if (sequence_index_13e >= 1 && sequence_index_13e <= 3) {
+        if (owner_398->check_469ef0() && word_36c <= 1)
+            RETIRE();
+        if (word_36c <= 1 && related_39c && related_39c->sequence_index_13e != 7)
+            word_36c = 2;
+        if (word_36c == 0) {
+            if (related_39c) {
+                SNAP_TO_MUZZLE();
+            } else {
+                word_36c = 2;
+            }
+            scale_y_120 += static_cast<double>(0.15f);
+            if (scale_y_120 > 1.0f) {
+                scale_y_120 = 1.0f;
+                word_36c = 1;
+                byte_194 = 20;
+                return;
+            }
+        }
+        if (word_36c == 1) {
+            if (time_counter_144 % 2 == 0) {
+                float packet[3] = {0.0f, 0.0f, 7.0f};
+                spawn_parented(AliceObjectAction931,
+                               static_cast<float>(facing_104 * static_cast<double>(RF(960)) + x_ec),
+                               y_f0, facing_104, 1, packet, 3);
+            }
+            if (related_39c) {
+                SNAP_TO_MUZZLE();
+                if (related_39c->word_36c == 1)
+                    word_36c = 2;
+            } else {
+                word_36c = 2;
+            }
+            advance_six(0);
+            if (field_190 != 0 && ++word_36e >= 3) {
+                word_36e = 0;
+                field_190 = 0;
+            }
+        }
+        if (word_36c == 2) {
+            byte_194 = 0;
+            scale_y_120 *= static_cast<double>(0.85f);
+            if (scale_y_120 <= 0.01f)
+                RETIRE();
+        }
+    }
+    if (sequence_index_13e == 5) {
+        if (word_36c == 0) {
+            if (!related_39c)
+                RETIRE();
+            x_ec = related_39c->x_ec;
+            y_f0 = related_39c->y_f0;
+            if (related_39c->word_36c == 2)
+                word_36c = 1;
+            scale_x_11c = static_cast<float>(
+                (time_counter_144 & 2) * static_cast<double>(0.2f) + 1.0);
+            scale_y_120 = scale_x_11c;
+            if (owner_398->check_469ef0())
+                RETIRE();
+        }
+        if (word_36c == 1) {
+            scale_x_11c *= static_cast<double>(0.85f);
+            scale_y_120 = scale_x_11c;
+            if (scale_x_11c < 0.02f)
+                RETIRE();
+        }
+    }
+    if (sequence_index_13e == 7) {
+        scale_x_11c += static_cast<double>(0.05f);
+        scale_y_120 = scale_x_11c;
+        rotation_12c += 30.0;
+        if (related_39c)
+            y_f0 = related_39c->y_f0;
+        if (owner_398->check_469ef0())
+            RETIRE();
+        if (color_a_113 < 10)
+            RETIRE();
+        color_a_113 -= 10;
+        color_g_111 -= 10;
+        color_b_110 -= 10;
+        x_ec = static_cast<float>(facing_104 * 25 + x_ec);
+        if (x_ec > 1380.0f || x_ec < -100.0)
+            RETIRE();
+    }
+    FINISH();
+}
+case AliceObjectAction932: {
+    if (sequence_index_13e <= 2 && (owner_398->check_469ef0() || health_184 < 0)) {
+        select_sequence(3);
+        return;
+    }
+    if (sequence_index_13e == 0) {
+        rotation_12c += 30.0;
+        if (time_counter_144 >= 120) {
+            next_sequence_block();
+            byte_358 = -1;
+            if (x_ec - owner_398->x_ec > 0.0)
+                facing_104 = -1;
+            else
+                facing_104 = 1;
+            owner_398->dispatch_character_wave_handle(8);
+            turn_heading(0.0f, 180.0f, 100.0f);
+            rotation_12c = 0.0f;
+            return;
+        }
+        motion_004.set_components(params_35c[0], params_35c[1]);
+        params_35c[1] *= static_cast<double>(0.95f);
+        MOVE();
+    }
+    if (sequence_index_13e == 1) {
+        if (time_counter_144 == 0) {
+            float packet[3] = {0.0f, 0.0f, 5.0f};
+            spawn_parented(AliceObjectAction932, x_ec, y_f0, facing_104, 1, packet, 3);
+        }
+        advance_six(0);
+        if (field_190 != 0 && ++word_36c >= 4) {
+            word_36c = 0;
+            field_190 = 0;
+        }
+        motion_004.set_components(params_35c[0], params_35c[1]);
+        params_35c[1] += 0.2f;
+        if (params_35c[1] >= 15.0)
+            params_35c[1] = 15.0f;
+        MOVE();
+        if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -300.0f)
+            RETIRE();
+    }
+    if (sequence_index_13e == 3) {
+        SPEED_LIMIT5();
+        velocity_y_f8 -= 0.5;
+        x_ec = velocity_x_f4 + x_ec;
+        y_f0 = velocity_y_f8 + y_f0;
+        rotation_12c += 15.0;
+        if (color_a_113 < 20)
+            RETIRE();
+        color_a_113 -= 20;
+    }
+    if (sequence_index_13e == 5) {
+        rotation_12c += 25.0;
+        if (!related_39c)
+            RETIRE();
+        if (related_39c->sequence_index_13e != 1) {
+            if (color_a_113 < 20)
+                RETIRE();
+            scale_x_11c += static_cast<double>(0.1f);
+            color_a_113 -= 20;
+            color_r_112 -= 20;
+            color_g_111 -= 20;
+        } else {
+            x_ec = related_39c->x_ec;
+            y_f0 = related_39c->y_f0;
+            scale_x_11c += static_cast<double>(0.1f);
+            if (scale_x_11c > 3.0f)
+                scale_x_11c = 2.5f;
+            scale_y_120 = scale_x_11c;
+            if (color_a_113 <= 225)
+                color_a_113 += 30;
+            else
+                color_a_113 = 255;
+        }
+    }
+    FINISH();
+}
+case AliceObjectAction933: {
+    if (sequence_index_13e <= 6) {
+        params_35c[1] *= static_cast<double>(0.95f);
+        scale_x_11c *= static_cast<double>(0.98f);
+        scale_y_120 = scale_x_11c;
+        rotation_12c = field_378 + rotation_12c;
+        if (owner_398->check_469ef0())
+            word_36c = 2;
+        if (word_36c == 0) {
+            if (color_a_113 <= 240) {
+                color_a_113 += 15;
+            } else {
+                color_a_113 = 255;
+                word_36c = 1;
+            }
+            ORBIT_XY();
+        }
+        if (word_36c == 1) {
+            ++word_36e;
+            ORBIT_XY();
+            word_36c = 2;
+        }
+        if (word_36c == 2) {
+            ORBIT_XY();
+            if (color_a_113 <= 5)
+                RETIRE();
+            color_a_113 -= 5;
+        }
+    }
+    FINISH();
 }
 case FighterObjectParticle: {
 update_ping_pong_motion();FINISH();
