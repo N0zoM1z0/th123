@@ -3143,7 +3143,7 @@ case AliceObjectMelee: {
                 field_378 = static_cast<float>(
                     lookup_orientation_cosine_quantized_abs(params_35c[0]) * 5.0 + field_378);
                 field_37c = static_cast<float>(
-                    lookup_orientation_sine_quantized_abs(params_35c[0]) * 15.0 + field_37c);
+                    lookup_orientation_sine_quantized_abs(params_35c[0]) * 10.0 + field_37c);
             } else {
                 select_sequence(3);
                 if (x_ec - owner_398->x_ec > 0.0f)
@@ -3604,7 +3604,7 @@ case AliceObjectLittleLegion: {
 
     if(sequence_index_13e<=1) {
         field_378 = facing_104 * field_380 + field_378;
-        field_380 -= 1.0;
+        field_380 -= 1.5;
         if (field_380 < 1.0f)
             field_380 = 1.0f;
         word_374 += 3;
@@ -3885,6 +3885,7 @@ case AliceObjectReturnInanimateness: {
     if (sequence_index_13e == 0) {
         rotation_12c += 30.0;
         if (static_cast<double>(y_f0) + velocity_y_f8 <= stage_surface_height()) {
+            field_114 = 1;
             publish_battle_layout_scalar(10.0f);
             next_sequence_block();
             float packet[3] = {0.0f, 0.0f, 2.0f};
@@ -3892,7 +3893,7 @@ case AliceObjectReturnInanimateness: {
             spawn_unparented(AliceObjectReturnInanimateness, x_ec, y_f0, facing_104, 1,
                                             packet, 3);
             owner_398->dispatch_character_wave_handle(25);
-            velocity_y_f8 = static_cast<float>(-velocity_y_f8 * 0.5);
+            velocity_y_f8 = 17.5f;
             velocity_x_f4 *= static_cast<double>(0.2f);
             return;
         }
@@ -4002,7 +4003,7 @@ case AliceObjectDollsWar: {
                 lookup_orientation_sine_quantized_abs(
                     static_cast<float>(params_35c[3] + static_cast<double>(word_372))) *
                     (lookup_orientation_sine_quantized_abs(static_cast<float>(word_374)) *
-                     200.0) +
+                     250.0) +
                 field_37c);
         }
     }
@@ -5542,7 +5543,8 @@ case SPELL_COMMANDED_DOLL: {
  {
     short entryPhase=sequence_index_13e;switch(entryPhase) {
     case 1:case 2: {
-        if (owner_398->action_id_13c != SPELL_COMMAND_PLACED_DOLLS ||
+        if ((owner_398->action_id_13c != SPELL_COMMAND_PLACED_DOLLS &&
+             owner_398->action_id_13c != 659) ||
             owner_398->sequence_index_13e != 1) {
             select_sequence(3);
             return;
@@ -5587,10 +5589,11 @@ case SPELL_COMMANDED_DOLL: {
     case 4: {
         advance_six(0);
         advance_phase(0);
-        if (owner_398->action_id_13c != SPELL_COMMAND_PLACED_DOLLS ||
+        if ((owner_398->action_id_13c != SPELL_COMMAND_PLACED_DOLLS &&
+             owner_398->action_id_13c != 659) ||
             owner_398->sequence_index_13e != 1)
             RETIRE();
-        publish_bounds(0, 10, static_cast<int>(scale_x_11c * 256.0), -10,
+        publish_bounds(0, 40, static_cast<int>(scale_x_11c * 256.0), -40,
                                   static_cast<short>(static_cast<int>(rotation_12c)), 0, 0);
         if (update_from_owner_and_target(6))
             return;
