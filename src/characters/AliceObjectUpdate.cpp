@@ -1335,29 +1335,30 @@ case AliceObjectNingyouKasou: {
                 spawn_unparented(AliceObjectNingyouKasou, x_ec, y_f0, facing_104, 1,
                                                 packet, 3);
                 owner_398->dispatch_character_wave_handle(6);
-                velocity_y_f8 = static_cast<float>(-velocity_y_f8 * 0.25);
+                field_114 = 1;
+                velocity_y_f8 = static_cast<float>(RF(10) - velocity_y_f8 * 0.25);
                 velocity_x_f4 *= static_cast<double>(0.2f);
                 return;
             }
         }
-        if (static_cast<double>(y_f0) + velocity_y_f8 <= stage_surface_height()) {
-            y_f0 = stage_surface_height();
-            publish_battle_layout_scalar(5.0f);
-            next_sequence_block();
-            float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented(AliceObjectNingyouKasou, x_ec, y_f0, facing_104, 1,
-                                            packet, 3);
-            owner_398->dispatch_character_wave_handle(6);
-            velocity_y_f8 = static_cast<float>(-velocity_y_f8 * 0.25);
-            velocity_x_f4 *= static_cast<double>(0.2f);
+        if (!(static_cast<double>(y_f0) + velocity_y_f8 <= stage_surface_height()) && health_184 >= 0) {
+            if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 ||
+                y_f0 < -160.0f)
+                RETIRE();
+            velocity_y_f8 -= 1.0;
+            MOVE();
+        } else {
+                publish_battle_layout_scalar(5.0f);
+                next_sequence_block();
+                float packet[3] = {0.0f, 0.0f, 2.0f};
+                spawn_unparented(AliceObjectNingyouKasou, x_ec, y_f0, facing_104, 1,
+                                                packet, 3);
+                owner_398->dispatch_character_wave_handle(6);
+                field_114 = 1;
+                velocity_y_f8 = static_cast<float>(RF(10) - velocity_y_f8 * 0.25);
+                velocity_x_f4 *= static_cast<double>(0.2f);
             return;
         }
-        if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 ||
-            y_f0 < -160.0)
-            RETIRE();
-        velocity_y_f8 -= 1.0;
-        x_ec = static_cast<float>(static_cast<double>(facing_104) * velocity_x_f4 + x_ec);
-        y_f0 += velocity_y_f8;
         break;
     }
     case 1:
@@ -1366,8 +1367,7 @@ case AliceObjectNingyouKasou: {
             RETIRE();
         color_a_113 -= 5;
         velocity_y_f8 -= 0.5;
-        x_ec = static_cast<float>(static_cast<double>(facing_104) * velocity_x_f4 + x_ec);
-        y_f0 += velocity_y_f8;
+        MOVE();
         break;
     case 2:
         advance_six(0);
@@ -1378,9 +1378,9 @@ case AliceObjectNingyouKasou: {
         color_a_113 -= 10;
         color_g_111 -= 10;
         color_b_110 -= 10;
-        FINISH();
+        break;
     case 3:
-        scale_x_11c += static_cast<double>(0.02f);
+        scale_x_11c += static_cast<double>(0.04f);
         scale_y_120 = scale_x_11c;
         if (time_counter_144 > 0) {
             if (color_b_110 <= 20) {
