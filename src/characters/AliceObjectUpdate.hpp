@@ -181,6 +181,7 @@ public:
     void update_default_action();
     unsigned char advance_six(int limit);
     unsigned char advance_phase(int limit);
+    void release_secondary();
     float stage_surface_height();
     void publish_bounds(int left, int top, int right, int bottom, short angle, short scale_x, short scale_y);
     void turn_heading(float bias, float max_step, float y_offset);

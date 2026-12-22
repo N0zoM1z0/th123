@@ -5,6 +5,7 @@ namespace th123 {
 
 enum AliceUpdateConstants {
     AliceObjectAction812 = 812,
+    AliceObjectAction822 = 822,
     AliceObjectArtfulSacrifice = 850,
     AliceObjectDeployableDollChild = 806,
     AliceObjectDollsWar = 854,
@@ -1900,6 +1901,138 @@ case AliceObjectNingyouSensou: {
     return;
 }
 
+}
+case AliceObjectAction822: {
+    skill_index_18c = 10;
+    if (sequence_index_13e <= 4) {
+        if (sequence_index_13e <= 2) {
+            if (emit_repeated(0, 1, 3)) {
+                select_sequence(5);
+                return;
+            }
+        } else {
+            if (emit_repeated(0, 0, 0)) {
+                select_sequence(5);
+                return;
+            }
+        }
+    }
+    if (sequence_index_13e == 0) {
+        rotation_12c += 20.0;
+        motion_004.set_components(params_35c[0], params_35c[1]);
+        params_35c[1] *= static_cast<double>(0.98f);
+        if (time_counter_144 == 10) {
+            velocity_y_f8 = 0.0f;
+            velocity_x_f4 = 0.0f;
+            rotation_12c = -RF(15);
+            next_sequence_block();
+            byte_358 = 1;
+            return;
+        }
+        MOVE();
+    }
+    if (sequence_index_13e == 1 || sequence_index_13e == 2) {
+        if (owner_398->action_id_13c == 550 || owner_398->action_id_13c == 551) {
+            if (owner_398->sequence_index_13e == 1)
+                word_36c = 1;
+            if (word_36c == 1) {
+                if (++word_36e >= static_cast<int>(params_35c[3])) {
+                    owner_398->dispatch_character_wave_handle(14);
+                    float packet[3];
+                    packet[0] = static_cast<float>(rotation_12c - static_cast<double>(RF(10)));
+                    packet[1] = static_cast<float>(RF(10) + 15.0 + params_35c[4]);
+                    packet[2] = 6.0f;
+                    spawn_unparented(AliceObjectAction822,
+                                     static_cast<float>(static_cast<double>(30 * facing_104) + x_ec),
+                                     static_cast<float>(y_f0 + 15.0), facing_104, 1, packet, 3);
+                    select_sequence(3);
+                    return;
+                }
+            }
+        } else {
+            select_sequence(4);
+            return;
+        }
+    }
+    if (sequence_index_13e == 3 && time_counter_144 >= 30) {
+        rotation_12c = 0.0f;
+        next_sequence_block();
+        return;
+    }
+    if (sequence_index_13e == 4) {
+        if (update_owner_tracking_and_proximity())
+            return;
+        x_ec = velocity_x_f4 + x_ec;
+        y_f0 = velocity_y_f8 + y_f0;
+    }
+    if (sequence_index_13e == 5) {
+        if (velocity_x_f4 > 5.0f)
+            velocity_x_f4 = 5.0f;
+        if (velocity_x_f4 < -5.0f)
+            velocity_x_f4 = -5.0f;
+        if (velocity_y_f8 > 5.0f)
+            velocity_y_f8 = 5.0f;
+        if (velocity_y_f8 < -5.0f)
+            velocity_y_f8 = -5.0f;
+        velocity_y_f8 -= 0.5;
+        x_ec = velocity_x_f4 + x_ec;
+        y_f0 = velocity_y_f8 + y_f0;
+        rotation_12c += 15.0;
+        if (color_a_113 < 20)
+            RETIRE();
+        color_a_113 -= 20;
+    }
+    if (sequence_index_13e == 6) {
+        if (frame_index_140 == 0) {
+            if (word_36c == 0) {
+                if (emit_repeated(0, 0, 4))
+                    RETIRE();
+                advance_phase(10);
+                if (field_190 == 6 || field_190 == 2 || field_190 == 4 || field_190 == 8) {
+                    word_36c = 1;
+                    velocity_x_f4 = static_cast<float>(-4.0 - RF(20) * static_cast<double>(0.1f));
+                    velocity_y_f8 = static_cast<float>(RF(30) * static_cast<double>(0.1f) + 12.0);
+                    release_secondary();
+                    return;
+                }
+                if (field_190 == 1 || field_190 == 7) {
+                    field_37c = target_170->x_ec - x_ec;
+                    field_380 = target_170->y_f0 - y_f0;
+                    velocity_x_f4 = 0.0f;
+                    velocity_y_f8 = 0.0f;
+                    set_sequence_frame(1);
+                    release_secondary();
+                    return;
+                }
+                velocity_y_f8 -= static_cast<double>(0.35f);
+                velocity_x_f4 -= static_cast<double>(0.1f);
+                if (velocity_x_f4 < 2.0f)
+                    velocity_x_f4 = 2.0f;
+                rotation_12c = -atan2_degrees(velocity_y_f8, velocity_x_f4);
+            } else {
+                rotation_12c -= 30.0;
+                if (color_a_113 < 10)
+                    RETIRE();
+                color_a_113 -= 10;
+                velocity_y_f8 -= 0.25;
+            }
+        }
+        if (frame_index_140 == 1) {
+            x_ec = target_170->x_ec - field_37c;
+            y_f0 = target_170->y_f0 - field_380;
+            if (time_counter_144 >= 10) {
+                if (color_a_113 < 15)
+                    RETIRE();
+                color_a_113 -= 15;
+            }
+        }
+        if (x_ec > 1780.0 || x_ec < -500.0 || y_f0 > 1280.0f || y_f0 < -200.0)
+            RETIRE();
+        MOVE();
+    }
+    if (sequence_index_13e == 7 && update_from_owner_and_target(5))
+        return;
+    FINISH();
 }
 case COMMANDED_DOLL: {
 
