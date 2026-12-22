@@ -3616,7 +3616,8 @@ case AliceObjectShanghaiDoll: {
         y_f0 = static_cast<float>(owner_398->y_f0 + 115.0);
     }
     if (sequence_index_13e == 1) {
-        if (owner_398->action_id_13c != AliceSpellShanghaiDoll || owner_398->sequence_index_13e >= 3) {
+        if ((owner_398->action_id_13c != 602 && owner_398->action_id_13c != 652) ||
+                ((owner_398->action_id_13c == 602 || owner_398->action_id_13c == 652) && owner_398->sequence_index_13e >= 3)) {
             field_378 = 0.0f;
             field_37c = 0.0f;
             field_380 = 0.0f;
@@ -3663,18 +3664,22 @@ case AliceObjectShanghaiDoll: {
             if (owner_398->action_id_13c > FighterLastBeforeHitReaction &&
                 owner_398->action_id_13c < FighterStandingGuardFirst)
                 RETIRE();
-            if (owner_398->action_id_13c != AliceSpellShanghaiDoll || sequence_index_13e == 3)
+            if ((owner_398->action_id_13c != 602 && owner_398->action_id_13c != 652) ||
+                ((owner_398->action_id_13c == 602 || owner_398->action_id_13c == 652) && owner_398->sequence_index_13e == 3))
                 word_36c = 1;
         }
         if(word_36c==1) {scale_x_11c*=static_cast<double>(0.85f);scale_y_120=scale_x_11c;if(scale_x_11c<0.02f) RETIRE();}
     }
     if(sequence_index_13e==6) {
-        if (owner_398->action_id_13c <= FighterLastBeforeHitReaction ||
-            owner_398->action_id_13c >= FighterStandingGuardFirst) {
-            if (word_36c <= 1 && owner_398->action_id_13c != AliceSpellShanghaiDoll)
+        if (owner_398->action_id_13c > FighterLastBeforeHitReaction &&
+            owner_398->action_id_13c < FighterStandingGuardFirst) {
+            if (word_36c <= 1)
+                RETIRE();
+        } else if (word_36c <= 1) {
+            if ((owner_398->action_id_13c != 602 && owner_398->action_id_13c != 652) ||
+                ((owner_398->action_id_13c == 602 || owner_398->action_id_13c == 652) && owner_398->sequence_index_13e == 3))
                 word_36c = 2;
-        } else if (word_36c <= 1)
-            RETIRE();
+        }
         if (word_36c == 0) {
             if (related_39c) {
                 x_ec = related_39c->x_ec;
@@ -3817,7 +3822,6 @@ case AliceObjectDollsWar: {
 
     if(sequence_index_13e<=1) {
         if(params_35c[3]<=359.0f) {
-            field_378 = facing_104 * field_380 + field_378;
             field_380 -= 2.0;
             if (field_380 < 2.0f)
                 field_380 = 2.0f;
@@ -3829,28 +3833,27 @@ case AliceObjectDollsWar: {
                 static_cast<float>(params_35c[3] + static_cast<double>(word_372)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(word_374));
-            x_ec = static_cast<float>(elevationX * 100.0 * orbitX + field_378);
+            x_ec = static_cast<float>(elevationX * 150.0 * orbitX + field_378);
             y_f0 = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
                     static_cast<float>(params_35c[3] + static_cast<double>(word_372))) *
                     (lookup_orientation_sine_quantized_abs(static_cast<float>(word_374)) *
-                     100.0) +
+                     150.0) +
                 field_37c);
         }
         else {
-            field_378 = facing_104 * field_380 + field_378;
             field_380 -= 2.0;
             if (field_380 < 2.0f)
                 field_380 = 2.0f;
             word_374 += 3;
-            word_372 -= 4 * facing_104;
+            word_372 += -4 * facing_104;
             if (word_374 >= 90)
                 word_374 = 90;
             double orbitX = lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(params_35c[3] + static_cast<double>(word_372)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(word_374));
-            x_ec = static_cast<float>(elevationX * 200.0 * orbitX + field_378);
+            x_ec = static_cast<float>(elevationX * 250.0 * orbitX + field_378);
             y_f0 = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
                     static_cast<float>(params_35c[3] + static_cast<double>(word_372))) *
