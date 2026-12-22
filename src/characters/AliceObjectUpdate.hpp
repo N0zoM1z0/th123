@@ -188,7 +188,7 @@ public:
     void set_secondary_alpha(unsigned char alpha);
     void update_ping_pong_motion();
     void replace_secondary(int action, float alpha_step, int a, int b, int c);
-    void emit_effect(int action, float x, float y, int facing, int layer);
+    void emit_effect(int action, float x, float y, unsigned char facing, int layer);
     void dispatch_indexed_event_member(unsigned index);
     void publish_battle_layout_scalar(float value);
     void set_hue_color(int degrees);
@@ -211,7 +211,8 @@ public:
     unsigned char unknown_38c[0xc];
     AliceUpdateFighterView *owner_398;
     AliceObjectUpdateView *related_39c;
-    short placed_doll_slot_3a0;
+    unsigned char unknown_3a0[0xc];
+    short placed_doll_slot_3ac;
     __forceinline bool retire_on_collision5();
     __forceinline bool emit_or_retire(int mode, int c1, int c2);
     __forceinline bool is_oob() const;
@@ -236,7 +237,7 @@ ALICE_CHECK(AliceObjectUpdateView, owner_398, 0x398);
 ALICE_CHECK(AliceObjectUpdateView, x_ec, 0xec);
 ALICE_CHECK(AliceObjectUpdateView, facing_104, 0x104);
 ALICE_CHECK(AliceObjectUpdateView, byte_194, 0x194);
-ALICE_CHECK(AliceObjectUpdateView, placed_doll_slot_3a0, 0x3a0);
+ALICE_CHECK(AliceObjectUpdateView, placed_doll_slot_3ac, 0x3ac);
 #undef ALICE_CHECK
 } // namespace th123
 #endif

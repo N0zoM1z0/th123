@@ -152,7 +152,7 @@ case AliceObjectShotBChild: {
             if (field_190 != 0) {
                 if (field_190 == th123::CollisionClashInterrupted) byte_194 = 0;
                 next_sequence_frame();
-                float packet[4] = {0.0f, 0.0f, 7.0f, static_cast<float>(params_35c[3] + time_counter_144 * 4.0)};
+                float packet[4] = {0.0f, 0.0f, 7.0f, static_cast<float>(static_cast<float>(time_counter_144) * 4.0 + params_35c[3])};
                 spawn_unparented(AliceObjectShotBChild, x_ec, y_f0, facing_104, 1,
                                                 packet, 4);
                 return;
@@ -553,6 +553,7 @@ case AliceObjectShot6BChild: {
     if(field_190==th123::CollisionClashOverpowered) RETIRE();
     if(sequence_index_13e<=6) {
         if(frame_index_140==0) {
+            set_hue_color(static_cast<int>(params_35c[3]) + time_counter_144 * 8);
             params_35c[1] -= 2.0;
             if (params_35c[1] < 0.5f)
                 params_35c[1] = 0.5f;
@@ -566,12 +567,13 @@ case AliceObjectShot6BChild: {
                 next_sequence_frame();
                 params_35c[1] = 0.5f;
                 for (int count = 4; count != 0; --count) {
-                    float packet[3];
+                    float packet[4];
                     packet[0] = RF(360);
                     packet[1] = static_cast<float>(static_cast<double>(RF(30)) + 10.0);
                     packet[2] = static_cast<float>(sequence_index_13e + 7);
+                    packet[3] = static_cast<float>(static_cast<float>(time_counter_144) * 8.0 + params_35c[3]);
                     spawn_unparented(AliceObjectShot6BChild, x_ec, y_f0, facing_104, 1,
-                                                    packet, 3);
+                                                    packet, 4);
                 }
                 return;
             }
@@ -594,6 +596,7 @@ case AliceObjectShot6BChild: {
             color_a_113 -= 20;
         }
     } else {
+        set_hue_color(static_cast<int>(params_35c[3]) + time_counter_144 * 8);
         params_35c[1] -= 2.0;
         if (params_35c[1] < 0.5f)
             params_35c[1] = 0.5f;
@@ -615,7 +618,7 @@ case DEPLOYABLE_DOLL: {
          select_sequence(6);
      short phase = sequence_index_13e;
      if (phase != 6 && phase != 7 &&
-         (health_184 < -500 || owner_398->health_184 <= 0))
+         (health_184 < -600 || owner_398->health_184 <= 0))
          select_sequence(6);
      switch (sequence_index_13e) {
      case 0: {
@@ -654,8 +657,7 @@ case DEPLOYABLE_DOLL: {
                 AliceUpdateFighterView *target = target_170;
                 field_380 = -atan2_degrees(
                     static_cast<float>(target->y_f0 + 100.0 - y_f0),
-                    static_cast<float>((target->x_ec - static_cast<double>(x_ec)) *
-                                       facing_104));
+                    static_cast<float>((target->x_ec - x_ec) * facing_104));
                 if (field_380 < -80.0f)
                     field_380 = -80.0f;
                 if (field_380 > 80.0f)
@@ -668,31 +670,31 @@ case DEPLOYABLE_DOLL: {
             }
             if(time_counter_144>=90) next_sequence_block();
         }else {
-            if (time_counter_144 % 3 == 0 && word_36c <= 7) {
+            if (time_counter_144 % 3 == 0 && word_36c <= 7 && x_ec > -40.0f && x_ec < 1320.0f) {
                 owner_398->dispatch_character_wave_handle(0);
                 ++word_36c;
                 AliceUpdateFighterView *target = target_170;
                 field_380 = -atan2_degrees(
                     static_cast<float>(target->y_f0 + 100.0 - y_f0),
-                    static_cast<float>((target->x_ec - static_cast<double>(x_ec)) *
-                                       facing_104));
+                    static_cast<float>((target->x_ec - x_ec) * facing_104));
                 if (field_380 < -80.0f)
                     field_380 = -80.0f;
                 if (field_380 > 80.0f)
                     field_380 = 80.0f;
-                float packet[3];
-                packet[0] = static_cast<float>(static_cast<double>(RF(20)) + field_380 - 10.0);
+                float packet[4];
+                packet[0] = static_cast<float>(field_380 + 18.0 - word_36c * 4.0);
                 packet[1] = 12.5f;
-                packet[2] = static_cast<float>(word_36c % 7);
+                packet[2] = 0.0f;
+                packet[3] = 0.0f;
                 spawn_unparented(
                     AliceObjectDeployableDollChild, static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
                     static_cast<float>(y_f0 + 5.0), facing_104, 1,
-                    packet, 3);
-                packet[2] = static_cast<float>(static_cast<double>(word_36c % 7) + 7.0);
+                    packet, 4);
+                packet[2] = 7.0f;
                 spawn_unparented(
                     AliceObjectDeployableDollChild, static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
                     static_cast<float>(y_f0 + 5.0), facing_104, 1,
-                    packet, 3);
+                    packet, 4);
             }
             if (time_counter_144 >= 30)
                 next_sequence_block();
@@ -709,18 +711,20 @@ case DEPLOYABLE_DOLL: {
             velocity_y_f8 = -5.0f;
         velocity_y_f8 -= 0.5;
         x_ec = velocity_x_f4 + x_ec;
-        y_f0 += velocity_y_f8;
+        y_f0 = velocity_y_f8 + y_f0;
         rotation_12c += 15.0;
         if (color_a_113 < 10)
             RETIRE();
         color_a_113 -= 10;
         break;
     case 7: {
-        if (owner_398->action_id_13c == SPELL_COMMAND_PLACED_DOLLS &&
+        if ((owner_398->action_id_13c == SPELL_COMMAND_PLACED_DOLLS ||
+             owner_398->action_id_13c == 659) &&
             owner_398->sequence_index_13e == 1 && related_39c) {
             if ((related_39c->action_id_13c == DEPLOYABLE_DOLL &&
                  related_39c->sequence_index_13e == 8) ||
                 related_39c->action_id_13c == SPELL_COMMANDED_DOLL) {
+                scale_y_120 = 5.0f;
                 set_action(SPELL_COMMANDED_DOLL);
                 select_sequence(4);
                 byte_194 = 1;
@@ -731,36 +735,50 @@ case DEPLOYABLE_DOLL: {
         if(update_from_owner_and_target(6)) return;break;
     }
     case 8: {
-        if (owner_398->health_184 <= 0 || target_170->health_184 <= 0) {
+        if (owner_398->health_184 > 0 && target_170->health_184 > 0) {
+            if (owner_398->placed_doll_consumed_8bd[placed_doll_slot_3ac] != 0) {
+                // The projectile already removed this slot from the count.
+                next_sequence_block();
+                owner_398->placed_doll_consumed_8bd[placed_doll_slot_3ac] = 0;
+                return;
+            }
+            owner_398->placed_doll_x_89c[placed_doll_slot_3ac] = x_ec;
+            owner_398->placed_doll_y_8ac[placed_doll_slot_3ac] = y_f0;
+            if (owner_398->action_id_13c == COMMAND_PLACED_DOLLS &&
+                owner_398->sequence_index_13e == 1) {
+                --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
+                set_action(COMMANDED_DOLL);
+                select_sequence(1);
+                time_counter_144 = 0;
+                return;
+            }
+            if ((owner_398->action_id_13c == SPELL_COMMAND_PLACED_DOLLS ||
+                 owner_398->action_id_13c == 659) &&
+                owner_398->sequence_index_13e == 1) {
+                --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
+                set_action(SPELL_COMMANDED_DOLL);
+                select_sequence(1);
+                word_36c = 0;
+                byte_194 = 1;
+                time_counter_144 = 0;
+                return;
+            }
+            if ((owner_398->action_id_13c == 566 || owner_398->action_id_13c == 569) &&
+                owner_398->orbit_doll_command_pending_8bc == 1) {
+                --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
+                set_action(AliceObjectOrbitDollAllActivation);
+                select_sequence(7);
+                if (x_ec > target_170->x_ec)
+                    facing_104 = -1;
+                if (x_ec < target_170->x_ec)
+                    facing_104 = 1;
+                time_counter_144 = 0;
+                return;
+            }
+        } else {
             --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
-            owner_398->placed_doll_consumed_8bd[placed_doll_slot_3a0] = 0;
+            owner_398->placed_doll_consumed_8bd[placed_doll_slot_3ac] = 0;
             select_sequence(6);
-            return;
-        }
-        if (owner_398->placed_doll_consumed_8bd[placed_doll_slot_3a0] != 0) {
-            // The projectile already removed this slot from the count.
-            next_sequence_block();
-            owner_398->placed_doll_consumed_8bd[placed_doll_slot_3a0] = 0;
-            return;
-        }
-        owner_398->placed_doll_x_89c[placed_doll_slot_3a0] = x_ec;
-        owner_398->placed_doll_y_8ac[placed_doll_slot_3a0] = y_f0;
-        if (owner_398->action_id_13c == COMMAND_PLACED_DOLLS &&
-            owner_398->sequence_index_13e == 1) {
-            --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
-            set_action(COMMANDED_DOLL);
-            select_sequence(1);
-            time_counter_144 = 0;
-            return;
-        }
-        if (owner_398->action_id_13c == SPELL_COMMAND_PLACED_DOLLS &&
-            owner_398->sequence_index_13e == 1) {
-            --owner_398->doll_counters_890[PLACED_DOLL_COUNT];
-            set_action(SPELL_COMMANDED_DOLL);
-            select_sequence(1);
-            word_36c = 0;
-            byte_194 = 1;
-            time_counter_144 = 0;
             return;
         }
         break;
@@ -776,10 +794,10 @@ case DEPLOYABLE_DOLL: {
         if (level == 4 || owner_398->skill_levels_6a4[11] == 4) maximum = 3;
         short index = owner_398->doll_counters_890[PLACED_DOLL_COUNT];
         if (index <= maximum) {
-            placed_doll_slot_3a0 = index;
+            placed_doll_slot_3ac = index;
             ++owner_398->doll_counters_890[PLACED_DOLL_COUNT];
-            owner_398->placed_doll_x_89c[placed_doll_slot_3a0] = x_ec;
-            owner_398->placed_doll_y_8ac[placed_doll_slot_3a0] = y_f0;
+            owner_398->placed_doll_x_89c[placed_doll_slot_3ac] = x_ec;
+            owner_398->placed_doll_y_8ac[placed_doll_slot_3ac] = y_f0;
             select_sequence(8);
         }
     }
@@ -792,13 +810,15 @@ case AliceObjectDeployableDollChild: {
     if(field_190==th123::CollisionClashOverpowered) RETIRE();
     if(sequence_index_13e<=6) {
         if (frame_index_140 == 0) {
+            set_hue_color(time_counter_144 * 4);
             if (emit_repeated(0, 0, 4))
                 RETIRE();
             if (field_190 != 0 || time_counter_144 > 60) {
                 next_sequence_frame();
-                float packet[3] = {0.0f, 0.0f, static_cast<float>(sequence_index_13e + 7)};
+                float packet[4] = {0.0f, 0.0f, static_cast<float>(sequence_index_13e + 7),
+                                   static_cast<float>(time_counter_144 * 4.0)};
                 spawn_unparented(AliceObjectDeployableDollChild, x_ec, y_f0, facing_104, 1,
-                                                packet, 3);
+                                                packet, 4);
                 return;
             }
             if ((x_ec > 1380.0f || x_ec < -100.0f || y_f0 > 1000.0f ||
@@ -808,7 +828,7 @@ case AliceObjectDeployableDollChild: {
             MOVE();
         }
         if(frame_index_140==1) {scale_x_11c*=static_cast<double>(0.85f);scale_y_120=scale_x_11c;if(color_a_113<=20) RETIRE();color_a_113-=20;}
-    }else {scale_x_11c+=static_cast<double>(0.02f);scale_y_120=scale_x_11c;if(color_a_113<=10) RETIRE();color_a_113-=10;}FINISH();
+    }else {set_hue_color(static_cast<int>(params_35c[3]) + time_counter_144 * 4);scale_x_11c+=static_cast<double>(0.02f);scale_y_120=scale_x_11c;if(color_a_113<=10) RETIRE();color_a_113-=10;}FINISH();
 
 }
 case AliceObjectShot6BChildB: {
@@ -826,7 +846,18 @@ case AliceObjectShot6BChildB: {
                         facing_104, 1);
         RETIRE();
     }
-    short frame=frame_index_140;if(frame<=1 && (!related_39c || related_39c->sequence_index_13e==6)) {set_sequence_frame(2);return;}
+    short frame=frame_index_140;
+    if (frame <= 1) {
+        if (related_39c) {
+            if (related_39c->sequence_index_13e == 6) {
+                set_sequence_frame(2);
+                return;
+            }
+        } else {
+            set_sequence_frame(2);
+            return;
+        }
+    }
     if (frame == 0 && time_counter_144 >= 20) {
         scale_y_120 += static_cast<double>(0.15f);
         if (scale_y_120 >= 2.0f) {
