@@ -6616,12 +6616,12 @@ case AliceObjectAction930: {
             select_sequence(6);
             return;
         }
-        if (owner_398->word_7d0 == 2) {
-            select_sequence(9);
-            return;
+        if (owner_398->word_7d0 != 2) {
+            MOVE();
+            break;
         }
-        MOVE();
-        break;
+        select_sequence(9);
+        return;
     }
     case 6:
     case 7:
