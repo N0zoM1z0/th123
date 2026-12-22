@@ -2332,7 +2332,8 @@ case AliceObjectSummonOrbitDoll: {
                          ? 1
                          : -1;
         if(owner_398->health_184<=0) {next_sequence_block();velocity_x_f4=0.0f;velocity_y_f8=0.0f;return;}
-        if (owner_398->action_id_13c == COMMAND_ONE_ORBIT_DOLL &&
+        if ((owner_398->action_id_13c == COMMAND_ONE_ORBIT_DOLL ||
+             owner_398->action_id_13c == 567) &&
             owner_398->orbit_doll_command_pending_8bc == 1) {
             short count = owner_398->doll_counters_890[ORBIT_DOLL_COUNT];
             if (static_cast<double>(count) == params_35c[2]) {
@@ -2344,7 +2345,8 @@ case AliceObjectSummonOrbitDoll: {
                 return;
             }
         }
-        if (owner_398->action_id_13c == COMMAND_ALL_ORBIT_DOLLS &&
+        if ((owner_398->action_id_13c == COMMAND_ALL_ORBIT_DOLLS ||
+             owner_398->action_id_13c == 569) &&
             owner_398->orbit_doll_command_pending_8bc == 1) {
             --owner_398->doll_counters_890[ORBIT_DOLL_COUNT];
             set_action(AliceObjectOrbitDollAllActivation);
@@ -2417,8 +2419,17 @@ case AliceObjectOrbitDollActivation: {
         y_f0 = static_cast<float>(owner_398->y_f0 + 115.0);
     }
     if (sequence_index_13e == 1) {
-        if (owner_398->action_id_13c != COMMAND_ONE_ORBIT_DOLL ||
-            owner_398->sequence_index_13e >= 3) {
+        int limit = 15;
+        if (owner_398->skill_levels_6a4[7] >= 2)
+            limit = 20;
+        if (owner_398->skill_levels_6a4[7] >= 3)
+            limit = 25;
+        if (owner_398->skill_levels_6a4[7] >= 4)
+            limit = 30;
+        if (time_counter_144 >= limit ||
+            (owner_398->action_id_13c != 565 && owner_398->action_id_13c != 567) ||
+            ((owner_398->action_id_13c == 565 || owner_398->action_id_13c == 567) &&
+             owner_398->sequence_index_13e >= 3)) {
             field_378 = 0.0f;
             field_37c = 0.0f;
             field_380 = 0.0f;
@@ -2465,18 +2476,40 @@ case AliceObjectOrbitDollActivation: {
             if (owner_398->action_id_13c > FighterLastBeforeHitReaction &&
                 owner_398->action_id_13c < FighterStandingGuardFirst)
                 RETIRE();
-            if (owner_398->action_id_13c != COMMAND_ONE_ORBIT_DOLL ||
-                sequence_index_13e == 3)
+            int limit = 15;
+            if (owner_398->skill_levels_6a4[7] >= 2)
+                limit = 20;
+            if (owner_398->skill_levels_6a4[7] >= 3)
+                limit = 25;
+            if (owner_398->skill_levels_6a4[7] >= 4)
+                limit = 30;
+            if (time_counter_144 >= limit ||
+                (owner_398->action_id_13c != 565 && owner_398->action_id_13c != 567) ||
+                ((owner_398->action_id_13c == 565 || owner_398->action_id_13c == 567) &&
+                 owner_398->sequence_index_13e >= 3)) {
                 word_36c = 1;
+            }
         }
         if(word_36c==1) {scale_x_11c*=static_cast<double>(0.85f);scale_y_120=scale_x_11c;if(scale_x_11c<0.02f) RETIRE();}
     }
     if(sequence_index_13e==6) {
         if (owner_398->action_id_13c <= FighterLastBeforeHitReaction ||
             owner_398->action_id_13c >= FighterStandingGuardFirst) {
-            if (word_36c <= 1 &&
-                owner_398->action_id_13c != COMMAND_ONE_ORBIT_DOLL)
-                word_36c = 2;
+            if (word_36c <= 1) {
+                int limit = 15;
+                if (owner_398->skill_levels_6a4[7] >= 2)
+                    limit = 20;
+                if (owner_398->skill_levels_6a4[7] >= 3)
+                    limit = 25;
+                if (owner_398->skill_levels_6a4[7] >= 4)
+                    limit = 30;
+                if (time_counter_144 >= limit ||
+                    (owner_398->action_id_13c != 565 && owner_398->action_id_13c != 567) ||
+                    ((owner_398->action_id_13c == 565 || owner_398->action_id_13c == 567) &&
+                     owner_398->sequence_index_13e >= 3)) {
+                    word_36c = 2;
+                }
+            }
         } else if (word_36c <= 1) {
             for (int index = 0; index < 30; ++index) {
                 double centerY = y_f0 + 10.0;
