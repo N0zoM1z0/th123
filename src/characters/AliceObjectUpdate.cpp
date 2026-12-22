@@ -118,6 +118,15 @@ enum CollisionResult {
     } while (0)
 #define RETIRE() do { --lifetime_34c; return; } while (0)
 #define MOVE() do { x_ec = facing_104 * velocity_x_f4 + x_ec; y_f0 = velocity_y_f8 + y_f0; } while (0)
+#define BUNRAKU_MOVE() \
+    x_ec = facing_104 * velocity_x_f4 + x_ec; \
+    y_f0 = velocity_y_f8 + y_f0; \
+    if (y_f0 <= 0.0f) \
+        y_f0 = 0.0f; \
+    if (x_ec > 1260.0f) \
+        x_ec = 1260.0f; \
+    if (x_ec < 20.0f) \
+        x_ec = 20.0f
 #define FINISH() do { if (advance_frame()) --lifetime_34c; return; } while (0)
 
 __forceinline bool AliceObjectUpdateView::retire_on_collision5()
@@ -4426,26 +4435,33 @@ case AliceObjectHollandDoll: {
     return;
 }
 case AliceObjectFutureBunraku: {
- {
-     if (sequence_index_13e != 15 && sequence_index_13e <= 19) {
-         if (owner_398->action_id_13c >= FighterHitReactionFirst && owner_398->action_id_13c <= FighterHitReactionLast) {
-             select_sequence(15);
-             velocity_x_f4 = 0.0f;
-             velocity_y_f8 = 0.0f;
-             return;
-         }
-     }
-     if (sequence_index_13e != 15 && sequence_index_13e != 16 && sequence_index_13e <= 19) {
-         if (owner_398->action_id_13c != AliceSpellFutureBunraku || owner_398->sequence_index_13e > 1) {
-             rotation_12c = 0.0f;
-             select_sequence(16);
-             velocity_x_f4 = 0.0f;
-             velocity_y_f8 = 0.0f;
-             return;
-         }
-     }
-    switch(sequence_index_13e) {
-    case 0:case 1: {
+    if (sequence_index_13e != 15 && sequence_index_13e <= 19) {
+        if (owner_398->action_id_13c >= FighterHitReactionFirst &&
+            owner_398->action_id_13c <= FighterHitReactionLast) {
+            select_sequence(15);
+            velocity_x_f4 = 0.0f;
+            velocity_y_f8 = 0.0f;
+            return;
+        }
+    }
+    if (sequence_index_13e != 15 && sequence_index_13e != 16 && sequence_index_13e <= 19) {
+        if (owner_398->action_id_13c != AliceSpellFutureBunraku ||
+            owner_398->sequence_index_13e > 1) {
+            select_sequence(15);
+            velocity_x_f4 = -10.0f;
+            velocity_y_f8 = 12.0f;
+            field_114 = 1;
+            float packet[3] = {0.0f, 0.0f, 37.0f};
+            spawn_unparented(AliceObjectFutureBunraku, x_ec, y_f0, facing_104, 1, packet, 3);
+            owner_398->dispatch_character_wave_handle(6);
+            owner_398->publish_battle_layout_scalar(8.0f);
+            return;
+        }
+    }
+    switch (sequence_index_13e) {
+    case 0:
+    case 1: {
+        word_372 = 0;
         if (owner_398->input_horizontal_754 > 0 && facing_104 == -1) {
             facing_104 = 1;
             velocity_x_f4 = -velocity_x_f4;
@@ -4484,38 +4500,57 @@ case AliceObjectFutureBunraku: {
                     velocity_y_f8 = 0.0f;
             }
         }
-        if(sequence_index_13e==0 && velocity_x_f4>5.0f) select_sequence(1);if(sequence_index_13e==1 && velocity_x_f4<5.0f) select_sequence(0);
-        if(owner_398->input_a_75c>0 && owner_398->input_a_75c<4) {
+        if (sequence_index_13e == 0 && velocity_x_f4 > 5.0f)
+            select_sequence(1);
+        if (sequence_index_13e == 1 && velocity_x_f4 < 5.0f)
+            select_sequence(0);
+        if (owner_398->input_a_75c > 0 && owner_398->input_a_75c < 4) {
             if (owner_398->input_horizontal_754 == 0 && owner_398->input_vertical_758 == 0) {
                 word_36c = 0;
                 byte_194 = 1;
                 select_sequence(2);
                 return;
             }
-            if (owner_398->input_horizontal_754 * facing_104 > 0 &&
-                owner_398->input_vertical_758 == 0) {
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 == 0) {
                 word_36c = 0;
                 byte_194 = 1;
                 select_sequence(3);
                 return;
             }
-            if (owner_398->input_horizontal_754 * facing_104 > 0 &&
-                owner_398->input_vertical_758 > 0) {
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 > 0) {
                 word_36c = 0;
                 byte_194 = 1;
                 select_sequence(6);
                 return;
             }
-            if (owner_398->input_horizontal_754 * facing_104 == 0 &&
-                owner_398->input_vertical_758 > 0) {
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 > 0) {
                 word_36c = 0;
                 byte_194 = 1;
                 select_sequence(6);
                 return;
             }
-            if (owner_398->input_horizontal_754 * facing_104 == 0 &&
-                owner_398->input_vertical_758 < 0) {
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 < 0) {
                 word_36c = 0;
+                field_388 = 0.0f;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 < 0) {
+                word_36c = 0;
+                field_388 = 1.0f;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 < 0) {
+                facing_104 = -facing_104;
+                word_36c = 0;
+                field_388 = 1.0f;
                 byte_194 = 4;
                 velocity_x_f4 = 0.0f;
                 velocity_y_f8 = 0.0f;
@@ -4535,18 +4570,14 @@ case AliceObjectFutureBunraku: {
             select_sequence(13);
             return;
         }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 = velocity_y_f8 + y_f0;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
+        BUNRAKU_MOVE();
         break;
     }
     case 2: {
-        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 2) {
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
+            sequence_index_13e == 2) {
+            field_190 = 0;
+            word_36e = 0;
             velocity_x_f4 = 30.0f;
             velocity_y_f8 = 2.0f;
         }
@@ -4556,44 +4587,165 @@ case AliceObjectFutureBunraku: {
         velocity_y_f8 -= 0.5;
         if (velocity_y_f8 < 0.5f)
             velocity_y_f8 = 0.5f;
-        if (frame_index_140 >= 2 && time_counter_144 % 2 == 0 && frame_index_140 >= 1) {
-            field_380 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
-            float packet[3] = {field_380, 0.0f, 21.0f};
-            spawn_unparented(
-                AliceObjectFutureBunraku,
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(-field_380) * 100.0 *
-                                       static_cast<double>(facing_104) +
-                                   x_ec),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-field_380) * 100.0 +
-                                   y_f0),
-                facing_104, 1, packet, 3);
+        if (frame_index_140 >= 2) {
+            if (field_190 != 0)
+                word_36e = 1;
+            if (time_counter_144 % 2 == 0 && frame_index_140 >= 1 && frame_index_140 <= 7) {
+                field_380 = static_cast<float>(static_cast<double>(RF(90)) - 45.0);
+                float packet[3] = {field_380, 0.0f, 21.0f};
+                spawn_unparented(
+                    AliceObjectFutureBunraku,
+                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-field_380) * 100.0 *
+                                           static_cast<double>(facing_104) +
+                                       x_ec),
+                    static_cast<float>(lookup_orientation_sine_quantized_abs(-field_380) * 100.0 +
+                                       y_f0),
+                    facing_104, 1, packet, 3);
+            }
         }
-        if (owner_398->input_a_75c > 0 && owner_398->input_a_75c < 4 &&
-            field_190 != 0) {
-            if (owner_398->input_horizontal_754 * facing_104 > 0 &&
-                owner_398->input_vertical_758 == 0) {
+        if (owner_398->input_a_75c > 0 && owner_398->input_a_75c < 4 && word_36e == 1) {
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 == 0) {
                 word_36c = 0;
                 byte_194 = 1;
                 select_sequence(3);
                 return;
             }
-            if (owner_398->input_horizontal_754 * facing_104 > 0 &&
-                owner_398->input_vertical_758 > 0) {
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 == 0) {
+                word_36c = 0;
+                byte_194 = 1;
+                facing_104 = -facing_104;
+                select_sequence(3);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 > 0) {
                 word_36c = 0;
                 byte_194 = 1;
                 select_sequence(6);
                 return;
             }
-            if (owner_398->input_horizontal_754 * facing_104 == 0 &&
-                owner_398->input_vertical_758 > 0) {
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 > 0) {
                 word_36c = 0;
                 byte_194 = 1;
                 select_sequence(6);
                 return;
             }
-            if (owner_398->input_horizontal_754 * facing_104 == 0 &&
-                owner_398->input_vertical_758 < 0) {
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 > 0) {
                 word_36c = 0;
+                byte_194 = 1;
+                facing_104 = -facing_104;
+                select_sequence(6);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 < 0) {
+                word_36c = 0;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 < 0) {
+                word_36c = 0;
+                field_388 = 1.0f;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 < 0) {
+                facing_104 = -facing_104;
+                word_36c = 0;
+                field_388 = 1.0f;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+        }
+        if (owner_398->input_b_760 > 0 && owner_398->input_b_760 < 4 &&
+            word_36e == 1) {
+            word_36c = 0;
+            byte_194 = 0;
+            select_sequence(11);
+            return;
+        }
+        if (owner_398->input_c_764 > 0 && owner_398->input_c_764 < 4 &&
+            word_36e == 1) {
+            word_36c = 0;
+            byte_194 = 0;
+            select_sequence(13);
+            return;
+        }
+        BUNRAKU_MOVE();
+        break;
+    }
+    case 3:
+    case 4:
+    case 5: {
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
+            sequence_index_13e == 3) {
+            velocity_x_f4 = 0.0f;
+            velocity_y_f8 = 0.0f;
+            field_190 = 0;
+        }
+        if (sequence_index_13e == 4 && time_counter_144 >= 16) {
+            next_sequence_block();
+            return;
+        }
+        if (sequence_index_13e >= 4) {
+            velocity_x_f4 -= 3.0;
+            if (velocity_x_f4 <= 0.5f)
+                velocity_x_f4 = 0.5f;
+        }
+        if (owner_398->input_a_75c > 0 && owner_398->input_a_75c < 4 && field_190 != 0 && word_372 <= 1) {
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 > 0) {
+                word_36c = 0;
+                ++word_372;
+                byte_194 = 1;
+                select_sequence(6);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 > 0) {
+                word_36c = 0;
+                ++word_372;
+                byte_194 = 1;
+                facing_104 = -facing_104;
+                select_sequence(6);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 > 0) {
+                word_36c = 0;
+                ++word_372;
+                byte_194 = 1;
+                select_sequence(6);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 < 0) {
+                word_36c = 0;
+                ++word_372;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 < 0) {
+                word_36c = 0;
+                ++word_372;
+                field_388 = 1.0f;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 < 0) {
+                facing_104 = -facing_104;
+                word_36c = 0;
+                ++word_372;
+                field_388 = 1.0f;
                 byte_194 = 4;
                 velocity_x_f4 = 0.0f;
                 velocity_y_f8 = 0.0f;
@@ -4615,51 +4767,16 @@ case AliceObjectFutureBunraku: {
             select_sequence(13);
             return;
         }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 += velocity_y_f8;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
-        break;
-    }
-    case 3:case 4:case 5: {
-        if (sequence_index_13e == 4 && time_counter_144 >= 16) {
-            next_sequence_block();
-            return;
-        }
-        if (sequence_index_13e >= 4) {
-            velocity_x_f4 -= 3.0;
-            if (velocity_x_f4 <= 0.5f)
-                velocity_x_f4 = 0.5f;
-        }
-        if (owner_398->input_b_760 > 0 && owner_398->input_b_760 < 4 &&
-            field_190 != 0) {
-            word_36c = 0;
-            byte_194 = 0;
-            select_sequence(11);
-            return;
-        }
-        if (owner_398->input_c_764 > 0 && owner_398->input_c_764 < 4 &&
-            field_190 != 0) {
-            word_36c = 0;
-            byte_194 = 0;
-            select_sequence(13);
-            return;
-        }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 = velocity_y_f8 + y_f0;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
+        BUNRAKU_MOVE();
         break;
     }
     case 6:
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
+            sequence_index_13e == 6) {
+            velocity_x_f4 = 0.0f;
+            velocity_y_f8 = 0.0f;
+            field_190 = 0;
+        }
         rotation_12c += 40.0;
         velocity_x_f4 -= 1.0;
         if (velocity_x_f4 < 0.0f)
@@ -4678,24 +4795,17 @@ case AliceObjectFutureBunraku: {
             next_sequence_block();
             owner_398->dispatch_character_wave_handle(7);
             float packet[3] = {45.0f, 25.0f, 22.0f};
-            spawn_unparented(
-                AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(105 * facing_104) + x_ec),
-                static_cast<float>(y_f0 - 105.0), facing_104, 1,
-                packet, 3);
+            spawn_parented(
+                AliceObjectFutureBunraku,
+                static_cast<float>(static_cast<double>(105 * facing_104) + x_ec),
+                static_cast<float>(y_f0 - 105.0), facing_104, 1, packet, 3);
             params_35c[0] = 45.0f;
             params_35c[1] = 35.0f;
             byte_194 = 1;
             field_190 = 0;
             return;
         }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 += velocity_y_f8;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
+        BUNRAKU_MOVE();
         break;
     case 7: {
         params_35c[1] -= 2.0;
@@ -4707,6 +4817,53 @@ case AliceObjectFutureBunraku: {
         if (time_counter_144 >= 20) {
             next_sequence_block();
             return;
+        }
+        if (owner_398->input_a_75c > 0 && owner_398->input_a_75c < 4 && field_190 != 0 && word_372 <= 1) {
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 == 0) {
+                word_36c = 0;
+                ++word_372;
+                byte_194 = 1;
+                select_sequence(3);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 == 0) {
+                word_36c = 0;
+                ++word_372;
+                facing_104 = -facing_104;
+                byte_194 = 1;
+                select_sequence(3);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 < 0) {
+                word_36c = 0;
+                ++word_372;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 < 0) {
+                word_36c = 0;
+                ++word_372;
+                field_388 = 1.0f;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 < 0) {
+                facing_104 = -facing_104;
+                word_36c = 0;
+                ++word_372;
+                field_388 = 1.0f;
+                byte_194 = 4;
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                select_sequence(9);
+                return;
+            }
         }
         if (owner_398->input_b_760 > 0 && owner_398->input_b_760 < 4 &&
             field_190 != 0) {
@@ -4722,14 +4879,7 @@ case AliceObjectFutureBunraku: {
             select_sequence(13);
             return;
         }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 = velocity_y_f8 + y_f0;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
+        BUNRAKU_MOVE();
         break;
     }
     case 8: {
@@ -4757,17 +4907,17 @@ case AliceObjectFutureBunraku: {
             select_sequence(13);
             return;
         }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 = velocity_y_f8 + y_f0;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
+        BUNRAKU_MOVE();
         break;
     }
     case 9:
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
+            sequence_index_13e == 9) {
+            word_36e = 0;
+            velocity_x_f4 = 0.0f;
+            velocity_y_f8 = 0.0f;
+            field_190 = 0;
+        }
         velocity_x_f4 -= 1.0;
         if (velocity_x_f4 < 0.0f)
             velocity_x_f4 = 0.0f;
@@ -4780,26 +4930,21 @@ case AliceObjectFutureBunraku: {
             if (velocity_y_f8 > 0.0f)
                 velocity_y_f8 = 0.0f;
         }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 += velocity_y_f8;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
+        BUNRAKU_MOVE();
         break;
     case 10: {
         if (time_counter_144 == 0) {
             float packet[3] = {0.0f, 0.0f, 23.0f};
-            spawn_parented(AliceObjectFutureBunraku, x_ec, y_f0, facing_104, 1,
-                                          packet, 3);
+            spawn_parented(AliceObjectFutureBunraku, x_ec, y_f0, facing_104, 1, packet, 3);
         }
         if (time_counter_144 % 15 == 0)
             owner_398->dispatch_character_wave_handle(4);
-        if (field_190 != 0 && ++word_36c >= 4) {
-            word_36c = 0;
-            field_190 = 0;
+        if (field_190 != 0) {
+            word_36e = 1;
+            if (++word_36c >= 4) {
+                word_36c = 0;
+                field_190 = 0;
+            }
         }
         if (time_counter_144 >= 45) {
             select_sequence(0);
@@ -4810,57 +4955,113 @@ case AliceObjectFutureBunraku: {
             return;
         }
         velocity_y_f8 *= static_cast<double>(0.95f);
+        velocity_x_f4 *= static_cast<double>(0.95f);
+        if (owner_398->input_a_75c > 0 && owner_398->input_a_75c < 4 && word_36e == 1 && word_372 <= 1) {
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 == 0) {
+                ++word_372;
+                word_36c = 0;
+                byte_194 = 1;
+                select_sequence(3);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 == 0) {
+                ++word_372;
+                word_36c = 0;
+                byte_194 = 1;
+                facing_104 = -facing_104;
+                select_sequence(3);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 > 0 && owner_398->input_vertical_758 > 0) {
+                ++word_372;
+                word_36c = 0;
+                byte_194 = 1;
+                select_sequence(6);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 == 0 && owner_398->input_vertical_758 > 0) {
+                ++word_372;
+                word_36c = 0;
+                byte_194 = 1;
+                select_sequence(6);
+                return;
+            }
+            if (owner_398->input_horizontal_754 * facing_104 < 0 && owner_398->input_vertical_758 > 0) {
+                ++word_372;
+                word_36c = 0;
+                byte_194 = 1;
+                facing_104 = -facing_104;
+                select_sequence(6);
+                return;
+            }
+        }
         if (owner_398->input_b_760 > 0 && owner_398->input_b_760 < 4 &&
-            field_190 != 0) {
+            word_36e == 1) {
             word_36c = 0;
             byte_194 = 0;
             select_sequence(11);
             return;
         }
         if (owner_398->input_c_764 > 0 && owner_398->input_c_764 < 4 &&
-            field_190 != 0) {
+            word_36e == 1) {
             word_36c = 0;
             byte_194 = 0;
             select_sequence(13);
             return;
         }
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 += velocity_y_f8;
-        if (y_f0 <= 0.0f)
-            y_f0 = 0.0f;
-        if (x_ec > 1260.0f)
-            x_ec = 1260.0f;
-        if (x_ec < 20.0f)
-            x_ec = 20.0f;
+        BUNRAKU_MOVE();
         break;
     }
-    case 11:velocity_x_f4=0.0f;velocity_y_f8=0.0f;word_36c=0;break;
-    case 12:
-        if (time_counter_144 % 3 == 0 && word_36c <= 6) {
+    case 11:
+        word_36c = 0;
+        if (owner_398->input_horizontal_754 * facing_104 > 0) {
+            velocity_x_f4 += 1.0;
+            if (velocity_x_f4 > 4.0f)
+                velocity_x_f4 = 4.0f;
+        } else if (owner_398->input_horizontal_754 * facing_104 < 0) {
+            velocity_x_f4 -= 1.0;
+            if (velocity_x_f4 < -4.0f)
+                velocity_x_f4 = -4.0f;
+        } else
+            velocity_x_f4 = 0.0f;
+        if (owner_398->input_vertical_758 < 0) {
+            velocity_y_f8 += 1.0;
+            if (velocity_y_f8 > 4.0f)
+                velocity_y_f8 = 4.0f;
+        }
+        if (owner_398->input_vertical_758 > 0) {
+            velocity_y_f8 -= 1.0;
+            if (velocity_y_f8 < -4.0f)
+                velocity_y_f8 = -4.0f;
+        }
+        if (owner_398->input_vertical_758 == 0)
+            velocity_y_f8 = 0.0f;
+        BUNRAKU_MOVE();
+        break;
+    case 12: {
+        if (time_counter_144 % 2 == 0 && word_36c <= 9) {
             owner_398->dispatch_character_wave_handle(0);
             ++word_36c;
             AliceUpdateFighterView *target = target_170;
             field_380 = -atan2_degrees(
                 static_cast<float>(target->y_f0 + 100.0 - y_f0),
-                static_cast<float>((target->x_ec - static_cast<double>(x_ec)) *
-                                   facing_104));
-            if (field_380 < -30.0f)
+                static_cast<float>((target->x_ec - static_cast<double>(x_ec)) * facing_104));
+            if (field_380 < -30.0)
                 field_380 = -30.0f;
-            if (field_380 > 30.0f)
+            if (field_380 > 30.0)
                 field_380 = 30.0f;
-            float packet[3];
-            packet[0] = static_cast<float>(static_cast<double>(RF(20)) + field_380 - 10.0);
-            packet[1] = 12.5f;
-            packet[2] = static_cast<float>(static_cast<double>(word_36c % 7) + 26.0);
+            float packet[4] = {
+                static_cast<float>(static_cast<double>(RF(20)) + field_380 - 10.0), 20.0f, 26.0f,
+                0.0f};
             spawn_unparented(
-                AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
-                static_cast<float>(y_f0 + 5.0), facing_104, 1,
-                packet, 3);
-            packet[2] = static_cast<float>(static_cast<double>(word_36c % 7) + 7.0);
+                AliceObjectFutureBunraku,
+                static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
+                static_cast<float>(y_f0 + 5.0), facing_104, 1, packet, 4);
+            packet[2] = 7.0f;
             spawn_unparented(
-                AliceObjectShotBChild, static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
-                static_cast<float>(y_f0 + 5.0), facing_104, 1,
-                packet, 3);
+                AliceObjectShotBChild,
+                static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
+                static_cast<float>(y_f0 + 5.0), facing_104, 1, packet, 4);
             owner_398->dispatch_character_wave_handle(0);
         }
         if (time_counter_144 >= 18 && owner_398->input_c_764 > 0 && owner_398->input_c_764 < 4) {
@@ -4871,13 +5072,41 @@ case AliceObjectFutureBunraku: {
         }
         if (time_counter_144 >= 40)
             select_sequence(0);
+        if (owner_398->input_horizontal_754 * facing_104 > 0) {
+            velocity_x_f4 += 1.0;
+            if (velocity_x_f4 > 4.0f)
+                velocity_x_f4 = 4.0f;
+        } else if (owner_398->input_horizontal_754 * facing_104 < 0) {
+            velocity_x_f4 -= 1.0;
+            if (velocity_x_f4 < -4.0f)
+                velocity_x_f4 = -4.0f;
+        } else
+            velocity_x_f4 = 0.0f;
+        if (owner_398->input_vertical_758 < 0) {
+            velocity_y_f8 += 1.0;
+            if (velocity_y_f8 > 4.0f)
+                velocity_y_f8 = 4.0f;
+        }
+        if (owner_398->input_vertical_758 > 0) {
+            velocity_y_f8 -= 1.0;
+            if (velocity_y_f8 < -4.0f)
+                velocity_y_f8 = -4.0f;
+        }
+        if (owner_398->input_vertical_758 == 0)
+            velocity_y_f8 = 0.0f;
+        BUNRAKU_MOVE();
         break;
-    case 13: {
+    }
+    case 13:
         word_36c = 0;
         if (owner_398->input_horizontal_754 * facing_104 > 0) {
             velocity_x_f4 += 1.0;
             if (velocity_x_f4 > 2.0f)
                 velocity_x_f4 = 2.0f;
+        } else if (owner_398->input_horizontal_754 * facing_104 < 0) {
+            velocity_x_f4 -= 1.0;
+            if (velocity_x_f4 < -2.0f)
+                velocity_x_f4 = -2.0f;
         } else
             velocity_x_f4 = 0.0f;
         if (owner_398->input_vertical_758 < 0) {
@@ -4892,10 +5121,8 @@ case AliceObjectFutureBunraku: {
         }
         if (owner_398->input_vertical_758 == 0)
             velocity_y_f8 = 0.0f;
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 = velocity_y_f8 + y_f0;
+        BUNRAKU_MOVE();
         break;
-    }
     case 14: {
         if (owner_398->input_horizontal_754 * facing_104 > 0) {
             velocity_x_f4 += 1.0;
@@ -4919,18 +5146,18 @@ case AliceObjectFutureBunraku: {
         }
         if (owner_398->input_vertical_758 == 0)
             velocity_y_f8 = 0.0f;
-        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 14) {
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 &&
+            sequence_index_13e == 14) {
             owner_398->dispatch_character_wave_handle(9);
             float packet[3] = {0.0f, 0.0f, 33.0f};
             spawn_parented(
-                AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
-                static_cast<float>(y_f0 + 5.0), facing_104, 1,
-                packet, 3);
+                AliceObjectFutureBunraku,
+                static_cast<float>(static_cast<double>(20 * facing_104) + x_ec),
+                static_cast<float>(y_f0 + 5.0), facing_104, 1, packet, 3);
         }
-        if (time_counter_144 >= 60)
+        if (time_counter_144 >= 75)
             select_sequence(0);
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 = velocity_y_f8 + y_f0;
+        BUNRAKU_MOVE();
         break;
     }
     case 15:
@@ -4962,12 +5189,21 @@ case AliceObjectFutureBunraku: {
         y_f0 = velocity_y_f8 + y_f0;
         break;
     case 22:
-        scale_x_11c += static_cast<double>(0.05f);
-        scale_y_120 *= static_cast<double>(0.85f);
-        if (scale_y_120 <= 0.01f)
-            RETIRE();
-        x_ec = facing_104 * velocity_x_f4 + x_ec;
-        y_f0 = velocity_y_f8 + y_f0;
+        if (word_36c == 0) {
+            if (!related_39c || (related_39c->sequence_index_13e != 4 &&
+                                 related_39c->sequence_index_13e != 7))
+                word_36c = 1;
+            else {
+                facing_104 = related_39c->facing_104;
+                x_ec = related_39c->x_ec;
+                y_f0 = related_39c->y_f0;
+            }
+        } else {
+            scale_y_120 *= static_cast<double>(0.95f);
+            if (color_a_113 < 20)
+                RETIRE();
+            color_a_113 -= 20;
+        }
         break;
     case 23: {
         rotation_12c+=25.0;if(!related_39c) RETIRE();x_ec=related_39c->x_ec;y_f0=related_39c->y_f0;
@@ -5003,25 +5239,41 @@ case AliceObjectFutureBunraku: {
                 RETIRE();
         }
         break;
-    case 26:case 27:case 28:case 29:case 30:case 31:case 32:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+    case 30:
+    case 31:
+    case 32:
         if (frame_index_140 == 0) {
+            set_hue_color(static_cast<int>(params_35c[3]) + time_counter_144 * 4);
             if (emit_repeated(0, 0, 4))
                 RETIRE();
             if (field_190 != 0) {
+                if (field_190 == 4)
+                    byte_194 = 0;
                 next_sequence_frame();
-                float packet[3] = {0.0f, 0.0f, static_cast<float>(sequence_index_13e + 7)};
-                spawn_unparented(AliceObjectShotBChild, x_ec, y_f0, facing_104, 1,
-                                                packet, 3);
+                float packet[4] = {
+                    0.0f, 0.0f, 7.0f,
+                    static_cast<float>(static_cast<float>(time_counter_144) * 4.0 + params_35c[3])};
+                spawn_unparented(AliceObjectShotBChild, x_ec, y_f0, facing_104, 1, packet, 4);
                 return;
             }
-            if (x_ec > 1380.0f || x_ec < -100.0f || y_f0 > 1000.0f ||
-                y_f0 < -160.0f)
+            if (x_ec > 1380.0f || x_ec < -100.0f || y_f0 > 1000.0f || y_f0 < -160.0f)
                 RETIRE();
             motion_004.set_components(params_35c[0], params_35c[1]);
             x_ec = facing_104 * velocity_x_f4 + x_ec;
             y_f0 = velocity_y_f8 + y_f0;
         }
-        if(frame_index_140==1) {scale_x_11c*=static_cast<double>(0.85f);scale_y_120=scale_x_11c;if(color_a_113<=20) RETIRE();color_a_113-=20;}break;
+        if (frame_index_140 == 1) {
+            scale_x_11c *= static_cast<double>(0.85f);
+            scale_y_120 = scale_x_11c;
+            if (color_a_113 <= 20)
+                RETIRE();
+            color_a_113 -= 20;
+        }
+        break;
     case 33:
         if (related_39c) {
             if (word_36c == 0) {
@@ -5070,23 +5322,69 @@ case AliceObjectFutureBunraku: {
             }
         }else word_36c=2;
         if(word_36c==2) {byte_194=0;scale_y_120*=static_cast<double>(0.85f);if(scale_y_120<=0.01f) RETIRE();}break;
+        case 35:
+        scale_x_11c += static_cast<double>(0.02f);
+        scale_y_120 = scale_x_11c;
+        if (time_counter_144 > 0) {
+            if (color_b_110 <= 20) {
+                color_g_111 -= 20;
+                color_b_110 -= 20;
+            } else {
+                if (color_a_113 <= 20)
+                    RETIRE();
+                color_g_111 = 0;
+                color_b_110 = 0;
+                color_a_113 -= 20;
+            }
+        }
+        break;
+    case 36:
+        scale_x_11c += static_cast<double>(0.1f);
+        scale_y_120 = scale_x_11c;
+        if (time_counter_144 >= 0) {
+            if (color_b_110 >= 30) {
+                color_g_111 -= 30;
+                color_b_110 -= 30;
+            } else {
+                color_g_111 = 0;
+                color_b_110 = 0;
+            }
+            if (color_a_113 < 25)
+                RETIRE();
+            color_a_113 -= 25;
+        }
+        break;
+    case 37:
+        advance_six(0);
+        scale_x_11c -= static_cast<double>(0.01f);
+        scale_y_120 = scale_x_11c;
+        if (color_a_113 <= 10)
+            RETIRE();
+        color_a_113 -= 10;
+        color_g_111 -= 10;
+        color_b_110 -= 10;
+        break;
     }
     advance_frame();
     if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==3) {select_sequence(0);return;}
     if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 4) {
         float packet[3] = {0.0f, 0.0f, 22.0f};
-        spawn_unparented(
+        spawn_parented(
             AliceObjectFutureBunraku, static_cast<float>(static_cast<double>(40 * facing_104) + x_ec), y_f0,
             facing_104, 1, packet, 3);
         byte_194 = 1;
         field_190 = 0;
-        owner_398->dispatch_character_wave_handle(29);
+        owner_398->dispatch_character_wave_handle(7);
         velocity_x_f4 = 40.0f;
         velocity_y_f8 = 0.0f;
     }
     if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==6) {select_sequence(0);return;}
     if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==9) {select_sequence(0);return;}
-    if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==10) {velocity_y_f8=15.0f;word_36c=0;}
+    if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==10) {
+        velocity_y_f8 = 15.0f;
+        velocity_x_f4 = static_cast<float>(field_388 * 15.0);
+        word_36c = 0;
+    }
     if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==11) {select_sequence(0);return;}
     if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==13) {select_sequence(0);return;}
     if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==15) {select_sequence(0);return;}
@@ -5094,6 +5392,7 @@ case AliceObjectFutureBunraku: {
         if (frame_index_140 >= 2 && frame_index_140 <= 6) {
             if (frame_timer_142 != 0)
                 return;
+            owner_398->dispatch_indexed_event_member(0x1c);
             byte_194 = 1;
             if (field_190 != 0)
                 word_36c = 1;
@@ -5103,8 +5402,6 @@ case AliceObjectFutureBunraku: {
             field_190 = th123::CollisionHitConfirm;
     }
     return;
-}
-
 }
 case SPELL_COMMANDED_DOLL: {
  {

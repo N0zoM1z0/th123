@@ -95,6 +95,7 @@ public:
     void dispatch_character_wave_handle(unsigned index);
     void apply_guard_crush(short amount);
     void dispatch_indexed_event_member(unsigned index);
+    void publish_battle_layout_scalar(float value);
 };
 class AliceLifetimeBase {
 public:
