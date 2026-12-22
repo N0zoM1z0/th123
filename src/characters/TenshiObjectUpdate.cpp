@@ -1,5 +1,4 @@
 // TH123 JP 1.10a Tenshi object update at 0x006C3950.
-// The complete owner still differs by 12 bytes in action 817.
 #include "TenshiObjectUpdate.hpp"
 
 #include <math.h>
@@ -971,18 +970,18 @@ void TenshiObjectUpdateView::update_action_state()
                     }
                     {
                         TenshiUpdateFighterView *const initial_owner = owner_398;
-                        const int skill_level = initial_owner->byte_6ad;
+                        const char skill_level = initial_owner->byte_6ad;
                         const int first_time = (12 - skill_level) * 10;
                         const int second_time = (16 - skill_level) * 15;
                         const int third_time = (21 - skill_level) * 20;
                         const int last_time = (skill_level + 8) * 60;
                         if (word_36c == 0) {
-                            if (initial_owner->frame_data_158->argument_a2 == 1
+                            if (initial_owner->frame_data()->argument_a2 == 1
                                     && absolute_scalar_float(static_cast<float>(
-                                        initial_owner->facing_104 * initial_owner->frame_data_158->offset_x_98
+                                        initial_owner->facing_104 * initial_owner->frame_data()->offset_x_98
                                             + initial_owner->x_ec - x_ec)) <= 75.0f
                                     && absolute_scalar_float(static_cast<float>(
-                                        initial_owner->y_f0 - initial_owner->frame_data_158->offset_y_9c
+                                        initial_owner->y_f0 - initial_owner->frame_data()->offset_y_9c
                                             - y_f0)) <= 100.0) {
                                 initial_owner->dispatch_character_wave_handle(23);
                                 float hit0_packet[3];

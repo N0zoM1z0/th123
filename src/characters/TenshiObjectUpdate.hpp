@@ -49,6 +49,7 @@ public:
     short frame_index_140;
     unsigned char unknown_142[0x16];
     TenshiUpdateFrameView * frame_data_158;
+    TenshiUpdateFrameView *frame_data() const { return frame_data_158; }
     unsigned char unknown_15c[0x28];
     short health_184;
     unsigned char unknown_186[0xa];
