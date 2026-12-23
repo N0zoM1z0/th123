@@ -304,9 +304,9 @@ void UtsuhoObjectUpdateView::update_action_state() {
             if (scale_x_11c < 1.0f) scale_x_11c += D(0.1f);
             scale_x_11c = static_cast<float>(scale_x_11c + D(0.025f));
             if (scale_x_11c >= 2.0f) scale_x_11c = 2.0f;
-            scale_y_120 = static_cast<float>(scale_x_11c);
-            publish_bounds(static_cast<int>(scale_x_11c * -60.0), static_cast<int>(scale_x_11c * 10.0), 0,
-                           static_cast<int>(scale_x_11c * -10.0), static_cast<int>(params_35c[0]), 0, 0);
+            scale_y_120 = scale_x_11c;
+            publish_bounds(static_cast<int>(scale_x_11c * -60.0), static_cast<int>(scale_y_120 * 10.0), 0,
+                           static_cast<int>(scale_y_120 * -10.0), static_cast<short>(params_35c[0]), 0, 0);
             advance_six(5);
             if (byte_194 == 0) {
                 if (word_36c == 0) {
@@ -337,8 +337,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 }
                 if (owner_398->sequence_index_13e <= 2) {
                     facing_104 = owner_398->facing_104;
-                    velocity_x_f4 = (owner_398->frame_158->offset_x_98 * owner_398->facing_104 + owner_398->x_ec -
-                                     x_ec) * owner_398->facing_104 * 0.75;
+                    velocity_x_f4 = (facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec -
+                                     x_ec) * facing_104 * 0.75;
                     velocity_y_f8 = (owner_398->y_f0 - owner_398->frame_158->offset_y_9c - y_f0) * 0.75;
                     STEP();
                 } else {
@@ -368,12 +368,12 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     word_36c = 1;
                 } else {
                     facing_104 = owner_398->facing_104;
-                    velocity_x_f4 = (owner_398->frame_158->offset_x_98 * owner_398->facing_104 + owner_398->x_ec -
-                                     x_ec) * owner_398->facing_104 * 0.75;
+                    velocity_x_f4 = (facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec -
+                                     x_ec) * facing_104 * 0.75;
                     velocity_y_f8 = (owner_398->y_f0 - owner_398->frame_158->offset_y_9c - y_f0) * 0.75;
                 }
                 if (word_36e == 0) {
-                    if (time_counter_144 % 2 == 0 && !(field_378 > 4.0f)) {
+                    if (time_counter_144 % 2 == 0 && field_378 <= 4.0f) {
                         owner_398->dispatch_character_wave_handle(0);
                         float pkt[3];
                         pkt[0] = static_cast<float>(field_378 * 10.0 - 20.0 + owner_398->field_7f0);
@@ -384,7 +384,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     }
                     if (field_378 >= 5.0f) word_36c = 1;
                 } else {
-                    if (time_counter_144 % 2 == 0 && !(field_378 > 8.0f)) {
+                    if (time_counter_144 % 2 == 0 && field_378 <= 8.0f) {
                         owner_398->dispatch_character_wave_handle(0);
                         float pkt[3];
                         pkt[0] = static_cast<float>(field_378 * 10.0 - 40.0 + owner_398->field_7f0);
