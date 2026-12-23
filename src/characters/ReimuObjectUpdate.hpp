@@ -123,7 +123,9 @@ public:
     unsigned input_c_764;
     unsigned char unknown_768[0x68];
     short word_7d0;
-    unsigned char unknown_7d2[0x22];
+    unsigned char unknown_7d2[0x6];
+    short word_7d8;
+    unsigned char unknown_7da[0x1a];
     unsigned char byte_7f4;
     unsigned char byte_7f5;
     unsigned char unknown_7f6[0x76];
@@ -316,6 +318,7 @@ REIMU_CHECK(ReimuUpdateFighterView, word_4a8, 0x4a8);
 REIMU_CHECK(ReimuUpdateFighterView, word_4be, 0x4be);
 REIMU_CHECK(ReimuUpdateFighterView, velocity_x_f4, 0xf4);
 REIMU_CHECK(ReimuUpdateFighterView, byte_7f5, 0x7f5);
+REIMU_CHECK(ReimuUpdateFighterView, word_7d8, 0x7d8);
 REIMU_CHECK(ReimuUpdateFighterView, story_effect_phase_done_86c, 0x86c);
 REIMU_CHECK(ReimuUpdateFighterView, word_888, 0x888);
 REIMU_CHECK(ReimuUpdateFighterView, action_id_13c, 0x13c);

@@ -1812,9 +1812,8 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                     owner_398->sequence_index_13e > 1) ||
                     owner_398->action_id_13c != ReimuSpellOnmyouHougyoku ||
                     byte_194 == 0) {
-                owner_398->flag_4 = 1;
-                scale_x_11c = 3.0f;
-                scale_y_120 = 3.0f;
+                owner_398->word_7d8 = 1;
+                scale_y_120 = scale_x_11c = 3.0f;
                 select_sequence(2);
                 return;
             }
@@ -1826,30 +1825,21 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             }
         }
         rotation_12c = static_cast<float>(rotation_12c - 2.0);
-        if (field_190 == th123::CollisionGrazed) {
-            byte_194 = static_cast<unsigned char>(byte_194 + 1);
-            field_190 = 0;
-        }
+        advance_six(0);
         if (field_190 != 0) {
             word_36c = static_cast<short>(word_36c + 1);
-            if (word_36c > 5) {
+            if (word_36c >= 8) {
                 word_36c = 0;
                 field_190 = 0;
             }
         }
         if (sequence_index_13e == 2) {
-            scale_x_11c = static_cast<float>(scale_x_11c * static_cast<double>(0.8f));
-            scale_y_120 = static_cast<float>(scale_y_120 * static_cast<double>(0.8f));
-            if (color_a_113 < 15)
-                {
-            --lifetime_34c;
-            return;
-        }
-            color_a_113 = static_cast<unsigned char>(color_a_113 - 15);
+            scale_x_11c *= 0.8f;
+            scale_y_120 *= 0.8f;
+            if (color_a_113 >= 15) color_a_113 -= 15; else RETIRE();
         }
         if (sequence_index_13e == 3) {
-            scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-            scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
+            grow(scale_x_11c, scale_y_120, 0.1f);
             if (color_a_113 >= 20) {
                 color_a_113 = static_cast<unsigned char>(color_a_113 - 20);
             } else {
