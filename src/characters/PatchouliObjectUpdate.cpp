@@ -5449,17 +5449,20 @@ void PatchouliObjectUpdateView::update_action_state()
                             break;
                         }
                         packet[2] = 7.0f;
-                        for (int index = 0;index < count;++index) {
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = static_cast<float>(RANDOM_FLOAT(50)*static_cast<double>(0.1f)+speed);
-                            spawn_unparented(
-                                PatchouliStoryObjectSunshineReflector,
-                                static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + x_ec -
-                                                   100.0),
-                                static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + y_f0 -
-                                                   100.0),
-                                static_cast<unsigned char>(facing_104), 1,
-                                packet, 3);
+                        int index = 0;
+                        if (0 < count) {
+                            do {
+                                packet[0] = RANDOM_FLOAT(360);
+                                packet[1] = static_cast<float>(RANDOM_FLOAT(50)*static_cast<double>(0.1f)+speed);
+                                spawn_unparented(
+                                    PatchouliStoryObjectSunshineReflector,
+                                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + x_ec -
+                                                       100.0),
+                                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + y_f0 -
+                                                       100.0),
+                                    static_cast<unsigned char>(facing_104), 1,
+                                    packet, 3);
+                            } while (++index < count);
                         }
                         owner_398->dispatch_character_wave_handle(62);
                         {
@@ -5499,17 +5502,20 @@ void PatchouliObjectUpdateView::update_action_state()
                             break;
                         }
                         packet[2] = 8.0f;
-                        for (int index = 0;index < count;++index) {
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = static_cast<float>(RANDOM_FLOAT(50)*static_cast<double>(0.1f)+speed);
-                            spawn_unparented(
-                                PatchouliStoryObjectSunshineReflector,
-                                static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + x_ec -
-                                                   100.0),
-                                static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + y_f0 -
-                                                   100.0),
-                                static_cast<unsigned char>(facing_104), 1,
-                                packet, 3);
+                        int index = 0;
+                        if (0 < count) {
+                            do {
+                                packet[0] = RANDOM_FLOAT(360);
+                                packet[1] = static_cast<float>(RANDOM_FLOAT(50)*static_cast<double>(0.1f)+speed);
+                                spawn_unparented(
+                                    PatchouliStoryObjectSunshineReflector,
+                                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + x_ec -
+                                                       100.0),
+                                    static_cast<float>(static_cast<double>(RANDOM_FLOAT(200)) + y_f0 -
+                                                       100.0),
+                                    static_cast<unsigned char>(facing_104), 1,
+                                    packet, 3);
+                            } while (++index < count);
                         }
                         owner_398->dispatch_character_wave_handle(62);
                         {
