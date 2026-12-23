@@ -1313,21 +1313,21 @@ void SakuyaObjectUpdateView::update_action_state()
     if(time_counter_144==60||time_counter_144==80){
      turn_heading(0.0f,180.0f,100.0f);
      owner_398->dispatch_character_wave_handle(17);
-     float count=static_cast<float>(owner_398->skill_levels_6a4[9]>=2)+3.0+static_cast<float>(owner_398->skill_levels_6a4[9]>=4);
+     double count=static_cast<float>(owner_398->skill_levels_6a4[9]>=2)+3.0+static_cast<float>(owner_398->skill_levels_6a4[9]>=4);
      float payload[3];
      payload[2]=1.0f;
      for(float i=0.0f;i<count;i+=1.0f){
       payload[0]=i*10.0+params_35c[0]+20.0-static_cast<float>(owner_398->skill_levels_6a4[9]*2);
       payload[1]=35.0-i*1.5;
       spawn_unparented(821,x_ec,y_f0,facing_104,1,payload,3);
-      payload[0]=params_35c[0]-i*10.0-20.0+static_cast<float>(owner_398->skill_levels_6a4[9]*2);
+      {float bonus=static_cast<float>(owner_398->skill_levels_6a4[9]*2);payload[0]=params_35c[0]-i*10.0-20.0+bonus;}
       spawn_unparented(821,x_ec,y_f0,facing_104,1,payload,3);
      }
      for(float i=0.0f;i<count-1.0;i+=1.0f){
       payload[0]=i*10.0+params_35c[0]+25.0-static_cast<float>(owner_398->skill_levels_6a4[9]*2);
       payload[1]=25.0-i*1.5;
       spawn_unparented(821,x_ec,y_f0,facing_104,1,payload,3);
-      payload[0]=params_35c[0]-i*10.0-25.0+static_cast<float>(owner_398->skill_levels_6a4[9]*2);
+      {float bonus=static_cast<float>(owner_398->skill_levels_6a4[9]*2);payload[0]=params_35c[0]-i*10.0-25.0+bonus;}
       spawn_unparented(821,x_ec,y_f0,facing_104,1,payload,3);
      }
      if(time_counter_144==60 && params_35c[3]==0.0f)RETIRE();
