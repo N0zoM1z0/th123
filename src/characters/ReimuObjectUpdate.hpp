@@ -253,6 +253,7 @@ public:
     void release_secondary();
     float stage_surface_height();
     void publish_bounds(int left, int top, int right, int bottom, short angle, short scale_x, short scale_y);
+    void set_crop_rect(float left, float top, float right, float bottom);
     void turn_heading(float bias, float max_step, float y_offset);
     void *position_relative(int x, int y);
     int apply_current_frame();
