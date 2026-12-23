@@ -2027,69 +2027,39 @@ advance_and_retire_on_completion:
         }
 
     case ReimuObjectUnlistedSpell202:
-        if (field_190 == th123::CollisionClashOverpowered)
-            {
-            --lifetime_34c;
-            return;
+        if(sequence_index_13e==0){
+            scale_x_11c+=0.125;
+            if(scale_x_11c>1.0f)scale_x_11c=1.0f;
+            scale_y_120=scale_x_11c;
         }
-        if (field_190 == th123::CollisionGrazed) {
-            field_190 = 0;
-            byte_194 = 1;
-        }
-        if (field_190 != 0 && frame_index_140 < 2) {
-            publish_battle_layout_scalar(2.0f);
-            frame_timer_142 = 0;
-            frame_index_140 = 2;
-            rotation_x_124 = 0.0f;
-            rotation_y_128 = 0.0f;
-            rotation_12c = 0.0f;
-            scale_x_11c = 4.0f;
-            scale_y_120 = 4.0f;
-            return;
-        }
-        if (frame_index_140 == 0) {
-            scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-            scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
-            if (scale_x_11c > 1.0f) {
-                scale_x_11c = 1.0f;
-                scale_y_120 = 1.0f;
-                frame_timer_142 = 0;
-                frame_index_140 = 1;
-                replace_secondary(
-                    993 - sequence_index_13e, 40.0f, 15, 1, 2);
+        advance_six(0);
+        advance_phase(2);
+        if(sequence_index_13e==1){
+            color_g_111=static_cast<unsigned char>(192-static_cast<unsigned char>(lookup_orientation_cosine_quantized_abs(static_cast<float>(time_counter_144*3.0))*-63.0));
+            color_r_112=color_g_111;
+            scale_y_120=scale_x_11c=1.0f;
+            if(field_190!=0){
+                if(++word_36c>=8){word_36c=0;field_190=0;}
             }
-        }
-        if (frame_index_140 < 2) {
-            turn_heading(0.0f, 0.25f, 50.0f);
-            word_36e = static_cast<short>(word_36e + 50);
-            motion_004.set_components(params_35c[SpawnParamHeading], static_cast<float>(word_36e * static_cast<double>(0.01f) + 10.0));
-        }
-        if (frame_index_140 == 2) {
-            velocity_x_f4 = 0.0f;
-            velocity_y_f8 = 0.0f;
-            word_36e = 0;
-            scale_x_11c = static_cast<float>(scale_x_11c - static_cast<double>(0.2f));
-            scale_y_120 = static_cast<float>(scale_y_120 - static_cast<double>(0.2f));
-            color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-            if (scale_x_11c < 0.0f) {
-                --lifetime_34c;
+            if(byte_194<=0 || time_counter_144>=300 || owner_398->check_469ef0()){
+                next_sequence_block();
                 return;
             }
         }
-        motion_004.set_components(params_35c[SpawnParamHeading], static_cast<float>(word_36e * static_cast<double>(0.01f)));
-        x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-        y_f0 += velocity_y_f8;
-        rotation_12c = static_cast<float>(rotation_12c + 10.0);
-        if (x_ec > 1480.0 || x_ec < -200.0 || y_f0 > 1280.0 || y_f0 < -320.0)
-            {
-            --lifetime_34c;
-            return;
+        if(sequence_index_13e==2){
+            scale_x_11c=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(time_counter_144*3.0))*AS_DOUBLE(0.025f)+scale_x_11c);
+            scale_y_120=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(time_counter_144*3.0))*AS_DOUBLE(0.025f)+scale_y_120);
+            if(color_a_113>20)color_a_113-=20; else RETIRE();
+            color_g_111-=20;
+            color_r_112-=20;
         }
-        {
-            if (advance_frame())
-                --lifetime_34c;
-            return;
+        if(sequence_index_13e==3){
+            grow(scale_x_11c,scale_y_120,0.4f);
+            if(color_a_113>30)color_a_113-=30; else RETIRE();
+            color_g_111-=30;
+            color_r_112-=30;
         }
+        FRAME_EXIT();
 
     case ReimuObjectUnlistedSpell205:
         if (field_190 == th123::CollisionClashOverpowered)
