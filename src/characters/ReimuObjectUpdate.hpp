@@ -249,7 +249,7 @@ public:
     void update_default_action();
     void release_auxiliary_renderer();
     void replace_auxiliary(short resource);
-    int crossed_surface_descending();
+    unsigned char crossed_surface_descending();
     unsigned char advance_six(int limit);
     unsigned char advance_phase(int limit);
     void release_secondary();

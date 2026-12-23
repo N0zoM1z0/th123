@@ -2121,90 +2121,59 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
         }
 
     case ReimuObjectMeijuAntou:
-        if (field_190 == th123::CollisionClashOverpowered)
-            {
-            --lifetime_34c;
-            return;
-        }
-        if (field_190 == th123::CollisionGrazed) {
-            field_190 = 0;
-            byte_194 = static_cast<unsigned char>(byte_194 + 1);
-        }
-        if (field_190 == th123::CollisionClashInterrupted && static_cast<signed char>(byte_194) > 0)
-            field_190 = 0;
-        if (sequence_index_13e == 0) {
-            if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0)
-                motion_004.set_components(params_35c[SpawnParamHeading], 15.0f);
-            velocity_y_f8 = static_cast<float>(velocity_y_f8 - 0.5);
-            if (static_cast<unsigned char>(crossed_surface_descending())) {
-                word_36c = static_cast<short>(word_36c + 1);
+        if(field_190==th123::CollisionClashOverpowered)RETIRE();
+        advance_six(0);
+        if(field_190==4)byte_194=0;
+        if(sequence_index_13e==0){
+            if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0)
+                motion_004.set_components(params_35c[0],15.0f);
+            velocity_y_f8-=0.5;
+            if(crossed_surface_descending()){
+                ++word_36c;
                 release_secondary();
-                velocity_y_f8 = -velocity_y_f8;
-                if (velocity_y_f8 > 17.5f)
-                    velocity_y_f8 = 17.5f;
-                field_190 = 0;
-                if (word_36c >= 2 && frame_index_140 == 0) {
+                velocity_y_f8*=-0.7f;
+                if(velocity_y_f8>17.5f)velocity_y_f8=17.5f;
+                field_190=0;
+                if(word_36c>=2 && frame_index_140==0){
                     set_sequence_frame(1);
-                    byte_194 = 0;
-                    time_counter_144 = 0;
+                    byte_194=0;
+                    time_counter_144=0;
                     return;
                 }
-                replace_secondary(992, 60.0f, 20, 1, 2);
+                replace_secondary(992,60.0f,20,1,2);
             }
-            if ((x_ec > 1260.0f && facing_104 == 1) || (x_ec < 20.0f && facing_104 == -1)) {
-                facing_104 = static_cast<signed char>(-facing_104);
-                field_190 = 0;
+            if((x_ec>1260.0f && facing_104==1) || (x_ec<20.0f && facing_104==-1)){
+                facing_104=-facing_104;
+                field_190=0;
             }
-            if (frame_index_140 == 0 && byte_194 == 0) {
+            if(frame_index_140==0 && byte_194==0){
                 next_sequence_frame();
-                time_counter_144 = 0;
+                time_counter_144=0;
                 release_secondary();
             }
-            if (frame_index_140 == 1 && time_counter_144 >= 30) {
-                scale_x_11c = static_cast<float>(scale_x_11c - static_cast<double>(0.1f));
-                scale_y_120 = static_cast<float>(scale_y_120 - static_cast<double>(0.1f));
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-                if (scale_x_11c < 0.0f)
-                    {
-            --lifetime_34c;
-            return;
-        }
+            if(frame_index_140==1 && time_counter_144>=0){
+                scale_x_11c*=0.95f;
+                scale_y_120*=0.95f;
+                if(color_a_113>=10)color_a_113-=10; else RETIRE();
             }
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-            y_f0 += velocity_y_f8;
-            rotation_12c = static_cast<float>(rotation_12c + 10.0);
+            x_ec=facing_104*velocity_x_f4+x_ec;
+            y_f0=velocity_y_f8+y_f0;
+            rotation_12c+=10.0;
         }
-        if (sequence_index_13e == 1) {
-            if (color_a_113 < 12)
-                {
-            --lifetime_34c;
-            return;
+        if(sequence_index_13e==1){
+            if(color_a_113>=12)color_a_113-=12; else RETIRE();
+            color_r_112-=12;
+            color_g_111-=12;
         }
-            color_a_113 = static_cast<unsigned char>(color_a_113 - 12);
-            color_r_112 = static_cast<unsigned char>(color_r_112 - 12);
-            color_g_111 = static_cast<unsigned char>(color_g_111 - 12);
+        if(sequence_index_13e==2){
+            grow(scale_x_11c,scale_y_120,0.25f);
+            if(color_a_113>=20)color_a_113-=20; else RETIRE();
+            color_r_112-=20;
+            color_g_111-=20;
         }
-        if (sequence_index_13e == 2) {
-            scale_x_11c = static_cast<float>(scale_x_11c + 0.25);
-            scale_y_120 = static_cast<float>(scale_y_120 + 0.25);
-            if (color_a_113 >= 20) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 20);
-            } else {
-                --lifetime_34c;
-                return;
-            }
-            color_r_112 = static_cast<unsigned char>(color_r_112 - 20);
-            color_g_111 = static_cast<unsigned char>(color_g_111 - 20);
-        }
-        if (x_ec > 1480.0 || x_ec < -200.0 || y_f0 > 1280.0 || y_f0 < -320.0)
-            {
-            --lifetime_34c;
-            return;
-        }
-        if (advance_frame())
-            --lifetime_34c;
-        if (sequence_index_13e == 0 && frame_timer_142 == 0 && frame_index_140 == 1)
-            release_secondary();
+        if(x_ec>1480.0f || x_ec<-200.0 || y_f0>1280.0f || y_f0<-320.0f)RETIRE();
+        if(advance_frame())--lifetime_34c;
+        if(sequence_index_13e==0 && frame_timer_142==0 && frame_index_140==1)release_secondary();
         return;
 
     case ReimuObjectOnmyouKishinGyoku:
