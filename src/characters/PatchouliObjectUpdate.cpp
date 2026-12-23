@@ -2250,7 +2250,10 @@ void PatchouliObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    if (field_190 != 0) field_190 = 0;
+                    if (field_190 != 0) {
+                        if (field_190 == 4) byte_194 = 0;
+                        field_190 = 0;
+                    }
                     MOVE();
                 }
                 break;
@@ -2619,7 +2622,6 @@ void PatchouliObjectUpdateView::update_action_state()
                             static_cast<unsigned char>(facing_104), 1,
                             packet, 3);
                     }
-                    advance_six(0);
                     advance_phase(0);
                     if (time_counter_144 >= 50) {
                         rotation_12c -= field_378;
@@ -2689,7 +2691,6 @@ void PatchouliObjectUpdateView::update_action_state()
                             static_cast<unsigned char>(facing_104), 1,
                             packet, 3);
                     }
-                    advance_six(0);
                     advance_phase(0);
                     if (time_counter_144 >= 50) {
                         rotation_12c -= field_378;
@@ -4610,11 +4611,12 @@ void PatchouliObjectUpdateView::update_action_state()
             case 13:
                 scale_x_11c *= static_cast<double>(0.98f);
                 scale_y_120 = scale_x_11c;
-                if (color_a_113 < 5) {
+                if (color_a_113 >= 5) {
+                    color_a_113 -= 5;
+                } else {
                     retire();
                     return;
                 }
-                color_a_113 -= 5;
                 break;
             }
             STEP();
