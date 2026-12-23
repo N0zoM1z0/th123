@@ -841,7 +841,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     return;
                 }
                 x_ec = facing_104*params_35c[0] + owner_398->x_ec;
-                y_f0 = params_35c[1] + owner_398->y_f0;
+                y_f0 = owner_398->y_f0 + params_35c[1];
                 if (field_190 != 0) {
                     owner_398->field_190 = field_190;
                     if (++word_36c >= 10) {
@@ -1884,8 +1884,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 8:
                 {
-                    float dir = facing_104;
-                    x_ec = dir*params_35c[SpawnParamSpeed]+x_ec;
+                    x_ec = params_35c[SpawnParamSpeed]*facing_104+x_ec;
                     params_35c[SpawnParamSpeed] *= static_cast<double>(0.85f);
                     if (params_35c[SpawnParamSpeed] < 0.5f) params_35c[SpawnParamSpeed] = 0.5f;
                     if (frame_index_140 >= 1) {
@@ -2562,7 +2561,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 velocity_y_f8 *= 0.25;
             }
             if (sequence_index_13e == 4) {
-                rotation_12c = params_35c[SpawnParamSpeed]+rotation_12c;
+                rotation_12c += params_35c[SpawnParamSpeed];
                 params_35c[SpawnParamSpeed] *= static_cast<double>(0.98f);
                 scale_x_11c -= static_cast<double>(0.005f);
                 scale_y_120 -= static_cast<double>(0.005f);
@@ -3353,7 +3352,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             packet, 3);
                     }
                     y_f0 += 0.5;
-                    if (owner_398->action_id_13c != PatchouliSpellRoyalFlare) {
+                    if (owner_398->action_id_13c != 603 && owner_398->action_id_13c != 613) {
                         retire();
                         return;
                     }
@@ -5004,7 +5003,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     if (word_370 <= 0) word_370 = 0;
                 }
                 if (word_370 == 0) {
-                    if (x_ec > 1480.0f || x_ec < -200.0 || y_f0 > 1160.0f) {
+                    if (x_ec > 1480.0f || x_ec < -200.0 || y_f0 >= 1160.0f) {
                         retire();
                         return;
                     }
@@ -5352,7 +5351,11 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             }
-            if (advance_frame()) --lifetime_34c;
+            if (advance_frame()) {
+                retire();
+                return;
+            }
+            if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 2) retire();
             return;
         }
     case PatchouliStoryObjectSunshineReflector:
