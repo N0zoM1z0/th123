@@ -1884,7 +1884,7 @@ void ChirnoObjectUpdateView::update_action_state() {
         case 11:
             if (time_counter_144 >= 10) RETIRE();
             STEP();
-            break;
+            FRAME_EXIT();
         }
         FRAME_EXIT();
 
