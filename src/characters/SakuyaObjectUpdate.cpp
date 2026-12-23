@@ -2898,7 +2898,7 @@ void SakuyaObjectUpdateView::update_action_state()
    gravity_100 = 0.2f;
   }
   return;
- default:advance_frame();return;
+ default:update_default_action();return;
  }
  FRAME_EXIT();
 }
