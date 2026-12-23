@@ -341,6 +341,62 @@
 #define ORBIT_MOTE(phase) \
     spawn_parented(856, x_ec, y_f0, facing_104, \
                    static_cast<signed char>(1 - (lookup_orientation_sine_quantized_abs(phase) >= 0.0f) * 2), pkt, 3)
+// Flash-freeze cores circling the point their caster holds them at.
+#define SATELLITE_PLACE(height) \
+    { \
+        x_ec = lookup_orientation_cosine_quantized_abs(-params_35c[0]) * params_35c[1] * facing_104 + owner_398->x_ec; \
+        y_f0 = lookup_orientation_sine_quantized_abs(-params_35c[0]) * params_35c[1] + owner_398->y_f0 + (height); \
+    }
+#define SATELLITE(holding, height) \
+    { \
+        params_35c[1] *= D(0.95f); \
+        SCALE(scale_x_11c * D(0.98f)); \
+        rotation_12c += field_378; \
+        if (word_36c == 0) { \
+            if (color_a_113 <= 240) { \
+                color_a_113 += 15; \
+            } else { \
+                color_a_113 = 255; \
+                word_36c = 1; \
+            } \
+            if (holding) { \
+                SATELLITE_PLACE(height); \
+                if (word_36e >= 20) word_36c = 2; \
+            } else { \
+                word_36c = 2; \
+            } \
+        } \
+        if (word_36c == 1) { \
+            ++word_36e; \
+            if (holding) { \
+                SATELLITE_PLACE(height); \
+                if (word_36e >= 20) word_36c = 2; \
+            } else { \
+                word_36c = 2; \
+            } \
+        } \
+        if (word_36c == 2) { \
+            if (holding) SATELLITE_PLACE(height); \
+            FADE_OUT(5); \
+        } \
+    }
+#define ICE_CHIPS(action, count, kind) \
+    for (int n = 0; n < (count); ++n) { \
+        float pkt[3]; \
+        pkt[0] = -RND(180); \
+        pkt[1] = RND(5) + 5.0; \
+        pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + (kind)); \
+        SPAWN((action), 1, pkt, 3); \
+    }
+#define ICE_FLIGHT(fall) \
+    velocity_y_f8 = static_cast<float>(velocity_y_f8 - D(fall)); \
+    rotation_12c = -atan2_degrees(velocity_y_f8, velocity_x_f4);
+#define ICE_LANDED() (field_190 != 0 || owner_398->is_in_hitstun() || y_f0 <= stage_surface_height())
+#define BARRIER_PULSE(growth) \
+    x_ec = owner_398->x_ec; \
+    y_f0 = static_cast<float>(owner_398->y_f0 + 100.0); \
+    SCALE(lookup_orientation_sine_quantized_abs(time_counter_144 * 2.0f) * 0.25 + field_378); \
+    field_378 += D(growth);
 
 namespace th123 {
 
@@ -3176,10 +3232,226 @@ void ChirnoObjectUpdateView::update_action_state() {
         return;
 
     case 900:
-        NOT_PORTED(900);
+        switch (sequence_index_13e) {
+        case 0:
+            if (word_36c == 0) {
+                if (owner_398->action_id_13c >= 710 && owner_398->action_id_13c <= 714 && owner_398->sequence_index_13e <= 2) {
+                    x_ec = owner_398->x_ec;
+                    y_f0 = static_cast<float>(owner_398->y_f0 + 220.0);
+                    SCALE(lookup_orientation_sine_quantized_abs(time_counter_144 * 2.0f) * 0.25 + field_378);
+                    field_378 += D(0.01f);
+                } else {
+                    word_36c = 1;
+                }
+            } else {
+                SCALE(scale_x_11c * D(0.9f));
+                FADE_OUT(10);
+            }
+            break;
+        case 1:
+        case 4:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
+            break;
+        case 2:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        case 3:
+            rotation_12c += field_378;
+            velocity_y_f8 -= D(0.1f);
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 5:
+        case 7:
+            if (field_190 == 5) RETIRE();
+            ICE_FLIGHT(0.35f);
+            if (ICE_LANDED()) {
+                owner_398->dispatch_character_wave_handle(1);
+                ICE_CHIPS(900, 2, 8.0);
+                RETIRE();
+            }
+            break;
+        case 6:
+            if (field_190 == 5) RETIRE();
+            ICE_FLIGHT(0.1f);
+            if (ICE_LANDED()) {
+                owner_398->dispatch_character_wave_handle(1);
+                ICE_CHIPS(900, 2, 8.0);
+                RETIRE();
+            }
+            break;
+        case 8:
+        case 9:
+            SHARD_FALL();
+            break;
+        case 10:
+        case 11:
+            SATELLITE(owner_398->action_id_13c >= 710 && owner_398->action_id_13c <= 714 && owner_398->sequence_index_13e == 1, 220.0);
+            break;
+        case 12:
+        case 13:
+            SATELLITE(owner_398->action_id_13c == 712 && owner_398->sequence_index_13e <= 1, 100.0);
+            break;
+        case 14:
+            if (word_36c == 0) {
+                if (owner_398->action_id_13c == 712 && owner_398->sequence_index_13e <= 3) {
+                    BARRIER_PULSE(0.005f);
+                } else {
+                    word_36c = 1;
+                }
+            } else {
+                SCALE(scale_x_11c * D(0.9f));
+                FADE_OUT(10);
+            }
+            break;
+        }
+        if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 900.0 || y_f0 < -100.0) RETIRE();
+        STEP();
+        FRAME_EXIT();
 
     case 910:
-        NOT_PORTED(910);
+        switch (sequence_index_13e) {
+        case 0:
+            if (word_36c == 0) {
+                if (owner_398->action_id_13c >= 720 && owner_398->action_id_13c <= 724 && owner_398->sequence_index_13e <= 1) {
+                    BARRIER_PULSE(0.01f);
+                } else {
+                    word_36c = 1;
+                }
+            } else {
+                SCALE(scale_x_11c * D(0.9f));
+                FADE_OUT(10);
+            }
+            break;
+        case 1:
+        case 4:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
+            break;
+        case 2:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        case 3:
+            rotation_12c += field_378;
+            velocity_y_f8 -= D(0.1f);
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 5:
+            if (field_190 == 5) RETIRE();
+            ICE_FLIGHT(0.05f);
+            if (ICE_LANDED()) {
+                ICE_CHIPS(900, 2, 8.0);
+                RETIRE();
+            }
+            break;
+        case 6:
+            if (field_190 == 5) RETIRE();
+            rotation_12c = params_35c[0];
+            params_35c[1] = static_cast<float>(params_35c[1] - 0.5);
+            if (params_35c[1] <= 1.0f) params_35c[1] = 1.0f;
+            MOVE();
+            if (time_counter_144 % 15 == 0) {
+                float pkt[3];
+                pkt[0] = RND(360);
+                pkt[1] = RND(5) + 2.0;
+                pkt[2] = 2.0f;
+                SPAWN(910, 1, pkt, 3);
+            }
+            if (!owner_398->is_in_hitstun() && health_184 >= 0) {
+                if (time_counter_144 >= 180) {
+                    owner_398->dispatch_character_wave_handle(1);
+                    ICE_CHIPS(910, 4, 16.0);
+                    int fast;
+                    int middle;
+                    int slow;
+                    switch (g_match_identifier) {
+                    case 0:
+                        fast = 3;
+                        middle = 1;
+                        slow = 0;
+                        break;
+                    case 1:
+                        fast = 4;
+                        middle = 2;
+                        slow = 1;
+                        break;
+                    case 2:
+                        middle = 2;
+                        fast = 3;
+                        slow = 2;
+                        break;
+                    case 3:
+                        middle = 3;
+                        fast = 3;
+                        slow = 3;
+                        break;
+                    }
+                    ICE_CHIPS(910, 4, 16.0);
+                    float pkt[3];
+                    pkt[2] = 5.0f;
+                    for (int n = 0; n < fast; ++n) {
+                        pkt[0] = static_cast<float>(params_35c[0] - 15.0 + RND(30));
+                        pkt[1] = RND(30) * D(0.1f) + 10.0;
+                        SPAWN(910, 1, pkt, 3);
+                    }
+                    for (int n = 0; n < middle; ++n) {
+                        pkt[0] = static_cast<float>(params_35c[0] - 20.0 + RND(40));
+                        pkt[1] = RND(30) * D(0.1f) + 6.5;
+                        SPAWN(910, 1, pkt, 3);
+                    }
+                    for (int n = 0; n < slow; ++n) {
+                        pkt[0] = static_cast<float>(params_35c[0] - 25.0 + RND(50));
+                        pkt[1] = RND(30) * D(0.1f) + 3.0;
+                        SPAWN(910, 1, pkt, 3);
+                    }
+                    pkt[1] = 0.3f;
+                    pkt[2] = 15.0f;
+                    SPAWN(910, 1, pkt, 3);
+                    RETIRE();
+                }
+            } else {
+                owner_398->dispatch_character_wave_handle(1);
+                ICE_CHIPS(910, 4, 16.0);
+                RETIRE();
+            }
+            break;
+        case 8:
+        case 9:
+        case 16:
+        case 17:
+            SHARD_FALL();
+            break;
+        case 10:
+        case 11:
+            SATELLITE(owner_398->action_id_13c >= 710 && owner_398->action_id_13c <= 714 && owner_398->sequence_index_13e == 1, 220.0);
+            break;
+        case 12:
+        case 13:
+            SATELLITE(owner_398->action_id_13c == 712 && owner_398->sequence_index_13e <= 1, 100.0);
+            break;
+        case 14:
+            if (word_36c == 0) {
+                if (owner_398->action_id_13c == 712 && owner_398->sequence_index_13e <= 3) {
+                    BARRIER_PULSE(0.005f);
+                } else {
+                    word_36c = 1;
+                }
+            } else {
+                SCALE(scale_x_11c * D(0.9f));
+                FADE_OUT(10);
+            }
+            break;
+        case 15:
+            SCALE(scale_x_11c + params_35c[1]);
+            params_35c[1] *= D(0.92f);
+            FADE_OUT(15);
+            break;
+        }
+        if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 900.0 || y_f0 < -100.0) RETIRE();
+        STEP();
+        FRAME_EXIT();
 
     case 980:
         NOT_PORTED(980);
