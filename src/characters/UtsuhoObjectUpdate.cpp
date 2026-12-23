@@ -976,7 +976,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             float nozzle_y = static_cast<float>(owner_398->y_f0 + 115.0);
             float angle;
             if (owner_398->hit_stop_196 == 0) {
-                angle = static_cast<float>(time_counter_144 * 11.25 + params_35c[0]);
+                angle = static_cast<float>((time_counter_144 * 11.25) + params_35c[0]);
                 field_378 = static_cast<float>(field_378 + D(0.15f));
                 if (field_378 > 1.5f) field_378 = 1.5f;
             }
