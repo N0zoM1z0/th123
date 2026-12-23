@@ -2068,7 +2068,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             field_380 += 3.0;
             field_384 += 5.0;
             field_388 += 4.75;
-            if (field_384 > 175.0f) field_384 = 175.0f;
+            if (175.0f < field_384) field_384 = 175.0f;
             x_ec = lookup_orientation_cosine_quantized_abs(static_cast<float>(params_35c[1] + field_380)) *
                        field_384 * facing_104 + field_378;
             y_f0 = lookup_orientation_sine_quantized_abs(static_cast<float>(params_35c[1] + field_380)) *
@@ -2091,7 +2091,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 pkt[2] = 4.0f;
                 SPAWN(826, byte_358, pkt, 3);
             }
-            if (duration <= time_counter_144 || byte_194 <= 0) {
+            if (time_counter_144 >= duration || byte_194 <= 0) {
                 float pkt[3];
                 for (int n = 0; n < 7; ++n) {
                     pkt[0] = RND(360);
@@ -3142,8 +3142,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 field_378 = static_cast<float>(field_378 + 1.0f);
                 field_378 += field_37c;
                 owner_398->field_74c = scale_x_11c * 1.5;
-                if ((x_ec < target_170->x_ec && target_170->facing_104 == 1) ||
-                    (x_ec > target_170->x_ec && target_170->facing_104 == -1))
+                if ((target_170->x_ec > x_ec && target_170->facing_104 == 1) ||
+                    (target_170->x_ec < x_ec && target_170->facing_104 == -1))
                     owner_398->field_74c = static_cast<float>(-scale_x_11c * 1.5);
                 if (owner_398->sequence_index_13e == 4) word_36c = 2;
                 ++word_370;
@@ -3261,7 +3261,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                         color_g_111 = color_a_113;
                         color_b_110 = color_a_113;
                     }
-                    if (related_39c->scale_x_11c < scale_x_11c) {
+                    if (scale_x_11c > related_39c->scale_x_11c) {
                         scale_x_11c = related_39c->scale_x_11c;
                         scale_y_120 = related_39c->scale_y_120;
                     }
@@ -4934,7 +4934,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             field_378 += params_35c[1];
             field_37c = static_cast<float>(field_37c + 6.0);
             color_a_113 = static_cast<unsigned char>(128.0 - lookup_orientation_cosine_quantized_abs(field_37c) * 127.0);
-            if (params_35c[3] <= time_counter_144 && color_a_113 <= 5) RETIRE();
+            if (time_counter_144 >= params_35c[3] && color_a_113 <= 5) RETIRE();
             break;
         case 4:
         case 5:
@@ -4950,7 +4950,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             break;
         case 6:
             if (time_counter_144 % 60 == 0) owner_398->dispatch_character_wave_handle(13);
-            if (params_35c[3] <= time_counter_144) RETIRE();
+            if (time_counter_144 >= params_35c[3]) RETIRE();
             break;
         }
         if (advance_frame()) --lifetime_34c;
