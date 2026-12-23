@@ -2807,10 +2807,10 @@ void ChirnoObjectUpdateView::update_action_state() {
                     pkt[0] = RND(360);
                     pkt[1] = RND(50) + 50.0;
                     pkt[2] = 7.0f;
-                    spawn_parented(856, x_ec, y_f0, facing_104,
-                                   static_cast<signed char>(
+                    spawn_parented(856, x_ec, y_f0,
+                                   static_cast<unsigned char>(
                                        1 - (static_cast<unsigned>(selector_random_roll(100)) >= 50) * 2),
-                                   pkt, 3);
+                                   1, pkt, 3);
                 }
             } else {
                 scale_x_11c = static_cast<float>(scale_x_11c * D(1.005f));
