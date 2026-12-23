@@ -3585,7 +3585,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             y_f0 = y;
             x_ec = x;
             SCALE(scale_x_11c + D(0.01f));
-            break;
+            if (owner_398->hit_stop_196 == 0 && advance_frame()) --lifetime_34c; return;
         }
         }
         if (owner_398->hit_stop_196 == 0 && advance_frame()) --lifetime_34c;
