@@ -446,7 +446,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 {
                     rotation_12c += field_378;
                     field_37c += static_cast<double>(0.1f);
-                    field_378 *= static_cast<double>(0.95f);
+                    { float &product=field_378; product*=static_cast<double>(0.95f); }
                     scale_x_11c += static_cast<double>(0.005f);
                     scale_y_120 = scale_x_11c;
                     params_35c[SpawnParamSpeed] -= 0.25;
