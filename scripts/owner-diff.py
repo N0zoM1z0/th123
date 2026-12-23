@@ -35,6 +35,7 @@ OWNERS = {
     "udonge": (0x636360, 44969, 199),
     "reimu": (0x4B1070, 40128, 200),
     "youmu": (0x57D0B0, 0x5857D0 - 0x57D0B0, 200),
+    "utsuho": (0x7BA1F0, 0x7CEF20 - 0x7BA1F0, 200),
 }
 
 spec = importlib.util.spec_from_file_location("coff", ROOT / "scripts/compare-coff-function.py")

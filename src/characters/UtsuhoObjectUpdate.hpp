@@ -14,7 +14,10 @@ public:
 
 // Current animation frame of a character object.
 struct UtsuhoUpdateFrameView {
-    unsigned char pad_000[0x98];
+    unsigned char pad_000[0x88];
+    int offset_x_88;
+    int offset_y_8c;
+    unsigned char pad_090[0x8];
     int offset_x_98;
     int offset_y_9c;
 };
@@ -37,7 +40,11 @@ struct UtsuhoUpdateOwnerView {
     int time_counter_144;
     unsigned char pad_148[0x10];
     UtsuhoUpdateFrameView *frame_158;
-    unsigned char pad_15c[0x694];
+    unsigned char pad_15c[0x3a];
+    short hit_stop_196;
+    unsigned char pad_198[0x50d];
+    signed char skill_level_6a5;
+    unsigned char pad_6a6[0x14a];
     float field_7f0;
     unsigned char pad_7f4[0x98];
     unsigned char byte_88c_unused;
@@ -45,6 +52,7 @@ struct UtsuhoUpdateOwnerView {
     unsigned char byte_89c;
 
     void dispatch_character_wave_handle(unsigned index);
+    void publish_layout_scalar(float value);
     unsigned char is_in_hitstun();
 };
 
@@ -129,6 +137,9 @@ public:
     unsigned char emit_repeated(int mode, int count200, int count201);
     void publish_bounds(int left, int top, int right, int bottom, short angle, short scale_x, short scale_y);
     void release_secondary();
+    void emit_fighter_effect(int effect, float x, float y, int facing, int layer);
+    void setup_hitbox_bounds(float left, float top, float right, float bottom);
+    void publish_layout_scalar(float value);
     float stage_surface_height();
     void update_ping_pong_motion();
     void update_default_action();
@@ -165,6 +176,8 @@ UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, x_ec, 0x0ec);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, facing_104, 0x104);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, action_id_13c, 0x13c);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, frame_158, 0x158);
+UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, hit_stop_196, 0x196);
+UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, skill_level_6a5, 0x6a5);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, field_7f0, 0x7f0);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, byte_89c, 0x89c);
 
@@ -195,6 +208,8 @@ float __cdecl lookup_orientation_sine_quantized_abs(float angle);
 float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
 float __cdecl lookup_orientation_sine(int degrees);
 float __cdecl atan2_degrees(float y, float x);
+float __cdecl lookup_orientation_tangent(float angle);
+float __cdecl sqrt_float_value(float value);
 extern int g_match_identifier;
 
 } // namespace th123
