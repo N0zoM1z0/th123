@@ -9,7 +9,6 @@
 #define FADE(s) { if (color_a_113 >= (s)) color_a_113 -= (s); else RETIRE(); }
 #define SCALE(expr) { scale_y_120 = scale_x_11c = static_cast<float>(expr); }
 #define SPAWN(a, l, p, n) spawn_unparented((a), x_ec, y_f0, facing_104, (l), (p), (n))
-#define OUT_OF_ARENA() (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -100.0)
 // Bursts an ice bullet into two, three and three shards.
 #define SHATTER(action) \
     { \
@@ -423,7 +422,7 @@ void ChirnoObjectUpdateView::update_action_state() {
 
     switch (action_id_13c) {
     case 800:
-        if (field_190 == 5 || OUT_OF_ARENA()) RETIRE();
+        if (field_190 == 5 || is_out_of_arena()) RETIRE();
         switch (sequence_index_13e) {
         case 0:
         case 7:
@@ -454,7 +453,7 @@ void ChirnoObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 801:
-        if (field_190 == 5 || OUT_OF_ARENA()) RETIRE();
+        if (field_190 == 5 || is_out_of_arena()) RETIRE();
         switch (sequence_index_13e) {
         case 0:
             if (emit_repeated(0, 2, 2)) RETIRE();
@@ -516,7 +515,7 @@ void ChirnoObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 802:
-        if (field_190 == 5 || OUT_OF_ARENA()) RETIRE();
+        if (field_190 == 5 || is_out_of_arena()) RETIRE();
         switch (sequence_index_13e) {
         case 0:
             if (emit_repeated(0, 0, 3)) RETIRE();
@@ -612,7 +611,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                     word_36c = 0;
                 }
             }
-            if (OUT_OF_ARENA()) RETIRE();
+            if (is_out_of_arena()) RETIRE();
             if (time_counter_144 > 45 || byte_194 <= 0 || params_35c[1] <= 3.0f) RETIRE();
             STEP();
             break;
@@ -670,7 +669,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 pkt[2] = 5;
                 SPAWN(806, 1, pkt, 3);
             }
-            if (OUT_OF_ARENA()) RETIRE();
+            if (is_out_of_arena()) RETIRE();
             STEP();
             break;
         case 1:
@@ -906,7 +905,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             FADE(10);
             break;
         }
-        if (OUT_OF_ARENA()) RETIRE();
+        if (is_out_of_arena()) RETIRE();
         STEP();
         FRAME_EXIT();
 
@@ -1653,7 +1652,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 SPAWN(825, 1, pkt, 3);
             }
             advance_six(0);
-            if (OUT_OF_ARENA()) RETIRE();
+            if (is_out_of_arena()) RETIRE();
             if (time_counter_144 > 13) RETIRE();
             STEP();
             break;
@@ -2157,7 +2156,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             SHARD_FALL();
             break;
         }
-        if (OUT_OF_ARENA()) RETIRE();
+        if (is_out_of_arena()) RETIRE();
         STEP();
         FRAME_EXIT();
 

@@ -198,6 +198,13 @@ class ChirnoObjectUpdateView : public ChirnoLifetimeBase, public ChirnoAttackBas
 public:
     virtual void update_action_state();
 
+    // Inline: its field references are numbered at expansion time, which is
+    // what keeps velocity ahead of position in the shared movement steps.
+    __forceinline bool is_out_of_arena()
+    {
+        return x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -100.0;
+    }
+
     unsigned char advance_frame();
     unsigned char advance_phase(int limit);
     unsigned char advance_six(int limit);
