@@ -37368,3 +37368,15 @@ compare_size = 34592
 "__real@c1a00000" = 0x0085B9E0
 "__real@c1f00000" = 0x0085BB84
 "__real@c3960000" = 0x0085B000
+
+[units.utsuho-object-orbit-position]
+artifact_kind = "coff"
+source = "src/characters/UtsuhoObjectOrbit.cpp"
+object = "build/characters/UtsuhoObjectOrbit.obj"
+profile = ["/O2", "/GS-", "/GR", "/EHsc", "/MT"]
+symbol = "?set_orbit_position@UtsuhoObjectUpdateView@th123@@QAEXMMMMMMM@Z"
+target_address = 0x007BA100
+size = 233
+[units.utsuho-object-orbit-position.symbols]
+"?lookup_orientation_cosine_quantized_abs@th123@@YAMM@Z" = 0x004095F0
+"?lookup_orientation_sine_quantized_abs@th123@@YAMM@Z" = 0x00409580

@@ -1901,3 +1901,4 @@ yukari-fighter-action-state,0x005CA930,70138,71416,src/characters/YukariActionSt
 tenshi-object-update,0x006C3950,57285,58412,src/characters/TenshiObjectUpdate.cpp,?update_action_state@TenshiObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 marisa-object-update,0x004D5200,59624,60756,src/characters/MarisaObjectUpdate.cpp,?update_action_state@MarisaObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
 youmu-object-update,0x0057D0B0,33899,34592,src/characters/YoumuObjectUpdate.cpp,?update_action_state@YoumuObjectUpdateView@th123@@UAEXXZ,exact,cold-replayed COFF exact with switch tables and relocations
+utsuho-object-orbit-position,0x007BA100,233,233,src/characters/UtsuhoObjectOrbit.cpp,?set_orbit_position@UtsuhoObjectUpdateView@th123@@QAEXMMMMMMM@Z,exact,cold-replayed COFF exact with relocations
