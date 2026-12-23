@@ -919,26 +919,17 @@ void ReimuObjectUpdateView::update_action_state()
                 if(color_a_113>=40)color_a_113-=40; else RETIRE();
             }
             y_f0=velocity_y_f8+y_f0;
-            {if(advance_frame())--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
-             return;}
+            break;
         case 2:case 6:
             grow(scale_x_11c,scale_y_120,0.02f);
             if(color_a_113>=10)color_a_113-=10; else{color_a_113=0;--lifetime_34c;return;}
-            {if(advance_frame())--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
-             return;}
+            break;
         case 3:case 7:
             grow(scale_x_11c,scale_y_120,0.01f);
             if(color_a_113>=10)color_a_113-=10; else{color_a_113=0;--lifetime_34c;return;}
             color_g_111-=10;
             color_r_112-=10;
-            {if(advance_frame())--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
-             return;}
+            break;
         case 8:
             rotation_12c+=2.0;
             if(word_36c==0){
@@ -948,10 +939,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             }else{
                 if(color_a_113>=15)color_a_113-=15; else RETIRE();
             }
-            {if(advance_frame())--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
-             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
-             return;}
+            break;
         }
         if(advance_frame())--lifetime_34c;
         if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
