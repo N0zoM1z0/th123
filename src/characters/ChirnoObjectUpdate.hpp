@@ -69,7 +69,7 @@ struct ChirnoUpdateOwnerView {
     signed char skill_level_6a5;
     signed char skill_level_6a6;
     signed char skill_level_6a7;
-    unsigned char pad_6a8;
+    signed char skill_level_6a8;
     signed char skill_level_6a9;
     unsigned char pad_6aa;
     signed char skill_level_6ab;
@@ -77,7 +77,9 @@ struct ChirnoUpdateOwnerView {
     signed char skill_level_6af;
     unsigned char pad_6b0[0x9c];
     float field_74c;
-    unsigned char pad_750[0x9c];
+    unsigned char pad_750[0x80];
+    short field_7d0;
+    unsigned char pad_7d2[0x1a];
     float field_7ec;
     float field_7f0;
     unsigned char byte_7f4;
@@ -94,6 +96,8 @@ struct ChirnoUpdateOwnerView {
     void publish_layout_scalar(float value);
     unsigned char is_in_hitstun();
     void call_469c70(int a, int b, int c);
+    unsigned char check_469f30();
+    unsigned char check_469f50();
 };
 
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x34c.
