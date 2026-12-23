@@ -4433,7 +4433,6 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 } else {
                     FOLLOW_EMITTER();
                 }
-                STEP();
             } else {
                 SCALE(scale_x_11c + D(0.05f));
                 FADE(20);
