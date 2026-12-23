@@ -48,9 +48,11 @@ struct UtsuhoUpdateOwnerView {
     signed char skill_level_6a6;
     unsigned char pad_6a7[0x2];
     signed char skill_level_6a9;
-    unsigned char pad_6aa[0x146];
+    unsigned char pad_6aa[0x5];
+    signed char skill_level_6af;
+    unsigned char pad_6b0[0x140];
     float field_7f0;
-    unsigned char pad_7f4;
+    unsigned char byte_7f4;
     unsigned char byte_7f5;
     unsigned char pad_7f6[0x96];
     unsigned char byte_88c_unused;

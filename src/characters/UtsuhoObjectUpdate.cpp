@@ -65,6 +65,16 @@
         ember[2] = (variant); \
         spawn_parented((action), x_ec, y_f0, facing_104, 1, ember, 3); \
     }
+// Fans seven flares out around the facing direction.
+#define FLARE_FAN(action) \
+    { \
+        for (int n = 0; n < 7; ++n) { \
+            pkt[0] = RND(180) - 90.0; \
+            pkt[1] = RND(12) + 8.0; \
+            pkt[2] = 5; \
+            SPAWN((action), 1, pkt, 3); \
+        } \
+    }
 // Recomputes the position on the polar path kept in the spawn parameters.
 #define POLAR_POSITION() \
     { \
@@ -1629,7 +1639,172 @@ void UtsuhoObjectUpdateView::update_action_state() {
             --lifetime_34c;
         return;
 
-    // @@ 822-930
+    case 822:
+        if (field_190 == 5) RETIRE();
+        switch (sequence_index_13e) {
+        case 0:
+            SCALE(scale_x_11c + field_378);
+            field_378 = static_cast<float>(field_378 - D(0.02f));
+            if (field_378 <= 0.005f) field_378 = 0.005f;
+            FADE(10);
+            color_b_110 -= 10;
+            color_g_111 -= 10;
+            break;
+        case 1:
+            if (word_36c == 0) {
+                if (emit_repeated(0, 1, 6)) RETIRE();
+                rotation_12c = RND(360);
+                if (owner_398->action_id_13c >= 550 && owner_398->action_id_13c <= 554) {
+                    if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 3) {
+                        owner_398->dispatch_character_wave_handle(64);
+                        if (owner_398->byte_7f4 != 0) {
+                            float pkt[3];
+                            pkt[0] = params_35c[3];
+                            pkt[1] = 0;
+                            pkt[2] = 6.0f;
+                            SPAWN(822, 1, pkt, 3);
+                            FLARE_FAN(822);
+                            RETIRE();
+                        } else {
+                            float pkt[3];
+                            pkt[0] = params_35c[3];
+                            pkt[1] = 17.5f;
+                            pkt[2] = 2.0f;
+                            if (owner_398->skill_level_6af >= 2) pkt[2] = 3.0f;
+                            if (owner_398->skill_level_6af >= 3) pkt[2] = 4.0f;
+                            SPAWN(822, 1, pkt, 3);
+                            pkt[2] = 0;
+                            SPAWN(822, 1, pkt, 3);
+                            FLARE_FAN(822);
+                            RETIRE();
+                        }
+                    }
+                    if (owner_398->sequence_index_13e >= 3) word_36c = 1;
+                } else {
+                    word_36c = 1;
+                }
+                if (scale_x_11c < 1.0f) {
+                    scale_x_11c = static_cast<float>(scale_x_11c + D(0.1f));
+                    if (scale_x_11c >= 1.0f) scale_x_11c = 1.0f;
+                    scale_y_120 = scale_x_11c;
+                }
+            } else {
+                SCALE(scale_x_11c * D(0.9f));
+                FADE(15);
+                color_b_110 -= 15;
+                color_g_111 -= 15;
+            }
+            STEP();
+            break;
+        case 2:
+        case 3:
+        case 4:
+            if (emit_repeated(0, 1, 6)) RETIRE();
+            MOVE();
+            advance_six(0);
+            advance_phase(1);
+            if (byte_194 <= 0) {
+                float pkt[3];
+                pkt[0] = 0;
+                pkt[1] = 0;
+                pkt[2] = 9.0f;
+                SPAWN(822, 1, pkt, 3);
+                RETIRE();
+            }
+            if (static_cast<unsigned>(selector_random_roll(100)) <= 25) {
+                float pkt[3];
+                pkt[0] = RND(360);
+                pkt[1] = RND(7) + 6.0;
+                pkt[2] = 7.0f;
+                SPAWN(800, 1, pkt, 3);
+            }
+            STEP();
+            break;
+        case 5:
+            MOVE();
+            params_35c[1] *= D(0.95f);
+            FADE(6);
+            color_b_110 -= 6;
+            color_g_111 -= 6;
+            SCALE(scale_x_11c * D(0.99f));
+            STEP();
+            break;
+        case 6:
+            field_378 -= 20.0;
+            field_37c = static_cast<float>(field_37c + 45.0);
+            if (word_36c == 0) {
+                publish_bounds(-100, 80, static_cast<int>(field_37c), -80, static_cast<int>(params_35c[0]), 0, 0);
+                rotation_12c = params_35c[0];
+                advance_six(0);
+                if (field_190 != 0) {
+                    if (field_190 == 4) byte_194 = 0;
+                    if (++word_36e >= 3) {
+                        field_190 = 0;
+                        word_36e = 0;
+                    }
+                }
+                if (byte_194 <= 0) {
+                    word_36c = 1;
+                    return;
+                }
+                if (owner_398->action_id_13c > 549 && owner_398->action_id_13c < 555 &&
+                    owner_398->sequence_index_13e != 3 &&
+                    !(owner_398->sequence_index_13e == 0 && owner_398->frame_index_140 == 0)) {
+                    if (emit_repeated(0, 1, 6)) RETIRE();
+                } else {
+                    word_36c = 1;
+                    return;
+                }
+            } else {
+                byte_194 = 0;
+                scale_y_120 = static_cast<float>(scale_y_120 * D(0.85f));
+                if (scale_y_120 <= 0.01f) RETIRE();
+            }
+            break;
+        case 7:
+            rotation_12c = RND(360);
+            if (related_39c == 0) RETIRE();
+            FOLLOW_BEAM_TIP();
+            if (related_39c->word_36c != 0) {
+                scale_x_11c = scale_y_120 = static_cast<float>(scale_y_120 * D(0.8f));
+                if (scale_y_120 <= 0.01f) RETIRE();
+            } else {
+                SPARK_PAIR();
+            }
+            break;
+        case 8:
+            rotation_12c = RND(360);
+            if (emit_repeated(0, 1, 4)) RETIRE();
+            if (related_39c != 0) FOLLOW_RELATED();
+            if (related_39c == 0 || related_39c->word_36c != 0) {
+                SCALE(scale_x_11c * D(0.85f));
+                if (scale_x_11c < 0.01f) RETIRE();
+            } else {
+                float pkt[3];
+                pkt[0] = RND(360);
+                pkt[1] = RND(15) + 10.0;
+                pkt[2] = 3;
+                SPAWN(803, 1, pkt, 3);
+            }
+            break;
+        case 9:
+            SCALE(scale_x_11c * D(0.95f));
+            FADE(15);
+            break;
+        case 10:
+            SCALE(scale_x_11c + D(0.05f));
+            FADE(10);
+            break;
+        }
+        if (advance_frame()) --lifetime_34c;
+        if (sequence_index_13e == 6) setup_hitbox_bounds(field_378, 0.0f, field_37c, 256.0f);
+        if ((time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 3) ||
+            (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 4) ||
+            (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 5))
+            --lifetime_34c;
+        return;
+
+    // @@ 825-930
 
     case 970:
         switch (sequence_index_13e) {
