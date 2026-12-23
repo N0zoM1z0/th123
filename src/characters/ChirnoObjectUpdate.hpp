@@ -89,7 +89,9 @@ struct ChirnoUpdateOwnerView {
     signed char skill_level_6af;
     unsigned char pad_6b0[0x9c];
     float field_74c;
-    unsigned char pad_750[0x80];
+    unsigned char pad_750[0x4];
+    int field_754;
+    unsigned char pad_758[0x78];
     short field_7d0;
     unsigned char pad_7d2[0x1a];
     float field_7ec;
@@ -98,7 +100,9 @@ struct ChirnoUpdateOwnerView {
     unsigned char byte_7f5;
     unsigned char pad_7f6[0x96];
     unsigned char byte_88c_unused;
-    unsigned char pad_88d[0xf];
+    unsigned char pad_88d[0x3];
+    int field_890;
+    unsigned char pad_894[0x8];
     unsigned char byte_89c;
     unsigned char pad_89d[0x3];
     int field_8a0;
