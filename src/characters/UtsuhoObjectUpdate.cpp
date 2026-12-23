@@ -603,16 +603,22 @@ void UtsuhoObjectUpdateView::update_action_state() {
         case 0:
             rotation_12c = RND(360);
             if (emit_repeated(0, 1, 4)) RETIRE();
-            if (related_39c == 0 ||
-                (x_ec = related_39c->x_ec, y_f0 = related_39c->y_f0, related_39c->word_36c != 0)) {
+            if (related_39c == 0) {
                 SCALE(scale_x_11c * D(0.85f));
                 if (scale_x_11c < 0.01f) RETIRE();
             } else {
-                float pkt[3];
-                pkt[0] = RND(360);
-                pkt[1] = RND(15) + 10.0;
-                pkt[2] = 3;
-                SPAWN(803, 1, pkt, 3);
+                x_ec = related_39c->x_ec;
+                y_f0 = related_39c->y_f0;
+                if (related_39c->word_36c != 0) {
+                    SCALE(scale_x_11c * D(0.85f));
+                    if (scale_x_11c < 0.01f) RETIRE();
+                } else {
+                    float pkt[3];
+                    pkt[0] = RND(360);
+                    pkt[1] = RND(15) + 10.0;
+                    pkt[2] = 3;
+                    SPAWN(803, 1, pkt, 3);
+                }
             }
             break;
         case 1:
@@ -1938,16 +1944,22 @@ void UtsuhoObjectUpdateView::update_action_state() {
         case 8:
             rotation_12c = RND(360);
             if (emit_repeated(0, 1, 4)) RETIRE();
-            if (related_39c == 0 ||
-                (x_ec = related_39c->x_ec, y_f0 = related_39c->y_f0, related_39c->word_36c != 0)) {
+            if (related_39c == 0) {
                 SCALE(scale_x_11c * D(0.85f));
                 if (scale_x_11c < 0.01f) RETIRE();
             } else {
-                float pkt[3];
-                pkt[0] = RND(360);
-                pkt[1] = RND(15) + 10.0;
-                pkt[2] = 3;
-                SPAWN(803, 1, pkt, 3);
+                x_ec = related_39c->x_ec;
+                y_f0 = related_39c->y_f0;
+                if (related_39c->word_36c != 0) {
+                    SCALE(scale_x_11c * D(0.85f));
+                    if (scale_x_11c < 0.01f) RETIRE();
+                } else {
+                    float pkt[3];
+                    pkt[0] = RND(360);
+                    pkt[1] = RND(15) + 10.0;
+                    pkt[2] = 3;
+                    SPAWN(803, 1, pkt, 3);
+                }
             }
             break;
         case 9:
