@@ -1363,7 +1363,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 advance_phase(2);
                 velocity_y_f8 -= 0.5;
                 if (y_f0 <= stage_surface_height() || field_190 != 0) {
-                    owner->publish_layout_scalar(5.0f);
+                                        owner_398->publish_layout_scalar(5.0f);
                     owner_398->dispatch_character_wave_handle(10);
                     if (y_f0 <= stage_surface_height()) {
                         pkt[0] = 0;
