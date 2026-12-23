@@ -589,137 +589,91 @@ advance_and_retire_on_completion:
         return;
 
     case ReimuObjectYoukaiBuster:
-        if (field_190 == th123::CollisionClashOverpowered)
-            {
-            --lifetime_34c;
-            return;
-        }
-        if (sequence_index_13e == 0) {
-            if (emit_repeated(ScatterOnOwnerHit, 1, 4))
-                {
-            --lifetime_34c;
-            return;
-        }
-            if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 0) {
-                replace_secondary(990, 20.0f, 10, 1, 2);
-                byte_194 = 1;
-                word_36c = 0;
+        if(field_190==th123::CollisionClashOverpowered)RETIRE();
+        if(sequence_index_13e==0){
+            if(emit_repeated(0,1,4))RETIRE();
+            if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==0)
+                replace_secondary(990,20.0f,10,1,2);
+            rotation_12c=params_35c[0];
+            motion_004.set_components(params_35c[0],params_35c[1]*field_378);
+            if(advance_six(15))byte_194=0;
+            if(advance_phase(1))byte_194=0;
+            if(field_190!=0){
+                if(word_36c==0){
+                    float payload[3]={0.0f,0.0f,3.0f};
+                    spawn_unparented(ReimuObjectYoukaiBuster,x_ec,y_f0,facing_104,1,payload,3);
+                    payload[0]=random_float(360);
+                    payload[2]=4.0f;
+                    spawn_unparented(ReimuObjectYoukaiBuster,x_ec,y_f0,facing_104,1,payload,3);
+                    payload[0]=random_float(360);
+                    payload[2]=4.0f;
+                    spawn_unparented(ReimuObjectYoukaiBuster,x_ec,y_f0,facing_104,1,payload,3);
+                }
+                if(byte_194>0)field_378=0.1f;
+                if(++word_36c>=3){
+                    word_36c=0;
+                    field_378=0.5f;
+                    field_190=0;
+                }
+            }else{
+                field_378+=0.5;
+                if(field_378>=1.0f)field_378=1.0f;
             }
-            rotation_12c = params_35c[SpawnParamHeading];
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            if (advance_six(15))
-                byte_194 = 0;
-            if (time_counter_144 % 4 == 0) {
-                float copied[3] = {rotation_12c, 5.0f, 5.0f};
-                // Prepare facing_104 and outgoing fields before the coordinate RNG calls.
+            if(time_counter_144%4==0){
+                float payload[3]={rotation_12c,5.0f,5.0f};
                 spawn_unparented(ReimuObjectYoukaiBuster,
-                        static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + x_ec - 16.0),
-                        static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(32))) + y_f0 - 16.0),
-                        static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+                        static_cast<float>(random_float(32)+x_ec-16.0),
+                        static_cast<float>(random_float(32)+y_f0-16.0),
+                        facing_104,1,payload,3);
             }
-            if (byte_194 == 0) {
+            if(byte_194==0){
                 release_secondary();
                 select_sequence(2);
-                scale_y_120 = 2.0f;
-                float copied[3] = {0.0f, 0.0f, 3.0f};
-                spawn_unparented(ReimuObjectYoukaiBuster, x_ec, y_f0,
-                        static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
-                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                copied[2] = 4.0f;
-                spawn_unparented(ReimuObjectYoukaiBuster, x_ec, y_f0,
-                        static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
-                copied[0] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(360)));
-                copied[2] = 4.0f;
-                spawn_unparented(ReimuObjectYoukaiBuster, x_ec, y_f0,
-                        static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+                scale_y_120=2.0f;
                 return;
             }
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-            y_f0 += velocity_y_f8;
+            x_ec=facing_104*velocity_x_f4+x_ec;
+            y_f0=velocity_y_f8+y_f0;
         }
-        if (sequence_index_13e == 1) {
-            if (!related_39c)
-                {
-            --lifetime_34c;
-            return;
+        if(sequence_index_13e==1){
+            if(related_39c==0)RETIRE();
+            rotation_12c=related_39c->params_35c[0];
+            x_ec=related_39c->x_ec;
+            y_f0=related_39c->y_f0;
+            if(related_39c->sequence_index_13e==2)RETIRE();
         }
-            rotation_12c = related_39c->params_35c[SpawnParamHeading];
-            x_ec = related_39c->x_ec;
-            y_f0 = related_39c->y_f0;
-            if (related_39c->sequence_index_13e == 2) {
-                retire_sequence_effect(*this);
-                return;
+        if(sequence_index_13e==2){
+            params_35c[1]-=1.5;
+            if(params_35c[1]<2.0f)params_35c[1]=2.0f;
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            x_ec=facing_104*velocity_x_f4+x_ec;
+            y_f0=velocity_y_f8+y_f0;
+            scale_x_11c+=0.01f;
+            scale_y_120*=0.85f;
+            if(scale_y_120<0.02f)RETIRE();
+        }
+        if(sequence_index_13e==3){
+            scale_y_120=scale_x_11c=scale_x_11c+AS_DOUBLE(0.1f);
+            if(color_a_113>=30){color_a_113-=30;color_g_111-=30;}else RETIRE();
+        }
+        if(sequence_index_13e==4){
+            if(color_g_111>=40)color_g_111-=40;
+            else{
+                color_g_111=0;
+                if(color_a_113>=40)color_a_113-=40; else RETIRE();
             }
         }
-        if (sequence_index_13e == 2) {
-            params_35c[SpawnParamSpeed] = static_cast<float>(params_35c[SpawnParamSpeed] - 1.5);
-            if (params_35c[SpawnParamSpeed] < 2.0f)
-                params_35c[SpawnParamSpeed] = 2.0f;
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-            y_f0 += velocity_y_f8;
-            scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.01f));
-            scale_y_120 = static_cast<float>(scale_y_120 * static_cast<double>(0.85f));
-            if (scale_y_120 < 0.02f)
-                {
-            --lifetime_34c;
-            return;
+        if(sequence_index_13e==5){
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            x_ec=facing_104*velocity_x_f4+x_ec;
+            y_f0=velocity_y_f8+y_f0;
+            scale_x_11c+=0.02f;
+            scale_y_120*=0.95f;
+            if(color_a_113>10)color_a_113-=10; else RETIRE();
         }
-        }
-        if (sequence_index_13e == 3) {
-            scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.02f));
-            scale_y_120 = scale_x_11c;
-            if (color_g_111 >= 40) {
-                color_g_111 = static_cast<unsigned char>(color_g_111 - 40);
-            } else {
-                color_g_111 = 0;
-                if (color_a_113 >= 40) {
-                    color_a_113 = static_cast<unsigned char>(color_a_113 - 40);
-                } else {
-                    --lifetime_34c;
-                    return;
-                }
-            }
-        }
-        if (sequence_index_13e == 4) {
-            if (color_g_111 >= 40) {
-                color_g_111 = static_cast<unsigned char>(color_g_111 - 40);
-            } else {
-                color_g_111 = 0;
-                if (color_a_113 >= 40) {
-                    color_a_113 = static_cast<unsigned char>(color_a_113 - 40);
-                } else {
-                    --lifetime_34c;
-                    return;
-                }
-            }
-        }
-        if (sequence_index_13e == 5) {
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-            y_f0 += velocity_y_f8;
-            scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.02f));
-            scale_y_120 = static_cast<float>(scale_y_120 * static_cast<double>(0.95f));
-            if (color_a_113 > 10) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-            } else {
-                --lifetime_34c;
-                return;
-            }
-        }
-        if (x_ec > 1380.0 || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -120.0)
-            {
-            --lifetime_34c;
-            return;
-        }
-        if (advance_frame())
-            --lifetime_34c;
-        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 2)
-            --lifetime_34c;
+        if(x_ec>1380.0f || x_ec<-100.0 || y_f0>1000.0 || y_f0<-120.0)RETIRE();
+        if(advance_frame())--lifetime_34c;
+        if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==2)--lifetime_34c;
         return;
 
     case ReimuObjectSpreadAmulet: {
