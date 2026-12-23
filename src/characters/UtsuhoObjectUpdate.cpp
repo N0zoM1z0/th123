@@ -1761,7 +1761,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             scale_x_11c = static_cast<float>(1.0 + (time_counter_144 % 2) * D(0.1f));
             scale_x_11c *= field_37c;
             field_37c = static_cast<float>(field_37c + D(0.2f));
-            if (field_37c > 1.0f) field_37c = 1.0f;
+            if (field_37c >= 1.0f) field_37c = 1.0f;
             advance_six(0);
             advance_phase(3);
             if (time_counter_144 >= 10) {
