@@ -18,6 +18,7 @@ extern int g_battle_difficulty;
 class PatchouliObjectUpdateView;
 class PatchouliUpdateMotionView {
 public:
+    int selector_random_range(int lower, int upper);
     void set_components(float angle, float magnitude);
     unsigned char opaque_000[0xe8];
 };
@@ -219,7 +220,6 @@ public:
     void release_auxiliary_renderer();
     void replace_auxiliary(short resource);
     int crossed_surface_descending();
-    int selector_random_range(int lower, int upper);
     unsigned char advance_six(int limit);
     unsigned char advance_phase(int limit);
     void release_secondary();

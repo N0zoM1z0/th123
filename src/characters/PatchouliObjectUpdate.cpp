@@ -133,7 +133,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     }
                     turn_heading(0.0f, 0.5f, 100.0f);
                     motion_004.set_components(params_35c[SpawnParamHeading], static_cast<float>(word_36c*static_cast<double>(0.1f)+params_35c[SpawnParamSpeed]));
-                    scale_x_11c = static_cast<float>((selector_random_range(0, 4)-2)*0.05+1.0);
+                    scale_x_11c = static_cast<float>((motion_004.selector_random_range(0, 4)-2)*0.05+1.0);
                     scale_y_120 = scale_x_11c;
                     advance_six(3);
                     advance_phase(3);
@@ -194,9 +194,12 @@ void PatchouliObjectUpdateView::update_action_state()
                     params_35c[SpawnParamSpeed] -= 0.75;
                     if (params_35c[SpawnParamSpeed] <= 2.0f) params_35c[SpawnParamSpeed] = 2.0f;
                     motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                    if (field_190 != 0 && ++word_36c >= 5) {
-                        word_36c = 0;
-                        field_190 = 0;
+                    if (field_190 != 0) {
+                        if (field_190 == 4) byte_194 = 0;
+                        if (++word_36c >= 5) {
+                            word_36c = 0;
+                            field_190 = 0;
+                        }
                     }
                     if (byte_194 <= 0) {
                         scale_x_11c *= 0.9f;
