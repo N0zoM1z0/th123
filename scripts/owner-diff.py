@@ -256,7 +256,7 @@ NUMBER = r"-?(0x)?[0-9a-f]+"
 
 def normalise(i, constants):
     t = f"{i.mnemonic} {i.op_str}"
-    t = re.sub(r"0x(8[0-9a-f]{5}|badf00d|[45][0-9a-f]{5})\b", "ABS", t)
+    t = re.sub(r"0x([4-9][0-9a-f]{5}|badf00d)\b", "ABS", t)
     t = re.sub(r"esp( [+-] \w+)?\]", "esp]", t)
     if t.startswith(("sub esp", "add esp")):
         t = t.split()[0] + " esp"
