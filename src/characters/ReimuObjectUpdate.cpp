@@ -190,6 +190,8 @@ void ReimuObjectUpdateView::update_action_state()
             }
         }
         if (field_190 != 0 && sequence_index_13e == 0) {
+            velocity_x_f4 = 0.0f;
+            velocity_y_f8 = 0.0f;
             release_secondary();
             next_sequence_block();
             float copied[3] = {-rotation_12c, 0.0f, 2.0f};
@@ -2433,12 +2435,12 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                     byte_358 = -1;
                 else
                     byte_358 = 1;
-                params_35c[SpawnParamRadius1] += field_380;
+                { float &radius = params_35c[SpawnParamRadius1]; radius += field_380; }
                 field_380 = static_cast<float>(field_380 - static_cast<double>(0.4f));
                 if (field_380 < 0.0f)
                     field_380 = 0.0f;
             }
-            if (word_36c == 0 && owner_398->orb_charges > params_35c[SpawnParamOrdinal3]) {
+            if (word_36c == 0 && owner_398->orb_charges_8b6 > params_35c[SpawnParamOrdinal3]) {
                 word_36c = 1;
                 float copied[3] = {0.0f, 0.0f, 1.0f};
                 spawn_parented(
@@ -2450,7 +2452,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                     copied, 3);
                 owner_398->dispatch_character_wave_handle(23);
             }
-            if (owner_398->orb_charge_ticks <= 0 &&
+            if (owner_398->orb_charge_ticks_8b4 <= 0 &&
                     owner_398->action_id_13c != RELEASE_SEVEN_ORB_SPELL) {
                 seven_orb_owner_packet[0] = 0.0f;
                 seven_orb_owner_packet[1] = 0.0f;
@@ -2768,7 +2770,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
     facing_104=owner_398->facing_104;
    x_ec=lookup_orientation_cosine_quantized_abs(-params_35c[0])*params_35c[1]*facing_104+owner_398->x_ec;
    y_f0=lookup_orientation_sine_quantized_abs(-params_35c[0])*params_35c[1]+(owner_398->y_f0+100.0);
-    params_35c[0]+=field_378;
+    { float &heading=params_35c[0]; heading+=field_378; }
     field_378+=AS_DOUBLE(0.01f);
     if(field_378>=1.0f)field_378=1.0f;
     params_35c[1]=static_cast<float>(200.0-lookup_orientation_cosine_quantized_abs(static_cast<float>(time_counter_144))*200.0);
@@ -2783,7 +2785,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
   case 6:case 7:case 8:
    if(time_counter_144%4==0)rotation_12c=random_float(360);
    if(word_36c==0){
-    params_35c[0]+=field_378;
+    { float &heading=params_35c[0]; heading+=field_378; }
     field_378+=AS_DOUBLE(0.01f);
     if(field_378>=1.0f)field_378=1.0f;
     params_35c[3]+=1.0;
@@ -2816,7 +2818,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
   case 9:case 10:case 11:
    if(time_counter_144%4==0)rotation_12c=random_float(360);
    if(word_36c==0){
-    params_35c[0]+=field_378;
+    { float &heading=params_35c[0]; heading+=field_378; }
     field_378+=AS_DOUBLE(0.01f);
     if(field_378>=1.0f)field_378=1.0f;
     params_35c[3]-=1.0;

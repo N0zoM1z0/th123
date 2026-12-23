@@ -146,11 +146,9 @@ public:
     short word_8a0;
     short story_target_respawn_ticks_8a2;
     unsigned char unknown_8a4[0x8];
-    // Unverified TH105 field names; offsets are assigned as each action is checked natively.
-    // (color and time-stop marker live at their native offsets above)
-    short flag_0, flag_4, state_4, delay_3, orb_charges, orb_charge_ticks;
-    float inner_boundary_min_x, inner_boundary_max_x, inner_boundary_max_y, inner_boundary_min_y;
-    float outer_boundary_min_x, outer_boundary_max_x, outer_boundary_max_y, outer_boundary_min_y;
+    unsigned char unknown_8ac[0x8];
+    short orb_charge_ticks_8b4;
+    short orb_charges_8b6;
     float stage_surface_height();
     unsigned char check_469ef0();
     unsigned char check_469f50();
@@ -309,6 +307,8 @@ REIMU_CHECK(ReimuUpdateFighterView, word_5e4, 0x5e4);
 REIMU_CHECK(ReimuUpdateFighterView, byte_7f4, 0x7f4);
 REIMU_CHECK(ReimuUpdateFighterView, continuous_time_stop_ticks_890, 0x890);
 REIMU_CHECK(ReimuUpdateFighterView, story_target_respawn_ticks_8a2, 0x8a2);
+REIMU_CHECK(ReimuUpdateFighterView, orb_charge_ticks_8b4, 0x8b4);
+REIMU_CHECK(ReimuUpdateFighterView, orb_charges_8b6, 0x8b6);
 REIMU_CHECK(ReimuUpdateFighterView, health_184, 0x184);
 REIMU_CHECK(ReimuUpdateFighterView, field_190, 0x190);
 REIMU_CHECK(ReimuUpdateFighterView, skill_levels_6a4, 0x6a4);
