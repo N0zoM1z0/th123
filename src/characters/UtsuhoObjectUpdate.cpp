@@ -604,8 +604,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
         case 0:
             rotation_12c = RND(360);
             if (emit_repeated(0, 1, 4)) RETIRE();
-            if (related_39c != 0) FOLLOW_RELATED();
-            if (related_39c == 0 || related_39c->word_36c != 0) {
+            if (related_39c == 0 ||
+                (x_ec = related_39c->x_ec, y_f0 = related_39c->y_f0, related_39c->word_36c != 0)) {
                 SCALE(scale_x_11c * D(0.85f));
                 if (scale_x_11c < 0.01f) RETIRE();
             } else {
@@ -1090,8 +1090,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
         case 0:
             rotation_12c = RND(360);
             if (emit_repeated(0, 1, 4)) RETIRE();
-            if (related_39c != 0) FOLLOW_RELATED();
-            if (related_39c == 0 || related_39c->word_36c != 0) {
+            if (related_39c == 0 ||
+                (x_ec = related_39c->x_ec, y_f0 = related_39c->y_f0, related_39c->word_36c != 0)) {
                 SCALE(scale_x_11c * D(0.85f));
                 if (scale_x_11c < 0.01f) RETIRE();
             } else {
@@ -1166,8 +1166,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
         case 4:
             rotation_12c = RND(360);
             if (emit_repeated(0, 4, 5)) RETIRE();
-            if (related_39c != 0) FOLLOW_RELATED();
-            if (related_39c == 0 || related_39c->word_36c != 0) {
+            if (related_39c == 0 ||
+                (x_ec = related_39c->x_ec, y_f0 = related_39c->y_f0, related_39c->word_36c != 0)) {
                 SCALE(scale_x_11c * D(0.85f));
                 if (scale_x_11c < 0.01f) RETIRE();
             }
@@ -1940,8 +1940,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
         case 8:
             rotation_12c = RND(360);
             if (emit_repeated(0, 1, 4)) RETIRE();
-            if (related_39c != 0) FOLLOW_RELATED();
-            if (related_39c == 0 || related_39c->word_36c != 0) {
+            if (related_39c == 0 ||
+                (x_ec = related_39c->x_ec, y_f0 = related_39c->y_f0, related_39c->word_36c != 0)) {
                 SCALE(scale_x_11c * D(0.85f));
                 if (scale_x_11c < 0.01f) RETIRE();
             } else {
