@@ -41,7 +41,7 @@ void CGage::render(float x, float y)
         break;
     }
     case 1: {
-        // Live field binding; docs/GAGE_RENDER_CONTEXT_2026_10_21.md.
+        // Live field binding, required for the native form.
         const float &height = texture_height_7c;
         float left = x - pivot_x_80 * scale_x_88 - 0.5f;
         vertices_08[2].x = left;

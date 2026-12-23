@@ -1,6 +1,6 @@
 #include <boost/regex.hpp>
 // JP1.06a444830: complete connect main-state policy and owning regex lifetimes.
-// See docs/BOOST_REGEX_REFERENCE_2026_10_31.md.
+// Boost headers: see scripts/boost_regex_headers.py and config/boost-regex-source-lock.json.
 #include "ui/MenuConnectDispatch.hpp"
 #include "ui/MenuCursor.hpp"
 #include "input/InputManager.hpp"

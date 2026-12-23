@@ -1,5 +1,5 @@
 // Complete caller/private-helper island; keep these definitions in one TU.
-// Target ABI and nonexact residuals: docs/APPLICATION_BOOTSTRAP_2026_10_16.md.
+// Exact credit is per function; see config/matches.csv for which ones have it.
 #include "platform/ApplicationStartupOptions.hpp"
 #include "platform/BootstrapMode.hpp"
 #include "platform/SystemUtilities.hpp"

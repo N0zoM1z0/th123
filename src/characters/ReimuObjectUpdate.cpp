@@ -129,7 +129,7 @@ enum CollisionResult {
 
 static __forceinline void retire_sequence_effect(ReimuObjectUpdateView &object)
 {
-    // TRANSITIONAL: keep the 801/811 retire pair distinct from action 800's tail.
+    // Matching spelling: keeps the 801/811 retire pair distinct from action 800's tail.
     --object.lifetime_34c;
 }
 
@@ -992,11 +992,11 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             }
 
             if (time_counter_144 >= (static_cast<int>(owner_398->skill_levels_6a4[ReimuLevelJoochijin]) + 3) * 60)
-                goto reimu_joochijin_case0_retire; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): shared retire block gives case 0 the target tail-merge host
+                goto reimu_joochijin_case0_retire; // Matching spelling: shared retire block gives case 0 the target tail-merge host
             {
                 const short owner_action =
                     owner_398
-                        ->action_id_13c; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
+                        ->action_id_13c; // Matching spelling: keeps optimizer-local numbering for 869/901/908
                 if ((owner_action == ReimuSkillJoochijin || owner_action == ReimuSkillJoochijin + SkillStrong) &&
                     owner_398->sequence_index_13e == 0) {
                 reimu_joochijin_case0_retire:
@@ -1619,7 +1619,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.025f));
             scale_y_120 = scale_x_11c;
             if (owner_398->action_id_13c !=
-                FighterAttack6A) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
+                FighterAttack6A) // Matching spelling: separate test gives 848 the target tail-merge host
             {
                 --lifetime_34c;
                 return;
