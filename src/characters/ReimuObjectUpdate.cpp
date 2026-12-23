@@ -3102,6 +3102,26 @@ advance_and_retire_on_completion:
   }
   FRAME_EXIT();
 
+    case 922:
+  switch(sequence_index_13e){
+  case 0:case 1:case 2:case 3:
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   if(word_36c==0){
+    if(byte_194<=0 || time_counter_144>=word_36e){
+     byte_194=0;
+     word_36c=1;
+     params_35c[1]=1.0f;
+    }
+   }else{
+    if(color_a_113>=10)color_a_113-=10; else RETIRE();
+   }
+   x_ec=facing_104*velocity_x_f4+x_ec;
+   y_f0=velocity_y_f8+y_f0;
+   if(x_ec>1280.0f || x_ec<-40.0f || y_f0>960.0 || y_f0<-200.0)RETIRE();
+   break;
+  }
+  FRAME_EXIT();
+
     case 930:
   switch(sequence_index_13e){
   case 0:case 1: {
