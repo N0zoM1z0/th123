@@ -1038,19 +1038,17 @@ void ChirnoObjectUpdateView::update_action_state() {
                 for (float n = 0; n < 6.0f; n += 1.0) {
                     pkt[0] = static_cast<float>(-85.0 - RND(10));
                     float dy = static_cast<float>(RND(40) - 20.0);
-                    signed char layer = static_cast<signed char>(1 - (dy > 0.0f) * 2);
-                    float y = static_cast<float>(dy + y_f0 - 120.0);
-                    spawn_unparented(811, static_cast<float>(RND(100) + x_ec - 175.0 + n * 50.0), y, facing_104,
-                                     layer, pkt, 3);
+                    spawn_unparented(811, static_cast<float>(RND(100) + x_ec - 175.0 + n * 50.0),
+                                     static_cast<float>(dy + y_f0 - 120.0), facing_104,
+                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
                 }
                 pkt[2] = 6.0f;
                 for (float n = 0; n < 3.0f; n += 1.0) {
                     pkt[0] = static_cast<float>(-85.0 - RND(10));
                     float dy = static_cast<float>(RND(20) - 10.0);
-                    signed char layer = static_cast<signed char>(1 - (dy > 0.0f) * 2);
-                    float y = static_cast<float>(dy + y_f0 - 240.0);
-                    spawn_unparented(811, static_cast<float>(RND(60) + x_ec - 130.0 + n * 100.0), y, facing_104,
-                                     layer, pkt, 3);
+                    spawn_unparented(811, static_cast<float>(RND(60) + x_ec - 130.0 + n * 100.0),
+                                     static_cast<float>(dy + y_f0 - 240.0), facing_104,
+                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
                 }
                 pkt[2] = 11.0f;
                 SPAWN(811, 1, pkt, 3);
@@ -1860,19 +1858,17 @@ void ChirnoObjectUpdateView::update_action_state() {
                 for (float n = 0; n < 6.0f; n += 1.0) {
                     pkt[0] = static_cast<float>(-85.0 - RND(10));
                     float dy = static_cast<float>(RND(40) - 20.0);
-                    signed char layer = static_cast<signed char>(1 - (dy > 0.0f) * 2);
-                    float y = static_cast<float>(dy + y_f0 - 120.0);
-                    spawn_unparented(811, static_cast<float>(RND(100) + x_ec - 175.0 + n * 50.0), y, facing_104,
-                                     layer, pkt, 3);
+                    spawn_unparented(811, static_cast<float>(RND(100) + x_ec - 175.0 + n * 50.0),
+                                     static_cast<float>(dy + y_f0 - 120.0), facing_104,
+                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
                 }
                 pkt[2] = 6.0f;
                 for (float n = 0; n < 3.0f; n += 1.0) {
                     pkt[0] = static_cast<float>(-85.0 - RND(10));
                     float dy = static_cast<float>(RND(20) - 10.0);
-                    signed char layer = static_cast<signed char>(1 - (dy > 0.0f) * 2);
-                    float y = static_cast<float>(dy + y_f0 - 240.0);
-                    spawn_unparented(811, static_cast<float>(RND(60) + x_ec - 130.0 + n * 100.0), y, facing_104,
-                                     layer, pkt, 3);
+                    spawn_unparented(811, static_cast<float>(RND(60) + x_ec - 130.0 + n * 100.0),
+                                     static_cast<float>(dy + y_f0 - 240.0), facing_104,
+                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
                 }
                 pkt[2] = 11.0f;
                 SPAWN(811, 1, pkt, 3);
@@ -2311,17 +2307,17 @@ void ChirnoObjectUpdateView::update_action_state() {
                 {
                     pkt[0] = static_cast<float>(-85.0 - RND(10));
                     float dy = static_cast<float>(RND(40) - 20.0);
-                    signed char layer = static_cast<signed char>(1 - (dy > 0.0f) * 2);
-                    float y = static_cast<float>(dy + y_f0 - 120.0);
-                    spawn_unparented(851, static_cast<float>(RND(150) + x_ec - 75.0), y, facing_104, layer, pkt, 3);
+                    spawn_unparented(851, static_cast<float>(RND(150) + x_ec - 75.0),
+                                     static_cast<float>(dy + y_f0 - 120.0), facing_104,
+                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
                 }
                 {
                     pkt[2] = 6.0f;
                     pkt[0] = static_cast<float>(-85.0 - RND(10));
                     float dy = static_cast<float>(RND(20) - 10.0);
-                    signed char layer = static_cast<signed char>(1 - (dy > 0.0f) * 2);
-                    float y = static_cast<float>(dy + y_f0 - 240.0);
-                    spawn_unparented(851, static_cast<float>(RND(100) + x_ec - 50.0), y, facing_104, layer, pkt, 3);
+                    spawn_unparented(851, static_cast<float>(RND(100) + x_ec - 50.0),
+                                     static_cast<float>(dy + y_f0 - 240.0), facing_104,
+                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
                 }
                 {
                     pkt[1] = RND(5) * D(0.1f) + 1.0;
