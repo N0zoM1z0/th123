@@ -1619,7 +1619,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 RETIRE();
             }
             STEP();
-            FRAME_EXIT();
+            break;
         case 8:
         case 9:
             SHARD_FALL();
