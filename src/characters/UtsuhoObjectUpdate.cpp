@@ -3915,7 +3915,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             SCALE(lookup_orientation_sine(time_counter_144 * 6) * D(0.3f) + 1.0);
             params_35c[1] = static_cast<float>(params_35c[1] * D(1.02f));
             MOVE();
-            if (time_counter_144 <= 180 && field_190 == 0 && y_f0 >= stage_surface_height()) {
+                        if (time_counter_144 <= 180 && field_190 == 0 && !(y_f0 < stage_surface_height())) {
                 if (x_ec > 1380.0f || x_ec < -100.0) RETIRE();
                 STEP();
             } else {
@@ -4157,7 +4157,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             SCALE(lookup_orientation_sine(time_counter_144 * 6) * D(0.3f) + 1.0);
             params_35c[1] = static_cast<float>(params_35c[1] * D(1.02f));
             MOVE();
-            if (time_counter_144 <= 180 && field_190 == 0 && y_f0 >= stage_surface_height()) {
+                        if (time_counter_144 <= 180 && field_190 == 0 && !(y_f0 < stage_surface_height())) {
                 if (x_ec > 1380.0f || x_ec < -100.0) RETIRE();
                 STEP();
             } else {
