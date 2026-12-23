@@ -34,6 +34,7 @@ OWNERS = {
     "sakuya": (0x501BE0, 45800, 200),
     "udonge": (0x636360, 44969, 199),
     "reimu": (0x4B1070, 40128, 200),
+    "youmu": (0x57D0B0, 0x5857D0 - 0x57D0B0, 200),
 }
 
 spec = importlib.util.spec_from_file_location("coff", ROOT / "scripts/compare-coff-function.py")
@@ -114,7 +115,10 @@ class Owner:
         """{first action of a case: (start, end)} in code order."""
         index_at, table_at = self.dispatch(code)
         index = code[index_at:index_at + self.count]
-        table = struct.unpack_from("<%dI" % (max(index) + 1), code, table_at)
+        # An unfinished owner can have fewer entries than the index bytes of
+        # the pinned target suggest, so read only what the index refers to.
+        table = [struct.unpack_from("<I", code, table_at + 4 * i)[0] if table_at + 4 * i + 4 <= len(code) else 0
+                 for i in range(max(index) + 1)]
         default = collections.Counter(index).most_common(1)[0][0]
         cases = {}
         for k, i in enumerate(index):
