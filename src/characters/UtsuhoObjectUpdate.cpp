@@ -5090,7 +5090,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
         STEP();
         if (advance_frame()) --lifetime_34c;
         if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 1) {
-            velocity_x_f4 = velocity_y_f8 = 15.0f;
+            velocity_y_f8 = velocity_x_f4 = 15.0f;
             gravity_100 = 0.2f;
         }
         return;
