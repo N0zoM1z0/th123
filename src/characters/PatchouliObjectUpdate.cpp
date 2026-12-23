@@ -5152,11 +5152,12 @@ void PatchouliObjectUpdateView::update_action_state()
                     byte_194 = 0;
                     scale_x_11c *= static_cast<double>(0.98f);
                     scale_y_120 = scale_x_11c;
-                    if (color_a_113 < 10) {
+                    if (color_a_113 >= 10) {
+                        color_a_113 -= 10;
+                    } else {
                         retire();
                         return;
                     }
-                    color_a_113 -= 10;
                     color_g_111 -= 10;
                     color_b_110 -= 10;
                 }
