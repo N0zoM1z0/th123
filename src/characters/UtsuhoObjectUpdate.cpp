@@ -1824,8 +1824,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 if (owner_398->action_id_13c >= 550 && owner_398->action_id_13c <= 554) {
                     if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 3) {
                         owner_398->dispatch_character_wave_handle(64);
-                        float pkt[3];
                         if (owner_398->byte_7f4 != 0) {
+                            float pkt[3];
                             pkt[0] = params_35c[3];
                             pkt[1] = 0;
                             pkt[2] = 6.0f;
@@ -1833,6 +1833,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                             FLARE_FAN(822);
                             RETIRE();
                         } else {
+                            float pkt[3];
                             pkt[0] = params_35c[3];
                             pkt[1] = 17.5f;
                             pkt[2] = 2.0f;
