@@ -143,7 +143,7 @@ public:
     unsigned char pad_174[0x10];
     short health_184;
     unsigned char pad_186[0x6];
-    unsigned char skill_index_18c;
+    signed char skill_index_18c;
     unsigned char pad_18d[0x3];
     int field_190;
     signed char byte_194;

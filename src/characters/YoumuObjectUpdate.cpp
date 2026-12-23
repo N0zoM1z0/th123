@@ -131,6 +131,7 @@ namespace th123 {
     }
 
 void YoumuObjectUpdateView::update_action_state() {
+    YoumuUpdateOwnerView *owner_ref = owner_398;
 
     switch (action_id_13c) {
     case 800:
@@ -357,7 +358,7 @@ void YoumuObjectUpdateView::update_action_state() {
             FOLLOW_OWNER();
         }
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(1)) RETIRE();
+        if (ENTRY(1)) --lifetime_34c;
         return;
 
     case 812:
@@ -376,8 +377,8 @@ void YoumuObjectUpdateView::update_action_state() {
             if (owner_398->sequence_index_13e == 2 || owner_398->sequence_index_13e == 7) FOLLOW_OWNER();
         }
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(1)) RETIRE();
-        if (ENTRY(2)) RETIRE();
+        if (ENTRY(1)) --lifetime_34c;
+        if (ENTRY(2)) --lifetime_34c;
         return;
 
     case 813:
@@ -408,7 +409,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 return;
             }
             if (time_counter_144 % 8 == 0 && y_f0 <= 100.0)
-                emit_fighter_effect(129, x_ec, static_cast<float>(stage_surface_height() - 20.0), facing_104, -1);
+                emit_fighter_effect(129, x_ec, static_cast<float>(stage_surface_height() - 20.0), static_cast<unsigned char>(facing_104), -1);
             if (field_190 != 0 && byte_194 > 0) {
                 if (field_190 == 4) byte_194 = 0;
                 if (++word_36c >= 7) {
@@ -435,7 +436,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 return;
             }
             if (time_counter_144 % 8 == 0 && y_f0 <= 100.0)
-                emit_fighter_effect(129, x_ec, static_cast<float>(stage_surface_height() - 20.0), facing_104, -1);
+                emit_fighter_effect(129, x_ec, static_cast<float>(stage_surface_height() - 20.0), static_cast<unsigned char>(facing_104), -1);
             if (field_190 != 0 && byte_194 > 0) {
                 if (field_190 == 4) byte_194 = 0;
                 if (++word_36c >= 7) {
@@ -452,7 +453,7 @@ void YoumuObjectUpdateView::update_action_state() {
         if (x_ec > 1500.0f || x_ec < -300.0f) RETIRE();
         STEP();
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(3)) RETIRE();
+        if (ENTRY(3)) --lifetime_34c;
         return;
 
     case 817:
@@ -463,7 +464,7 @@ void YoumuObjectUpdateView::update_action_state() {
         case 3:
             if (static_cast<unsigned>(selector_random_roll(100)) <= 45) {
                 float pkt[3];
-                pkt[0] = RND(60) - 30.0;
+                pkt[0] = RND(60) - 170.0;
                 pkt[1] = RND(8) + 4.0;
                 pkt[2] = 4;
                 spawn_unparented(817, static_cast<float>(facing_104 * 170 + x_ec), static_cast<float>(y_f0 + 30.0), facing_104, 1, pkt, 3);
@@ -537,7 +538,7 @@ void YoumuObjectUpdateView::update_action_state() {
         case 0:
         case 1:
             if (word_36c == 0) {
-                rotation_12c += D(0.05f);
+                rotation_12c += 3.0;
                 if (emit_repeated(0, 1, 3)) RETIRE();
                 if (time_counter_144 % 3 == 0 && sequence_index_13e == 1) {
                     float pkt[3];
@@ -569,7 +570,7 @@ void YoumuObjectUpdateView::update_action_state() {
             }
             break;
         case 2:
-            SCALE(scale_x_11c + D(0.1f));
+            SCALE(scale_x_11c + D(0.05f));
             break;
         }
         STEP();
@@ -677,7 +678,7 @@ void YoumuObjectUpdateView::update_action_state() {
     case 850:
         if (field_190 == 5) RETIRE();
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(1)) RETIRE();
+        if (ENTRY(1)) --lifetime_34c;
         return;
 
     case 851:
@@ -726,9 +727,9 @@ void YoumuObjectUpdateView::update_action_state() {
             if (time_counter_144 >= 5) FADE(10);
         }
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(1)) RETIRE();
-        if (ENTRY(2)) RETIRE();
-        if (ENTRY(3)) RETIRE();
+        if (ENTRY(1)) --lifetime_34c;
+        if (ENTRY(2)) --lifetime_34c;
+        if (ENTRY(3)) --lifetime_34c;
         return;
 
     case 854:
@@ -788,7 +789,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 RETIRE();
             break;
         case 2:
-            scale_y_120 += field_378;
+            scale_y_120 = scale_y_120 + field_378;
             field_378 *= D(0.95f);
             scale_x_11c *= D(0.9f);
             if (time_counter_144 >= 5) FADE(15);
@@ -874,7 +875,7 @@ void YoumuObjectUpdateView::update_action_state() {
             break;
         }
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(3)) RETIRE();
+        if (ENTRY(3)) --lifetime_34c;
         return;
 
     case 858:
@@ -947,7 +948,7 @@ void YoumuObjectUpdateView::update_action_state() {
                         owner_398->dispatch_indexed_event_member(7);
                     }
                     emit_fighter_effect(7, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1);
-                    if (owner_398->field_52c == 1 && owner_398->word_526 == 0)
+                    if (owner_ref->field_52c == 1 && owner_398->word_526 == 0)
                         forward_hit_quantity(1875, 900, 1, 1);
                     else
                         forward_hit_quantity(1500, 900, 1, 1);
@@ -1046,7 +1047,7 @@ void YoumuObjectUpdateView::update_action_state() {
             break;
         }
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(3)) RETIRE();
+        if (ENTRY(3)) --lifetime_34c;
         return;
 
     case 862:
@@ -1067,8 +1068,8 @@ void YoumuObjectUpdateView::update_action_state() {
             STEP();
         }
         if (advance_frame()) --lifetime_34c;
-        if (ENTRY(1)) RETIRE();
-        if (ENTRY(2)) RETIRE();
+        if (ENTRY(1)) --lifetime_34c;
+        if (ENTRY(2)) --lifetime_34c;
         return;
 
     case 899:
@@ -1147,6 +1148,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 params_35c[1] = 30.0f;
                 select_sequence(8);
                 skill_index_18c = 3;
+                word_36c = 0;
                 owner_398->dispatch_character_wave_handle(2);
                 return;
             }
@@ -1161,6 +1163,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 params_35c[1] = 40.0f;
                 select_sequence(8);
                 skill_index_18c = 3;
+                word_36c = 0;
                 owner_398->dispatch_character_wave_handle(2);
                 return;
             }
@@ -1230,7 +1233,12 @@ void YoumuObjectUpdateView::update_action_state() {
         case 3:
             owner_398->command_8d2 = 0;
             advance_six(0);
-            if (health_184 <= -1 || time_counter_144 >= 14 || x_ec > 1380.0f || x_ec < -100.0 || owner_398->is_in_hitstun()) {
+            if (health_184 <= -1) {
+                byte_194 = 0;
+                PHANTOM_RESET();
+                return;
+            }
+            if (time_counter_144 >= 14 || x_ec > 1380.0f || x_ec < -100.0 || owner_398->is_in_hitstun()) {
                 byte_194 = 0;
                 PHANTOM_RESET();
                 return;
@@ -1471,12 +1479,14 @@ void YoumuObjectUpdateView::update_action_state() {
                 }
                 if (time_counter_144 % ring_period == 0) {
                     float pkt[3];
-                    for (float n = 0; n < ring_shot_count; n += 1.0) {
+                    float n = 0;
+                    if (0.0 < ring_shot_count) do {
                         pkt[0] = n * 360.0 / ring_shot_count;
                         pkt[1] = RND(15) * D(0.1f) + 3.0;
                         pkt[2] = 3;
                         SPAWN(930, 1, pkt, 3);
-                    }
+                        n += 1.0;
+                    } while (n < ring_shot_count);
                     pkt[2] = 7;
                     SPAWN(930, 1, pkt, 3);
                     owner_398->dispatch_character_wave_handle(1);
@@ -1575,11 +1585,15 @@ void YoumuObjectUpdateView::update_action_state() {
                     if (g_match_identifier != 0) {
                         field_37c = RND(9);
                         float count = (g_match_identifier == 1) ? 10.0f : 18.0f;
-                        for (float n = 0; n < count; n += 1.0) {
-                            pkt[0] = static_cast<float>(n * (360.0 / count) + field_37c);
-                            pkt[1] = 5;
-                            pkt[2] = 2;
-                            spawn_unparented(900, x, y, facing_104, 1, pkt, 3);
+                        float n = 0;
+                        if (0.0 < count) {
+                            do {
+                                pkt[0] = static_cast<float>(n * (360.0 / count) + field_37c);
+                                pkt[1] = 5;
+                                pkt[2] = 2;
+                                spawn_unparented(900, x, y, facing_104, 1, pkt, 3);
+                                n += 1.0;
+                            } while (n < count);
                         }
                         pkt[2] = 3;
                         spawn_unparented(900, x, y, facing_104, 1, pkt, 3);
@@ -1758,7 +1772,7 @@ void YoumuObjectUpdateView::update_action_state() {
             STEP();
             break;
         case 2:
-            scale_y_120 += field_378;
+            scale_y_120 = scale_y_120 + field_378;
             field_378 *= D(0.95f);
             scale_x_11c *= D(0.98f);
             if (time_counter_144 >= 5) FADE(5);
@@ -1996,7 +2010,7 @@ void YoumuObjectUpdateView::update_action_state() {
             break;
         case 6:
             scale_x_11c += 0.5;
-            scale_y_120 += field_378;
+            scale_y_120 = scale_y_120 + field_378;
             field_378 *= D(0.95f);
             if (color_a_113 < 5 || time_counter_144 < 15) RETIRE();
             color_a_113 -= 5;
