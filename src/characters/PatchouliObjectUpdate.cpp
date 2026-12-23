@@ -286,7 +286,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             PatchouliObjectShotC, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
                             packet, 3);
                     }
-                    break;
+                    MOVE(); STEP(); return;
                 }
             case 2:
                 scale_x_11c = field_378+scale_x_11c;
