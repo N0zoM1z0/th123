@@ -3295,64 +3295,80 @@ advance_and_retire_on_completion:
   FRAME_EXIT();
 
     case KNOCKDOWN_EFFECT: {
-        color_a_113 = owner_398->color_a_113;
-        if (sequence_index_13e == EFFECT_FOLLOW_TUMBLE || sequence_index_13e == EFFECT_FOLLOW_GETUP)
-            y_f0 = owner_398->y_f0;
-        else
-            y_f0 = owner_398->stage_surface_height();
-        x_ec = owner_398->x_ec;
-        owner_398->knockdown_effect_spawned = 1;
-        ReimuUpdateFighterView *const owner = owner_398;
-        if (owner->sequence_index_13e == 0 && owner->frame_index_140 == 0 &&
-                ((owner->action_id_13c >= FighterAirHit && owner->action_id_13c <= FighterAirHitBlownBackGroundBounce) ||
-                owner->action_id_13c == FighterAirRecoverBackward ||
-                owner->action_id_13c == FighterAirRecoverForward ||
-                owner->action_id_13c == FighterAirGuardCrush)) {
+        color_a_113=owner_398->color_a_113;
+        if(sequence_index_13e==0 || sequence_index_13e==3)y_f0=owner_398->y_f0;
+        else y_f0=owner_398->stage_surface_height();
+        x_ec=owner_398->x_ec;
+        owner_398->continuous_time_stop_ticks_890=1;
+        ReimuUpdateFighterView *const owner=owner_398;
+        if((owner->action_id_13c<=49 || (owner->action_id_13c>=200 && owner->action_id_13c<=700)) ||
+                (owner->sequence_index_13e==9 && owner->action_id_13c==780)){
             --lifetime_34c;
-            owner_398->knockdown_effect_spawned = 0;
+            owner_398->continuous_time_stop_ticks_890=0;
             return;
         }
-        if (owner->sequence_index_13e == 0 && owner->frame_index_140 == 0 &&
-                owner->action_id_13c >= FighterHeldDazed && owner->action_id_13c <= FighterHeldRangeEnd - 1) {
+        if(owner->sequence_index_13e==0 && owner->frame_index_140==0 &&
+                ((owner->action_id_13c>=70 && owner->action_id_13c<=88) ||
+                 owner->action_id_13c==181 || owner->action_id_13c==180 ||
+                 owner->action_id_13c==145 || owner->action_id_13c==149)){
             --lifetime_34c;
-            owner_398->knockdown_effect_spawned = 0;
+            owner_398->continuous_time_stop_ticks_890=0;
             return;
         }
-        if (sequence_index_13e == EFFECT_FOLLOW_TUMBLE &&
-            (owner->action_id_13c == FighterGroundImpact - 1 ||
-             owner->action_id_13c == FighterGroundImpact) &&
-            owner->sequence_index_13e == 3) {
+        if(owner->sequence_index_13e==0 && owner->frame_index_140==0 &&
+                owner->action_id_13c>=100 && owner->action_id_13c<=111){
+            --lifetime_34c;
+            owner_398->continuous_time_stop_ticks_890=0;
+            return;
+        }
+        if(sequence_index_13e==0 && (owner->action_id_13c==96 || owner->action_id_13c==97) &&
+                owner->sequence_index_13e==3){
             next_sequence_block();
-            rotation_12c = 0.0f;
+            rotation_12c=0.0f;
             return;
         }
-        if (sequence_index_13e == EFFECT_WAIT_ON_STAGE &&
-            (owner->action_id_13c == FighterGetUp || owner->action_id_13c == FighterGetUpBack ||
-             owner->action_id_13c == FighterGetUpForward ||
-             owner->action_id_13c == FighterStoryReturnRight || owner->action_id_13c == FighterStorySpellDeclare + 1) &&
-            owner->sequence_index_13e == 0 && owner->frame_index_140 == 3) {
+        if(sequence_index_13e==0 && owner->action_id_13c==780 && owner->sequence_index_13e==4){
+            next_sequence_block();
+            rotation_12c=0.0f;
+            return;
+        }
+        if(sequence_index_13e==1 && (owner->action_id_13c==199 || owner->action_id_13c==198 ||
+                owner->action_id_13c==197 || owner->action_id_13c==796 || owner->action_id_13c==771) &&
+                owner->sequence_index_13e==0 && owner->frame_index_140==3){
             next_sequence_block();
             return;
         }
-        if (sequence_index_13e == EFFECT_FOLLOW_GETUP &&
-            (owner->action_id_13c == FighterGetUp || owner->action_id_13c == FighterGetUpBack ||
-             owner->action_id_13c == FighterGetUpForward ||
-             owner->action_id_13c == FighterStoryReturnRight) &&
-            owner->sequence_index_13e == 2) {
+        if(sequence_index_13e==1 && owner->action_id_13c==780 && owner->sequence_index_13e==8){
+            next_sequence_block();
+            return;
+        }
+        if(sequence_index_13e==1 && owner->action_id_13c==788 && owner->sequence_index_13e==7){
+            next_sequence_block();
+            return;
+        }
+        if(sequence_index_13e==3 && (owner->action_id_13c==199 || owner->action_id_13c==198 ||
+                owner->action_id_13c==197 || owner->action_id_13c==796) &&
+                owner->sequence_index_13e==2){
             --lifetime_34c;
-            owner_398->knockdown_effect_spawned = 0;
+            owner_398->continuous_time_stop_ticks_890=0;
             return;
         }
-        if (sequence_index_13e == EFFECT_FOLLOW_TUMBLE || sequence_index_13e == EFFECT_FOLLOW_GETUP)
-            rotation_12c = static_cast<float>(rotation_12c - 35.0);
-        if (sequence_index_13e == EFFECT_WAIT_ON_STAGE && frame_index_140 == 4)
-            return;
-        {
-            if (advance_frame())
-                --lifetime_34c;
+        if(sequence_index_13e==3 && owner->action_id_13c==780 && owner->sequence_index_13e==9){
+            --lifetime_34c;
+            owner_398->continuous_time_stop_ticks_890=0;
             return;
         }
+        if(sequence_index_13e==3 && owner->action_id_13c==788 && owner->sequence_index_13e==7 &&
+                owner->frame_index_140>=7){
+            --lifetime_34c;
+            owner_398->continuous_time_stop_ticks_890=0;
+            return;
+        }
+        if(sequence_index_13e==0 || sequence_index_13e==3)rotation_12c-=35.0;
+        if(sequence_index_13e==1 && frame_index_140==4)return;
+        FRAME_EXIT();
     }
+
     case FighterObjectParticle:
         update_ping_pong_motion();
         {

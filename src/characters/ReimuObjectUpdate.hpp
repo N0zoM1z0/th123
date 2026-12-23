@@ -73,7 +73,9 @@ public:
     float velocity_y_f8;
     unsigned char unknown_0fc[0x8];
     signed char facing_104;
-    unsigned char unknown_105[0x17];
+    unsigned char unknown_105[0xe];
+    unsigned char color_a_113;
+    unsigned char unknown_114[0x8];
     float scale_x_11c;
     float scale_y_120;
     unsigned char unknown_124[0x18];
@@ -143,7 +145,7 @@ public:
     short story_target_respawn_ticks_8a2;
     unsigned char unknown_8a4[0x8];
     // Unverified TH105 field names; offsets are assigned as each action is checked natively.
-    unsigned char color_a_113, knockdown_effect_spawned;
+    // (color and time-stop marker live at their native offsets above)
     short flag_0, flag_4, state_4, delay_3, orb_charges, orb_charge_ticks;
     float inner_boundary_min_x, inner_boundary_max_x, inner_boundary_max_y, inner_boundary_min_y;
     float outer_boundary_min_x, outer_boundary_max_x, outer_boundary_max_y, outer_boundary_min_y;
@@ -296,6 +298,7 @@ public:
     __forceinline bool is_vx_over5() const;
 };
 #define REIMU_CHECK(T,M,O) typedef char Check_##T##_##M[offsetof(T,M)==(O)?1:-1]
+REIMU_CHECK(ReimuUpdateFighterView, color_a_113, 0x113);
 REIMU_CHECK(ReimuUpdateFighterView, target_170, 0x170);
 REIMU_CHECK(ReimuUpdateFighterView, hit_stop_196, 0x196);
 REIMU_CHECK(ReimuUpdateFighterView, melee_invulnerable_time_51c, 0x51c);
