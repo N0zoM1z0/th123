@@ -1400,7 +1400,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 field_10c = static_cast<float>(-frame_158->offset_y_9c);
                 byte_194 = 0;
                 SCALE(scale_x_11c * D(0.98f));
-                FADE(10);
+                                if (color_a_113 < 10) RETIRE(); color_a_113 -= 10;
                 if (color_g_111 >= 20) {
                     color_g_111 -= 20;
                     color_r_112 -= 20;
