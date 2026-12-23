@@ -1801,8 +1801,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 }
                 if (y_f0 >= 1480.0f) RETIRE();
             }
-            STEP();
-            FRAME_EXIT();
+            break;
         case 7:
             break;
         case 8:
@@ -1858,8 +1857,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             break;
         case 11:
             if (time_counter_144 >= 10) RETIRE();
-            STEP();
-            FRAME_EXIT();
+            break;
         }
         STEP();
         FRAME_EXIT();
