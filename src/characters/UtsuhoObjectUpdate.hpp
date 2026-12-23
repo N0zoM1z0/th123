@@ -20,6 +20,7 @@ struct UtsuhoUpdateFrameView {
     unsigned char pad_090[0x8];
     int offset_x_98;
     int offset_y_9c;
+    short state_a0;
 };
 
 struct UtsuhoUpdateOwnerView {
@@ -44,9 +45,13 @@ struct UtsuhoUpdateOwnerView {
     short hit_stop_196;
     unsigned char pad_198[0x50d];
     signed char skill_level_6a5;
-    unsigned char pad_6a6[0x14a];
+    unsigned char pad_6a6[0x3];
+    signed char skill_level_6a9;
+    unsigned char pad_6aa[0x146];
     float field_7f0;
-    unsigned char pad_7f4[0x98];
+    unsigned char pad_7f4;
+    unsigned char byte_7f5;
+    unsigned char pad_7f6[0x96];
     unsigned char byte_88c_unused;
     unsigned char pad_88d[0xf];
     unsigned char byte_89c;
@@ -94,7 +99,9 @@ public:
     unsigned char pad_0fc[0x4];
     float gravity_100;
     signed char facing_104;
-    unsigned char pad_105[0xb];
+    unsigned char pad_105[0x3];
+    float field_108;
+    float field_10c;
     unsigned char color_b_110;
     unsigned char color_g_111;
     unsigned char color_r_112;
@@ -112,7 +119,9 @@ public:
     short frame_index_140;
     short frame_timer_142;
     int time_counter_144;
-    unsigned char pad_148[0x28];
+    unsigned char pad_148[0x10];
+    UtsuhoUpdateFrameView *frame_158;
+    unsigned char pad_15c[0x14];
     void *target_170;
     unsigned char pad_174[0x10];
     short health_184;
@@ -137,10 +146,12 @@ public:
     unsigned char emit_repeated(int mode, int count200, int count201);
     void publish_bounds(int left, int top, int right, int bottom, short angle, short scale_x, short scale_y);
     void release_secondary();
+    void replace_secondary(int action, float alpha_step, int a, int b, int c);
     void emit_fighter_effect(int effect, float x, float y, int facing, int layer);
     void setup_hitbox_bounds(float left, float top, float right, float bottom);
     void publish_layout_scalar(float value);
     float stage_surface_height();
+    float sample_stage_height(float x);
     void update_ping_pong_motion();
     void update_default_action();
     // Places this object on a tilted ellipse around a center point.
@@ -179,6 +190,7 @@ UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, frame_158, 0x158);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, hit_stop_196, 0x196);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, skill_level_6a5, 0x6a5);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, field_7f0, 0x7f0);
+UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, byte_7f5, 0x7f5);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, byte_89c, 0x89c);
 
 typedef char Check_UtsuhoLifetimeBase_size[sizeof(UtsuhoLifetimeBase) == 0x08 ? 1 : -1];
