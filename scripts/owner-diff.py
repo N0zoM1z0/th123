@@ -327,7 +327,7 @@ def flow(o):
             i = at(a)
             if i.mnemonic == "jmp" and i.op_str.startswith("0x"):
                 a = int(i.op_str, 16)
-            elif (i.mnemonic == "nop" or (i.mnemonic == "lea" and re.fullmatch(r"(e..), \[\1\]", i.op_str))
+            elif (i.mnemonic == "nop" or (i.mnemonic == "mov" and i.op_str == "edi, edi") or (i.mnemonic == "lea" and re.fullmatch(r"(e..), \[\1\]", i.op_str))
                     or i.op_str.startswith("esp, [esp")):
                 a += i.size
             else:
