@@ -1868,6 +1868,145 @@ void SakuyaObjectUpdateView::update_action_state()
    break;
   }
   FRAME_EXIT();
+ case 860:
+  if(field_190==th123::CollisionClashOverpowered)RETIRE();
+  if(sequence_index_13e==0 && owner_398->health_184>0){
+    if(facing_104*velocity_x_f4>0.0 && x_ec>=g_battle_camera.viewport_right){
+     if(time_counter_144>=60 && params_35c[3]!=0.0f){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,8.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     if(time_counter_144>=240){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,4.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     float payload[3]={0.0f,0.0f,2.0f};
+     spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+     owner_398->dispatch_character_wave_handle(56);
+     params_35c[0]=random_float(120)-60.0-static_cast<float>((facing_104==1)*180);
+     rotation_12c=params_35c[0];
+     motion_004.set_components(params_35c[0],params_35c[1]);
+    }
+    if(facing_104*velocity_x_f4<0.0 && x_ec<=g_battle_camera.viewport_left){
+     if(time_counter_144>=60 && params_35c[3]!=0.0f){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,8.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     if(time_counter_144>=240){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,4.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     float payload[3]={0.0f,0.0f,2.0f};
+     spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+     owner_398->dispatch_character_wave_handle(56);
+     params_35c[0]=random_float(120)-60.0-static_cast<float>((facing_104==-1)*180);
+     rotation_12c=params_35c[0];
+     motion_004.set_components(params_35c[0],params_35c[1]);
+    }
+    if(velocity_y_f8>0.0f && y_f0>=g_battle_camera.viewport_top){
+     if(time_counter_144>=60 && params_35c[3]!=0.0f){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,8.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     if(time_counter_144>=240){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,4.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     float payload[3]={0.0f,0.0f,2.0f};
+     spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+     owner_398->dispatch_character_wave_handle(56);
+     params_35c[0]=random_float(120)-60.0+90.0;
+     rotation_12c=params_35c[0];
+     motion_004.set_components(params_35c[0],params_35c[1]);
+    }
+    if(velocity_y_f8<0.0f && y_f0<=0.0f){
+     if(time_counter_144>=60 && params_35c[3]!=0.0f){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,8.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     if(time_counter_144>=240){
+      owner_398->dispatch_character_wave_handle(57);
+      float payload[3]={-atan2_degrees(target_170->y_f0+100.0-y_f0,(target_170->x_ec-x_ec)*facing_104),80.0f,4.0f};
+      spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+      RETIRE();
+     }
+     float payload[3]={0.0f,0.0f,2.0f};
+     spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+     owner_398->dispatch_character_wave_handle(56);
+     params_35c[0]=random_float(120)-60.0-90.0;
+     rotation_12c=params_35c[0];
+     motion_004.set_components(params_35c[0],params_35c[1]);
+    }
+    if(x_ec>1580.0f||x_ec<-300.0f||y_f0>1260.0f||y_f0<-300.0f)RETIRE();
+  }
+  if(sequence_index_13e==1){
+   if(!related_39c)RETIRE();
+   facing_104=related_39c->facing_104;
+   x_ec=facing_104*related_39c->velocity_x_f4+related_39c->x_ec;
+   y_f0=related_39c->velocity_y_f8+related_39c->y_f0;
+   rotation_12c=related_39c->rotation_12c;
+   if(related_39c->frame_index_140>0)RETIRE();
+  }
+  if(sequence_index_13e==2){
+   scale_y_120=scale_x_11c=scale_x_11c-AS_DOUBLE(0.01f);
+   if(color_a_113>20)color_a_113-=20; else RETIRE();
+  }
+  if(sequence_index_13e==3){
+   scale_y_120=scale_x_11c=scale_x_11c+field_378;
+   field_378-=AS_DOUBLE(0.1f);
+   if(field_378<=0.005f)field_378=0.005f;
+   if(color_a_113>5)color_a_113-=5; else RETIRE();
+  }
+  if(sequence_index_13e==4||sequence_index_13e==8){
+   advance_six(0);
+   if(field_190!=0){
+    word_36c=5;
+    if(++word_36e>=3){
+     word_36e=0;
+     field_190=0;
+    }
+   }
+   if(word_36c==0)motion_004.set_components(params_35c[0],params_35c[1]);
+   else{
+    --word_36c;
+    motion_004.set_components(params_35c[0],params_35c[1]*AS_DOUBLE(0.02f));
+   }
+   float payload[3]={rotation_12c,0.0f,7.0f};
+   spawn_unparented(860,x_ec,y_f0,facing_104,1,payload,3);
+   if(x_ec>1680.0||x_ec<-300.0f||y_f0>1200.0f||y_f0<-300.0f)RETIRE();
+  }
+  if(sequence_index_13e==5){
+   scale_y_120=scale_x_11c=scale_x_11c*AS_DOUBLE(0.99f);
+   if(color_a_113>6)color_a_113-=6; else RETIRE();
+  }
+  if(sequence_index_13e==6){
+   scale_y_120=scale_x_11c=scale_x_11c+field_378;
+   field_378-=AS_DOUBLE(0.1f);
+   if(field_378<=0.005f)field_378=0.005f;
+   if(color_a_113>5)color_a_113-=5; else RETIRE();
+  }
+  if(sequence_index_13e==7){
+   scale_y_120=scale_x_11c=scale_x_11c+field_378;
+   field_378-=AS_DOUBLE(0.1f);
+   if(field_378<=0.005f)field_378=0.005f;
+   if(color_a_113>10)color_a_113-=10; else RETIRE();
+  }
+  STEP();
+  FRAME_EXIT();
  case SakuyaStoryObjectSilverBound:
   if(field_190==th123::CollisionClashOverpowered || is_outside_wide())RETIRE();
   if(sequence_index_13e<=2){
