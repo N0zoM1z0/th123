@@ -877,40 +877,38 @@ void PatchouliObjectUpdateView::update_action_state()
     case PatchouliObjectWinterElement:
         {
             if (sequence_index_13e == 0) {
+                {
+                    double currentY = y_f0;
+                    publish_bounds(static_cast<int>(scale_x_11c*-35.0), 0, static_cast<int>(scale_x_11c*35.0),
+                        static_cast<int>(currentY - stage_surface_height() + velocity_y_f8), 0, 0, 0);
+                }
                 if (velocity_y_f8 > 0.0f) {
                     velocity_y_f8 -= 2.0;
                     if (velocity_y_f8 < 0.0f) velocity_y_f8 = 0.0f;
+                    if (scale_y_120*400.0 - y_f0 <= 100.0) velocity_y_f8 *= 0.5;
                 }
                 if (emit_repeated(ScatterOnOwnerHit, 0, 0)) {
                     next_sequence_block();
                     byte_194 = 0;
+                    return;
                 }
                 if (time_counter_144%15 == 0) {
-                    float packet[3] = {
-                        0.0f, 0.0f, 2.0f
-                    }
-                    ;
-                    spawn_unparented(PatchouliObjectWinterElement, x_ec,
-                                                    stage_surface_height(),
-                                                    static_cast<unsigned char>(facing_104), 1,
-                                                    packet, 3);
+                    float packet[3] = { 0.0f, scale_x_11c, 2.0f };
+                    spawn_unparented(815, x_ec, stage_surface_height(), facing_104, 1, packet, 3);
                     packet[2] = 3.0f;
-                    spawn_unparented(PatchouliObjectWinterElement, x_ec,
-                                                    stage_surface_height(),
-                                                    static_cast<unsigned char>(facing_104), -1,
-                                                    packet, 3);
+                    spawn_unparented(815, x_ec, stage_surface_height(), facing_104, -1, packet, 3);
                 }
                 advance_six(0);
-                if (field_190 != 0 && byte_194 > 0 && ++word_36e > 15) {
+                if (field_190 != 0 && byte_194 > 0 && ++word_36e > 10) {
                     word_36e = 0;
                     field_190 = 0;
                 }
-                if (time_counter_144 > 10 * (owner_398->skill_levels_6a4[PatchouliLevelWinterElement] + 5) ||
-                    ((owner_398->action_id_13c == PatchouliSkillWinterElement ||
-                      owner_398->action_id_13c == PatchouliSkillWinterElement + SkillStrong) &&
+                if (time_counter_144 >= 30 ||
+                    ((owner_398->action_id_13c == 520 || owner_398->action_id_13c == 521) &&
                      owner_398->sequence_index_13e == 0 && owner_398->frame_index_140 == 0)) {
                     next_sequence_block();
                     byte_194 = 0;
+                    return;
                 }
             }
             if (sequence_index_13e == 1) {
@@ -929,6 +927,8 @@ void PatchouliObjectUpdateView::update_action_state()
                     field_378 = 0.0f;
                     if (color_a_113 >= 5) {
                         color_a_113 -= 5;
+                        color_g_111 -= 5;
+                        color_r_112 -= 5;
                     } else {
                         retire();
                         return;
@@ -939,14 +939,24 @@ void PatchouliObjectUpdateView::update_action_state()
                 scale_y_120 = static_cast<float>(rounded*static_cast<double>(0.98f));
             }
             if (sequence_index_13e == 3) {
+                if (word_36c == 0) {
+                    if (color_a_113 <= 235) {
+                        color_a_113 += 25;
+                    } else {
+                        color_a_113 = 255;
+                        word_36c = 1;
+                    }
+                } else {
+                    if (color_a_113 < 10) {
+                        retire();
+                        return;
+                    }
+                    color_a_113 -= 10;
+                    color_g_111 -= 10;
+                    color_r_112 -= 10;
+                }
                 scale_x_11c += static_cast<double>(0.025f);
                 scale_y_120 = scale_x_11c;
-                if (color_a_113 >= 10) {
-                    color_a_113 -= 10;
-                } else {
-                    retire();
-                    return;
-                }
             }
             if (sequence_index_13e == 4) {
                 if (emit_repeated(ScatterOnOwnerHit, 0, 0)) {
@@ -967,15 +977,35 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 if (time_counter_144 > params_35c[SpawnParamSpeed]) {
                     owner_398->dispatch_character_wave_handle(5);
-                    float packet[3] = {
-                        0.0f, 0.0f, 0.0f
+                    float packet[3];
+                    switch (owner_398->skill_levels_6a4[1]) {
+                    case 0:
+                        packet[0] = 1.25f;
+                        packet[1] = 60.0f;
+                        packet[2] = 0.0f;
+                        break;
+                    case 1:
+                        packet[0] = 1.5f;
+                        packet[1] = 60.0f;
+                        packet[2] = 0.0f;
+                        break;
+                    case 2:
+                        packet[0] = 1.75f;
+                        packet[1] = 70.0f;
+                        packet[2] = 0.0f;
+                        break;
+                    case 3:
+                        packet[0] = 2.0f;
+                        packet[1] = 70.0f;
+                        packet[2] = 0.0f;
+                        break;
+                    case 4:
+                        packet[0] = 3.0f;
+                        packet[1] = 80.0f;
+                        packet[2] = 0.0f;
+                        break;
                     }
-                    ;
-                    spawn_unparented(
-                        PatchouliObjectWinterElement, x_ec,
-                        static_cast<float>(stage_surface_height() - 800.0),
-                        static_cast<unsigned char>(facing_104), -1,
-                        packet, 3);
+                    spawn_unparented(815, x_ec, stage_surface_height(), facing_104, -1, packet, 3);
                     for (int count = 0;count < 6;++count) {
                         packet[0] = static_cast<float>(-60.0-static_cast<double>(RANDOM_FLOAT(60)));
                         packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+10.0);
