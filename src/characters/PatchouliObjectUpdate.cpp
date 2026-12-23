@@ -1638,78 +1638,63 @@ void PatchouliObjectUpdateView::update_action_state()
                             PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
                             packet, 3);
                     }
-                    short action = owner_398->action_id_13c;
-                    if (action == PatchouliSkillFlashOfSpring || action == PatchouliSkillFlashOfSpring + SkillStrong) {
+                    if (owner_398->action_id_13c >= 545 && owner_398->action_id_13c <= 549) {
                         if (owner_398->sequence_index_13e == 3) {
+                            float packet[3] = { 0.2f, 0.0f, 4.0f };
+                            spawn_unparented(821, x_ec, y_f0, facing_104, 1, packet, 3);
+                            retire();
+                            return;
+                        }
+                        if (owner_398->sequence_index_13e == 2) {
                             float packet[3] = {
-                                0.2f, 0.0f, 4.0f
+                                0.2f, 5.0f, 4.0f
                             }
                             ;
                             spawn_unparented(
                                 PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
                                 packet, 3);
+                            packet[0] = 0.4f;
+                            packet[1] = 7.0f;
+                            spawn_unparented(
+                                PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
+                                packet, 3);
+                            packet[0] = 0.6f;
+                            packet[1] = 9.0f;
+                            spawn_unparented(
+                                PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
+                                packet, 3);
+                            packet[0] = 0.0f;
+                            packet[1] = 100.0f;
+                            packet[2] = 3.0f;
+                            spawn_unparented(
+                                PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
+                                packet, 3);
+                            owner_398->dispatch_character_wave_handle(15);
+                            for (float index = 0.0f;index < 8.0f;index += 1.0) {
+                                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+index*45.0);
+                                packet[1] = 15.0f;
+                                packet[2] = 7.0f;
+                                if (packet[0] <= 180.0f)
+                                    spawn_unparented(
+                                        PatchouliObjectFlashOfSpring, x_ec, stage_surface_height(),
+                                        static_cast<unsigned char>(facing_104), 1,
+                                        packet, 3);
+                                else
+                                    spawn_unparented(
+                                        PatchouliObjectFlashOfSpring, x_ec, stage_surface_height(),
+                                        static_cast<unsigned char>(facing_104), -1,
+                                        packet, 3);
+                            }
                             {
                                 retire();
                                 return;
                             }
                         }
                     } else {
-                        float packet[3] = {
-                            0.2f, 0.0f, 4.0f
-                        }
-                        ;
-                        spawn_unparented(
-                            PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                            packet, 3);
-                        {
-                            retire();
-                            return;
-                        }
-                    }
-                    if (owner_398->sequence_index_13e == 2) {
-                        float packet[3] = {
-                            0.2f, 5.0f, 4.0f
-                        }
-                        ;
-                        spawn_unparented(
-                            PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                            packet, 3);
-                        packet[0] = 0.4f;
-                        packet[1] = 7.0f;
-                        spawn_unparented(
-                            PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                            packet, 3);
-                        packet[0] = 0.6f;
-                        packet[1] = 9.0f;
-                        spawn_unparented(
-                            PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                            packet, 3);
-                        packet[0] = 0.0f;
-                        packet[1] = 100.0f;
-                        packet[2] = 3.0f;
-                        spawn_unparented(
-                            PatchouliObjectFlashOfSpring, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                            packet, 3);
-                        owner_398->dispatch_character_wave_handle(15);
-                        for (float index = 0.0f;index < 8.0f;index += 1.0) {
-                            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+index*45.0);
-                            packet[1] = 15.0f;
-                            packet[2] = 7.0f;
-                            if (packet[0] <= 180.0f)
-                                spawn_unparented(
-                                    PatchouliObjectFlashOfSpring, x_ec, stage_surface_height(),
-                                    static_cast<unsigned char>(facing_104), 1,
-                                    packet, 3);
-                            else
-                                spawn_unparented(
-                                    PatchouliObjectFlashOfSpring, x_ec, stage_surface_height(),
-                                    static_cast<unsigned char>(facing_104), -1,
-                                    packet, 3);
-                        }
-                        {
-                            retire();
-                            return;
-                        }
+                        float packet[3] = { 0.2f, 0.0f, 4.0f };
+                        spawn_unparented(821, x_ec, y_f0, facing_104, 1, packet, 3);
+                        retire();
+                        return;
                     }
                     break;
                 }
@@ -1937,6 +1922,30 @@ void PatchouliObjectUpdateView::update_action_state()
                     }
                     break;
                 }
+            case 10:
+                rotation_12c += 2.0;
+                if (word_36c == 0) {
+                    if (color_a_113 <= 235) color_a_113 += 20;
+                    else color_a_113 = 255;
+                    if (owner_398->action_id_13c == 547 || owner_398->action_id_13c == 548) {
+                        if (owner_398->sequence_index_13e <= 1 ||
+                            (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 <= 8)) {
+                            x_ec = owner_398->x_ec;
+                            y_f0 = owner_398->y_f0;
+                        } else {
+                            word_36c = 1;
+                        }
+                    } else {
+                        word_36c = 1;
+                    }
+                } else {
+                    if (color_a_113 < 15) {
+                        retire();
+                        return;
+                    }
+                    color_a_113 -= 15;
+                }
+                break;
             }
             if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1060.0 || y_f0 < -100.0) {
                 retire();
