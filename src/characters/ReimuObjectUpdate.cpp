@@ -871,166 +871,118 @@ advance_and_retire_on_completion:
         return;
 
     case ReimuObjectKeibakujin:
-        if (field_190 == th123::CollisionClashOverpowered)
-            {
-            --lifetime_34c;
-            return;
-        }
-        switch (sequence_index_13e) {
+        if(field_190==th123::CollisionClashOverpowered)RETIRE();
+        switch(sequence_index_13e){
         case 0:
-            if (emit_repeated(ScatterOnOwnerHit, 1, 5))
-                {
-            --lifetime_34c;
-            return;
-        }
-            if (word_36c == 0) {
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 + 2.5);
-                if (time_counter_144 % 3 == 0) {
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
-                    spawn_unparented(
-                        ReimuObjectKeibakujin, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+            if(emit_repeated(0,1,5))RETIRE();
+            if(word_36c==0){
+                velocity_x_f4+=2.5;
+                if(time_counter_144%3==0){
+                    float payload[3]={0.0f,0.0f,3.0f};
+                    spawn_unparented(ReimuObjectKeibakujin,x_ec,y_f0,facing_104,1,payload,3);
                 }
-                if (velocity_x_f4 > -1.0f)
-                    velocity_x_f4 = -1.0f;
-                if (color_a_113 <= 235) color_a_113 = static_cast<unsigned char>(color_a_113 + 20); else color_a_113 = 255;
-                if (color_a_113 == 255) {
-                    byte_194 = 1;
-                    word_36c = 1;
-                }
+                if(velocity_x_f4>-1.0f)velocity_x_f4=-1.0f;
+                if(color_a_113<=235)color_a_113+=20; else color_a_113=255;
+                if(color_a_113==255){byte_194=1;word_36c=1;}
             }
-            if (word_36c == 1) {
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 + 2.5);
-                if (velocity_x_f4 > -0.5f)
-                    velocity_x_f4 = -0.5f;
+            if(word_36c==1){
+                velocity_x_f4+=2.5;
+                if(velocity_x_f4>1.5f)velocity_x_f4=1.5f;
                 advance_six(0);
-                if (field_190 == th123::CollisionHitConfirm ||
-                        (owner_398->action_id_13c != ReimuSkillKeibakujin &&
-                         owner_398->action_id_13c != ReimuSkillKeibakujin + SkillStrong) ||
-                        ((owner_398->action_id_13c == ReimuSkillKeibakujin ||
-                          owner_398->action_id_13c == ReimuSkillKeibakujin + SkillStrong) &&
-                         owner_398->sequence_index_13e >= 3))
-                    byte_194 = 0;
+                if(field_190==1 || !(owner_398->action_id_13c>=525 && owner_398->action_id_13c<=529 && owner_398->sequence_index_13e<3))
+                    byte_194=0;
                 advance_phase(0);
             }
-            if (byte_194 == 0 && word_36c > 0) {
-                if (word_36c == 1) {
-                    velocity_x_f4 = 0.0f;
+            if(byte_194==0 && word_36c>0){
+                if(word_36c==1){
+                    velocity_x_f4=0.0f;
                     ++word_36c;
-                    float copied[3] = {0.0f, 0.0f, 2.0f};
-                    spawn_unparented(
-                        ReimuObjectKeibakujin, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+                    float payload[3]={0.0f,0.0f,2.0f};
+                    spawn_unparented(ReimuObjectKeibakujin,x_ec,y_f0,facing_104,1,payload,3);
                 }
-                if (color_a_113 < 40)
-                    {
-            --lifetime_34c;
-            return;
-        }
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 40);
+                if(color_a_113>=40)color_a_113-=40; else RETIRE();
             }
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
+            x_ec=facing_104*velocity_x_f4+x_ec;
             break;
         case 4:
-            if (emit_repeated(ScatterOnOwnerHit, 1, 5))
-                {
-            --lifetime_34c;
-            return;
-        }
-            if (word_36c == 0) {
-                if (velocity_y_f8 < 0.0f) {
-                    velocity_y_f8 = static_cast<float>(velocity_y_f8 + 2.5);
-                    if (velocity_y_f8 > -0.5f)
-                        velocity_y_f8 = -0.5f;
+            if(emit_repeated(0,1,5))RETIRE();
+            if(word_36c==0){
+                if(velocity_y_f8<0.0f){
+                    velocity_y_f8+=2.5;
+                    if(velocity_y_f8>-0.5f)velocity_y_f8=-0.5f;
                 }
-                if (velocity_y_f8 > 0.0f) {
-                    velocity_y_f8 = static_cast<float>(velocity_y_f8 - 2.5);
-                    if (velocity_y_f8 < 0.5f)
-                        velocity_y_f8 = 0.5f;
+                if(velocity_y_f8>0.0f){
+                    velocity_y_f8-=2.5;
+                    if(velocity_y_f8<0.5f)velocity_y_f8=0.5f;
                 }
-                if (time_counter_144 % 3 == 0) {
-                    float copied[3] = {-rotation_12c, 0.0f, 7.0f};
-                    spawn_unparented(
-                        ReimuObjectKeibakujin, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+                if(time_counter_144%3==0){
+                    float payload[3]={-rotation_12c,0.0f,7.0f};
+                    spawn_unparented(ReimuObjectKeibakujin,x_ec,y_f0,facing_104,1,payload,3);
                 }
-                if (color_a_113 <= 235) color_a_113 = static_cast<unsigned char>(color_a_113 + 20); else color_a_113 = 255;
-                if (color_a_113 == 255) {
-                    byte_194 = 1;
-                    word_36c = 1;
-                }
+                if(color_a_113<=235)color_a_113+=20; else color_a_113=255;
+                if(color_a_113==255){byte_194=1;word_36c=1;}
             }
-            if (word_36c == 1) {
-                if (velocity_y_f8 < 0.0f) {
-                    velocity_y_f8 = static_cast<float>(velocity_y_f8 + 2.5);
-                    if (velocity_y_f8 > -1.0f)
-                        velocity_y_f8 = -1.0f;
-                }
-                if (velocity_y_f8 > 0.0f) {
-                    velocity_y_f8 = static_cast<float>(velocity_y_f8 - 2.5);
-                    if (velocity_y_f8 < 1.0f)
-                        velocity_y_f8 = 1.0f;
+            if(word_36c==1){
+                if(lookup_orientation_sine_quantized_abs(-params_35c[0])<0.0f){
+                    velocity_y_f8+=2.5;
+                    if(velocity_y_f8>1.5f)velocity_y_f8=1.5f;
+                }else{
+                    velocity_y_f8-=2.5;
+                    if(velocity_y_f8<-1.5f)velocity_y_f8=-1.5f;
                 }
                 advance_six(0);
-                if (field_190 == th123::CollisionHitConfirm ||
-                        (owner_398->action_id_13c != ReimuSkillKeibakujin &&
-                         owner_398->action_id_13c != ReimuSkillKeibakujin + SkillStrong) ||
-                        ((owner_398->action_id_13c == ReimuSkillKeibakujin ||
-                          owner_398->action_id_13c == ReimuSkillKeibakujin + SkillStrong) &&
-                         owner_398->sequence_index_13e >= 3))
-                    byte_194 = 0;
+                if(field_190==1 || !(owner_398->action_id_13c>=525 && owner_398->action_id_13c<=529 && owner_398->sequence_index_13e<3))
+                    byte_194=0;
                 advance_phase(0);
             }
-            if (byte_194 == 0 && word_36c > 0) {
-                if (word_36c == 1) {
-                    velocity_x_f4 = 0.0f;
+            if(byte_194==0 && word_36c>0){
+                if(word_36c==1){
+                    velocity_x_f4=0.0f;
                     ++word_36c;
-                    float copied[3] = {-rotation_12c, 0.0f, 6.0f};
-                    spawn_unparented(
-                        ReimuObjectKeibakujin, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+                    float payload[3]={-rotation_12c,0.0f,6.0f};
+                    spawn_unparented(ReimuObjectKeibakujin,x_ec,y_f0,facing_104,1,payload,3);
                 }
-                if (color_a_113 < 40)
-                    {
-            --lifetime_34c;
-            return;
-        }
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 40);
+                if(color_a_113>=40)color_a_113-=40; else RETIRE();
             }
-            y_f0 += velocity_y_f8;
-            break;
-        case 2: case 6:
-            scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.02f));
-            scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.02f));
-            if (color_a_113 >= 10) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-            } else {
-                color_a_113 = 0;
-                --lifetime_34c;
-                return;
+            y_f0=velocity_y_f8+y_f0;
+            {if(advance_frame())--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
+             return;}
+        case 2:case 6:
+            grow(scale_x_11c,scale_y_120,0.02f);
+            if(color_a_113>=10)color_a_113-=10; else{color_a_113=0;--lifetime_34c;return;}
+            {if(advance_frame())--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
+             return;}
+        case 3:case 7:
+            grow(scale_x_11c,scale_y_120,0.01f);
+            if(color_a_113>=10)color_a_113-=10; else{color_a_113=0;--lifetime_34c;return;}
+            color_g_111-=10;
+            color_r_112-=10;
+            {if(advance_frame())--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
+             return;}
+        case 8:
+            rotation_12c+=2.0;
+            if(word_36c==0){
+                if(color_a_113<=235)color_a_113+=20; else color_a_113=255;
+if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398->sequence_index_13e<=2){x_ec=owner_398->x_ec;
+ y_f0=owner_398->y_f0;} else word_36c=1; } else word_36c=1;
+            }else{
+                if(color_a_113>=15)color_a_113-=15; else RETIRE();
             }
-            break;
-        case 3: case 7:
-            scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.01f));
-            scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.01f));
-            if (color_a_113 >= 10) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-            } else {
-                color_a_113 = 0;
-                --lifetime_34c;
-                return;
-            }
-            color_g_111 = static_cast<unsigned char>(color_g_111 - 10);
-            color_r_112 = static_cast<unsigned char>(color_r_112 - 10);
-            break;
+            {if(advance_frame())--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
+             if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
+             return;}
         }
-        {
-            if (advance_frame())
-                --lifetime_34c;
-            if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 4)
-                --lifetime_34c;
-            return;
-        }
+        if(advance_frame())--lifetime_34c;
+        if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
+        if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
+        return;
 
     case ReimuObjectJoochijin: {
         if (field_190 == th123::CollisionClashOverpowered)
