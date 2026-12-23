@@ -737,7 +737,7 @@ void SakuyaObjectUpdateView::update_action_state()
       float child[3]={0.0f,0.0f,1.0f};
       spawn_parented(815,x_ec,y_f0,facing_104,1,child,3);
      }
-     if(params_35c[0]==0.0f && facing_104==1 && field_190!=0){
+     if(0.0f==params_35c[0] && facing_104==1 && field_190!=0){
       if(++word_374>=5){
        word_374=0;
        field_190=0;
