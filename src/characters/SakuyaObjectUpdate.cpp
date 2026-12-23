@@ -1487,15 +1487,18 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   case 3:case 7:
-   if(time_counter_144>=15
-      || (x_ec>target_170->x_ec && facing_104==-1 && x_ec-target_170->x_ec<=200.0)){
-    next_sequence_block();
-    return;
-   }
-   if(x_ec<target_170->x_ec && facing_104==1 && target_170->x_ec-x_ec<=200.0){
-    next_sequence_block();
-    return;
-   }
+    if(time_counter_144>=15){
+     next_sequence_block();
+     return;
+    }
+    if(x_ec>target_170->x_ec && facing_104==-1 && x_ec-target_170->x_ec<=200.0){
+     next_sequence_block();
+     return;
+    }
+    if(x_ec<target_170->x_ec && facing_104==1 && target_170->x_ec-x_ec<=200.0){
+     next_sequence_block();
+     return;
+    }
    break;
   case 4:case 8:
    if(frame_index_140>=0){
@@ -1515,8 +1518,7 @@ void SakuyaObjectUpdateView::update_action_state()
     velocity_x_f4-=0.5;
     if(velocity_x_f4<0.0f)velocity_x_f4=0.0f;
    }
-   if(color_a_113<10)RETIRE();
-   color_a_113-=10;
+   if(color_a_113>9)color_a_113-=10; else RETIRE();
    break;
   }
   x_ec=facing_104*velocity_x_f4+x_ec;
