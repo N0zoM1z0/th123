@@ -2771,7 +2771,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
   case 6:case 7:case 8:
    if(time_counter_144%4==0)rotation_12c=random_float(360);
    if(word_36c==0){
-    { float &heading=params_35c[0]; heading+=field_378; }
+    params_35c[0]+=field_378;
     field_378+=AS_DOUBLE(0.01f);
     if(field_378>=1.0f)field_378=1.0f;
     params_35c[3]+=1.0;
