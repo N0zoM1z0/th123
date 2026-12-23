@@ -144,8 +144,8 @@ static __forceinline void spawn_night_mist_murderer_child(
 
 static __forceinline void advance_fade_scale(SakuyaObjectUpdateView &object)
 {
- double const delta = object.field_378;
- object.scale_x_11c = static_cast<float>(delta + object.scale_x_11c);
+ float const scale = object.scale_x_11c;
+ object.scale_x_11c = scale + object.field_378;
  object.field_378 -= static_cast<double>(0.1f);
  if (object.field_378 <= 0.02f) object.field_378 = 0.02f;
 }
@@ -702,8 +702,7 @@ void SakuyaObjectUpdateView::update_action_state()
       field_378 -= AS_DOUBLE(0.2f);
       if (field_378 < 0.001f)
           field_378 = 0.01f;
-      double const delta = field_378;
-      scale_y_120 = scale_x_11c = static_cast<float>(delta + scale_x_11c);
+      {float scale=scale_x_11c;scale_y_120=scale_x_11c=scale+field_378;}
       if (time_counter_144 >= 5) {
           if(color_a_113>10)color_a_113-=10; else RETIRE();
       }
@@ -2173,7 +2172,7 @@ void SakuyaObjectUpdateView::update_action_state()
    if(color_a_113>20)color_a_113-=20; else RETIRE();
   }
   if(sequence_index_13e==3){
-   scale_y_120=scale_x_11c=scale_x_11c+field_378;
+   {float scale=scale_x_11c;scale_y_120=scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.005f)field_378=0.005f;
    if(color_a_113>5)color_a_113-=5; else RETIRE();
@@ -2201,13 +2200,13 @@ void SakuyaObjectUpdateView::update_action_state()
    if(color_a_113>6)color_a_113-=6; else RETIRE();
   }
   if(sequence_index_13e==6){
-   scale_y_120=scale_x_11c=scale_x_11c+field_378;
+   {float scale=scale_x_11c;scale_y_120=scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.005f)field_378=0.005f;
    if(color_a_113>5)color_a_113-=5; else RETIRE();
   }
   if(sequence_index_13e==7){
-   scale_y_120=scale_x_11c=scale_x_11c+field_378;
+   {float scale=scale_x_11c;scale_y_120=scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.005f)field_378=0.005f;
    if(color_a_113>10)color_a_113-=10; else RETIRE();
