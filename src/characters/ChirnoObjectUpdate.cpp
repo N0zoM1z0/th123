@@ -818,7 +818,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                            static_cast<int>(scale_x_11c * 25.0), 0, static_cast<short>(params_35c[0]), 0, 0);
             if (y_f0 >= stage_surface_height() && byte_194 > 0 && health_184 > -1000) {
                 CRYSTAL_TRAIL(808);
-                if (OUT_OF_ARENA()) RETIRE();
+                if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 < -100.0) RETIRE();
                 velocity_y_f8 -= 0.75;
                 STEP();
             } else {
