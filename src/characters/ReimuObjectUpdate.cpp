@@ -676,113 +676,118 @@ advance_and_retire_on_completion:
         if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==2)--lifetime_34c;
         return;
 
-    case ReimuObjectSpreadAmulet: {
-        if (x_ec > 1380.0 || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -240.0 ||
-                field_190 == th123::CollisionClashOverpowered || (sequence_index_13e <= 1 &&
-                    emit_repeated(ScatterOnOwnerHit, 2, 8)) ||
-                (sequence_index_13e == 2 && emit_repeated(ScatterOnOwnerHit, 0, 4)))
-            {
-            --lifetime_34c;
-            return;
-        }
-        rotation_12c = static_cast<float>(rotation_12c + 18.0);
-        switch (sequence_index_13e) {
+    case ReimuObjectSpreadAmulet:
+        if(x_ec>1380.0f || x_ec<-100.0 || y_f0>1000.0 || y_f0<-240.0)RETIRE();
+        if(field_190==th123::CollisionClashOverpowered)RETIRE();
+        if(sequence_index_13e<=1 && emit_repeated(0,2,8))RETIRE();
+        if(sequence_index_13e==2 && emit_repeated(0,0,4))RETIRE();
+        rotation_12c+=18.0;
+        switch(sequence_index_13e){
         case 0:
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            if (scale_x_11c < 1.0) {
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
-            } else {
-                scale_x_11c = 1.0f;
-                scale_y_120 = scale_x_11c;
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            if(scale_x_11c<1.0f){
+                grow(scale_x_11c,scale_y_120,0.1f);
+            }else{
+                scale_y_120=scale_x_11c=1.0f;
                 next_sequence_block();
             }
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-            y_f0 += velocity_y_f8;
+            x_ec=facing_104*velocity_x_f4+x_ec;
+            y_f0=velocity_y_f8+y_f0;
             break;
         case 1:
-            params_35c[SpawnParamSpeed] = static_cast<float>(params_35c[SpawnParamSpeed] - 1.5);
-            if (params_35c[SpawnParamSpeed] <= 0.0) {
-                params_35c[SpawnParamSpeed] = 0.0f;
-                word_36c = static_cast<short>(word_36c + 1);
-                if (time_counter_144 % 3 == 0) {
-                    float copied[3] = {rotation_12c, 0.0f, 3.0f};
-                    spawn_unparented(ReimuObjectSpreadAmulet, x_ec, y_f0,
-                            static_cast<unsigned char>(facing_104), 1,
-                            copied, 3);
+            params_35c[1]-=1.5;
+            if(params_35c[1]<=0.0f){
+                params_35c[1]=0.0f;
+                ++word_36c;
+                if(time_counter_144%3==0){
+                    float payload[3]={rotation_12c,0.0f,3.0f};
+                    spawn_unparented(ReimuObjectSpreadAmulet,x_ec,y_f0,facing_104,1,payload,3);
                 }
-                if (word_36c > 3) {
-                    float copied[4];
-                    copied[0] = params_35c[SpawnParamHeading];
-                    copied[1] = 0.0f;
-                    copied[2] = 3.0f;
-                    spawn_unparented(ReimuObjectSpreadAmulet, x_ec, y_f0,
-                            static_cast<unsigned char>(facing_104), 1,
-                            copied, 3);
-                    for (float sector = 0.0f; sector < 8.0f; sector = static_cast<float>(sector + 1.0)) {
-                        copied[0] = params_35c[SpawnParamHeading];
-                        copied[1] = 0.0f;
-                        copied[2] = 2.0f;
-                        copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
-                        spawn_unparented(ReimuObjectSpreadAmulet, x_ec, y_f0,
-                                static_cast<unsigned char>(facing_104), 1,
-                                copied, 4);
+                if(word_36c>3){
+                    float payload[4];
+                    payload[0]=params_35c[0];
+                    payload[1]=0.0f;
+                    payload[2]=3.0f;
+                    spawn_unparented(ReimuObjectSpreadAmulet,x_ec,y_f0,facing_104,1,payload,3);
+                    owner_398->dispatch_character_wave_handle(20);
+                    float sector=0.0f;
+                    if(owner_398->skill_levels_6a4[8]<=1){
+                        do{
+                            payload[0]=params_35c[0];
+                            payload[1]=0.0f;
+                            payload[2]=2.0f;
+                            payload[3]=static_cast<float>(sector*60.0+payload[0]);
+                            spawn_unparented(ReimuObjectSpreadAmulet,x_ec,y_f0,facing_104,1,payload,4);
+                            sector+=1.0;
+                        }while(sector<6.0f);
+                    }else if(owner_398->skill_levels_6a4[8]<=3){
+                        do{
+                            payload[0]=params_35c[0];
+                            payload[1]=0.0f;
+                            payload[2]=2.0f;
+                            payload[3]=static_cast<float>(sector*45.0+payload[0]);
+                            spawn_unparented(ReimuObjectSpreadAmulet,x_ec,y_f0,facing_104,1,payload,4);
+                            sector+=1.0;
+                        }while(sector<8.0f);
+                    }else{
+                        do{
+                            payload[0]=params_35c[0];
+                            payload[1]=0.0f;
+                            payload[2]=2.0f;
+                            payload[3]=static_cast<float>(sector*36.0+payload[0]);
+                            spawn_unparented(ReimuObjectSpreadAmulet,x_ec,y_f0,facing_104,1,payload,4);
+                            sector+=1.0;
+                        }while(sector<10.0f);
                     }
-                    --lifetime_34c;
-                    return;
+                    RETIRE();
                 }
             }
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            advance_six(30);
-            if (field_190 != 0)
-                {
-            select_sequence(3);
-            return;
-        }
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-            y_f0 += velocity_y_f8;
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            {
+                int limit=5;
+                if(owner_398->skill_levels_6a4[8]>=2)limit=10;
+                if(owner_398->skill_levels_6a4[8]>=3)limit=15;
+                if(owner_398->skill_levels_6a4[8]>=4)limit=20;
+                advance_six(limit);
+            }
+            if(field_190!=0){
+                select_sequence(3);
+            }else{
+            x_ec=facing_104*velocity_x_f4+x_ec;
+            y_f0=velocity_y_f8+y_f0;
+            }
             break;
         case 2:
-            params_35c[SpawnParamSpeed] = static_cast<float>(params_35c[SpawnParamSpeed] + 0.5);
-            if (time_counter_144 % 5 == 0) {
-                float copied[3] = {rotation_12c, 0.0f, 4.0f};
-                spawn_unparented(ReimuObjectSpreadAmulet, x_ec, y_f0,
-                        static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+            params_35c[1]+=0.75;
+            if(time_counter_144%5==0){
+                float payload[3]={rotation_12c,0.0f,4.0f};
+                spawn_unparented(ReimuObjectSpreadAmulet,x_ec,y_f0,facing_104,1,payload,3);
             }
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            velocity_x_f4 = static_cast<float>(lookup_orientation_cosine_quantized_abs(params_35c[SpawnParamHeading3]) *
-                field_378 + velocity_x_f4);
-            velocity_y_f8 = static_cast<float>(lookup_orientation_sine_quantized_abs(params_35c[SpawnParamHeading3]) *
-                field_378 + velocity_y_f8);
-            field_378 = static_cast<float>(field_378 - 0.25);
-            if (field_378 < 0.0f)
-                field_378 = 0.0f;
-            advance_six(3);
-            if (field_190 != 0) {
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            velocity_x_f4=lookup_orientation_cosine_quantized_abs(params_35c[3])*field_378+velocity_x_f4;
+            velocity_y_f8=lookup_orientation_sine_quantized_abs(params_35c[3])*field_378+velocity_y_f8;
+            field_378-=0.25;
+            if(field_378<0.0f)field_378=0.0f;
+            if(field_190!=0){
                 select_sequence(3);
                 return;
             }
-            x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-            y_f0 += velocity_y_f8;
+            x_ec=facing_104*velocity_x_f4+x_ec;
+            y_f0=velocity_y_f8+y_f0;
             break;
-        case 3: case 4:
-            if (color_a_113 >= 15) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 15);
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
-            } else {
-                color_a_113 = 0;
+        case 3:case 4:
+            if(color_a_113>=25){
+                color_a_113-=25;
+                grow(scale_x_11c,scale_y_120,0.1f);
+            }else{
+                color_a_113=0;
                 --lifetime_34c;
             }
             break;
         }
-        if (advance_frame())
-            --lifetime_34c;
-        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 2)
-            --lifetime_34c;
+        if(advance_frame())--lifetime_34c;
+        if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==2)--lifetime_34c;
         return;
-    }
 
     case ReimuObjectKeiseijin:
         if (field_190 == th123::CollisionClashOverpowered)
