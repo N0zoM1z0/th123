@@ -2044,11 +2044,8 @@ void PatchouliObjectUpdateView::update_action_state()
                         y_f0 = owner_398->y_f0+field_37c;
                     }
                     if (word_36c == 0) {
-                        if (color_a_113 <= 235) color_a_113 += 20;
-                        else {
-                            color_a_113 = 255;
-                            word_36c = 1;
-                        }
+                        scale_y_120 += static_cast<double>(0.1f);
+                        if (scale_y_120 > 1.0f) scale_y_120 = 1.0f;
                     }
                     if (word_36c == 1) {
                         if (color_a_113 >= 5) {
@@ -2087,6 +2084,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     short action = owner_398->action_id_13c;
                     if (action == PatchouliSkillAutumnEdge || action == PatchouliSkillAutumnEdge + SkillStrong) {
                         if (owner_398->word_7d0 == 2) {
+                            scale_y_120 = scale_x_11c = 1.0f;
                             float packet[3] = {
                                 params_35c[SpawnParamHeading], 0.0f, 1.0f
                             }
@@ -2104,8 +2102,8 @@ void PatchouliObjectUpdateView::update_action_state()
                         y_f0 = owner_398->y_f0+field_37c;
                     }
                     if (word_36c == 0) {
-                        if (color_a_113 <= 235) color_a_113 += 20;
-                        else color_a_113 = 255;
+                        scale_y_120 += static_cast<double>(0.1f);
+                        if (scale_y_120 > 1.0f) scale_y_120 = 1.0f;
                     }
                     if (word_36c == 1) {
                         if (color_a_113 >= 5) {
@@ -2147,9 +2145,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             params_35c[SpawnParamHeading], 0.0f, 4.0f
                         }
                         ;
-                        spawn_unparented(
-                            PatchouliObjectAutumnEdge, x_ec, y_f0, static_cast<unsigned char>(facing_104), -1,
-                            packet, 3);
+                        spawn_unparented(825, facing_104*velocity_x_f4 + x_ec, velocity_y_f8 + y_f0, facing_104, -1, packet, 3);
                     }
                     motion_004.set_components(
                         params_35c[SpawnParamHeading],
@@ -2161,7 +2157,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             field_190 ==
                                 th123::CollisionHitBelowReactionThreshold ||
                             field_190 == th123::CollisionGuardContact) {
-                            if (owner_398->skill_levels_6a4[PatchouliLevelAutumnEdge] >= 4) {
+                            if (owner_398->skill_levels_6a4[3] >= 1) {
                                 owner_398->linked_shot_redirect_ticks_89c = 2;
                                 word_36c = 1;
                             }
@@ -2179,14 +2175,14 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 4:
-                scale_x_11c += static_cast<double>(0.05f);
-                scale_y_120 = scale_x_11c;
-                if (color_a_113 >= 20) {
-                    color_a_113 -= 20;
-                } else {
+                scale_x_11c += static_cast<double>(0.2f);
+                scale_y_120 *= static_cast<double>(0.92f);
+                if (color_a_113 < 10) {
                     retire();
                     return;
                 }
+                color_a_113 -= 10;
+                color_r_112 -= 10;
                 break;
             case 5:
                 if (frame_index_140 == 0) rotation_12c += 35.0;
@@ -2204,7 +2200,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 MOVE();
                 break;
             }
-            if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1060.0 || y_f0 < -100.0) {
+            if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1460.0f || y_f0 < -500.0) {
                 retire();
                 return;
             }
