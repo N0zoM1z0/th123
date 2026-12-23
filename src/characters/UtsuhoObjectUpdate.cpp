@@ -773,7 +773,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     pkt[1] = RND(5) + 15.0;
                     pkt[2] = 9;
                     spawn_unparented(821, x_ec, stage_surface_height(), facing_104,
-                                     lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f ? -1 : 1, pkt, 3);
+                                     1 - 2 * (lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f), pkt, 3);
                 }
                 RETIRE();
             }
@@ -1252,7 +1252,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 pkt[1] = RND(5) + 25.0;
                 pkt[2] = 9;
                 spawn_unparented(821, x_ec, stage_surface_height(), facing_104,
-                                 lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f ? -1 : 1, pkt, 3);
+                                 1 - 2 * (lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f), pkt, 3);
             }
         }
         if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 8)
@@ -1278,7 +1278,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     pkt[1] = RND(3) + 15.0;
                     pkt[2] = 7;
                     spawn_unparented(816, x_ec, sample_stage_height(x_ec), facing_104,
-                                     lookup_orientation_sine_quantized_abs(pkt[0]) >= 0.0f ? -1 : 1, pkt, 3);
+                                     1 - 2 * (lookup_orientation_sine_quantized_abs(pkt[0]) >= 0.0f), pkt, 3);
                 }
             }
             if (sequence_index_13e == 1 || sequence_index_13e == 4) {
@@ -1701,7 +1701,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     pkt[1] = RND(5) + 15.0;
                     pkt[2] = 9;
                     spawn_unparented(821, x_ec, stage_surface_height(), facing_104,
-                                     lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f ? -1 : 1, pkt, 3);
+                                     1 - 2 * (lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f), pkt, 3);
                 }
                 owner_398->dispatch_character_wave_handle(53);
                 RETIRE();
@@ -3858,7 +3858,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                             pkt[0] = n * 36.0;
                             pkt[1] = 25.0f;
                             pkt[2] = 7.0f;
-                            SPAWN(862, lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f ? -1 : 1, pkt, 3);
+                            SPAWN(862, 1 - 2 * (lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f), pkt, 3);
                         }
                     }
                 }
@@ -3867,7 +3867,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     pkt[0] = RND(360);
                     pkt[1] = 25.0f;
                     pkt[2] = 7.0f;
-                    SPAWN(862, lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f ? -1 : 1, pkt, 3);
+                    SPAWN(862, 1 - 2 * (lookup_orientation_sine_quantized_abs(pkt[0]) > 0.0f), pkt, 3);
                 }
                 if (time_counter_144 >= 80) {
                     SCALE(scale_x_11c * D(1.01f));
