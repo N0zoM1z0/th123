@@ -98,7 +98,7 @@
     { \
         scale_x_11c = static_cast<float>(scale_x_11c + D(0.05f)); \
         scale_y_120 = static_cast<float>(scale_y_120 + D(0.05f)); \
-        x_ec = owner_398->facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec; \
+        x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec; \
         y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c; \
     }
 // Frost trail left by a thrown crystal.
@@ -1176,7 +1176,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 int high = static_cast<int>(scale_x_11c * 50.0);
                 publish_bounds(low, high, high, low, static_cast<short>(params_35c[0]), 0, 0);
             }
-            x_ec = static_cast<float>((scale_x_11c * 50.0 + 40.0) * owner_398->facing_104 + owner_398->x_ec);
+            x_ec = static_cast<float>((scale_x_11c * 50.0 + 40.0) * facing_104 + owner_398->x_ec);
             y_f0 = static_cast<float>(owner_398->y_f0 + scale_y_120 * 50.0);
             if (time_counter_144 % 2 == 0) FROST_SPARK(815);
             if (field_190 != 0 && byte_194 > 0) {
@@ -1342,7 +1342,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 if (scale_x_11c > 1.0f) scale_x_11c = 1.0f;
                 scale_y_120 = scale_x_11c;
                 if (owner_398->action_id_13c >= 540 && owner_398->action_id_13c <= 544) {
-                    x_ec = owner_398->facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
+                    x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
                     y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
                     if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 1) {
                         word_36c = 1;
@@ -2502,7 +2502,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                     word_36c = 1;
                     break;
                 }
-                x_ec = owner_398->facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
+                x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
                 y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
                 HAND_SWELL(0.1f);
             } else {
@@ -3153,7 +3153,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 word_374 = 1;
             if (owner_398->action_id_13c != 613 && owner_398->action_id_13c != 663) word_374 = 1;
             if (word_374 == 0) {
-                x_ec = owner_398->facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
+                x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
                 y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
             } else {
                 MOVE();
