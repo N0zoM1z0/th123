@@ -782,7 +782,7 @@ void SakuyaObjectUpdateView::update_action_state()
    break;
   }
   case 2:
-   scale_x_11c+=field_378;
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.02f)field_378=0.02f;
    if(time_counter_144<=3)scale_y_120+=0.5;
@@ -799,11 +799,11 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   case 3:case 4:
-   scale_x_11c+=field_378;
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.02f)field_378=0.02f;
    scale_y_120=scale_x_11c;
-   rotation_12c+=params_35c[1];
+   {float angle=rotation_12c;rotation_12c=angle+params_35c[1];}
    params_35c[1]*=AS_DOUBLE(0.95f);
    if(time_counter_144>=5){
     if(color_g_111>=10){
@@ -2035,7 +2035,7 @@ void SakuyaObjectUpdateView::update_action_state()
    } else RETIRE();
    break;
   case 4:
-   scale_x_11c+=field_378;
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.02f)field_378=0.02f;
    if (time_counter_144 <= 3) scale_y_120 += 0.5; else scale_y_120 *= AS_DOUBLE(0.9f);
@@ -2052,11 +2052,11 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   case 5:case 6:
-   scale_x_11c+=field_378;
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.02f)field_378=0.02f;
    scale_y_120 = scale_x_11c;
-   rotation_12c += params_35c[SpawnParamSpeed];
+   {float angle=rotation_12c;rotation_12c=angle+params_35c[SpawnParamSpeed];}
    params_35c[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
    if (time_counter_144 >= 5) {
     if (color_g_111 >= 10) {
@@ -2372,7 +2372,7 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   case 4:
-   scale_x_11c+=field_378;
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.02f)field_378=0.02f;
    if(time_counter_144<=3)scale_y_120+=0.5;
@@ -2389,11 +2389,11 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   case 5:case 6:
-   scale_x_11c+=field_378;
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
    field_378-=AS_DOUBLE(0.1f);
    if(field_378<=0.02f)field_378=0.02f;
    scale_y_120=scale_x_11c;
-   rotation_12c+=params_35c[1];
+   {float angle=rotation_12c;rotation_12c=angle+params_35c[1];}
    params_35c[1]*=AS_DOUBLE(0.95f);
    if(time_counter_144>=5){
     if(color_g_111>=10){
@@ -2622,7 +2622,7 @@ void SakuyaObjectUpdateView::update_action_state()
   case 5:case 6:
    advance_fade_scale(*this);
    scale_y_120 = scale_x_11c;
-   rotation_12c += params_35c[SpawnParamSpeed];
+   {float angle=rotation_12c;rotation_12c=angle+params_35c[SpawnParamSpeed];}
    params_35c[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
    if (time_counter_144 >= 5) {
     if (color_g_111 >= 10) {
