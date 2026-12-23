@@ -2756,13 +2756,17 @@ void ChirnoObjectUpdateView::update_action_state() {
             if (word_36c == 0) {
                 x_ec = owner->x_ec;
                 y_f0 = static_cast<float>(owner->y_f0 + 115.0);
-                if (owner->action_id_13c != 606 || owner->sequence_index_13e == 0 ||
+                if (owner->action_id_13c != 606) {
+                    word_36c = 1;
+                    break;
+                }
+                if (owner->sequence_index_13e == 0 ||
                     (owner->sequence_index_13e == 4 && owner->time_counter_144 >= 120)) {
                     word_36c = 1;
                     break;
                 }
                 scale_x_11c = static_cast<float>(scale_x_11c + D(0.1f));
-                if (scale_x_11c > 10.0f) scale_x_11c = 10.0f;
+                if (scale_x_11c >= 10.0f) scale_x_11c = 10.0f;
                 scale_y_120 = static_cast<float>(scale_x_11c * D(0.3f));
                 publish_bounds(static_cast<int>(scale_x_11c * -80.0), static_cast<int>(scale_y_120 * 80.0),
                                static_cast<int>(scale_x_11c * 80.0), static_cast<int>(scale_y_120 * -80.0), 0, 0, 0);
@@ -2785,12 +2789,13 @@ void ChirnoObjectUpdateView::update_action_state() {
                     pkt[0] = 0;
                     pkt[1] = 0;
                     pkt[2] = 4;
-                    signed char layer = static_cast<signed char>(
-                        1 - (lookup_orientation_sine_quantized_abs(pkt[0]) >= 0.0f) * 2);
                     spawn_parented(856,
                                    static_cast<float>((selector_random_roll(200) - 100u) * scale_x_11c + x_ec),
                                    static_cast<float>((selector_random_roll(200) - 100u) * scale_y_120 + y_f0),
-                                   facing_104, layer, pkt, 3);
+                                   facing_104,
+                                   static_cast<signed char>(
+                                       1 - (lookup_orientation_sine_quantized_abs(pkt[0]) >= 0.0f) * 2),
+                                   pkt, 3);
                 }
                 if (time_counter_144 % 12 == 0) {
                     float pkt[3];
