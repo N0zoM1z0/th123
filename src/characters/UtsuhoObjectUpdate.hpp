@@ -23,8 +23,17 @@ struct UtsuhoUpdateFrameView {
     short state_a0;
 };
 
+struct UtsuhoUpdateAuxView {
+    unsigned char pad_000[0xe8];
+    float field_e8;
+};
+
 struct UtsuhoUpdateOwnerView {
-    unsigned char pad_000[0xec];
+    virtual void slot_00();
+    virtual void slot_04();
+    virtual void slot_08();
+    virtual void select_sequence(int sequence);
+    unsigned char pad_004[0xe8];
     float x_ec;
     float y_f0;
     float velocity_x_f4;
@@ -33,7 +42,10 @@ struct UtsuhoUpdateOwnerView {
     signed char facing_104;
     unsigned char pad_105[0xe];
     unsigned char color_a_113;
-    unsigned char pad_114[0x28];
+    unsigned char pad_114[0x8];
+    float scale_x_11c;
+    float scale_y_120;
+    unsigned char pad_124[0x18];
     short action_id_13c;
     short sequence_index_13e;
     short frame_index_140;
@@ -45,7 +57,9 @@ struct UtsuhoUpdateOwnerView {
     int field_190;
     unsigned char pad_194[0x2];
     short hit_stop_196;
-    unsigned char pad_198[0x50d];
+    unsigned char pad_198[0x44e];
+    signed char byte_5e6;
+    unsigned char pad_5e7[0xbe];
     signed char skill_level_6a5;
     signed char skill_level_6a6;
     signed char skill_level_6a7;
@@ -55,7 +69,9 @@ struct UtsuhoUpdateOwnerView {
     signed char skill_level_6ab;
     unsigned char pad_6ac[0x3];
     signed char skill_level_6af;
-    unsigned char pad_6b0[0x13c];
+    unsigned char pad_6b0[0x9c];
+    float field_74c;
+    unsigned char pad_750[0x9c];
     float field_7ec;
     float field_7f0;
     unsigned char byte_7f4;
@@ -68,6 +84,7 @@ struct UtsuhoUpdateOwnerView {
     void dispatch_character_wave_handle(unsigned index);
     void publish_layout_scalar(float value);
     unsigned char is_in_hitstun();
+    void call_469c70(int a, int b, int c);
 };
 
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x34c.
@@ -128,7 +145,8 @@ public:
     short frame_index_140;
     short frame_timer_142;
     int time_counter_144;
-    unsigned char pad_148[0x10];
+    unsigned char pad_148[0xc];
+    UtsuhoUpdateAuxView *aux_154;
     UtsuhoUpdateFrameView *frame_158;
     unsigned char pad_15c[0x14];
     UtsuhoUpdateOwnerView *target_170;
