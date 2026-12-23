@@ -161,7 +161,7 @@ void ReimuObjectUpdateView::update_action_state()
             ++word_36c;
             rotation_12c = params_35c[SpawnParamHeading];
             motion_004.set_components(params_35c[SpawnParamHeading], static_cast<float>(
-                    params_35c[SpawnParamSpeed] + word_36c * static_cast<double>(0.1f)));
+                    params_35c[SpawnParamSpeed] + word_36c * static_cast<double>(0.2f)));
         }
         if (sequence_index_13e < 2) {
             x_ec += static_cast<float>(facing_104) * velocity_x_f4;
