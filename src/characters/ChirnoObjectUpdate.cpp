@@ -326,13 +326,12 @@
             for (float n = 0; n < 8.0f; n += 1.0) { \
                 pkt[0] = static_cast<float>(n * 45.0 + 22.5); \
                 pkt[1] = RND(4) + 16.0; \
-                signed char layer = static_cast<signed char>( \
-                    1 - (-lookup_orientation_sine_quantized_abs(-pkt[0]) >= 0.0f) * 2); \
                 spawn_unparented(858, \
                                  static_cast<float>((lookup_orientation_cosine_quantized_abs(-pkt[0]) * 80.0 + \
                                                      200.0) * facing_104 + x_ec), \
                                  static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 15.0 + y_f0), \
-                                 facing_104, layer, pkt, 3); \
+                                 facing_104, static_cast<signed char>(1 - (-lookup_orientation_sine_quantized_abs(-pkt[0]) >= 0.0f) * 2), \
+                                 pkt, 3); \
             } \
             pkt[2] = 5.0f; \
             spawn_unparented(858, static_cast<float>(facing_104 * 200 + x_ec), y_f0, facing_104, -1, pkt, 3); \
