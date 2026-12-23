@@ -2830,10 +2830,12 @@ void ChirnoObjectUpdateView::update_action_state() {
             if (related_39c == 0) RETIRE();
             {
             params_35c[0] = static_cast<float>(field_378 + params_35c[0]);
-            { ChirnoObjectUpdateView *const core = related_39c; x_ec = lookup_orientation_cosine_quantized_abs(-params_35c[0]) *
-                       (core->scale_x_11c * params_35c[1]) * facing_104 +
-                   core->x_ec;
-}
+            {
+                ChirnoObjectUpdateView *const core = related_39c;
+                x_ec = lookup_orientation_cosine_quantized_abs(-params_35c[0]) *
+                           (core->scale_x_11c * params_35c[1]) * facing_104 +
+                       core->x_ec;
+            }
             y_f0 = lookup_orientation_sine_quantized_abs(-params_35c[0]) *
                        (related_39c->scale_y_120 * params_35c[1]) +
                    related_39c->y_f0;
@@ -2901,10 +2903,12 @@ void ChirnoObjectUpdateView::update_action_state() {
             if (related_39c == 0) RETIRE();
             rotation_12c += field_380;
             params_35c[0] = static_cast<float>(field_378 + params_35c[0]);
-            { ChirnoObjectUpdateView *const core = related_39c; x_ec = lookup_orientation_cosine_quantized_abs(-params_35c[0]) *
-                       (core->scale_x_11c * params_35c[1]) * facing_104 +
-                   core->x_ec;
-}
+            {
+                ChirnoObjectUpdateView *const core = related_39c;
+                x_ec = lookup_orientation_cosine_quantized_abs(-params_35c[0]) *
+                           (core->scale_x_11c * params_35c[1]) * facing_104 +
+                       core->x_ec;
+            }
             y_f0 = lookup_orientation_sine_quantized_abs(-params_35c[0]) *
                        (related_39c->scale_y_120 * params_35c[1]) +
                    related_39c->y_f0;
