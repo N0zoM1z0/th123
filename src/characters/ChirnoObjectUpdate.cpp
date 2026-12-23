@@ -408,6 +408,14 @@
         x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec; \
         y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c; \
     }
+// The muzzle effect dies with its animation.
+#define MUZZLE_EXIT() \
+    { \
+        if (advance_frame()) --lifetime_34c; \
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 1) \
+            --lifetime_34c; \
+        return; \
+    }
 
 namespace th123 {
 
@@ -3529,10 +3537,15 @@ void ChirnoObjectUpdateView::update_action_state() {
 
     case 990:
         if (sequence_index_13e == 0) {
-            if (owner->action_id_13c == 302 &&
-                ((owner->sequence_index_13e == 0 && owner->frame_index_140 <= 9) ||
-                 (owner->sequence_index_13e == 1 && owner->frame_index_140 <= 11))) {
-                FOLLOW_MUZZLE();
+            if (owner->action_id_13c == 302) {
+                if ((owner->sequence_index_13e == 0 && owner->frame_index_140 <= 9) ||
+                    (owner->sequence_index_13e == 1 && owner->frame_index_140 <= 11)) {
+                    FOLLOW_MUZZLE();
+                    MUZZLE_EXIT();
+                } else if (frame_index_140 <= 6) {
+                    set_sequence_frame(7);
+                    return;
+                }
             } else if (owner->action_id_13c == 307 && owner->frame_index_140 <= 13) {
                 FOLLOW_MUZZLE();
             } else if (owner->action_id_13c == 322 && owner->frame_index_140 <= 8) {
@@ -3544,11 +3557,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 return;
             }
         }
-        if (advance_frame()) --lifetime_34c;
-        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 1)
-            --lifetime_34c;
-        return;
-
+        MUZZLE_EXIT();
     case 998:
         if (sequence_index_13e == 0) {
             if (owner_398->action_id_13c > 153 && owner_398->action_id_13c < 158) {
