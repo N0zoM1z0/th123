@@ -256,6 +256,7 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
 float __cdecl lookup_orientation_sine(int degrees);
 float __cdecl atan2_degrees(float y, float x);
 float __cdecl lookup_orientation_tangent(float angle);
+float __cdecl absolute_scalar_float(float value);
 float __cdecl sqrt_float_value(float value);
 extern int g_match_identifier;
 
