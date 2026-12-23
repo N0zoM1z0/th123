@@ -33,7 +33,7 @@ struct ChirnoUpdateAuxView {
 struct ChirnoUpdateOwnerView {
     virtual void slot_00();
     virtual void set_action(int action, int sequence);
-    virtual void slot_08();
+    virtual void slot_08(int value);
     virtual void select_sequence(int sequence);
     unsigned char pad_004[0xe8];
     float x_ec;
@@ -63,7 +63,16 @@ struct ChirnoUpdateOwnerView {
     int field_190;
     unsigned char pad_194[0x2];
     short hit_stop_196;
-    unsigned char pad_198[0x3d9];
+    unsigned char pad_198[0xc];
+    float field_1a4;
+    float field_1a8;
+    unsigned char pad_1ac[0x30e];
+    short field_4ba;
+    unsigned char pad_4bc[0x2];
+    short field_4be;
+    unsigned char pad_4c0[0x6c];
+    int field_52c;
+    unsigned char pad_530[0x41];
     unsigned char byte_571;
     unsigned char pad_572[0x74];
     signed char byte_5e6;
@@ -73,9 +82,10 @@ struct ChirnoUpdateOwnerView {
     signed char skill_level_6a7;
     signed char skill_level_6a8;
     signed char skill_level_6a9;
-    unsigned char pad_6aa;
+    signed char skill_level_6aa;
     signed char skill_level_6ab;
-    unsigned char pad_6ac[0x3];
+    unsigned char pad_6ac[0x2];
+    signed char skill_level_6ae;
     signed char skill_level_6af;
     unsigned char pad_6b0[0x9c];
     float field_74c;
@@ -100,6 +110,8 @@ struct ChirnoUpdateOwnerView {
     void call_469c70(int a, int b, int c);
     unsigned char check_469f30();
     unsigned char check_469f50();
+    void dispatch_indexed_event_member(unsigned index);
+    void emit_fighter_effect(int effect, float x, float y, unsigned char facing, int layer);
 };
 
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x34c.
@@ -197,6 +209,8 @@ public:
     void set_sprite_uv_size(float u, float v);
     void publish_layout_scalar(float value);
     float stage_surface_height();
+    unsigned char classify_fighter_x_boundary();
+    void forward_hit_quantity(int amount, int limit, short kind, signed char flag);
     float sample_stage_height(float x);
     void update_ping_pong_motion();
     void update_default_action();

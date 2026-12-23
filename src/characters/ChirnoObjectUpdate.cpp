@@ -218,6 +218,61 @@
         y_f0 = related_39c->y_f0; \
         SCALE(related_39c->scale_x_11c); \
     }
+// Pair of puffs thrown off by the ice block while it carries the target.
+#define BLOCK_PUFFS() \
+    { \
+        { \
+            float pkt[3]; \
+            pkt[0] = RND(360); \
+            pkt[1] = RND(3); \
+            pkt[2] = 2; \
+            SPAWN(822, 1, pkt, 3); \
+        } \
+        { \
+            float pkt[3]; \
+            pkt[0] = RND(360); \
+            pkt[1] = RND(6); \
+            pkt[2] = 3; \
+            spawn_unparented(822, static_cast<float>(RND(100) + x_ec - 50.0), \
+                             static_cast<float>(RND(100) + y_f0 - 50.0), facing_104, 1, pkt, 3); \
+        } \
+    }
+// The frozen target breaks out of the block in two showers of chips.
+#define BLOCK_CHIPS() \
+    { \
+        for (int n = 0; n < 12; ++n) { \
+            float pkt[3]; \
+            pkt[0] = RND(360); \
+            pkt[1] = RND(6) + 5.0; \
+            pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(100)) > 50) + 8.0); \
+            spawn_unparented(822, static_cast<float>(x_ec + 50.0 - RND(100)), \
+                             static_cast<float>(RND(250) + y_f0), facing_104, 1, pkt, 3); \
+        } \
+        for (int n = 0; n < 6; ++n) { \
+            float pkt[3]; \
+            pkt[0] = RND(360); \
+            pkt[1] = RND(4) + 3.0; \
+            pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(100)) > 50) + 8.0); \
+            spawn_unparented(822, static_cast<float>(x_ec + 30.0 - RND(60)), \
+                             static_cast<float>(RND(200) + y_f0), facing_104, 1, pkt, 3); \
+        } \
+    }
+// Keeps the frozen target inside the block while it slides.
+#define CARRY_TARGET() \
+    { \
+        target_170->x_ec = x_ec; \
+        target_170->y_f0 = static_cast<float>(y_f0 + 20.0); \
+    }
+#define FALL_TO_FLOOR() \
+    { \
+        if (y_f0 > stage_surface_height()) { \
+            velocity_y_f8 = static_cast<float>(velocity_y_f8 - 0.5); \
+            if (velocity_y_f8 + y_f0 <= stage_surface_height()) { \
+                y_f0 = stage_surface_height(); \
+                velocity_y_f8 = 0; \
+            } \
+        } \
+    }
 
 namespace th123 {
 
@@ -1232,10 +1287,200 @@ void ChirnoObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 821:
-        NOT_PORTED(821);
+        switch (sequence_index_13e) {
+        case 0:
+            rotation_12c = RND(360);
+            if (emit_repeated(0, 3, 2)) RETIRE();
+            if (time_counter_144 % 10 == 0) {
+                float pkt[3];
+                pkt[0] = -RND(360);
+                pkt[1] = 0;
+                pkt[2] = 6;
+                spawn_unparented(821,
+                                 static_cast<float>(lookup_orientation_cosine_quantized_abs(-pkt[0]) * 50.0 *
+                                                        facing_104 + x_ec),
+                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 50.0 + y_f0),
+                                 facing_104, 1, pkt, 3);
+            }
+            if (time_counter_144 % 2 == 0) {
+                float pkt[3];
+                pkt[0] = RND(360);
+                pkt[1] = RND(50) * D(0.01f) + 0.75;
+                pkt[2] = 2;
+                spawn_parented(821, x_ec, y_f0, facing_104, 1, pkt, 3);
+            }
+            if (time_counter_144 % 15 == 0) {
+                float pkt[3];
+                pkt[0] = RND(360);
+                pkt[1] = 0;
+                pkt[2] = 1;
+                spawn_parented(821, x_ec, y_f0, facing_104, 1, pkt, 3);
+            }
+            if ((x_ec - target_170->x_ec) * (x_ec - target_170->x_ec) +
+                        (y_f0 - target_170->y_f0 - 100.0) * (y_f0 - target_170->y_f0 - 100.0) < 32400.0 &&
+                time_counter_144 >= 20) {
+                owner_398->dispatch_character_wave_handle(15);
+                int shards = 12;
+                if (owner_398->skill_level_6aa >= 2) shards = 14;
+                if (owner_398->skill_level_6aa >= 3) shards = 15;
+                if (owner_398->skill_level_6aa >= 4) shards = 16;
+                for (float n = 0; n < shards; n += 1.0) {
+                    float pkt[3];
+                    pkt[0] = n * (360 / shards) + (180 / shards);
+                    pkt[1] = 25.0f;
+                    pkt[2] = 3;
+                    SPAWN(821, 1, pkt, 3);
+                }
+                RETIRE();
+            }
+            if (time_counter_144 >= (owner_398->skill_level_6aa + 7) * 15) RETIRE();
+            params_35c[1] = static_cast<float>(params_35c[1] * D(0.98f));
+            if (params_35c[1] <= 1.0f) params_35c[1] = 1.0f;
+            MOVE();
+            break;
+        case 1:
+            if (related_39c != 0) {
+                x_ec = related_39c->velocity_x_f4 * facing_104 + related_39c->x_ec;
+                y_f0 = related_39c->velocity_y_f8 + related_39c->y_f0;
+            }
+            SCALE(scale_x_11c + D(0.15f));
+            FADE(13);
+            break;
+        case 2:
+            if (related_39c == 0) RETIRE();
+            x_ec = related_39c->velocity_x_f4 * facing_104 + related_39c->x_ec;
+            y_f0 = related_39c->velocity_y_f8 + related_39c->y_f0;
+            if (word_36c == 0) {
+                scale_x_11c = static_cast<float>(scale_x_11c + D(0.1f));
+                if (scale_x_11c > params_35c[1]) {
+                    scale_x_11c = params_35c[1];
+                    word_36c = 1;
+                }
+                scale_y_120 = scale_x_11c;
+            } else {
+                scale_x_11c += D(0.005f);
+                scale_y_120 = static_cast<float>(scale_y_120 * D(0.99f));
+                FADE(13);
+            }
+            break;
+        case 3:
+            if (field_190 == 5) RETIRE();
+            if (emit_repeated(0, 0, 2)) RETIRE();
+            if (field_190 != 0 || time_counter_144 >= owner_398->skill_level_6aa * 2 + 10) {
+                for (int n = 0; n < 4; ++n) {
+                    float pkt[3];
+                    pkt[0] = -RND(180);
+                    pkt[1] = RND(5) + 5.0;
+                    pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 4.0);
+                    SPAWN(821, 1, pkt, 3);
+                }
+                RETIRE();
+            }
+            break;
+        case 4:
+        case 5:
+            velocity_y_f8 -= 0.5;
+            rotation_12c += field_378;
+            FADE_OUT(10);
+            if (velocity_y_f8 < 0.0f && y_f0 <= stage_surface_height()) {
+                velocity_y_f8 *= -0.75;
+                velocity_x_f4 *= 0.5;
+            }
+            break;
+        case 6:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        }
+        STEP();
+        FRAME_EXIT();
 
     case 822:
-        NOT_PORTED(822);
+        switch (sequence_index_13e) {
+        case 0: {
+            if (owner_398->action_id_13c != 550 && owner_398->action_id_13c != 551) RETIRE();
+            advance_six(0);
+            if (field_190 == 1 && owner_398->sequence_index_13e == 0) owner_398->field_7d0 = 1;
+            BLOCK_PUFFS();
+            int duration = 10;
+            if (owner_398->skill_level_6ae >= 2) duration = 11;
+            if (owner_398->skill_level_6ae >= 3) duration = 13;
+            if (time_counter_144 >= duration) RETIRE();
+            break;
+        }
+        case 1:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
+            break;
+        case 2:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        case 3:
+            rotation_12c += field_378;
+            velocity_y_f8 -= D(0.1f);
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 5:
+            scale_x_11c = static_cast<float>(scale_x_11c + D(0.1f));
+            if (scale_x_11c > 1.5f) scale_x_11c = 1.5f;
+            scale_y_120 = scale_x_11c;
+            if (word_36c == 0) {
+                CARRY_TARGET();
+                FALL_TO_FLOOR();
+                if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 6) {
+                    owner_398->emit_fighter_effect(
+                        4,
+                        static_cast<float>(owner_398->facing_104 * owner_398->frame_158->offset_x_98 +
+                                           owner_398->x_ec),
+                        static_cast<float>(owner_398->y_f0 - owner_398->frame_158->offset_y_9c), facing_104, 1);
+                    owner_398->dispatch_indexed_event_member(3);
+                    word_36c = 2;
+                }
+                if (owner_398->action_id_13c != 550 && owner_398->action_id_13c != 551) {
+                    BLOCK_CHIPS();
+                    target_170->field_1a4 = 5.0f;
+                    target_170->field_1a8 = 12.5f;
+                    owner_398->dispatch_character_wave_handle(10);
+                    target_170->slot_08(71);
+                    target_170->field_4ba = 6000;
+                    RETIRE();
+                }
+            } else {
+                if (time_counter_144 % 2 == 0) BLOCK_PUFFS();
+                CARRY_TARGET();
+                velocity_x_f4 = -25.0f;
+                FALL_TO_FLOOR();
+                if (classify_fighter_x_boundary() || y_f0 < stage_surface_height()) {
+                    BLOCK_CHIPS();
+                    target_170->field_1a4 = -3.0f;
+                    target_170->field_1a8 = 17.5f;
+                    target_170->field_4be = 100;
+                    target_170->slot_08(77);
+                    owner_398->publish_layout_scalar(8.0f);
+                    owner_398->dispatch_character_wave_handle(10);
+                    owner_398->emit_fighter_effect(4, x_ec, static_cast<float>(y_f0 + 125.0), facing_104, 1);
+                    float damage = 1000.0f;
+                    if (owner_398->field_52c == 4) damage = 1250.0f;
+                    forward_hit_quantity(static_cast<int>((owner_398->skill_level_6ae * D(0.1f) + 1.0) * damage),
+                                         750, 1, 1);
+                    RETIRE();
+                }
+            }
+            break;
+        case 6:
+            velocity_y_f8 -= D(0.35f);
+            if (field_190 != 0 || (y_f0 <= stage_surface_height() && velocity_y_f8 < 0.0f)) {
+                SNOWBALL_BURST(820, 3, 2.0f, 3.0, 3.0, );
+                RETIRE();
+            }
+            break;
+        case 8:
+        case 9:
+            SHARD_FALL();
+            break;
+        }
+        STEP();
+        FRAME_EXIT();
 
     case 825:
         NOT_PORTED(825);
