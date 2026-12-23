@@ -53,7 +53,9 @@ struct UtsuhoUpdateOwnerView {
     int time_counter_144;
     unsigned char pad_148[0x10];
     UtsuhoUpdateFrameView *frame_158;
-    unsigned char pad_15c[0x34];
+    unsigned char pad_15c[0x28];
+    short health_184;
+    unsigned char pad_186[0xa];
     int field_190;
     unsigned char pad_194[0x2];
     short hit_stop_196;
