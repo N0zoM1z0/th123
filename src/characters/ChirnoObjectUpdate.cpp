@@ -412,6 +412,8 @@
 namespace th123 {
 
 void ChirnoObjectUpdateView::update_action_state() {
+    ChirnoUpdateOwnerView *owner = owner_398;
+
     switch (action_id_13c) {
     case 800:
         if (field_190 == 5 || OUT_OF_ARENA()) RETIRE();
@@ -1060,8 +1062,8 @@ void ChirnoObjectUpdateView::update_action_state() {
         switch (sequence_index_13e) {
         case 0:
             if (x_ec > 1600.0 || x_ec < -320.0f || y_f0 < -480.0 || y_f0 > 1280.0f) RETIRE();
-            if (word_374 == 0 && !(owner_398->action_id_13c >= 510 && owner_398->action_id_13c <= 514 &&
-                                   owner_398->sequence_index_13e < 5)) {
+            if (word_374 == 0 && !(owner->action_id_13c >= 510 && owner->action_id_13c <= 514 &&
+                                   owner->sequence_index_13e < 5)) {
                 field_378 = field_37c;
                 word_374 = 1;
             }
@@ -1080,7 +1082,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                     word_36c = 1;
                     return;
                 }
-                if (owner_398->action_id_13c > 49 && owner_398->action_id_13c < 150) RETIRE();
+                if (owner->action_id_13c > 49 && owner->action_id_13c < 150) RETIRE();
             } else {
                 byte_194 = 0;
                 scale_y_120 = static_cast<float>(scale_y_120 * D(0.85f));
@@ -1246,10 +1248,10 @@ void ChirnoObjectUpdateView::update_action_state() {
         case 5:
         case 6: {
             float pkt[3];
-            if (owner_398->action_id_13c >= 525 && owner_398->action_id_13c <= 528) {
-                if (owner_398->sequence_index_13e == 1) {
-                    x_ec = owner_398->x_ec;
-                    y_f0 = owner_398->y_f0;
+            if (owner->action_id_13c >= 525 && owner->action_id_13c <= 528) {
+                if (owner->sequence_index_13e == 1) {
+                    x_ec = owner->x_ec;
+                    y_f0 = owner->y_f0;
                     if (time_counter_144 % 2 == 0) FROST_SPARK_INTO(816);
                 } else {
                     SNOWBALL_BURST_INTO(816, 12, 8.0f, 8.0, 13.0, + 100.0);
@@ -1291,10 +1293,10 @@ void ChirnoObjectUpdateView::update_action_state() {
         case 5:
         case 6: {
             float pkt[3];
-            if (owner_398->action_id_13c >= 525 && owner_398->action_id_13c <= 528) {
-                if (owner_398->sequence_index_13e == 1) {
-                    x_ec = owner_398->x_ec;
-                    y_f0 = owner_398->y_f0;
+            if (owner->action_id_13c >= 525 && owner->action_id_13c <= 528) {
+                if (owner->sequence_index_13e == 1) {
+                    x_ec = owner->x_ec;
+                    y_f0 = owner->y_f0;
                     if (time_counter_144 % 2 == 0) FROST_SPARK_INTO(817);
                 } else {
                     SNOWBALL_BURST_INTO(817, 12, 8.0f, 8.0, 13.0, + 100.0);
@@ -2776,10 +2778,10 @@ void ChirnoObjectUpdateView::update_action_state() {
         switch (sequence_index_13e) {
         case 0:
             if (word_36c == 0) {
-                x_ec = owner_398->x_ec;
-                y_f0 = static_cast<float>(owner_398->y_f0 + 115.0);
-                if (owner_398->action_id_13c != 606 || owner_398->sequence_index_13e == 0 ||
-                    (owner_398->sequence_index_13e == 4 && owner_398->time_counter_144 >= 120)) {
+                x_ec = owner->x_ec;
+                y_f0 = static_cast<float>(owner->y_f0 + 115.0);
+                if (owner->action_id_13c != 606 || owner->sequence_index_13e == 0 ||
+                    (owner->sequence_index_13e == 4 && owner->time_counter_144 >= 120)) {
                     word_36c = 1;
                     break;
                 }
@@ -2994,10 +2996,10 @@ void ChirnoObjectUpdateView::update_action_state() {
         switch (sequence_index_13e) {
         case 0:
             if (word_36c == 0) {
-                if (owner_398->action_id_13c != 608) RETIRE();
-                x_ec = owner_398->x_ec;
-                y_f0 = owner_398->y_f0;
-                if (owner_398->frame_index_140 == 10) word_36c = 1;
+                if (owner->action_id_13c != 608) RETIRE();
+                x_ec = owner->x_ec;
+                y_f0 = owner->y_f0;
+                if (owner->frame_index_140 == 10) word_36c = 1;
             } else {
                 FADE(10);
             }
@@ -3469,11 +3471,11 @@ void ChirnoObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 989:
-        if (owner_398->action_id_13c < 300) RETIRE();
-        if (owner_398->hit_stop_196 > 0) return;
+        if (owner->action_id_13c < 300) RETIRE();
+        if (owner->hit_stop_196 > 0) return;
         if (sequence_index_13e == 0) {
-            x_ec = facing_104 * params_35c[0] + owner_398->x_ec;
-            y_f0 = params_35c[1] + owner_398->y_f0;
+            x_ec = facing_104 * params_35c[0] + owner->x_ec;
+            y_f0 = params_35c[1] + owner->y_f0;
             scale_x_11c += D(0.001f);
             scale_y_120 += D(0.001f);
             if (color_b_110 < 250) {
@@ -3525,15 +3527,15 @@ void ChirnoObjectUpdateView::update_action_state() {
 
     case 990:
         if (sequence_index_13e == 0) {
-            if (owner_398->action_id_13c == 302 &&
-                ((owner_398->sequence_index_13e == 0 && owner_398->frame_index_140 <= 9) ||
-                 (owner_398->sequence_index_13e == 1 && owner_398->frame_index_140 <= 11))) {
+            if (owner->action_id_13c == 302 &&
+                ((owner->sequence_index_13e == 0 && owner->frame_index_140 <= 9) ||
+                 (owner->sequence_index_13e == 1 && owner->frame_index_140 <= 11))) {
                 FOLLOW_MUZZLE();
-            } else if (owner_398->action_id_13c == 307 && owner_398->frame_index_140 <= 13) {
+            } else if (owner->action_id_13c == 307 && owner->frame_index_140 <= 13) {
                 FOLLOW_MUZZLE();
-            } else if (owner_398->action_id_13c == 322 && owner_398->frame_index_140 <= 8) {
+            } else if (owner->action_id_13c == 322 && owner->frame_index_140 <= 8) {
                 FOLLOW_MUZZLE();
-            } else if (owner_398->action_id_13c == 696 && owner_398->frame_index_140 <= 13) {
+            } else if (owner->action_id_13c == 696 && owner->frame_index_140 <= 13) {
                 FOLLOW_MUZZLE();
             } else if (frame_index_140 <= 6) {
                 set_sequence_frame(7);
@@ -3577,7 +3579,7 @@ void ChirnoObjectUpdateView::update_action_state() {
         switch (sequence_index_13e) {
         case 0:
         case 1:
-            owner_398->x_ec = x_ec;
+            owner->x_ec = x_ec;
             if (x_ec > 1480.0f || x_ec < -200.0) RETIRE();
             if (sequence_index_13e >= 1) velocity_y_f8 -= gravity_100;
             break;
