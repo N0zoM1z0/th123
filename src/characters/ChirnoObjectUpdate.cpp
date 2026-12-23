@@ -1018,10 +1018,9 @@ void ChirnoObjectUpdateView::update_action_state() {
                     RING_FLAKE(-1);
                 }
             }
-            {
-                ChirnoUpdateOwnerView *foe = target_170;
-                if (!target_170->check_469f50() && !target_170->check_469f30() &&
-                    absolute_scalar_float(foe->x_ec - x_ec) < 150.0f &&
+            if (!target_170->check_469f50() && !target_170->check_469f30()) {
+                ChirnoUpdateOwnerView *const foe = target_170;
+                if (absolute_scalar_float(foe->x_ec - x_ec) < 150.0f &&
                     absolute_scalar_float(foe->y_f0 - y_f0) < 100.0) {
                     owner_398->dispatch_character_wave_handle(7);
                     float pkt[3];
