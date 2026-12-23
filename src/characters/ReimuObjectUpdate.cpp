@@ -2858,6 +2858,63 @@ advance_and_retire_on_completion:
   if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==3)--lifetime_34c;
   return;
 
+    case 857:
+  switch(sequence_index_13e){
+  case 3:
+   field_37c-=6.0;
+   if(related_39c!=0){
+    field_378=lookup_orientation_sine(45)*related_39c->field_378*2.0f;
+    x_ec=related_39c->x_ec;
+    y_f0=related_39c->y_f0;
+    if(related_39c->word_36c==2 && word_36c<=1)word_36c=2;
+   }else{
+    word_36c=2;
+    byte_194=0;
+   }
+   if(word_36c==0 && related_39c!=0 && related_39c->word_36c==1){
+    word_36c=1;
+    byte_194=1;
+   }
+   if(word_36c==1){
+    scale_y_120+=AS_DOUBLE(0.1f);
+    if(scale_y_120>1.0f)scale_y_120=1.0f;
+    publish_bounds(0,static_cast<int>(scale_y_120*-20.0),static_cast<int>(field_378),
+                   static_cast<int>(scale_y_120*20.0),static_cast<int>(params_35c[0]),0,0);
+    advance_six(0);
+   }
+   if(word_36c>=2){
+    byte_194=0;
+    scale_y_120*=0.95f;
+    if(++word_36c>=12){
+     if(color_a_113>=15)color_a_113-=15; else RETIRE();
+    }
+   }
+   break;
+  case 0:case 1:
+   if(time_counter_144%4==0)rotation_12c=random_float(360);
+   if(word_36c==0){
+    params_35c[1]*=0.85f;
+    if(time_counter_144>=15){
+     word_36c=1;
+     if(params_35c[1]>2.0f)params_35c[1]=2.0f;
+     time_counter_144=0;
+    }
+   }
+   if(word_36c==1 && time_counter_144>=60)word_36c=2;
+   if(word_36c==2){
+    scale_y_120=scale_x_11c=scale_x_11c*0.92f;
+    if(color_a_113>=5)color_a_113-=5; else RETIRE();
+   }
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   field_378=params_35c[1]+field_378;
+   break;
+  }
+  x_ec=facing_104*velocity_x_f4+x_ec;
+  y_f0=velocity_y_f8+y_f0;
+  if(advance_frame())--lifetime_34c;
+  if(sequence_index_13e==3)set_crop_rect(field_37c,0.0f,field_378,128.0f);
+  return;
+
     case 920:
   switch(sequence_index_13e){
   case 3:
