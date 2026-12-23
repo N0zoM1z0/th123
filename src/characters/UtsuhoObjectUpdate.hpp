@@ -45,7 +45,8 @@ struct UtsuhoUpdateOwnerView {
     short hit_stop_196;
     unsigned char pad_198[0x50d];
     signed char skill_level_6a5;
-    unsigned char pad_6a6[0x3];
+    signed char skill_level_6a6;
+    unsigned char pad_6a7[0x2];
     signed char skill_level_6a9;
     unsigned char pad_6aa[0x146];
     float field_7f0;
