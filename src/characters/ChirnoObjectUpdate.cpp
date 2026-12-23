@@ -762,7 +762,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             int low = static_cast<int>(scale_x_11c * -20.0);
             int high = static_cast<int>(scale_x_11c * 20.0);
             publish_bounds(low, high, high, low, static_cast<short>(params_35c[0]), 0, 0);
-            if (y_f0 >= stage_surface_height() && byte_194 > 0 && health_184 > -1000) {
+                        if (!(y_f0 < stage_surface_height()) && byte_194 > 0 && health_184 > -1000) {
                 CRYSTAL_TRAIL(807);
                 if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 < -100.0) RETIRE();
                 velocity_y_f8 -= 0.5;
@@ -816,7 +816,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             advance_six(0);
             publish_bounds(static_cast<int>(scale_x_11c * -25.0), static_cast<int>(scale_y_120 * -50.0),
                            static_cast<int>(scale_x_11c * 25.0), 0, static_cast<short>(params_35c[0]), 0, 0);
-            if (y_f0 >= stage_surface_height() && byte_194 > 0 && health_184 > -1000) {
+                        if (!(y_f0 < stage_surface_height()) && byte_194 > 0 && health_184 > -1000) {
                 CRYSTAL_TRAIL(808);
                 if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 < -100.0) RETIRE();
                 velocity_y_f8 -= 0.75;
