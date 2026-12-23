@@ -181,7 +181,7 @@
         for (int n = 0; n < 40; ++n) { \
             emit_fighter_effect(201, static_cast<float>(RND(15) + (facing_104 * n * 30 + x_ec)), y_f0, \
                                 facing_104, 1); \
-            if (n * 30 < (length)) n = 40; \
+            if ((length) > n * 30) n = 40; \
         } \
     }
 #define SPARK_PAIR() \

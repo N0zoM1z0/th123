@@ -185,7 +185,7 @@ public:
     void turn_heading(float bias, float max_step, float y_offset);
     void position_relative(int x, int y);
     void replace_secondary(int action, float alpha_step, int a, int b, int c);
-    void emit_fighter_effect(int effect, float x, float y, int facing, int layer);
+    void emit_fighter_effect(int effect, float x, float y, unsigned char facing, int layer);
     void setup_hitbox_bounds(float left, float top, float right, float bottom);
     void set_sprite_uv_size(float u, float v);
     void publish_layout_scalar(float value);
