@@ -3505,7 +3505,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             facing_104 = owner_398->facing_104;
             float spin;
             if (owner_398->hit_stop_196 == 0) {
-                spin = time_counter_144 * 22.5 + params_35c[0];
+                spin = (time_counter_144 * 22.5) + params_35c[0];
                 field_378 = static_cast<float>(field_378 + D(0.15f));
                 if (field_378 > 2.0f) field_378 = 2.0f;
             }
@@ -4502,7 +4502,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             facing_104 = owner_398->facing_104;
             float spin;
             if (owner_398->hit_stop_196 == 0) {
-                spin = time_counter_144 * 22.5 + params_35c[0];
+                spin = (time_counter_144 * 22.5) + params_35c[0];
                 field_378 = static_cast<float>(field_378 + D(0.15f));
                 if (field_378 > 2.0f) field_378 = 2.0f;
             }
