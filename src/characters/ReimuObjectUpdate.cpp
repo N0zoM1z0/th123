@@ -2966,6 +2966,66 @@ advance_and_retire_on_completion:
   if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==3)--lifetime_34c;
   return;
 
+    case 820:
+  switch(sequence_index_13e){
+  case 3:
+   if(owner_398->action_id_13c!=540 && owner_398->action_id_13c!=542)RETIRE();
+   if(owner_398->sequence_index_13e!=3)RETIRE();
+   x_ec=owner_398->x_ec;
+   y_f0=owner_398->y_f0;
+   break;
+  case 0:case 1:
+   if(owner_398->action_id_13c!=541 && owner_398->action_id_13c!=542)RETIRE();
+   if(owner_398->sequence_index_13e!=3 && owner_398->sequence_index_13e!=4){
+    select_sequence(2);
+    return;
+   }
+   x_ec=owner_398->x_ec;
+   y_f0=owner_398->y_f0;
+   break;
+  }
+  if(advance_frame())--lifetime_34c;
+  if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==3)--lifetime_34c;
+  return;
+
+    case 826:
+  switch(sequence_index_13e){
+  case 0:case 1:
+   if(owner_398->action_id_13c!=565 && owner_398->action_id_13c!=566)RETIRE();
+   if(owner_398->sequence_index_13e>1){
+    select_sequence(2);
+    return;
+   }
+   x_ec=owner_398->x_ec;
+   y_f0=owner_398->y_f0;
+   break;
+  }
+  FRAME_EXIT();
+
+    case 827:
+  if(field_190==th123::CollisionClashOverpowered)RETIRE();
+  switch(sequence_index_13e){
+  case 0:case 2:
+   advance_six(owner_398->skill_levels_6a4[11]*3+7);
+   if(field_190==6){
+    next_sequence_block();
+    return;
+   }
+   if(field_190!=0){
+    if(++word_36c>=7){field_190=0;word_36c=0;}
+   }
+   if(owner_398->action_id_13c<570 || owner_398->action_id_13c>574 || owner_398->sequence_index_13e!=2){
+    next_sequence_block();
+    return;
+   }
+   x_ec=owner_398->x_ec;
+   y_f0=owner_398->y_f0;
+   break;
+  }
+  if(advance_frame())--lifetime_34c;
+  if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==2)--lifetime_34c;
+  return;
+
     case 857:
   switch(sequence_index_13e){
   case 3:
