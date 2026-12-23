@@ -156,23 +156,29 @@ void SakuyaObjectUpdateView::update_action_state()
  switch(action_id_13c) {
  case SakuyaObjectShot6B:
   if(field_190==th123::CollisionClashOverpowered)RETIRE();
-  if(sequence_index_13e<=2) {
-   if(frame_index_140<2 && emit_repeated(ScatterOnOwnerHit,0,2))RETIRE();
-   if(frame_index_140==0)MOVE();else velocity_y_f8-=0.5;
-   params_35c[SpawnParamSpeed]+=0.5;
-   if (frame_index_140 < 2 && (field_190 == th123::CollisionGrazed ||
-                           field_190 == th123::CollisionGuardContact ||
-                           field_190 == th123::CollisionClashInterrupted ||
-                           field_190 == th123::CollisionClashResisted)) {
-       owner_398->dispatch_character_wave_handle(3);
-       set_sequence_frame(2);
-       const double scale = 0.5 - random_float(30) * AS_DOUBLE(0.01f);
-       velocity_x_f4 = -velocity_x_f4 * scale;
-       velocity_y_f8 = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f)) + 5.0;
+  if(sequence_index_13e<=2){
+   if(frame_index_140==0 && emit_repeated(ScatterOnOwnerHit,0,2))RETIRE();
+   if(frame_index_140<=1)MOVE();else velocity_y_f8-=0.5;
+   params_35c[1]+=0.5;
+   if(frame_index_140==0){
+    if(field_190==6||field_190==2||field_190==4||field_190==8){
+     owner_398->dispatch_character_wave_handle(3);
+     set_sequence_frame(2);
+     velocity_x_f4=-velocity_x_f4*(0.5-random_float(30)*AS_DOUBLE(0.01f));
+     velocity_y_f8=static_cast<float>(random_float(30)*AS_DOUBLE(0.1f))+5.0;
+     return;
+    }
+    if(field_190!=0){
+     next_sequence_frame();
+     return;
+    }
    }
-   if (frame_index_140 == 2) {
-    rotation_12c -= 30.0;
-    velocity_y_f8 -= 0.5;
+   if(frame_index_140==1){
+    if(color_a_113>15)color_a_113-=15; else RETIRE();
+   }
+   if(frame_index_140==2){
+    rotation_12c-=30.0;
+    velocity_y_f8-=0.5;
     if(color_a_113>10)color_a_113-=10; else RETIRE();
    }
   }
