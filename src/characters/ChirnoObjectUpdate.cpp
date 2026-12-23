@@ -1019,31 +1019,34 @@ void ChirnoObjectUpdateView::update_action_state() {
                     RING_FLAKE(-1);
                 }
             }
-            if (!target_170->check_469f50() && !target_170->check_469f30() &&
-                absolute_scalar_float(target_170->x_ec - x_ec) < 150.0f &&
-                absolute_scalar_float(target_170->y_f0 - y_f0) < 100.0) {
-                owner_398->dispatch_character_wave_handle(7);
-                float pkt[3];
-                pkt[1] = 30.0f;
-                pkt[2] = 5.0f;
-                for (float n = 0; n < 6.0f; n += 1.0) {
-                    pkt[0] = static_cast<float>(-85.0 - RND(10));
-                    float dy = static_cast<float>(RND(40) - 20.0);
-                    spawn_unparented(811, static_cast<float>(RND(100) + x_ec - 175.0 + n * 50.0),
-                                     static_cast<float>(dy + y_f0 - 120.0), facing_104,
-                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
+            {
+                ChirnoUpdateOwnerView *foe = target_170;
+                if (!target_170->check_469f50() && !target_170->check_469f30() &&
+                    absolute_scalar_float(foe->x_ec - x_ec) < 150.0f &&
+                    absolute_scalar_float(foe->y_f0 - y_f0) < 100.0) {
+                    owner_398->dispatch_character_wave_handle(7);
+                    float pkt[3];
+                    pkt[1] = 30.0f;
+                    pkt[2] = 5.0f;
+                    for (float n = 0; n < 6.0f; n += 1.0) {
+                        pkt[0] = static_cast<float>(-85.0 - RND(10));
+                        float dy = static_cast<float>(RND(40) - 20.0);
+                        spawn_unparented(811, static_cast<float>(RND(100) + x_ec - 175.0 + n * 50.0),
+                                         static_cast<float>(dy + y_f0 - 120.0), facing_104,
+                                         static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
+                    }
+                    pkt[2] = 6.0f;
+                    for (float n = 0; n < 3.0f; n += 1.0) {
+                        pkt[0] = static_cast<float>(-85.0 - RND(10));
+                        float dy = static_cast<float>(RND(20) - 10.0);
+                        spawn_unparented(811, static_cast<float>(RND(60) + x_ec - 130.0 + n * 100.0),
+                                         static_cast<float>(dy + y_f0 - 240.0), facing_104,
+                                         static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
+                    }
+                    pkt[2] = 11.0f;
+                    SPAWN(811, 1, pkt, 3);
+                    RETIRE();
                 }
-                pkt[2] = 6.0f;
-                for (float n = 0; n < 3.0f; n += 1.0) {
-                    pkt[0] = static_cast<float>(-85.0 - RND(10));
-                    float dy = static_cast<float>(RND(20) - 10.0);
-                    spawn_unparented(811, static_cast<float>(RND(60) + x_ec - 130.0 + n * 100.0),
-                                     static_cast<float>(dy + y_f0 - 240.0), facing_104,
-                                     static_cast<signed char>(1 - (dy > 0.0f) * 2), pkt, 3);
-                }
-                pkt[2] = 11.0f;
-                SPAWN(811, 1, pkt, 3);
-                RETIRE();
             }
             break;
         case 11:
