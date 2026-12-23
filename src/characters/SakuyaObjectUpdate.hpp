@@ -72,7 +72,10 @@ public:
     float velocity_y_f8;
     unsigned char unknown_0fc[0x8];
     signed char facing_104;
-    unsigned char unknown_105[0x37];
+    unsigned char unknown_105[0x17];
+    float scale_x_11c;
+    float scale_y_120;
+    unsigned char unknown_124[0x18];
     short action_id_13c;
     short sequence_index_13e;
     short frame_index_140;
@@ -128,7 +131,9 @@ public:
     unsigned char unknown_88c[0x4];
     short continuous_time_stop_ticks_890;
     short alternating_time_stop_ticks_892;
-    unsigned char unknown_894[0x6];
+    short word_894;
+    unsigned char unknown_896[0x2];
+    short word_898;
     short word_89a;
     unsigned char byte_89c;
     unsigned char unknown_89d[0x3];
