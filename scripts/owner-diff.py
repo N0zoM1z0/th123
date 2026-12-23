@@ -15,6 +15,7 @@ import bisect
 import collections
 import difflib
 import importlib.util
+import os
 import re
 import struct
 import subprocess
@@ -57,12 +58,17 @@ class Owner:
         self.source = ROOT / f"src/characters/{title}ObjectUpdate.cpp"
         self.symbol = f"?update_action_state@{title}ObjectUpdateView@th123@@UAEXXZ"
         work = ROOT / "build/owner-diff" / name
+        extra = []
+        if "OWNER_SRC" in os.environ:  # mutation sweeps work on a private copy of the source
+            extra = ["/I" + win(self.source.parent)]
+            self.source = Path(os.environ["OWNER_SRC"]).resolve()
+            work = self.source.parent / "owner-diff"
         work.mkdir(parents=True, exist_ok=True)
         obj, asm = work / "owner.obj", work / "owner.asm"
         obj.unlink(missing_ok=True)
         run = subprocess.run(
             [str(ROOT / "scripts/compile-unit.sh"), str(self.source), str(obj),
-             *FLAGS, "/FAcs", "/Fa" + win(asm)],
+             *FLAGS, *extra, "/FAcs", "/Fa" + win(asm)],
             cwd=ROOT, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL)
         if run.returncode or not obj.exists():
             sys.exit("compile failed:\n" + "\n".join(
