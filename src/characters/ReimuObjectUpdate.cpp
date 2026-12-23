@@ -221,12 +221,10 @@ void ReimuObjectUpdateView::update_action_state()
         switch (sequence_index_13e) {
         case 0:
             motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            if (scale_x_11c < 1.0) {
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
+            if (scale_x_11c < 1.0f) {
+                grow(scale_x_11c, scale_y_120, 0.1f);
             } else {
-                scale_x_11c = 1.0f;
-                scale_y_120 = scale_x_11c;
+                scale_y_120 = scale_x_11c = 1.0f;
                 next_sequence_block();
             }
             break;
@@ -249,6 +247,7 @@ void ReimuObjectUpdateView::update_action_state()
             if (field_190 != 0) {
                 params_35c[SpawnParamSpeed] = 2.0f;
                 ++word_370;
+                if (field_190 == 4) byte_194 = 0;
                 if (advance_six(10)) {
                     select_sequence(2);
                     return;
@@ -269,11 +268,10 @@ void ReimuObjectUpdateView::update_action_state()
             break;
         case 2:
             velocity_x_f4 = 0.0f;
-            velocity_y_f8 = velocity_x_f4;
+            velocity_y_f8 = 0.0f;
             if (color_a_113 >= 10) {
                 color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.15f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.15f));
+                grow(scale_x_11c, scale_y_120, 0.15f);
             } else {
                 color_a_113 = 0;
                 --lifetime_34c;
@@ -281,11 +279,10 @@ void ReimuObjectUpdateView::update_action_state()
             break;
         case 3:
             velocity_x_f4 = 0.0f;
-            velocity_y_f8 = velocity_x_f4;
+            velocity_y_f8 = 0.0f;
             if (color_a_113 >= 15) {
                 color_a_113 = static_cast<unsigned char>(color_a_113 - 15);
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
+                grow(scale_x_11c, scale_y_120, 0.1f);
             } else {
                 color_a_113 = 0;
                 --lifetime_34c;
@@ -297,7 +294,7 @@ void ReimuObjectUpdateView::update_action_state()
         if (advance_frame())
             --lifetime_34c;
         if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 2) {
-            retire_sequence_effect(*this);
+            --lifetime_34c;
             return;
         }
         return;
