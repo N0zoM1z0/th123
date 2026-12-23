@@ -2749,9 +2749,9 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     field_380 = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 6.0)) *
                                     D(0.15f) + 1.0;
                     x_ec = lookup_orientation_cosine_quantized_abs(-angle) *
-                               (params_35c[1] * field_380 * facing_104) + related_39c->x_ec;
+                               (params_35c[1] * facing_104 * field_380) + related_39c->x_ec;
                     y_f0 = lookup_orientation_sine_quantized_abs(-angle) *
-                               (params_35c[1] * field_380 * facing_104) + related_39c->y_f0;
+                               (params_35c[1] * facing_104 * field_380) + related_39c->y_f0;
                     color_g_111 = static_cast<unsigned char>(
                         lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 2.0 + angle)) *
                             127.0 + 127.0);
