@@ -3096,6 +3096,12 @@ advance_and_retire_on_completion:
   if(sequence_index_13e==3)set_crop_rect(field_37c,0.0f,field_378,128.0f);
   return;
 
+    case 921:
+  if(sequence_index_13e==0){
+   if(color_a_113>=10)color_a_113-=10; else RETIRE();
+  }
+  FRAME_EXIT();
+
     case 930:
   switch(sequence_index_13e){
   case 0:case 1: {
@@ -3233,6 +3239,55 @@ advance_and_retire_on_completion:
   x_ec=facing_104*velocity_x_f4+x_ec;
   y_f0=velocity_y_f8+y_f0;
   if(x_ec>=1580.0f || x_ec<=-300.0f || y_f0>1280.0f || y_f0<-500.0)RETIRE();
+  FRAME_EXIT();
+
+    case 970:
+  switch(sequence_index_13e){
+  case 0:case 1:case 2:
+   params_35c[1]*=0.95f;
+   scale_y_120=scale_x_11c=scale_x_11c*0.98f;
+   rotation_12c=field_378+rotation_12c;
+   if(owner_398->check_469ef0())word_36c=2;
+   if(word_36c==0){
+    if(color_a_113<=240)color_a_113+=15;
+    else{color_a_113=255;word_36c=1;}
+    x_ec=lookup_orientation_cosine_quantized_abs(-params_35c[0])*params_35c[1]*facing_104+field_37c;
+    y_f0=lookup_orientation_sine_quantized_abs(-params_35c[0])*params_35c[1]+field_380;
+   }
+   if(word_36c==1){
+    ++word_36e;
+    x_ec=lookup_orientation_cosine_quantized_abs(-params_35c[0])*params_35c[1]*facing_104+field_37c;
+    y_f0=lookup_orientation_sine_quantized_abs(-params_35c[0])*params_35c[1]+field_380;
+    word_36c=2;
+   }
+   if(word_36c==2){
+    x_ec=lookup_orientation_cosine_quantized_abs(-params_35c[0])*params_35c[1]*facing_104+field_37c;
+    y_f0=lookup_orientation_sine_quantized_abs(-params_35c[0])*params_35c[1]+field_380;
+    if(color_a_113>5)color_a_113-=5; else RETIRE();
+   }
+   break;
+  }
+  FRAME_EXIT();
+
+    case 971:
+  switch(sequence_index_13e){
+  case 0:
+   velocity_x_f4*=0.995f;
+   velocity_y_f8+=0.25;
+   scale_y_120=scale_x_11c=scale_x_11c+AS_DOUBLE(0.01f);
+   if(time_counter_144>=20){
+    if(color_a_113>=5)color_a_113-=5; else RETIRE();
+   }
+   break;
+  case 1:
+   params_35c[1]*=0.99f;
+   scale_y_120=scale_x_11c=scale_x_11c+AS_DOUBLE(0.02f);
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   if(color_a_113>=5)color_a_113-=5; else RETIRE();
+   break;
+  }
+  x_ec=facing_104*velocity_x_f4+x_ec;
+  y_f0=velocity_y_f8+y_f0;
   FRAME_EXIT();
 
     case KNOCKDOWN_EFFECT: {
