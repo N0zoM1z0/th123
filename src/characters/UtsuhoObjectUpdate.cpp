@@ -84,14 +84,14 @@
         pkt[0] = word_370; \
         pkt[1] = 0; \
         pkt[2] = 1.0f; \
-        SPAWN(920, lookup_orientation_sine_quantized_abs(phase) > 0.0f ? -1 : 1, pkt, 3); \
+        SPAWN(920, 1 - 2 * (lookup_orientation_sine_quantized_abs(phase) > 0.0f), pkt, 3); \
         pkt[2] = 4.0f; \
         SPAWN(920, -1, pkt, 3); \
         for (float n = 0; n < 8.0f; n += 1.0) { \
             pkt[0] = RND(30) + n * 45.0; \
             pkt[1] = RND(40) * D(0.1f) + 12.0; \
             pkt[2] = 5.0f; \
-            SPAWN(920, lookup_orientation_sine_quantized_abs(-pkt[0]) > 0.0f ? -1 : 1, pkt, 3); \
+            SPAWN(920, 1 - 2 * (lookup_orientation_sine_quantized_abs(-pkt[0]) > 0.0f), pkt, 3); \
         } \
     }
 // Advances the orbit center and radius while the orb is still being held.
