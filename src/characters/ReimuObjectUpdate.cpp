@@ -942,7 +942,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             break;
         }
         if(advance_frame())--lifetime_34c;
-        if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)--lifetime_34c;
+        if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==4)RETIRE();
         if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==8)--lifetime_34c;
         return;
 
