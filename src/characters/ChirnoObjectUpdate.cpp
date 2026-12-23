@@ -172,6 +172,52 @@
                      static_cast<float>(lookup_orientation_cosine_quantized_abs(-pkt[0]) * 150.0 * facing_104 + x_ec), \
                      static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 25.0 + y_f0), facing_104, \
                      (layer), pkt, 3)
+// Cold air shed by a rolling snowball.
+#define FROST_SPARK(action) \
+    { \
+        float pkt[3]; \
+        pkt[0] = -RND(360); \
+        pkt[1] = RND(5) + 5.0; \
+        pkt[2] = 2; \
+        spawn_unparented((action), \
+                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-pkt[0]) * 50.0 * facing_104 + x_ec), \
+                         static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 50.0 + y_f0), facing_104, \
+                         1, pkt, 3); \
+    }
+// Breaks a snowball into flying lumps and a fan of flakes.
+#define SNOWBALL_BURST(action, lump_speed, flake_speed, lift) \
+    { \
+        float pkt[3]; \
+        for (int n = 0; n < 12; ++n) { \
+            pkt[0] = -RND(360); \
+            pkt[1] = RND(7) + (lump_speed); \
+            pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 8.0); \
+            spawn_unparented((action), \
+                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-pkt[0]) * \
+                                                    (pkt[1] * 5.0 * scale_x_11c) * facing_104 + x_ec), \
+                             static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * \
+                                                    (pkt[1] * 5.0 * scale_y_120) + y_f0 lift), \
+                             facing_104, 1, pkt, 3); \
+        } \
+        for (float n = 0; n < 8.0f; n += 1.0) { \
+            pkt[0] = static_cast<float>(n * 45.0 - RND(30)); \
+            pkt[1] = RND(2) + (flake_speed); \
+            pkt[2] = 2; \
+            spawn_unparented((action), \
+                             static_cast<float>(lookup_orientation_cosine_quantized_abs(-pkt[0]) * 50.0 * facing_104 + \
+                                                x_ec), \
+                             static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 50.0 + y_f0 lift), \
+                             facing_104, 1, pkt, 3); \
+        } \
+    }
+// Copies the placement of the object this one decorates.
+#define FOLLOW_RELATED() \
+    { \
+        if (related_39c == 0) RETIRE(); \
+        x_ec = related_39c->x_ec; \
+        y_f0 = related_39c->y_f0; \
+        SCALE(related_39c->scale_x_11c); \
+    }
 
 namespace th123 {
 
@@ -887,13 +933,189 @@ void ChirnoObjectUpdateView::update_action_state() {
         return;
 
     case 815:
-        NOT_PORTED(815);
+        switch (sequence_index_13e) {
+        case 0:
+            FOLLOW_RELATED();
+            break;
+        case 1:
+        case 4:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
+            break;
+        case 2:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        case 3:
+            rotation_12c += field_378;
+            velocity_y_f8 -= D(0.1f);
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 5:
+        case 6:
+            if (owner_398->hit_stop_196 <= 0)
+                rotation_12c += owner_398->velocity_x_f4 / (scale_x_11c * 310.0) * 360.0;
+            if (field_190 == 5) RETIRE();
+            if (owner_398->action_id_13c == 520 || owner_398->action_id_13c == 521) {
+                if (owner_398->sequence_index_13e == 1 && word_36c == 0) {
+                    word_36c = 1;
+                    byte_194 = 99;
+                    float pkt[3];
+                    pkt[0] = 0;
+                    pkt[1] = 0;
+                    pkt[2] = 0;
+                    spawn_parented(815, x_ec, y_f0, facing_104, -1, pkt, 3);
+                }
+                if (owner_398->sequence_index_13e == 3) {
+                    byte_194 = 1;
+                    field_190 = 0;
+                    select_sequence(7);
+                    velocity_x_f4 = static_cast<float>(owner_398->velocity_x_f4 + 2.0);
+                    return;
+                }
+                if (owner_398->velocity_x_f4 > 0.0f && owner_398->hit_stop_196 <= 0) scale_x_11c += D(0.02f);
+            }
+            scale_y_120 = scale_x_11c;
+            {
+                int low = static_cast<int>(scale_x_11c * -50.0);
+                int high = static_cast<int>(scale_x_11c * 50.0);
+                publish_bounds(low, high, high, low, static_cast<short>(params_35c[0]), 0, 0);
+            }
+            x_ec = static_cast<float>((scale_x_11c * 50.0 + 40.0) * owner_398->facing_104 + owner_398->x_ec);
+            y_f0 = static_cast<float>(owner_398->y_f0 + scale_y_120 * 50.0);
+            if (time_counter_144 % 2 == 0) FROST_SPARK(815);
+            if (field_190 != 0 && byte_194 > 0) {
+                if (++word_36e > 15) {
+                    word_36e = 0;
+                    field_190 = 0;
+                }
+                owner_398->field_190 = field_190;
+            }
+            if (health_184 <= 0 || y_f0 - scale_y_120 * 50.0 < stage_surface_height() ||
+                ((x_ec > 1280.0f || x_ec < 0.0f) && owner_398->time_counter_144 >= 30 &&
+                 owner_398->sequence_index_13e == 1) ||
+                (owner_398->action_id_13c != 520 && owner_398->action_id_13c != 521)) {
+                SNOWBALL_BURST(815, 3.0, 8.0, );
+                if (owner_398->action_id_13c == 520 || owner_398->action_id_13c == 521) owner_398->field_7d0 = 1;
+                owner_398->dispatch_character_wave_handle(10);
+                RETIRE();
+            }
+            break;
+        case 7:
+            rotation_12c += velocity_x_f4 / (scale_x_11c * 310.0) * 360.0;
+            if (field_190 == 5) RETIRE();
+            {
+                int low = static_cast<int>(scale_x_11c * -50.0);
+                int high = static_cast<int>(scale_x_11c * 50.0);
+                publish_bounds(low, high, high, low, static_cast<short>(params_35c[0]), 0, 0);
+            }
+            if (time_counter_144 % 2 == 0) FROST_SPARK(815);
+            if (y_f0 - scale_y_120 * 50.0 > stage_surface_height()) velocity_y_f8 -= 0.5;
+            if (y_f0 - scale_y_120 * 50.0 <= stage_surface_height() &&
+                y_f0 - scale_y_120 * 50.0 + 5.0 >= stage_surface_height()) {
+                y_f0 = static_cast<float>(stage_surface_height() + scale_y_120 * 50.0);
+                velocity_y_f8 = 0;
+            }
+            advance_six(0);
+            if (health_184 <= 0 || y_f0 - scale_y_120 * 50.0 + 5.0 < stage_surface_height() || field_190 != 0) {
+                SNOWBALL_BURST(815, 3.0, 8.0, );
+                owner_398->dispatch_character_wave_handle(10);
+                RETIRE();
+            }
+            break;
+        case 8:
+        case 9:
+            SHARD_FALL();
+            break;
+        }
+        STEP();
+        FRAME_EXIT();
 
     case 816:
-        NOT_PORTED(816);
+        switch (sequence_index_13e) {
+        case 0:
+            FOLLOW_RELATED();
+            break;
+        case 1:
+        case 4:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
+            break;
+        case 2:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        case 3:
+            rotation_12c += field_378;
+            velocity_y_f8 -= D(0.1f);
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 5:
+        case 6:
+            if (owner_398->action_id_13c >= 525 && owner_398->action_id_13c <= 528) {
+                if (owner_398->sequence_index_13e == 1) {
+                    x_ec = owner_398->x_ec;
+                    y_f0 = owner_398->y_f0;
+                    if (time_counter_144 % 2 == 0) FROST_SPARK(816);
+                } else {
+                    SNOWBALL_BURST(816, 8.0, 13.0, + 100.0);
+                    RETIRE();
+                }
+            } else {
+                SNOWBALL_BURST(816, 8.0, 13.0, + 100.0);
+                RETIRE();
+            }
+            break;
+        case 8:
+        case 9:
+            SHARD_FALL();
+            break;
+        }
+        STEP();
+        FRAME_EXIT();
 
     case 817:
-        NOT_PORTED(817);
+        switch (sequence_index_13e) {
+        case 0:
+            FOLLOW_RELATED();
+            break;
+        case 1:
+        case 4:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
+            break;
+        case 2:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        case 3:
+            rotation_12c += field_378;
+            velocity_y_f8 -= D(0.1f);
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 5:
+        case 6:
+            if (owner_398->action_id_13c >= 525 && owner_398->action_id_13c <= 528) {
+                if (owner_398->sequence_index_13e == 1) {
+                    x_ec = owner_398->x_ec;
+                    y_f0 = owner_398->y_f0;
+                    if (time_counter_144 % 2 == 0) FROST_SPARK(817);
+                } else {
+                    SNOWBALL_BURST(817, 8.0, 13.0, + 100.0);
+                    RETIRE();
+                }
+            } else {
+                SNOWBALL_BURST(817, 8.0, 13.0, + 100.0);
+                RETIRE();
+            }
+            break;
+        case 8:
+        case 9:
+            SHARD_FALL();
+            break;
+        }
+        STEP();
+        FRAME_EXIT();
 
     case 820:
         NOT_PORTED(820);
