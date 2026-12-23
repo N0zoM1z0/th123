@@ -1611,7 +1611,8 @@ void ChirnoObjectUpdateView::update_action_state() {
                 SNOWBALL_BURST(820, 3, 2.0f, 3.0, 3.0, );
                 RETIRE();
             }
-            break;
+            STEP();
+            FRAME_EXIT();
         case 8:
         case 9:
             SHARD_FALL();
