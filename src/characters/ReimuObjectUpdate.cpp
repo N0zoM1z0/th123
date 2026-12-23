@@ -807,13 +807,7 @@ advance_and_retire_on_completion:
                 static_cast<float>(time_counter_144 * 3.0)) * static_cast<double>(0.1f) + scale_x_11c);
             scale_y_120 = static_cast<float>(lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(time_counter_144 * 3.0)) * static_cast<double>(0.1f) + scale_y_120);
-            if (color_a_113 < 15)
-                {
-            color_a_113 = 0;
-            --lifetime_34c;
-            return;
-        }
-            color_a_113 = static_cast<unsigned char>(color_a_113 - 15);
+            if(color_a_113>=15)color_a_113-=15; else{color_a_113=0;--lifetime_34c;return;}
         }
         if (sequence_index_13e == 2 && time_counter_144 == 15) {
             select_sequence(1);
@@ -824,35 +818,34 @@ advance_and_retire_on_completion:
             x_ec += static_cast<float>(facing_104) * velocity_x_f4;
             y_f0 -= velocity_y_f8;
         }
-        if ((sequence_index_13e == 3 && (time_counter_144 > 120 || byte_194 == 0)) || sequence_index_13e == 4) {
-            byte_194 = 0;
-            if (color_a_113 >= 10) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-            } else {
-                color_a_113 = 0;
-                --lifetime_34c;
-                return;
+        {
+            int limit=90;
+            if(owner_398->skill_levels_6a4[1]>=1)limit=150;
+            if(owner_398->skill_levels_6a4[1]>=2)limit=180;
+            if(owner_398->skill_levels_6a4[1]>=3)limit=210;
+            if(owner_398->skill_levels_6a4[1]>=4)limit=240;
+            if((sequence_index_13e==3 && (time_counter_144>limit || byte_194==0)) || sequence_index_13e==4){
+                byte_194=0;
+                if(color_a_113>=10){
+                    color_a_113-=10;
+                }else{
+                    color_a_113=0;
+                    --lifetime_34c;
+                    return;
+                }
+                color_g_111-=10;
+                color_r_112-=10;
             }
-            color_g_111 = static_cast<unsigned char>(color_g_111 - 10);
-            color_r_112 = static_cast<unsigned char>(color_r_112 - 10);
         }
-        if (sequence_index_13e == 3) {
-            if (emit_repeated(ScatterOnOwnerAirHit, 5, 10))
-                {
-            --lifetime_34c;
-            return;
-        }
-            advance_six(0);
-            if (static_cast<signed char>(byte_194) > 0) {
-                if (field_190 == th123::CollisionClashInterrupted ||
-                    field_190 == th123::CollisionClashResisted)
-                    field_190 = 0;
-                if (field_190 != 0) {
-                    ++word_36c;
-                    if (word_36c >= 6) {
-                        word_36c = 0;
-                        field_190 = 0;
-                    }
+        if(sequence_index_13e==3){
+            if(emit_repeated(1,5,10))RETIRE();
+            if(advance_six(10) || (owner_398->action_id_13c>=520 && owner_398->action_id_13c<=524 && owner_398->sequence_index_13e==0))
+                byte_194=0;
+            if(byte_194>0){
+                advance_phase(3);
+                if(field_190==4 || field_190==8)field_190=0;
+                if(field_190!=0){
+                    if(++word_36c>=6){word_36c=0;field_190=0;}
                 }
             }
         }
