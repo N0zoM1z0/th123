@@ -193,7 +193,6 @@
         SPAWN(803, 1, pkt, 3); \
         pkt[0] = RND(360); \
         pkt[1] = RND(15) + 15.0; \
-        pkt[2] = 3; \
         SPAWN(803, 1, pkt, 3); \
     }
 // Follows the tip of the beam that owns this spark emitter.
