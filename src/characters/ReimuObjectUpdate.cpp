@@ -1092,7 +1092,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             } else {
                 byte_194 = static_cast<unsigned char>(0);
                 scale_x_11c = static_cast<float>(scale_x_11c * static_cast<double>(0.9f));
-                scale_y_120 += field_378;
+                { float &grown = scale_y_120; grown += field_378; }
                 field_378 = static_cast<float>(field_378 - static_cast<double>(0.1f));
                 if (field_378 < 0.0f)
                     field_378 = 0.0f;
@@ -2435,7 +2435,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                     byte_358 = -1;
                 else
                     byte_358 = 1;
-                { float &radius = params_35c[SpawnParamRadius1]; radius += field_380; }
+                { float *radius = params_35c; radius[SpawnParamRadius1] += field_380; }
                 field_380 = static_cast<float>(field_380 - static_cast<double>(0.4f));
                 if (field_380 < 0.0f)
                     field_380 = 0.0f;
