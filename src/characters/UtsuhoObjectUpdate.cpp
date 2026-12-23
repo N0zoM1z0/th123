@@ -1809,7 +1809,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
         if (field_190 == 5) RETIRE();
         switch (sequence_index_13e) {
         case 0:
-            SCALE(scale_x_11c + field_378);
+            SCALE(field_378 + scale_x_11c);
             field_378 = static_cast<float>(field_378 - D(0.02f));
             if (field_378 <= 0.005f) field_378 = 0.005f;
             FADE(10);
@@ -1823,17 +1823,15 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 if (owner_398->action_id_13c >= 550 && owner_398->action_id_13c <= 554) {
                     if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 3) {
                         owner_398->dispatch_character_wave_handle(64);
+                        float pkt[3];
+                        pkt[0] = params_35c[3];
                         if (owner_398->byte_7f4 != 0) {
-                            float pkt[3];
-                            pkt[0] = params_35c[3];
                             pkt[1] = 0;
                             pkt[2] = 6.0f;
                             SPAWN(822, 1, pkt, 3);
                             FLARE_FAN(822);
                             RETIRE();
                         } else {
-                            float pkt[3];
-                            pkt[0] = params_35c[3];
                             pkt[1] = 17.5f;
                             pkt[2] = 2.0f;
                             if (owner_398->skill_level_6af >= 2) pkt[2] = 3.0f;
