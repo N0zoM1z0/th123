@@ -1580,7 +1580,7 @@ advance_and_retire_on_completion:
         case 4:
             scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
             scale_y_120 = scale_x_11c;
-            rotation_12c += field_378;
+            rotation_12c = field_378 + rotation_12c;
             if (frame_timer_142 == 0) {
                 // Target publishes the last packet word after the first RNG call.
                 float copied[4];
