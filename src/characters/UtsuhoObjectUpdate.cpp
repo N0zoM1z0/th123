@@ -1978,7 +1978,105 @@ void UtsuhoObjectUpdateView::update_action_state() {
         if (advance_frame()) --lifetime_34c;
         return;
 
-    // @@ 827-930
+    case 827:
+        switch (sequence_index_13e) {
+        case 0:
+            rotation_12c = static_cast<float>(rotation_12c + 2.0);
+            if (word_36e == 0) {
+                if (time_counter_144 % 10 == 0) {
+                    float pkt[3];
+                    pkt[0] = rotation_12c;
+                    pkt[1] = 0;
+                    pkt[2] = 7.0f;
+                    SPAWN(827, 1, pkt, 3);
+                }
+                if (emit_repeated(0, 3, 5)) RETIRE();
+                if (word_36c != 0) {
+                    ++word_36c;
+                    if (word_36c % (8 - owner_398->skill_level_6af) == 2) {
+                        float pkt[3];
+                        pkt[0] = static_cast<float>(
+                            180.0 - atan2_degrees(static_cast<float>(owner_398->y_f0 + 140.0 - y_f0),
+                                                  static_cast<float>((owner_398->facing_104 * 10 + owner_398->x_ec -
+                                                                      x_ec) * facing_104)));
+                        pkt[1] = 25.0f;
+                        pkt[2] = 1.0f;
+                        SPAWN(827, 1, pkt, 3);
+                        pkt[1] = 0.25f;
+                        pkt[2] = 3.0f;
+                        SPAWN(827, 1, pkt, 3);
+                        owner_398->dispatch_character_wave_handle(66);
+                    }
+                    if (word_36c >= 60) word_36e = 1;
+                } else {
+                    if ((owner_398->action_id_13c == 571 || owner_398->action_id_13c == 573) &&
+                        owner_398->sequence_index_13e == 1)
+                        word_36c = 1;
+                    if (time_counter_144 >= 420) word_36e = 1;
+                }
+            } else {
+                FADE(7);
+            }
+            break;
+        case 1:
+            if (emit_repeated(0, 0, 3)) RETIRE();
+            if (field_190 != 0) {
+                velocity_x_f4 = 0.0f;
+                velocity_y_f8 = 0.0f;
+                next_sequence_block();
+                release_secondary();
+                return;
+            }
+            MOVE();
+            STEP();
+            if (x_ec < -100.0 || x_ec > 1380.0f || y_f0 < -300.0f || y_f0 > 1000.0) RETIRE();
+            break;
+        case 2:
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 3:
+        case 5:
+            SCALE(scale_x_11c + params_35c[1]);
+            params_35c[1] = static_cast<float>(params_35c[1] - D(0.02f));
+            if (params_35c[1] <= 0.02f) params_35c[1] = 0.02f;
+            FADE(15);
+            break;
+        case 4:
+            if (owner_398->action_id_13c < 570 || owner_398->action_id_13c > 573) RETIRE();
+            if (owner_398->sequence_index_13e != 0) RETIRE();
+            x_ec = owner_398->frame_158->offset_x_98 * owner_398->facing_104 + owner_398->x_ec;
+            y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
+            break;
+        case 6:
+            if (related_39c != 0) {
+                if (color_a_113 <= 235)
+                    color_a_113 += 20;
+                else
+                    color_a_113 = 255;
+                rotation_12c -= 5.0;
+                if (related_39c->word_36c > 0)
+                    rotation_y_128 += facing_104;
+                else
+                    rotation_y_128 += facing_104;
+                rotation_x_124 += 1.0;
+                FOLLOW_RELATED();
+            } else {
+                rotation_12c -= 5.0;
+                rotation_y_128 += facing_104;
+                rotation_x_124 += 1.0;
+                SCALE(scale_x_11c * D(0.98f));
+                FADE(10);
+            }
+            break;
+        case 7:
+            SCALE(scale_x_11c + D(0.015f));
+            FADE(10);
+            break;
+        }
+        FRAME_EXIT();
+
+    // @@ 848-930
 
     case 970:
         switch (sequence_index_13e) {
