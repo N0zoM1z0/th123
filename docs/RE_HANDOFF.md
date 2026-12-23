@@ -1,8 +1,8 @@
 # TH123 reconstruction handoff
 
 Updated 2026-12-23. The target is the original Japanese TH123 1.10a.
-[PROGRESS.md](PROGRESS.md) records **1,901 exact owners**, **1,403,683 callable
-bytes** and **1,448,889 owned bytes** with switch tables, which is **30.90% of
+[PROGRESS.md](PROGRESS.md) records **1,902 exact owners**, **1,437,582 callable
+bytes** and **1,483,481 owned bytes** with switch tables, which is **31.65% of
 `.text`** by callable bytes. There is no whole-product link and no 100% match.
 
 ## Before changing code
@@ -109,8 +109,7 @@ affected: each rebuilds from `src/` and the ledgers.
 
 Object updates with no source: Utsuho `007BA1F0` (83,809), Chirno `006FDFF0`
 (80,537), Sanae `0074F190` (71,594), Suwako `007876D0` (70,611), Namazu
-`007EE460` (37,054), Meirin `007304D0` (34,486), Youmu `0057D0B0` (33,899), and
-Aya as above. Fighter action states (`F+28`) are the largest group: of 21 only
+`007EE460` (37,054), Meirin `007304D0` (34,486), and Aya as above. Fighter action states (`F+28`) are the largest group: of 21 only
 Yukari is exact, the biggest being Suwako `00765AB0` (114,444). Sizes are
 callable bytes from the inventory. The full roster is in
 [RE_REFERENCE.md](RE_REFERENCE.md).
@@ -140,6 +139,15 @@ Never point a draft generator at a file in `src/` that has been edited by hand.
   register swap across a large action has also turned out to be a **missing
   statement**, so read the native stores first.
 - **Return types** show in the test (`test al,al` needs a byte return).
+- **Byte field signedness.** In the Youmu update an `unsigned char` stored with
+  `-1` made VC8 keep 255 in `bl`, which swapped the registers holding 0 and 1
+  across a 7.5 KB action (132 differing instructions). Check the signedness of
+  every byte field that is given a constant.
+- **A late operand-order residual is a parity effect.** The last two Youmu
+  instructions (`fld` of the two sides of one `+=`) flipped with the count of
+  earlier statements: writing one earlier `x_ec += a * b` as
+  `x_ec = x_ec + (a * b)` closed it, while two such rewrites cancelled. Try the
+  compound and long forms one at a time (`.analysis/youmu/r29.py`).
 
 ## Tracing the compiler
 
