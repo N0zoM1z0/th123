@@ -2230,7 +2230,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             } else {
                 byte_194 = 0;
             }
-            if (params_35c[1] <= time_counter_144) {
+            if (time_counter_144 >= params_35c[1]) {
                 for (int n = 0; n < 3; ++n) {
                     float pkt[3];
                     pkt[0] = -RND(180);
@@ -2252,7 +2252,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             } else {
                 byte_194 = 0;
             }
-            if (params_35c[1] <= time_counter_144) {
+            if (time_counter_144 >= params_35c[1]) {
                 for (int n = 0; n < 4; ++n) {
                     float pkt[3];
                     pkt[0] = -RND(180);
