@@ -93,12 +93,6 @@
                          static_cast<float>(RND(60) + y_f0 - 30.0), facing_104, 1, pkt, 3); \
     }
 
-// Placeholder for actions that are not reconstructed yet; keeps the dispatch table shape.
-#define NOT_PORTED(n) \
-    { \
-        field_388 = (n); \
-        break; \
-    }
 // Swells the owner's charging crystal and keeps it on the emitter point.
 #define FOLLOW_EMITTER() \
     { \
@@ -173,9 +167,8 @@
                      static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 25.0 + y_f0), facing_104, \
                      (layer), pkt, 3)
 // Cold air shed by a rolling snowball.
-#define FROST_SPARK(action) \
+#define FROST_SPARK_INTO(action) \
     { \
-        float pkt[3]; \
         pkt[0] = -RND(360); \
         pkt[1] = RND(5) + 5.0; \
         pkt[2] = 2; \
@@ -184,10 +177,14 @@
                          static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 50.0 + y_f0), facing_104, \
                          1, pkt, 3); \
     }
-// Breaks a snowball into flying lumps and a fan of flakes.
-#define SNOWBALL_BURST(action, lumps, flakes, lump_speed, flake_speed, lift) \
+#define FROST_SPARK(action) \
     { \
         float pkt[3]; \
+        FROST_SPARK_INTO(action); \
+    }
+// Breaks a snowball into flying lumps and a fan of flakes.
+#define SNOWBALL_BURST_INTO(action, lumps, flakes, lump_speed, flake_speed, lift) \
+    { \
         for (int n = 0; n < (lumps); ++n) { \
             pkt[0] = -RND(360); \
             pkt[1] = RND(7) + (lump_speed); \
@@ -210,6 +207,11 @@
                              facing_104, 1, pkt, 3); \
         } \
     }
+#define SNOWBALL_BURST(action, lumps, flakes, lump_speed, flake_speed, lift) \
+    { \
+        float pkt[3]; \
+        SNOWBALL_BURST_INTO(action, lumps, flakes, lump_speed, flake_speed, lift); \
+    }
 // Copies the placement of the object this one decorates.
 #define FOLLOW_RELATED() \
     { \
@@ -221,15 +223,14 @@
 // Pair of puffs thrown off by the ice block while it carries the target.
 #define BLOCK_PUFFS() \
     { \
+        float pkt[3]; \
         { \
-            float pkt[3]; \
             pkt[0] = RND(360); \
             pkt[1] = RND(3); \
             pkt[2] = 2; \
             SPAWN(822, 1, pkt, 3); \
         } \
         { \
-            float pkt[3]; \
             pkt[0] = RND(360); \
             pkt[1] = RND(6); \
             pkt[2] = 3; \
@@ -240,8 +241,8 @@
 // The frozen target breaks out of the block in two showers of chips.
 #define BLOCK_CHIPS() \
     { \
+        float pkt[3]; \
         for (int n = 0; n < 12; ++n) { \
-            float pkt[3]; \
             pkt[0] = RND(360); \
             pkt[1] = RND(6) + 5.0; \
             pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(100)) > 50) + 8.0); \
@@ -249,7 +250,6 @@
                              static_cast<float>(RND(250) + y_f0), facing_104, 1, pkt, 3); \
         } \
         for (int n = 0; n < 6; ++n) { \
-            float pkt[3]; \
             pkt[0] = RND(360); \
             pkt[1] = RND(4) + 3.0; \
             pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(100)) > 50) + 8.0); \
@@ -288,9 +288,9 @@
         pkt[2] = 5.0f; \
         SPAWN(848, 1, pkt, 3); \
     }
-#define HAND_SWELL() \
+#define HAND_SWELL(growth) \
     { \
-        scale_x_11c = static_cast<float>(scale_x_11c + D(0.2f)); \
+        scale_x_11c = static_cast<float>(scale_x_11c + D(growth)); \
         if (scale_x_11c > 1.0f) scale_x_11c = 1.0f; \
         scale_y_120 = scale_x_11c; \
     }
@@ -380,13 +380,17 @@
             FADE_OUT(5); \
         } \
     }
-#define ICE_CHIPS(action, count, kind) \
+#define ICE_CHIPS_INTO(action, count, kind) \
     for (int n = 0; n < (count); ++n) { \
-        float pkt[3]; \
         pkt[0] = -RND(180); \
         pkt[1] = RND(5) + 5.0; \
         pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + (kind)); \
         SPAWN((action), 1, pkt, 3); \
+    }
+#define ICE_CHIPS(action, count, kind) \
+    { \
+        float pkt[3]; \
+        ICE_CHIPS_INTO(action, count, kind); \
     }
 #define ICE_FLIGHT(fall) \
     velocity_y_f8 = static_cast<float>(velocity_y_f8 - D(fall)); \
@@ -1103,11 +1107,14 @@ void ChirnoObjectUpdateView::update_action_state() {
             rotation_12c = RND(360);
             if (emit_repeated(0, 1, 4)) RETIRE();
             if (related_39c == 0) RETIRE();
-            x_ec = lookup_orientation_cosine_quantized_abs(-related_39c->rotation_12c) * related_39c->field_37c *
-                       related_39c->facing_104 +
-                   related_39c->x_ec;
-            y_f0 = lookup_orientation_sine_quantized_abs(-related_39c->rotation_12c) * related_39c->field_37c +
-                   related_39c->y_f0;
+            {
+                float reach = related_39c->field_37c;
+                x_ec = lookup_orientation_cosine_quantized_abs(-related_39c->rotation_12c) * reach *
+                           related_39c->facing_104 +
+                       related_39c->x_ec;
+                y_f0 = lookup_orientation_sine_quantized_abs(-related_39c->rotation_12c) * reach +
+                       related_39c->y_f0;
+            }
             if (related_39c->word_36c != 0) {
                 scale_x_11c = scale_y_120 = static_cast<float>(scale_y_120 * D(0.8f));
                 if (scale_y_120 <= D(0.05f)) RETIRE();
@@ -1237,21 +1244,23 @@ void ChirnoObjectUpdateView::update_action_state() {
             FADE(15);
             break;
         case 5:
-        case 6:
+        case 6: {
+            float pkt[3];
             if (owner_398->action_id_13c >= 525 && owner_398->action_id_13c <= 528) {
                 if (owner_398->sequence_index_13e == 1) {
                     x_ec = owner_398->x_ec;
                     y_f0 = owner_398->y_f0;
-                    if (time_counter_144 % 2 == 0) FROST_SPARK(816);
+                    if (time_counter_144 % 2 == 0) FROST_SPARK_INTO(816);
                 } else {
-                    SNOWBALL_BURST(816, 12, 8.0f, 8.0, 13.0, + 100.0);
+                    SNOWBALL_BURST_INTO(816, 12, 8.0f, 8.0, 13.0, + 100.0);
                     RETIRE();
                 }
             } else {
-                SNOWBALL_BURST(816, 12, 8.0f, 8.0, 13.0, + 100.0);
+                SNOWBALL_BURST_INTO(816, 12, 8.0f, 8.0, 13.0, + 100.0);
                 RETIRE();
             }
             break;
+        }
         case 8:
         case 9:
             SHARD_FALL();
@@ -1280,21 +1289,23 @@ void ChirnoObjectUpdateView::update_action_state() {
             FADE(15);
             break;
         case 5:
-        case 6:
+        case 6: {
+            float pkt[3];
             if (owner_398->action_id_13c >= 525 && owner_398->action_id_13c <= 528) {
                 if (owner_398->sequence_index_13e == 1) {
                     x_ec = owner_398->x_ec;
                     y_f0 = owner_398->y_f0;
-                    if (time_counter_144 % 2 == 0) FROST_SPARK(817);
+                    if (time_counter_144 % 2 == 0) FROST_SPARK_INTO(817);
                 } else {
-                    SNOWBALL_BURST(817, 12, 8.0f, 8.0, 13.0, + 100.0);
+                    SNOWBALL_BURST_INTO(817, 12, 8.0f, 8.0, 13.0, + 100.0);
                     RETIRE();
                 }
             } else {
-                SNOWBALL_BURST(817, 12, 8.0f, 8.0, 13.0, + 100.0);
+                SNOWBALL_BURST_INTO(817, 12, 8.0f, 8.0, 13.0, + 100.0);
                 RETIRE();
             }
             break;
+        }
         case 8:
         case 9:
             SHARD_FALL();
@@ -1303,7 +1314,8 @@ void ChirnoObjectUpdateView::update_action_state() {
         STEP();
         FRAME_EXIT();
 
-    case 820:
+    case 820: {
+        float pkt[3];
         switch (sequence_index_13e) {
         case 0:
             FOLLOW_RELATED();
@@ -1338,7 +1350,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                         return;
                     }
                 } else {
-                    SNOWBALL_BURST(820, 12, 8.0f, 8.0, 13.0, + 100.0);
+                    SNOWBALL_BURST_INTO(820, 12, 8.0f, 8.0, 13.0, + 100.0);
                     RETIRE();
                 }
             } else {
@@ -1351,24 +1363,23 @@ void ChirnoObjectUpdateView::update_action_state() {
                     owner_398->publish_layout_scalar(5.0f);
                     owner_398->dispatch_character_wave_handle(10);
                     if (y_f0 <= stage_surface_height()) {
-                        float pkt[3];
                         pkt[0] = 0;
                         pkt[1] = 0.35f;
                         pkt[2] = 10.0f;
                         spawn_unparented(820, x_ec, stage_surface_height(), facing_104, -1, pkt, 3);
                     }
-                    SNOWBALL_BURST(820, 8, 6.0f, 8.0, 13.0, + 100.0);
+                    SNOWBALL_BURST_INTO(820, 8, 6.0f, 8.0, 13.0, + 100.0);
                     RETIRE();
                 }
             }
-            if (time_counter_144 % 2 == 0) FROST_SPARK(820);
+            if (time_counter_144 % 2 == 0) FROST_SPARK_INTO(820);
             STEP();
             break;
         case 6:
             velocity_y_f8 -= D(0.35f);
             if (field_190 != 0 || (y_f0 <= stage_surface_height() && velocity_y_f8 < 0.0f)) {
                 owner_398->dispatch_character_wave_handle(4);
-                SNOWBALL_BURST(820, 3, 2.0f, 3.0, 3.0, );
+                SNOWBALL_BURST_INTO(820, 3, 2.0f, 3.0, 3.0, );
                 RETIRE();
             }
             STEP();
@@ -1416,14 +1427,14 @@ void ChirnoObjectUpdateView::update_action_state() {
         }
         STEP();
         FRAME_EXIT();
-
+    }
     case 821:
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
+            float pkt[3];
             rotation_12c = RND(360);
             if (emit_repeated(0, 3, 2)) RETIRE();
             if (time_counter_144 % 10 == 0) {
-                float pkt[3];
                 pkt[0] = -RND(360);
                 pkt[1] = 0;
                 pkt[2] = 6;
@@ -1434,14 +1445,12 @@ void ChirnoObjectUpdateView::update_action_state() {
                                  facing_104, 1, pkt, 3);
             }
             if (time_counter_144 % 2 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(50) * D(0.01f) + 0.75;
                 pkt[2] = 2;
                 spawn_parented(821, x_ec, y_f0, facing_104, 1, pkt, 3);
             }
             if (time_counter_144 % 15 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = 0;
                 pkt[2] = 1;
@@ -1456,7 +1465,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                 if (owner_398->skill_level_6aa >= 3) shards = 15;
                 if (owner_398->skill_level_6aa >= 4) shards = 16;
                 for (float n = 0; n < shards; n += 1.0) {
-                    float pkt[3];
                     pkt[0] = n * (360 / shards) + (180 / shards);
                     pkt[1] = 25.0f;
                     pkt[2] = 3;
@@ -1469,6 +1477,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             if (params_35c[1] <= 1.0f) params_35c[1] = 1.0f;
             MOVE();
             break;
+        }
         case 1:
             if (related_39c != 0) {
                 x_ec = related_39c->velocity_x_f4 * facing_104 + related_39c->x_ec;
@@ -2028,7 +2037,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                     SCALE(scale_x_11c * D(0.98f));
                     FADE(10);
                 } else {
-                    HAND_SWELL();
+                    HAND_SWELL(0.2f);
                 }
             }
             if (owner_398->action_id_13c == 418) {
@@ -2040,7 +2049,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                     SCALE(scale_x_11c * D(0.98f));
                     FADE(10);
                 } else {
-                    HAND_SWELL();
+                    HAND_SWELL(0.2f);
                 }
             }
             break;
@@ -2349,31 +2358,28 @@ void ChirnoObjectUpdateView::update_action_state() {
                 FADE_OUT(10);
             }
             break;
-        case 1:
+        case 1: {
+            float pkt[3];
             MOVE();
             if (time_counter_144 % 6 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(3) + 1.0;
                 pkt[2] = 2;
                 SPAWN(852, 1, pkt, 3);
             }
             if (time_counter_144 % 12 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(10) + 8.0;
                 pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 4) + 10.0);
                 SPAWN(852, 1, pkt, 3);
             }
             if (time_counter_144 % 15 == 0) {
-                float pkt[3];
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 7.0f;
                 spawn_parented(852, x_ec, y_f0, facing_104, 1, pkt, 3);
             }
             if (time_counter_144 % 3 == 0 && field_378 <= 56.0 && time_counter_144 >= 15) {
-                float pkt[3];
                 pkt[0] = static_cast<float>(field_378 * 20.0);
                 pkt[1] = 10.0f;
                 pkt[2] = 5.0f;
@@ -2385,7 +2391,6 @@ void ChirnoObjectUpdateView::update_action_state() {
             if (time_counter_144 == 180) {
                 owner_398->dispatch_character_wave_handle(15);
                 for (float n = 0; n < 18.0f; n += 1.0) {
-                    float pkt[3];
                     pkt[0] = static_cast<float>(n * 20.0);
                     pkt[1] = 10.0f;
                     pkt[2] = 5.0f;
@@ -2396,6 +2401,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 RETIRE();
             }
             break;
+        }
         case 2:
             SHARD_TUMBLE(1.005f, 0.1f, 5);
             break;
@@ -2455,7 +2461,8 @@ void ChirnoObjectUpdateView::update_action_state() {
 
     case 854:
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
+            float pkt[3];
             if (word_36c == 0) {
                 if (owner_398->action_id_13c != 604 && owner_398->action_id_13c != 654) {
                     word_36c = 1;
@@ -2464,14 +2471,12 @@ void ChirnoObjectUpdateView::update_action_state() {
                 if (owner_398->sequence_index_13e >= 1) {
                     word_360 = 0;
                     {
-                        float pkt[3];
                         pkt[0] = RND(360);
                         pkt[1] = 25.0f;
                         pkt[2] = 4;
                         SPAWN(854, 1, pkt, 3);
                     }
                     if (time_counter_144 % 10 == 0) {
-                        float pkt[3];
                         pkt[0] = 0;
                         pkt[1] = 0;
                         pkt[2] = 1;
@@ -2479,14 +2484,12 @@ void ChirnoObjectUpdateView::update_action_state() {
                     }
                     if (time_counter_144 % 6 == 0) {
                         owner_398->dispatch_character_wave_handle(102);
-                        float pkt[3];
                         pkt[0] = RND(360);
                         pkt[1] = RND(4) + 4.0;
                         pkt[2] = 2;
                         SPAWN(854, 1, pkt, 3);
                     }
                     if (time_counter_144 % 12 == 0) {
-                        float pkt[3];
                         pkt[0] = RND(360);
                         pkt[1] = RND(10) + 8.0;
                         pkt[2] = 3;
@@ -2499,12 +2502,13 @@ void ChirnoObjectUpdateView::update_action_state() {
                 }
                 x_ec = owner_398->facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
                 y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
-                HAND_SWELL();
+                HAND_SWELL(0.1f);
             } else {
                 SCALE(scale_x_11c * D(0.9f));
                 FADE_OUT(10);
             }
             break;
+        }
         case 1:
             SCALE(scale_x_11c + D(0.3f));
             FADE_OUT(10);
@@ -2592,10 +2596,10 @@ void ChirnoObjectUpdateView::update_action_state() {
                 FADE_OUT(8);
             }
             break;
-        case 13:
+        case 13: {
+            float pkt[3];
             SCALE(scale_x_11c + D(0.6f));
             {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = 0;
                 pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 8.0);
@@ -2609,7 +2613,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                     facing_104, 1, pkt, 3);
             }
             {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = 0;
                 pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 8.0);
@@ -2623,7 +2626,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                     facing_104, 1, pkt, 3);
             }
             {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = 0;
                 pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 8.0);
@@ -2638,6 +2640,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             }
             if (time_counter_144 >= 20) FADE_OUT(10);
             break;
+        }
         case 14:
             SCALE(scale_x_11c + params_35c[1]);
             params_35c[1] *= D(0.92f);
@@ -2670,31 +2673,28 @@ void ChirnoObjectUpdateView::update_action_state() {
                 FADE_OUT(10);
             }
             break;
-        case 1:
+        case 1: {
+            float pkt[3];
             MOVE();
             if (time_counter_144 % 6 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(3) + 1.0;
                 pkt[2] = 2;
                 SPAWN(855, 1, pkt, 3);
             }
             if (time_counter_144 % 12 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(10) + 8.0;
                 pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 4) + 10.0);
                 SPAWN(855, 1, pkt, 3);
             }
             if (time_counter_144 % 15 == 0) {
-                float pkt[3];
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 7.0f;
                 spawn_parented(854, x_ec, y_f0, facing_104, 1, pkt, 3);
             }
             if (time_counter_144 % 3 == 0 && field_378 <= 36.0f) {
-                float pkt[3];
                 pkt[0] = static_cast<float>(field_378 * 20.0);
                 pkt[1] = 10.0f;
                 pkt[2] = 5.0f;
@@ -2705,7 +2705,6 @@ void ChirnoObjectUpdateView::update_action_state() {
             }
             if (time_counter_144 == 120) {
                 for (float n = 0; n < 18.0f; n += 1.0) {
-                    float pkt[3];
                     pkt[0] = static_cast<float>(n * 20.0);
                     pkt[1] = 10.0f;
                     pkt[2] = 5.0f;
@@ -2716,6 +2715,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 RETIRE();
             }
             break;
+        }
         case 2:
             SHARD_TUMBLE(1.005f, 0.1f, 5);
             break;
@@ -2888,6 +2888,10 @@ void ChirnoObjectUpdateView::update_action_state() {
                 SCALE(scale_x_11c * D(0.98f));
                 FADE_OUT(15);
             }
+            break;
+        case 6:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
             break;
         case 7:
             rotation_12c += 12.0;
@@ -3088,16 +3092,15 @@ void ChirnoObjectUpdateView::update_action_state() {
             SCALE(scale_x_11c * D(0.98f));
             FADE(15);
             break;
-        case 6:
+        case 6: {
+            float pkt[3];
             if (time_counter_144 % 15 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(5);
                 pkt[2] = 2.0f;
                 SPAWN(860, -1, pkt, 3);
             }
             if (time_counter_144 >= 60) {
-                float pkt[3];
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 4;
@@ -3130,6 +3133,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 RETIRE();
             }
             break;
+        }
         case 8:
         case 9:
             SHARD_FALL();
@@ -3353,14 +3357,14 @@ void ChirnoObjectUpdateView::update_action_state() {
                 RETIRE();
             }
             break;
-        case 6:
+        case 6: {
+            float pkt[3];
             if (field_190 == 5) RETIRE();
             rotation_12c = params_35c[0];
             params_35c[1] = static_cast<float>(params_35c[1] - 0.5);
             if (params_35c[1] <= 1.0f) params_35c[1] = 1.0f;
             MOVE();
             if (time_counter_144 % 15 == 0) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(5) + 2.0;
                 pkt[2] = 2.0f;
@@ -3369,7 +3373,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             if (!owner_398->is_in_hitstun() && health_184 >= 0) {
                 if (time_counter_144 >= 180) {
                     owner_398->dispatch_character_wave_handle(1);
-                    ICE_CHIPS(910, 4, 16.0);
+                    ICE_CHIPS_INTO(910, 4, 16.0);
                     int fast;
                     int middle;
                     int slow;
@@ -3395,8 +3399,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                         slow = 3;
                         break;
                     }
-                    ICE_CHIPS(910, 4, 16.0);
-                    float pkt[3];
+                    ICE_CHIPS_INTO(910, 4, 16.0);
                     pkt[2] = 5.0f;
                     for (int n = 0; n < fast; ++n) {
                         pkt[0] = static_cast<float>(params_35c[0] - 15.0 + RND(30));
@@ -3420,10 +3423,11 @@ void ChirnoObjectUpdateView::update_action_state() {
                 }
             } else {
                 owner_398->dispatch_character_wave_handle(1);
-                ICE_CHIPS(910, 4, 16.0);
+                ICE_CHIPS_INTO(910, 4, 16.0);
                 RETIRE();
             }
             break;
+        }
         case 8:
         case 9:
         case 16:
@@ -3584,6 +3588,9 @@ void ChirnoObjectUpdateView::update_action_state() {
             velocity_y_f8 = velocity_x_f4 = 15.0f;
             gravity_100 = 0.2f;
         }
+        return;
+    default:
+        update_default_action();
         return;
     }
 }
