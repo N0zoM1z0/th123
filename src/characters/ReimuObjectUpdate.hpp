@@ -257,7 +257,7 @@ public:
     int apply_current_frame();
     void set_secondary_alpha(unsigned char alpha);
     void update_ping_pong_motion();
-    void replace_secondary(int action, float alpha_step, int a, int b, int c);
+    void replace_secondary(short action, float alpha_step, int a, int b, int c);
     void emit_effect(int action, float x, float y, unsigned char facing, int layer);
     void dispatch_indexed_event_member(unsigned index);
     void publish_battle_layout_scalar(float value);
