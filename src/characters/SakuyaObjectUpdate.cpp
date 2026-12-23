@@ -814,90 +814,222 @@ void SakuyaObjectUpdateView::update_action_state()
   }
   if(advance_frame())--lifetime_34c;if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==1)--lifetime_34c;return;
  case SakuyaObjectSquareRicochet:
-  if (field_190 == th123::CollisionClashOverpowered ||
-      (sequence_index_13e <= 2 && frame_index_140 < 2 && emit_repeated(ScatterOnOwnerAirHit, 3, 5))) RETIRE();
-  if (sequence_index_13e == 0 || sequence_index_13e == 1 || sequence_index_13e == 2) {
-   if (frame_timer_142 == 0 && frame_index_140 == 0)
-    replace_secondary(994, 6.0f, 40, 2, 2);
-
-   if (frame_index_140 == 0) {
-    if (advance_six(15)) byte_194 = 0;
-    if (owner_398->skill_levels_6a4[SakuyaLevelSquareRicochet] <= 1 &&
-        field_190 != 0) {
-     byte_194 = 0;
-    }
-
-    if (CONTACT24768 && byte_194 <= 0) {
+  if(field_190==th123::CollisionClashOverpowered
+     || (sequence_index_13e<=2 && frame_index_140<2 && emit_repeated(ScatterOnOwnerAirHit,3,5)))RETIRE();
+  if(sequence_index_13e==0||sequence_index_13e==1||sequence_index_13e==2){
+   if(frame_timer_142==0 && frame_index_140==0)replace_secondary(994,6.0f,40,2,2);
+   if(frame_index_140==0){
+    if(advance_six(15))byte_194=0;
+    if(owner_398->skill_levels_6a4[5]<=1 && field_190!=0)byte_194=0;
+    if((field_190==2||field_190==4||field_190==7||field_190==6||field_190==8) && byte_194<=0){
      next_sequence_frame();
      owner_398->dispatch_character_wave_handle(3);
      release_secondary();
-     time_counter_144 = 0;
-     velocity_x_f4 = -velocity_x_f4;
-     velocity_y_f8 = static_cast<float>(random_float(40) * AS_DOUBLE(0.1f) + 6.0);
+     time_counter_144=0;
+     velocity_x_f4=-velocity_x_f4;
+     velocity_y_f8=random_float(40)*AS_DOUBLE(0.1f)+6.0;
      return;
     }
-
-    if (byte_194 <= 0 || OUTSIDE(1380.0f, -100.0, 900.0, -200.0)) {
-     field_37c -= 20.0;
-     color_a_113 = static_cast<unsigned char>(field_37c);
-     if (field_37c < 0) RETIRE();
-     set_secondary_alpha(static_cast<unsigned char>(field_37c));
-    } else if (sequence_index_13e <= 2 && byte_194 > 1) {
-     if (facing_104 * velocity_x_f4 > 0 && x_ec >= g_battle_camera.viewport_right) {
+    if(byte_194>0 && !OUTSIDE(1380.0f,-100.0,900.0,-200.0)){
+     if(sequence_index_13e<=2 && byte_194>1){
+     if(facing_104*velocity_x_f4>0.0 && x_ec>=g_battle_camera.viewport_right){
       owner_398->dispatch_character_wave_handle(3);
-      velocity_x_f4 = -velocity_x_f4;
-      if (field_190 == 0) --byte_194;
-      field_190 = 0;
-      rotation_12c = -atan2_degrees(velocity_y_f8, velocity_x_f4);
+      velocity_x_f4=-velocity_x_f4;
+      if(field_190==0)--byte_194;
+      field_190=0;
+      rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
      }
-     if (facing_104 * velocity_x_f4 < 0 && x_ec <= g_battle_camera.viewport_left) {
+     if(facing_104*velocity_x_f4<0.0 && x_ec<=g_battle_camera.viewport_left){
       owner_398->dispatch_character_wave_handle(3);
-      velocity_x_f4 = -velocity_x_f4;
-      if (field_190 == 0) --byte_194;
-      field_190 = 0;
-      rotation_12c = -atan2_degrees(velocity_y_f8, velocity_x_f4);
+      velocity_x_f4=-velocity_x_f4;
+      if(field_190==0)--byte_194;
+      field_190=0;
+      rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
      }
-     if (velocity_y_f8 > 0 && y_f0 >= g_battle_camera.viewport_top) {
+     if(velocity_y_f8>0.0f && y_f0>=g_battle_camera.viewport_top){
       owner_398->dispatch_character_wave_handle(3);
-      velocity_y_f8 = -velocity_y_f8;
-      if (field_190 == 0) --byte_194;
-      field_190 = 0;
-      rotation_12c = -atan2_degrees(velocity_y_f8, velocity_x_f4);
+      velocity_y_f8=-velocity_y_f8;
+      if(field_190==0)--byte_194;
+      field_190=0;
+      rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
      }
-     if (velocity_y_f8 < 0 && y_f0 <= g_battle_camera.viewport_bottom) {
+     if(velocity_y_f8<0.0f && y_f0<=g_battle_camera.viewport_bottom){
       owner_398->dispatch_character_wave_handle(3);
-      velocity_y_f8 = -velocity_y_f8;
-      if (field_190 == 0) --byte_194;
-      field_190 = 0;
-      rotation_12c = -atan2_degrees(velocity_y_f8, velocity_x_f4);
+      velocity_y_f8=-velocity_y_f8;
+      if(field_190==0)--byte_194;
+      field_190=0;
+      rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
      }
+     }
+    }else{
+      field_37c-=20.0;
+      color_a_113=static_cast<unsigned char>(field_37c);
+      if(field_37c<0.0f)RETIRE();
+      set_secondary_alpha(static_cast<unsigned char>(field_37c));
     }
    }
-
-   if (frame_index_140 == 1) {
-    rotation_12c += 30.0;
-    velocity_y_f8 -= 0.5;
-    if (y_f0 + velocity_y_f8 <= 0 && velocity_y_f8 < 0) velocity_y_f8 = -velocity_y_f8 * 0.5;
-    if (time_counter_144 >= 30) {
+   if(frame_index_140==1){
+    rotation_12c+=30.0;
+    velocity_y_f8-=0.5;
+    if(y_f0+velocity_y_f8<=0.0 && velocity_y_f8<0.0f)velocity_y_f8=-velocity_y_f8*0.5;
+    if(time_counter_144>=30){
      if(color_a_113>20)color_a_113-=20; else RETIRE();
     }
    }
   }
-
-  if (sequence_index_13e == 3) {
-   if (related_39c) {
-    facing_104 = related_39c->facing_104;
-    x_ec = facing_104 * related_39c->velocity_x_f4 + related_39c->x_ec;
-    y_f0 = related_39c->velocity_y_f8 + related_39c->y_f0;
-    rotation_12c = related_39c->rotation_12c;
-    if (related_39c->byte_194 <= 0) {
-     if (color_a_113 < 20) RETIRE();
-     color_a_113 -= 20;
-    }
-    if (related_39c->frame_index_140 > 0) RETIRE();
-   } else {
-    RETIRE();
+  if(sequence_index_13e==3||sequence_index_13e==7){
+   if(!related_39c)RETIRE();
+   facing_104=related_39c->facing_104;
+   x_ec=facing_104*related_39c->velocity_x_f4+related_39c->x_ec;
+   y_f0=related_39c->velocity_y_f8+related_39c->y_f0;
+   rotation_12c=related_39c->rotation_12c;
+   if(related_39c->byte_194<=0){
+    if(color_a_113<20)RETIRE();
+    color_a_113-=20;
    }
+   if(related_39c->frame_index_140>0)RETIRE();
+   if(sequence_index_13e==3 && related_39c->sequence_index_13e==6){
+    select_sequence(7);
+    return;
+   }
+  }
+  if(sequence_index_13e==4||sequence_index_13e==5||sequence_index_13e==6){
+   if(frame_index_140<2 && emit_repeated(ScatterOnOwnerAirHit,3,5))RETIRE();
+   if(frame_index_140==0){
+    if(advance_six(15))byte_194=0;
+    if((field_190==2||field_190==4||field_190==7||field_190==6||field_190==8)){
+     if(field_190==6||field_190==4)byte_194=0;
+     if(field_190==8)field_190=0;
+     if(field_190!=0){
+      if(++word_374>=0){
+       word_374=0;
+       field_190=0;
+      }
+     }
+     if(byte_194<=0){
+      next_sequence_frame();
+      owner_398->dispatch_character_wave_handle(3);
+      release_secondary();
+      time_counter_144=0;
+      velocity_x_f4*=-0.25;
+      velocity_y_f8=random_float(40)*AS_DOUBLE(0.1f)+6.0;
+      return;
+     }
+    }
+    if(field_190==1){
+     if(++word_374>=1){
+      word_374=0;
+      field_190=0;
+     }
+    }
+    if(byte_194>0 && !OUTSIDE(1380.0f,-100.0,900.0,-600.0f)){
+     if(sequence_index_13e==4||sequence_index_13e==5){
+       if(facing_104*velocity_x_f4>0.0 && x_ec>=g_battle_camera.viewport_right){
+        owner_398->dispatch_character_wave_handle(3);
+        velocity_x_f4=-velocity_x_f4;
+        rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
+        next_sequence_block();
+        if(sequence_index_13e==6){
+         replace_secondary(994,6.0f,20,2,2);
+         velocity_x_f4*=2.0;
+         velocity_y_f8*=2.0;
+         field_378=velocity_x_f4;
+         field_37c=velocity_y_f8;
+         params_35c[0]=rotation_12c;
+         params_35c[1]=30.0f;
+         turn_heading(0.0f,30.0f,100.0f);
+         motion_004.set_components(params_35c[0],params_35c[1]);
+         rotation_12c=params_35c[0];
+        }
+        field_190=0;
+        return;
+       }
+       else if(facing_104*velocity_x_f4<0.0 && x_ec<=g_battle_camera.viewport_left){
+        owner_398->dispatch_character_wave_handle(3);
+        velocity_x_f4=-velocity_x_f4;
+        rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
+        next_sequence_block();
+        if(sequence_index_13e==6){
+         replace_secondary(994,6.0f,20,2,2);
+         velocity_x_f4*=2.0;
+         velocity_y_f8*=2.0;
+         field_378=velocity_x_f4;
+         field_37c=velocity_y_f8;
+         params_35c[0]=rotation_12c;
+         params_35c[1]=30.0f;
+         turn_heading(0.0f,30.0f,100.0f);
+         motion_004.set_components(params_35c[0],params_35c[1]);
+         rotation_12c=params_35c[0];
+        }
+        field_190=0;
+        return;
+       }
+       else if(velocity_y_f8>0.0f && y_f0>=g_battle_camera.viewport_top){
+        owner_398->dispatch_character_wave_handle(3);
+        velocity_y_f8=-velocity_y_f8;
+        rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
+        next_sequence_block();
+        if(sequence_index_13e==6){
+         replace_secondary(994,6.0f,20,2,2);
+         velocity_x_f4*=2.0;
+         velocity_y_f8*=2.0;
+         field_378=velocity_x_f4;
+         field_37c=velocity_y_f8;
+         params_35c[0]=rotation_12c;
+         params_35c[1]=30.0f;
+         turn_heading(0.0f,30.0f,100.0f);
+         motion_004.set_components(params_35c[0],params_35c[1]);
+         rotation_12c=params_35c[0];
+        }
+        field_190=0;
+        return;
+       }
+       else if(velocity_y_f8<0.0f && y_f0<=g_battle_camera.viewport_bottom){
+        owner_398->dispatch_character_wave_handle(3);
+        velocity_y_f8=-velocity_y_f8;
+        rotation_12c=-atan2_degrees(velocity_y_f8,velocity_x_f4);
+        next_sequence_block();
+        if(sequence_index_13e==6){
+         replace_secondary(994,6.0f,20,2,2);
+         velocity_x_f4*=2.0;
+         velocity_y_f8*=2.0;
+         field_378=velocity_x_f4;
+         field_37c=velocity_y_f8;
+         params_35c[0]=rotation_12c;
+         params_35c[1]=30.0f;
+         turn_heading(0.0f,30.0f,100.0f);
+         motion_004.set_components(params_35c[0],params_35c[1]);
+         rotation_12c=params_35c[0];
+        }
+        field_190=0;
+        return;
+       }
+     }else if(time_counter_144%3==0){
+      float payload[3]={rotation_12c,0.3f,8.0f};
+      spawn_unparented(816,x_ec,y_f0,facing_104,1,payload,3);
+     }
+    }else{
+      field_37c-=20.0;
+      color_a_113=static_cast<unsigned char>(field_37c);
+      if(field_37c<0.0f)RETIRE();
+      set_secondary_alpha(static_cast<unsigned char>(field_37c));
+    }
+   }
+   if(frame_index_140==1){
+    rotation_12c+=30.0;
+    velocity_y_f8-=0.5;
+    if(y_f0+velocity_y_f8<=0.0 && velocity_y_f8<0.0f)velocity_y_f8=-velocity_y_f8*0.5;
+    if(time_counter_144>=30){
+     if(color_a_113>20)color_a_113-=20; else RETIRE();
+    }
+   }
+  }
+  if(sequence_index_13e==8){
+   scale_y_120=scale_x_11c=params_35c[1]+scale_x_11c;
+   params_35c[1]*=AS_DOUBLE(0.95f);
+   if(color_a_113>8)color_a_113-=8; else RETIRE();
+   color_g_111-=8;
+   color_r_112-=8;
   }
   STEP();
   FRAME_EXIT();
