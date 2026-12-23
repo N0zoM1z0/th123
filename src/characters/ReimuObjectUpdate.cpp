@@ -726,10 +726,10 @@ void ReimuObjectUpdateView::update_action_state()
             }
             if(field_190!=0){
                 select_sequence(3);
-            }else{
+                return;
+            }
             x_ec=facing_104*velocity_x_f4+x_ec;
             y_f0=velocity_y_f8+y_f0;
-            }
             break;
         case 2:
             params_35c[1]+=0.75;
