@@ -41,7 +41,9 @@ struct UtsuhoUpdateOwnerView {
     int time_counter_144;
     unsigned char pad_148[0x10];
     UtsuhoUpdateFrameView *frame_158;
-    unsigned char pad_15c[0x3a];
+    unsigned char pad_15c[0x34];
+    int field_190;
+    unsigned char pad_194[0x2];
     short hit_stop_196;
     unsigned char pad_198[0x50d];
     signed char skill_level_6a5;
@@ -153,6 +155,7 @@ public:
     unsigned char emit_repeated(int mode, int count200, int count201);
     void publish_bounds(int left, int top, int right, int bottom, short angle, short scale_x, short scale_y);
     void release_secondary();
+    void position_relative(int x, int y);
     void replace_secondary(int action, float alpha_step, int a, int b, int c);
     void emit_fighter_effect(int effect, float x, float y, int facing, int layer);
     void setup_hitbox_bounds(float left, float top, float right, float bottom);
@@ -195,6 +198,7 @@ UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, x_ec, 0x0ec);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, facing_104, 0x104);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, action_id_13c, 0x13c);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, frame_158, 0x158);
+UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, field_190, 0x190);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, hit_stop_196, 0x196);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, skill_level_6a5, 0x6a5);
 UTSUHO_UPD_CHECK(UtsuhoUpdateOwnerView, skill_level_6a9, 0x6a9);
