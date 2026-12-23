@@ -3581,27 +3581,15 @@ void PatchouliObjectUpdateView::update_action_state()
                     if (phase == 1 || phase == 2) {
                         if (time_counter_144%10 == 0) {
                             float packet[3];
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(250))+50.0);
                             packet[2] = 4.0f;
                             if (word_36e%2 == 0) {
-                                if (packet[0] <= 180.0f)
-                                    spawn_parented(
-                                        PatchouliObjectSilentSelene, x_ec, y_f0, 1, 1,
-                                        packet, 3);
-                                else
-                                    spawn_parented(
-                                        PatchouliObjectSilentSelene, x_ec, y_f0, 1, -1,
-                                        packet, 3);
+                                packet[0] = 0.0f;
+                                packet[1] = 150.0f;
+                                spawn_parented(854, x_ec, y_f0, 1, 1, packet, 3);
                             } else {
-                                if (packet[0] <= 180.0f)
-                                    spawn_parented(
-                                        PatchouliObjectSilentSelene, x_ec, y_f0, -1, 1,
-                                        packet, 3);
-                                else
-                                    spawn_parented(
-                                        PatchouliObjectSilentSelene, x_ec, y_f0, -1, -1,
-                                        packet, 3);
+                                packet[0] = 0.0f;
+                                packet[1] = 250.0f;
+                                spawn_parented(854, x_ec, y_f0, 1, -1, packet, 3);
                             }
                             owner_398->dispatch_character_wave_handle(56);
                             ++word_36e;
