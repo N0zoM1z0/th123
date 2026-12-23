@@ -1416,6 +1416,7 @@ void SakuyaObjectUpdateView::update_action_state()
       field_378=1.0f;
       field_114=0;
       replace_secondary(994,4.0f,8,2,2);
+       color_a_113=255;
       word_36c=1;
       byte_194=1;
      }
