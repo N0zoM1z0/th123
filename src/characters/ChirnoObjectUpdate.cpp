@@ -2601,7 +2601,6 @@ void ChirnoObjectUpdateView::update_action_state() {
             }
             {
                 pkt[0] = RND(360);
-                pkt[1] = 0;
                 pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 8.0);
                 double reach = scale_x_11c * 60.0 - RND(50);
                 float radius = static_cast<float>(reach);
@@ -2614,7 +2613,6 @@ void ChirnoObjectUpdateView::update_action_state() {
             }
             {
                 pkt[0] = RND(360);
-                pkt[1] = 0;
                 pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 8.0);
                 double reach = scale_x_11c * 60.0 - RND(50);
                 float radius = static_cast<float>(reach);
