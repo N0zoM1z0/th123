@@ -1066,8 +1066,10 @@ void ChirnoObjectUpdateView::update_action_state() {
                 word_374 = 1;
             }
             field_37c = static_cast<float>(field_37c + 15.0);
-            if (field_37c >= field_378) field_37c = field_378;
-            MOVE();
+            if (field_37c >= field_378) {
+                field_37c = field_378;
+                MOVE();
+            }
             if (word_36c == 0) {
                 publish_bounds(0, static_cast<int>(scale_y_120 * 20.0), static_cast<int>(field_37c),
                                static_cast<int>(scale_y_120 * -20.0), static_cast<short>(params_35c[0]), 0, 0);
