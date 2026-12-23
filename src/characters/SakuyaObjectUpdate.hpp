@@ -231,6 +231,7 @@ class SakuyaObjectUpdateView : public SakuyaLifetimeBase, public SakuyaAttackBas
 public:
     virtual void update_action_state();
     __forceinline void advance_orbit();
+    void replace_secondary_ex(int action,int mode,float alpha_step,int a,int b,int c);
     unsigned char update_from_owner_and_target(short expected_state);
     unsigned char update_owner_tracking_and_proximity();
     unsigned char emit_repeated(int mode, int count200, int count201);

@@ -1621,91 +1621,133 @@ void SakuyaObjectUpdateView::update_action_state()
       RETIRE();
   STEP();FRAME_EXIT();
  case SakuyaObjectNightMistMurderer:
-  if (field_190 == th123::CollisionClashOverpowered) {
-   --lifetime_34c;
-   return;
-  }
-  if (sequence_index_13e == 0) {
-   rotation_12c += 40.0;
-   params_35c[SpawnParamSpeed] -= 1.0;
-   if (params_35c[SpawnParamSpeed] < 0.5f) params_35c[SpawnParamSpeed] = 0.5f;
-   motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-   if (time_counter_144 >= params_35c[SpawnParamDuration3]) {
+  if(field_190==th123::CollisionClashOverpowered)RETIRE();
+  switch(sequence_index_13e){
+  case 0:
+   rotation_12c+=40.0;
+   params_35c[1]-=1.0;
+   if(params_35c[1]<0.5f)params_35c[1]=0.5f;
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   if(time_counter_144>=params_35c[3]){
     --lifetime_34c;
-    float child_parameters[4];
-    child_parameters[1] = 30;
-    child_parameters[2] = 1;
-    child_parameters[3] = 90;
+    float child[4];
+    child[1]=30;
+    child[2]=1;
+    child[3]=90;
     owner_398->dispatch_character_wave_handle(13);
-
-    float child_index = 0;
-    do {
-     child_parameters[0] = (params_35c[SpawnParamHeading] + 15.0) - child_index * 15.0;
-     spawn_night_mist_murderer_child(*this, child_parameters);
-     child_index += 1.0;
-    } while (child_index < 3.0f);
-
-    child_parameters[2] = 6;
-    spawn_night_mist_murderer_child(*this, child_parameters);
-    child_parameters[2] = 7;
-    spawn_night_mist_murderer_child(*this, child_parameters);
+    for(float i=0.0f;i<3.0f;i+=1.0f){
+     child[0]=(params_35c[0]+15.0)-i*15.0;
+     spawn_unparented(853,x_ec,y_f0,facing_104,1,child,4);
+    }
+    child[2]=6;
+    spawn_unparented(853,x_ec,y_f0,facing_104,1,child,4);
+    child[2]=7;
+    spawn_unparented(853,x_ec,y_f0,facing_104,1,child,4);
    }
-  }
-  if (sequence_index_13e == 1) {
-   motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-   if (time_counter_144 >= params_35c[SpawnParamDuration3]) {
+   break;
+  case 1:
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   if(time_counter_144>=params_35c[3]){
     next_sequence_block();
-    float *parameters = params_35c;
-    parameters[0] = -atan2_degrees(
-        static_cast<float>(target_170->y_f0 + 100.0 - y_f0),
-        static_cast<float>(facing_104 * (target_170->x_ec - x_ec)));
-    parameters[1] = 80.0f;
-    rotation_12c = parameters[0];
+    float *parameters=params_35c;
+    parameters[0]=-atan2_degrees(target_170->y_f0+100.0-y_f0,facing_104*(target_170->x_ec-x_ec));
+    parameters[1]=80.0f;
+    rotation_12c=parameters[0];
     return;
    }
-  }
-  if (sequence_index_13e == 2) {
+   break;
+  case 2:
    MOVE();
-   if (time_counter_144 >= 180) RETIRE();
-  }
-  if (sequence_index_13e == 4) {
-   if (!related_39c) RETIRE();
-   x_ec = facing_104 * related_39c->velocity_x_f4 + related_39c->x_ec;
-   y_f0 = related_39c->velocity_y_f8 + related_39c->y_f0;
-   rotation_12c = related_39c->rotation_12c;
-   if (related_39c->frame_index_140 > 0) RETIRE();
-  }
-  if (sequence_index_13e == 5) {
-   if (!related_39c) RETIRE();
-   x_ec = facing_104 * related_39c->velocity_x_f4 + related_39c->x_ec;
-   y_f0 = related_39c->velocity_y_f8 + related_39c->y_f0;
-   rotation_12c = related_39c->rotation_12c;
-   scale_x_11c += AS_DOUBLE(0.1f);
-   scale_y_120 *= AS_DOUBLE(0.95f);
-   if (related_39c->frame_index_140 > 0) RETIRE();
-  }
-  if (sequence_index_13e == 6) {
-   scale_y_120 = scale_x_11c = static_cast<float>(scale_x_11c - AS_DOUBLE(0.01f));
-   if (color_a_113 <= 20) {
-    --lifetime_34c;
+   if(time_counter_144>=180)RETIRE();
+   break;
+  case 4:
+   if(!related_39c)RETIRE();
+   x_ec=facing_104*related_39c->velocity_x_f4+related_39c->x_ec;
+   y_f0=related_39c->velocity_y_f8+related_39c->y_f0;
+   rotation_12c=related_39c->rotation_12c;
+   if(related_39c->frame_index_140>0)RETIRE();
+   break;
+  case 5:
+   if(!related_39c)RETIRE();
+   x_ec=facing_104*related_39c->velocity_x_f4+related_39c->x_ec;
+   y_f0=related_39c->velocity_y_f8+related_39c->y_f0;
+   rotation_12c=related_39c->rotation_12c;
+   scale_x_11c+=AS_DOUBLE(0.1f);
+   scale_y_120*=AS_DOUBLE(0.95f);
+   if(related_39c->frame_index_140>0)RETIRE();
+   break;
+  case 6:
+   scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c-AS_DOUBLE(0.01f));
+   if(color_a_113>20)color_a_113-=20; else RETIRE();
+   color_b_110-=20;
+   color_g_111-=20;
+   break;
+  case 7:
+   scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c+AS_DOUBLE(0.2f));
+   if(color_a_113>30)color_a_113-=30; else RETIRE();
+   color_b_110-=30;
+   color_g_111-=30;
+   break;
+  case 8:
+   rotation_12c+=33.0;
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   if(time_counter_144>=30){
+    rotation_12c=params_35c[0];
+    params_35c[1]=30.0f;
+    next_sequence_block();
+    float child[4];
+    child[1]=30;
+    child[2]=1;
+    child[3]=90;
+    owner_398->dispatch_character_wave_handle(13);
+    child[2]=7;
+    spawn_unparented(853,x_ec,y_f0,facing_104,1,child,4);
+    child[0]=rotation_12c;
+    child[2]=11;
+    spawn_parented(853,x_ec,y_f0,facing_104,-1,child,4);
     return;
    }
-   color_a_113 -= 20;
-   color_b_110 -= 20;
-   color_g_111 -= 20;
-  }
-  if (sequence_index_13e == 7) {
-   scale_y_120 = scale_x_11c = static_cast<float>(scale_x_11c + AS_DOUBLE(0.2f));
-   if(color_a_113>30)color_a_113-=30; else RETIRE();
-   color_b_110 -= 30;
-   color_g_111 -= 30;
+   break;
+  case 9:
+   scale_x_11c+=AS_DOUBLE(0.025f);
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   if(time_counter_144>=10){
+    owner_398->dispatch_character_wave_handle(57);
+    next_sequence_block();
+    turn_heading(0.0f,180.0f,100.0f);
+    rotation_12c=params_35c[0];
+    field_190=0;
+    byte_194=1;
+    float child[4];
+    child[1]=30;
+    child[3]=90;
+    child[2]=6;
+    spawn_unparented(853,x_ec,y_f0,facing_104,1,child,4);
+    child[2]=7;
+    spawn_unparented(853,x_ec,y_f0,facing_104,1,child,4);
+    return;
+   }
+   if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==9)
+    replace_secondary_ex(990,1,5.0f,20,1,2);
+   break;
+  case 10:
+   scale_x_11c+=AS_DOUBLE(0.025f);
+   params_35c[1]+=2.0;
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   if(time_counter_144>=120){
+    if(x_ec>1580.0f||x_ec<-300.0f||y_f0<-500.0||y_f0>1000.0)RETIRE();
+   }
+   break;
+  case 11:
+   if(!related_39c)RETIRE();
+   x_ec=facing_104*related_39c->velocity_x_f4+related_39c->x_ec;
+   y_f0=related_39c->velocity_y_f8+related_39c->y_f0;
+   rotation_12c=related_39c->rotation_12c;
+   if(related_39c->sequence_index_13e!=9)RETIRE();
+   break;
   }
   STEP();
-  if (advance_frame()) {
-   --lifetime_34c;
-   return;
-  }
-  return;
+  FRAME_EXIT();
  case CONTINUOUS_STOP_SCREEN_EFFECT:
   if (owner_398->continuous_time_stop_ticks_890 <= 0 || word_36c != 0) {
    word_36c = 1;
