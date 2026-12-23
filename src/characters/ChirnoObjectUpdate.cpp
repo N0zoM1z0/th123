@@ -2677,7 +2677,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 pkt[0] = 0;
                 pkt[1] = 0;
                 pkt[2] = 7.0f;
-                spawn_parented(854, x_ec, y_f0, facing_104, 1, pkt, 3);
+                spawn_parented(852, x_ec, y_f0, facing_104, 1, pkt, 3);
             }
             if (time_counter_144 % 3 == 0 && field_378 <= 36.0f) {
                 pkt[0] = static_cast<float>(field_378 * 20.0);
