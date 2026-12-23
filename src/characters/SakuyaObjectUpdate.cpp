@@ -1979,10 +1979,19 @@ void SakuyaObjectUpdateView::update_action_state()
   switch(sequence_index_13e){
   case 0:{
    rotation_12c+=1.0;
-   if(word_36c==0){scale_x_11c+=AS_DOUBLE(0.05f);if(scale_x_11c>=1.0f){scale_x_11c=1;scale_y_120=1;word_36c=1;}scale_y_120=scale_x_11c;}
+   if(word_36c<=1 && owner_398->action_id_13c>=600 && owner_398->action_id_13c<=699
+      && (owner_398->action_id_13c!=609 || owner_398->sequence_index_13e==0))word_36c=2;
+   if(word_36c==0){
+    scale_x_11c+=AS_DOUBLE(0.05f);
+    if(scale_x_11c>=1.0f){
+     scale_y_120=scale_x_11c=1.0f;
+     word_36c=1;
+    }
+    scale_y_120=scale_x_11c;
+   }
    if (word_36c == 1) {
        ++word_36e;
-       if (word_36e >= 300)
+       if (word_36e >= 360)
            word_36c = 2;
        float radius = static_cast<float>(scale_x_11c * 90.0);
        double y_square = square_float_value(
@@ -1990,7 +1999,7 @@ void SakuyaObjectUpdateView::update_action_state()
        if (sqrt_float_value(static_cast<float>(
                square_float_value(target_170->x_ec - x_ec) + y_square)) <
            radius)
-           target_170->hit_stop_196 = 2;
+           owner_398->word_894 = 2;
    }
    if(word_36c==2){scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c-AS_DOUBLE(0.025f));if(color_a_113>10)color_a_113-=10; else RETIRE();}
    MOVE();params_35c[SpawnParamSpeed]*=AS_DOUBLE(0.9f);if(params_35c[SpawnParamSpeed]<1)params_35c[SpawnParamSpeed]=1;STEP();if(OUTSIDE(1480.0f,-200.0,1000.0,-260.0f))RETIRE();break;
@@ -2026,7 +2035,9 @@ void SakuyaObjectUpdateView::update_action_state()
    } else RETIRE();
    break;
   case 4:
-   advance_fade_scale(*this);
+   scale_x_11c+=field_378;
+   field_378-=AS_DOUBLE(0.1f);
+   if(field_378<=0.02f)field_378=0.02f;
    if (time_counter_144 <= 3) scale_y_120 += 0.5; else scale_y_120 *= AS_DOUBLE(0.9f);
    if (time_counter_144 >= 5) {
     if (color_g_111 >= 10) {
@@ -2041,7 +2052,9 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   case 5:case 6:
-   advance_fade_scale(*this);
+   scale_x_11c+=field_378;
+   field_378-=AS_DOUBLE(0.1f);
+   if(field_378<=0.02f)field_378=0.02f;
    scale_y_120 = scale_x_11c;
    rotation_12c += params_35c[SpawnParamSpeed];
    params_35c[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
