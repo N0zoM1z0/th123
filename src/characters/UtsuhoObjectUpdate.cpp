@@ -2592,23 +2592,24 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     if (field_190 == 0 && related_39c->word_370 > 0) field_190 = 1;
                     if (field_190 != 0 && related_39c->word_370 == 0) field_190 = 0;
                     related_39c->field_190 = field_190;
-                    field_378 = static_cast<float>(related_39c->field_378 + params_35c[0]);
+                    float const angle = static_cast<float>(related_39c->field_378 + params_35c[0]);
+                    field_378 = angle;
                     params_35c[1] += field_37c;
                     field_37c = static_cast<float>(field_37c - D(0.3f));
                     if (field_37c < 0.0f) field_37c = 0.0f;
                     field_380 = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 6.0)) *
                                     D(0.15f) + 1.0;
-                    x_ec = lookup_orientation_cosine_quantized_abs(-field_378) *
+                    x_ec = lookup_orientation_cosine_quantized_abs(-angle) *
                                (params_35c[1] * field_380 * facing_104) + related_39c->x_ec;
-                    y_f0 = lookup_orientation_sine_quantized_abs(-field_378) *
+                    y_f0 = lookup_orientation_sine_quantized_abs(-angle) *
                                (params_35c[1] * field_380 * facing_104) + related_39c->y_f0;
                     color_g_111 = static_cast<unsigned char>(
-                        lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 2.0 + field_378)) *
+                        lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 2.0 + angle)) *
                             127.0 + 127.0);
                     color_b_110 = static_cast<unsigned char>(
-                        lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 2.0 + field_378)) *
+                        lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 2.0 + angle)) *
                             127.0 + 127.0);
-                    SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(field_378 * 2.0)) * D(0.1f) + 1.0);
+                    SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(angle * 2.0)) * D(0.1f) + 1.0);
                     if (related_39c->word_36c == 1 && word_36e == 0) {
                         byte_194 = 99;
                         word_36e = 1;
@@ -3126,7 +3127,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
     case 857:
         switch (sequence_index_13e) {
         case 0:
-            SCALE(scale_x_11c + field_378);
+            SCALE(field_378 + scale_x_11c);
             field_378 *= D(0.8f);
             break;
         case 1:
@@ -3183,7 +3184,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             color_g_111 -= 15;
             break;
         case 7:
-            rotation_12c += field_378;
+            rotation_12c = rotation_12c + field_378;
             field_378 *= D(0.95f);
             SCALE(scale_x_11c + D(0.01f));
             MOVE();
@@ -3224,7 +3225,10 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 pkt[0] = RND(25) + n * 45.0;
                 pkt[1] = 25.5f;
                 pkt[2] = 7.0f;
-                SPAWN(857, lookup_orientation_sine_quantized_abs(-pkt[0]) < 0.0f ? 1 : -1, pkt, 3);
+                if (lookup_orientation_sine_quantized_abs(-pkt[0]) >= 0.0f)
+                    SPAWN(857, -1, pkt, 3);
+                else
+                    SPAWN(857, 1, pkt, 3);
             }
         }
         if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 3)
