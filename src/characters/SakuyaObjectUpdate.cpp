@@ -1843,9 +1843,11 @@ void SakuyaObjectUpdateView::update_action_state()
        }
    }
   }
-  if (sequence_index_13e == 3) {
+  if (sequence_index_13e == 3 || sequence_index_13e == 4) {
       if (!related_39c)
           RETIRE();
+      if (sequence_index_13e == 3 && related_39c->sequence_index_13e >= 1)
+          select_sequence(4);
       facing_104 = related_39c->facing_104;
       x_ec = related_39c->x_ec;
       y_f0 = related_39c->y_f0;
