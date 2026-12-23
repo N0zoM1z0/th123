@@ -5235,302 +5235,101 @@ void PatchouliObjectUpdateView::update_action_state()
     case PatchouliObjectJellyfishPrincessChild:
         {
             switch (sequence_index_13e) {
-            case 0:
-                {
-                    owner_398->melee_invulnerable_time_51c = 3;
-                    owner_398->bullet_invulnerable_time_520 = 3;
-                    x_ec = owner_398->x_ec;
-                    y_f0 = static_cast<float>(owner_398->y_f0+100.0);
-                    if (owner_398->health_184 <= 0) {
-                        float packet[3];
-                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
-                            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+index*30.0);
-                            packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+3.0);
-                            packet[2] = 2.0f;
-                            spawn_unparented(
-                                PatchouliObjectJellyfishPrincessChild,
-                                static_cast<float>(
-                                    lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        static_cast<double>(facing_104) +
-                                    x_ec),
-                                static_cast<float>(
-                                    lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
-                                    y_f0),
-                                static_cast<unsigned char>(facing_104), 1,
-                                packet, 3);
-                        }
-                    }
-                    if (frame_index_140 == 0) {
-                        scale_x_11c += static_cast<double>(0.1f);
-                        if (scale_x_11c > 1.0f) scale_x_11c = 1.0f;
-                        scale_y_120 = scale_x_11c;
-                    }
-                    if (frame_index_140 == 1) {
-                        scale_x_11c = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                                                         static_cast<float>(time_counter_144 * 12.0)) *
-                                                         field_378 +
-                                                     1.0);
-                        scale_y_120 = static_cast<float>(
-                            lookup_orientation_sine_quantized_abs(
-                                static_cast<float>(time_counter_144 * 12.0 + 90.0)) *
-                                field_378 +
-                            1.0);
-                        scale_x_11c = static_cast<float>(lookup_orientation_sine_quantized_abs(
-                                                         static_cast<float>(time_counter_144 * 3.0)) *
-                                                         static_cast<double>(0.1f) +
-                                                     scale_x_11c);
-                        scale_y_120 =
-                            static_cast<float>(lookup_orientation_sine_quantized_abs(
-                                                   static_cast<float>(time_counter_144 * 3.0 + 90.0)) *
-                                                   static_cast<double>(0.1f) +
-                                               scale_y_120);
-                        if (field_378 > 0.0f) {
-                            field_378 -= static_cast<double>(0.025f);
-                            if (field_378 < 0.0f) field_378 = 0.0f;
-                        }
-                        if (word_36e != health_184) {
-                            word_36e = health_184;
-                            field_378 = 0.3f;
-                        }
-                        int count;
-                        float threshold;
-                        switch (g_battle_difficulty) {
-                        case DifficultyLunatic:
-                            count = 6;
-                            threshold = -4000.0f;
-                            break;
-                        case DifficultyHard:
-                            count = 4;
-                            threshold = -2750.0f;
-                            break;
-                        case DifficultyNormal:
-                            count = 2;
-                            threshold = -1200.0f;
-                            break;
-                        case DifficultyEasy:
-                            count = 1;
-                            threshold = -600.0f;
-                            break;
-                        }
-                        if (health_184 < -500*word_370) {
-                            ++word_370;
-                            for (int i = 0;i < count;++i) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f)+4.0);
-                                packet[2] = 3.0f;
-                                spawn_unparented(
-                                    PatchouliObjectJellyfishPrincessChild, x_ec, y_f0, static_cast<unsigned char>(facing_104),
-                                    1, packet, 3);
-                            }
-                        }
-                        if (health_184 < threshold) {
-                            owner_398->dispatch_character_wave_handle(13);
-                            next_sequence_block();
-                            float packet[3];
-                            for (float index = 0.0f;index < 12.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+index*30.0);
-                                packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+3.0);
-                                packet[2] = 2.0f;
-                                spawn_unparented(
-                                    PatchouliObjectJellyfishPrincessChild,
-                                    static_cast<float>(
-                                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                            static_cast<double>(facing_104) +
-                                        x_ec),
-                                    static_cast<float>(
-                                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
-                                        y_f0),
-                                    static_cast<unsigned char>(facing_104), 1,
-                                    packet, 3);
-                            }
-                        } else {
-                            if (frame_index_140 != 1) break;
-                            ++time_counter_144;
-                        }
-                        return;
-                    }
-                    break;
-                }
             case 1:
-                scale_x_11c += static_cast<double>(0.2f);
-                scale_y_120 = scale_x_11c;
-                if (color_a_113 >= 20) {
-                    color_a_113 -= 20;
-                } else {
-                    owner_398->story_target_respawn_ticks_8a2 = 360;
+                if (x_ec > 1580.0f || x_ec < -300.0f || y_f0 > 1000.0) {
                     retire();
                     return;
                 }
-                break;
-            case 2:
-            case 4:
-                if (time_counter_144 >= 20) {
-                    if (color_a_113 >= 10) {
-                        color_a_113 -= 10;
-                    } else {
-                        retire();
+                if (word_36c == 0) {
+                    motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
+                    double currentY;
+                    if (byte_194 <= 0 ||
+                        (currentY = y_f0, stage_surface_height() > currentY) ||
+                        owner_398->check_469ef0()) {
+                        float packet[3];
+                        packet[0] = RANDOM_FLOAT(360);
+                        packet[1] = static_cast<float>(RANDOM_FLOAT(30)*static_cast<double>(0.1f)+params_35c[SpawnParamSpeed]);
+                        packet[2] = 2.0f;
+                        spawn_unparented(910, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
+                        --lifetime_34c;
                         return;
                     }
                 }
-                velocity_y_f8 -= 0.25;
-                velocity_x_f4 *= static_cast<double>(0.98f);
+                MOVE();
+                break;
+            case 2:
+                field_37c += static_cast<double>(0.2f);
+                if (field_37c > 2.0f) field_37c = 2.0f;
+                motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
+                velocity_y_f8 *= static_cast<double>(0.2f);
+                velocity_y_f8 += field_37c;
+                params_35c[SpawnParamSpeed] *= static_cast<double>(0.92f);
+                if (params_35c[SpawnParamSpeed] < 1.0f) params_35c[SpawnParamSpeed] = 1.0f;
+                {
+                    float rotation = rotation_12c;
+                    rotation += field_378;
+                    rotation_12c = rotation;
+                }
+                field_378 *= static_cast<double>(0.95f);
+                if (color_a_113 >= 15) {
+                    color_a_113 -= 15;
+                } else {
+                    retire();
+                    return;
+                }
+                color_g_111 -= 15;
+                color_r_112 -= 15;
+                MOVE();
                 break;
             case 3:
                 if (word_36c == 0) {
-                    advance_six(0);
-                    advance_phase(3);
-                    if (scale_x_11c < 1.0f) {
-                        scale_x_11c += 0.5;
-                        if (scale_x_11c > 1.0f) {
-                            scale_x_11c = 1.0f;
-                            byte_194 = 1;
-                        }
+                    if (owner_398->action_id_13c != 720 ||
+                        owner_398->sequence_index_13e < 3 || owner_398->sequence_index_13e > 5) {
+                        word_36c = 1;
+                    } else {
+                        scale_x_11c += static_cast<double>(0.05f);
+                        if (scale_x_11c > 1.0f) scale_x_11c = 1.0f;
                         scale_y_120 = scale_x_11c;
-                    }
-                    if (owner_398->health_184 <= 0 || field_190 != 0) {
-                        word_36c = 1;
-                        float packet[3];
-                        for (float index = 0.0f;index < 4.0f;index += 1.0) {
-                            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(60))+index*90.0);
-                            packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+3.0);
-                            packet[2] = 4.0f;
-                            spawn_unparented(
-                                PatchouliObjectJellyfishPrincessChild,
-                                static_cast<float>(
-                                    lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        static_cast<double>(facing_104) +
-                                    x_ec),
-                                static_cast<float>(
-                                    lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
-                                    y_f0),
-                                static_cast<unsigned char>(facing_104), 1,
-                                packet, 3);
+                        x_ec = static_cast<float>(
+                            lookup_orientation_cosine_quantized_abs(-field_378) *
+                                params_35c[SpawnParamSpeed] * static_cast<double>(facing_104) +
+                            owner_398->x_ec);
+                        y_f0 = static_cast<float>(
+                            lookup_orientation_sine_quantized_abs(-field_378) *
+                                params_35c[SpawnParamSpeed] +
+                            (owner_398->y_f0 + 100.0));
+                        field_378 = params_35c[SpawnParamHeading] + params_35c[3];
+                        params_35c[3] *= static_cast<double>(0.97f);
+                        float packet[3] = {
+                            field_378, 25.0f, 1.0f
                         }
-                    }
-                    if (x_ec < 0.0f || x_ec > 1280.0 || y_f0 < 0.0f || y_f0 > 900.0) {
-                        word_36c = 1;
-                        float packet[3];
-                        for (float index = 0.0f;index < 4.0f;index += 1.0) {
-                            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(60))+index*90.0);
-                            packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+3.0);
-                            packet[2] = 4.0f;
-                            spawn_unparented(
-                                PatchouliObjectJellyfishPrincessChild,
-                                static_cast<float>(
-                                    lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        static_cast<double>(facing_104) +
-                                    x_ec),
-                                static_cast<float>(
-                                    lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
-                                    y_f0),
-                                static_cast<unsigned char>(facing_104), 1,
-                                packet, 3);
-                        }
+                        ;
+                        spawn_unparented(910, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
                         switch (g_battle_difficulty) {
                         case DifficultyLunatic:
-                            for (float index = 0.0f;index < 4.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(RANDOM_FLOAT(360));
-                                packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(10))+5.0);
-                                packet[2] = 5.0f;
-                                spawn_unparented(
-                                    PatchouliObjectJellyfishPrincessChild,
-                                    static_cast<float>(
-                                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                            static_cast<double>(facing_104) +
-                                        x_ec),
-                                    static_cast<float>(
-                                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
-                                        y_f0),
-                                    static_cast<unsigned char>(facing_104), 1,
-                                    packet, 3);
-                            }
+                            if (time_counter_144 >= 300) word_36c = 1;
                             break;
                         case DifficultyHard:
-                            for (float index = 0.0f;index < 2.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(RANDOM_FLOAT(360));
-                                packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+4.0);
-                                packet[2] = 5.0f;
-                                spawn_unparented(
-                                    PatchouliObjectJellyfishPrincessChild,
-                                    static_cast<float>(
-                                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                            static_cast<double>(facing_104) +
-                                        x_ec),
-                                    static_cast<float>(
-                                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
-                                        y_f0),
-                                    static_cast<unsigned char>(facing_104), 1,
-                                    packet, 3);
-                            }
+                            if (time_counter_144 >= 240) word_36c = 1;
+                            break;
+                        case DifficultyEasy:
+                        case DifficultyNormal:
+                            if (time_counter_144 >= 180) word_36c = 1;
                             break;
                         }
                     }
-                }
-                if (word_36c == 1) {
-                    velocity_x_f4 = 0.0f;
-                    velocity_y_f8 = 0.0f;
-                    scale_x_11c += static_cast<double>(0.2f);
+                } else {
+                    scale_x_11c *= static_cast<double>(0.99f);
                     scale_y_120 = scale_x_11c;
-                    if (color_a_113 >= 20) {
-                        color_a_113 -= 20;
-                    } else {
-                        retire();
-                        return;
+                    if (color_a_113 >= 10) {
+                        color_a_113 -= 10;
+                        color_r_112 -= 10;
+                        color_g_111 -= 10;
                     }
                 }
                 break;
-            case 5:
-                if (word_36c == 0 &&
-                    (owner_398->health_184 <= 0 ||
-                     field_190 != 0 || time_counter_144 >= 120)) {
-                    word_36c = 1;
-                    float packet[3];
-                    for (float index = 0.0f;index < 3.0f;index += 1.0) {
-                        packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(60))+index*90.0);
-                        packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+3.0);
-                        packet[2] = 4.0f;
-                        spawn_unparented(
-                            PatchouliObjectJellyfishPrincessChild,
-                            static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
-                                                   60.0 * static_cast<double>(facing_104) +
-                                               x_ec),
-                            static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) *
-                                                   60.0 +
-                                               y_f0),
-                            static_cast<unsigned char>(facing_104), 1,
-                            packet, 3);
-                    }
-                }
-                if (word_36c == 1) {
-                    velocity_x_f4 = 0.0f;
-                    velocity_y_f8 = 0.0f;
-                    scale_x_11c += static_cast<double>(0.2f);
-                    scale_y_120 = scale_x_11c;
-                    if (color_a_113 >= 20) {
-                        color_a_113 -= 20;
-                    } else {
-                        retire();
-                        return;
-                    }
-                }
-                motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                {
-                    params_35c[SpawnParamSpeed] *= static_cast<double>(0.9f);
-                    if (params_35c[SpawnParamSpeed] < 2.0f) params_35c[SpawnParamSpeed] = 2.0f;
-                }
-                if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -200.0) {
-                    retire();
-                    return;
-                }
-                break;
             }
-            MOVE();
-            if (advance_frame()) {
-                retire();
-                return;
-            }
-            if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 2) retire();
+            if (advance_frame()) --lifetime_34c;
             return;
         }
     case PatchouliStoryObjectSunshineReflector:
