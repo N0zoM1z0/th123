@@ -3120,8 +3120,12 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
         x_ec=owner_398->x_ec;
         owner_398->continuous_time_stop_ticks_890=1;
         ReimuUpdateFighterView *const owner=owner_398;
-        if((owner->action_id_13c<=49 || (owner->action_id_13c>=200 && owner->action_id_13c<=700)) ||
-                (owner->sequence_index_13e==9 && owner->action_id_13c==780)){
+        if(owner->action_id_13c<=49 || (owner->action_id_13c>=200 && owner->action_id_13c<=700)){
+            --lifetime_34c;
+            owner_398->continuous_time_stop_ticks_890=0;
+            return;
+        }
+        if(owner->sequence_index_13e==9 && owner->action_id_13c==780){
             --lifetime_34c;
             owner_398->continuous_time_stop_ticks_890=0;
             return;
