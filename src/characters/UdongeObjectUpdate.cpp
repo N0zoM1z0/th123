@@ -2287,7 +2287,7 @@ void UdongeObjectUpdateView::update_action_state()
                             owner_398->x_ec);
                         y_f0 = static_cast<float>(
                             lookup_orientation_sine_quantized_abs(-params_35c[0]) *
-                                owner_398->field_7dc * 0.5 +
+                                (owner_398->field_7dc * 0.5) +
                             owner_398->y_f0);
                         if (x_ec < 41.0f) x_ec = 41.0f;
                         if (x_ec > 1239.0f) x_ec = 1239.0f;
