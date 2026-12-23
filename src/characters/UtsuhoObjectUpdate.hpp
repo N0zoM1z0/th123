@@ -30,7 +30,7 @@ struct UtsuhoUpdateAuxView {
 
 struct UtsuhoUpdateOwnerView {
     virtual void slot_00();
-    virtual void slot_04();
+    virtual void set_action(int action, int sequence);
     virtual void slot_08();
     virtual void select_sequence(int sequence);
     unsigned char pad_004[0xe8];
@@ -45,7 +45,9 @@ struct UtsuhoUpdateOwnerView {
     unsigned char pad_114[0x8];
     float scale_x_11c;
     float scale_y_120;
-    unsigned char pad_124[0x18];
+    unsigned char pad_124[0x8];
+    float rotation_12c;
+    unsigned char pad_130[0xc];
     short action_id_13c;
     short sequence_index_13e;
     short frame_index_140;
@@ -59,7 +61,9 @@ struct UtsuhoUpdateOwnerView {
     int field_190;
     unsigned char pad_194[0x2];
     short hit_stop_196;
-    unsigned char pad_198[0x44e];
+    unsigned char pad_198[0x3d9];
+    unsigned char byte_571;
+    unsigned char pad_572[0x74];
     signed char byte_5e6;
     unsigned char pad_5e7[0xbe];
     signed char skill_level_6a5;
@@ -82,6 +86,9 @@ struct UtsuhoUpdateOwnerView {
     unsigned char byte_88c_unused;
     unsigned char pad_88d[0xf];
     unsigned char byte_89c;
+    unsigned char pad_89d[0x3];
+    int field_8a0;
+    int field_8a4;
 
     void dispatch_character_wave_handle(unsigned index);
     void publish_layout_scalar(float value);
