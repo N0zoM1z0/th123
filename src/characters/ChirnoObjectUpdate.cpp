@@ -1467,12 +1467,14 @@ void ChirnoObjectUpdateView::update_action_state() {
                 if (owner_398->skill_level_6aa >= 2) shards = 14;
                 if (owner_398->skill_level_6aa >= 3) shards = 15;
                 if (owner_398->skill_level_6aa >= 4) shards = 16;
-                for (float n = 0; n < shards; n += 1.0) {
+                float n = 0;
+                if (n < shards) do {
                     pkt[0] = n * (360 / shards) + (180 / shards);
                     pkt[1] = 25.0f;
                     pkt[2] = 3;
                     SPAWN(821, 1, pkt, 3);
-                }
+                    n += 1.0;
+                } while (n < shards);
                 RETIRE();
             }
             if (time_counter_144 >= (owner_398->skill_level_6aa + 7) * 15) RETIRE();
