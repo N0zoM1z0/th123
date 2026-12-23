@@ -2656,6 +2656,76 @@ advance_and_retire_on_completion:
 
     }
 
+    case 900:
+  if(field_190==th123::CollisionClashOverpowered)RETIRE();
+  switch(sequence_index_13e){
+  case 0:
+   if(owner_398->check_469ef0())RETIRE();
+   if(health_184<0)RETIRE();
+   if(word_36c==0){
+    params_35c[0]-=field_378*2.0f;
+    if(time_counter_144>=static_cast<int>(params_35c[3]))word_36c=1;
+   }
+   if(word_36c==1){
+    params_35c[1]*=0.99f;
+    if(params_35c[1]<=1.0f){
+     float payload[3]={random_float(360),0.2f,2.0f};
+     if(g_battle_difficulty==2)payload[2]=5.0f;
+     else if(g_battle_difficulty==3)payload[2]=6.0f;
+     spawn_unparented(900,x_ec,y_f0,facing_104,1,payload,3);
+     payload[2]=3.0f;
+     spawn_unparented(900,x_ec,y_f0,facing_104,1,payload,3);
+     RETIRE();
+    }
+    params_35c[0]=field_378+params_35c[0];
+   }
+   rotation_12c=params_35c[0];
+   motion_004.set_components(params_35c[0],params_35c[1]);
+   break;
+  case 1: {
+   if(related_39c==0)RETIRE();
+   x_ec=related_39c->x_ec;
+   y_f0=related_39c->y_f0;
+   if(time_counter_144%5==0){
+    float payload[3]={0.0f,0.0f,4.0f};
+    spawn_unparented(900,x_ec,y_f0,facing_104,-1,payload,3);
+   }
+   break;
+  }
+  case 2:case 5:case 6:
+   if(word_370==0){
+    advance_six(10);
+    if(field_190==4 || field_190==8 || field_190==6){word_370=1;byte_194=0;}
+    if(field_190!=0){
+     if(++word_36e>=3){word_36e=0;field_190=0;}
+    }
+    if(byte_194==0 || owner_398->check_469ef0() || time_counter_144>=word_36c){
+     word_370=1;
+     byte_194=0;
+     return;
+    }
+   }else{
+    scale_y_120=scale_x_11c=scale_x_11c+AS_DOUBLE(0.1f);
+    if(color_a_113>=20){
+     color_a_113-=20;
+     color_g_111-=20;
+     color_r_112-=20;
+    }else RETIRE();
+   }
+   break;
+  case 3:
+   scale_y_120=scale_x_11c=params_35c[1]+scale_x_11c;
+   params_35c[1]*=0.9f;
+   break;
+  case 4:
+   scale_y_120=scale_x_11c=scale_x_11c*0.96f;
+   if(color_a_113>=10)color_a_113-=10; else RETIRE();
+   break;
+  }
+  x_ec=facing_104*velocity_x_f4+x_ec;
+  y_f0=velocity_y_f8+y_f0;
+  FRAME_EXIT();
+
     case 910:
   if(field_190==th123::CollisionClashOverpowered)RETIRE();
   switch(sequence_index_13e){
