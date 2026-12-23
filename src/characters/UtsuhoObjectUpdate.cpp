@@ -2730,7 +2730,10 @@ void UtsuhoObjectUpdateView::update_action_state() {
                        owner_398->x_ec;
                 y_f0 = owner_398->y_f0 + 100.0 -
                        lookup_orientation_sine_quantized_abs(-params_35c[0]) * field_37c * D(0.15f) + field_384;
-                byte_358 = lookup_orientation_sine_quantized_abs(params_35c[0]) > 0.0f ? -1 : 1;
+                if (lookup_orientation_sine_quantized_abs(params_35c[0]) > 0.0f)
+                    byte_358 = -1;
+                else
+                    byte_358 = 1;
                 if (owner_398->action_id_13c != 604 || owner_398->sequence_index_13e > 2) word_36e = 1;
                 if (time_counter_144 % 20 == 0) {
                     float pkt[3];
@@ -2830,7 +2833,10 @@ void UtsuhoObjectUpdateView::update_action_state() {
                        owner_398->x_ec;
                 y_f0 = owner_398->y_f0 + 100.0 -
                        lookup_orientation_sine_quantized_abs(-params_35c[0]) * field_37c * D(0.15f) + field_384;
-                byte_358 = lookup_orientation_sine_quantized_abs(params_35c[0]) > 0.0f ? -1 : 1;
+                if (lookup_orientation_sine_quantized_abs(params_35c[0]) > 0.0f)
+                    byte_358 = -1;
+                else
+                    byte_358 = 1;
                 if (owner_398->action_id_13c != 604 || owner_398->sequence_index_13e > 2) word_36e = 1;
                 if (time_counter_144 % 20 == 0) {
                     float pkt[3];
@@ -3375,10 +3381,13 @@ void UtsuhoObjectUpdateView::update_action_state() {
             float const phase = -spin;
             y = static_cast<float>(lookup_orientation_sine_quantized_abs(phase) * 75.0 + y);
             x = static_cast<float>(lookup_orientation_cosine_quantized_abs(phase) * 10.0 * facing_104 + x);
-            byte_358 = lookup_orientation_cosine_quantized_abs(phase) > 0.0f ? -1 : 1;
+            if (lookup_orientation_cosine_quantized_abs(phase) > 0.0f)
+                byte_358 = -1;
+            else
+                byte_358 = 1;
             rotation_12c = lookup_orientation_sine_quantized_abs(phase) * 30.0;
             SCALE(1.0f - lookup_orientation_cosine_quantized_abs(phase) * D(0.15f));
-            scale_x_11c *= field_378;
+            scale_x_11c = scale_x_11c * field_378;
             scale_y_120 = field_378 * scale_y_120;
             y_f0 = y;
             x_ec = x;
@@ -3418,8 +3427,9 @@ void UtsuhoObjectUpdateView::update_action_state() {
             }
             rotation_12c = RND(360);
             float const x = facing_104 * 50 + owner_398->x_ec;
+            float const y = static_cast<float>(owner_398->y_f0 + 115.0);
             facing_104 = owner_398->facing_104;
-            y_f0 = static_cast<float>(owner_398->y_f0 + 115.0);
+            y_f0 = y;
             x_ec = x;
             break;
         }
@@ -3428,8 +3438,9 @@ void UtsuhoObjectUpdateView::update_action_state() {
             if (owner_398->sequence_index_13e != 1) RETIRE();
             rotation_12c = RND(360);
             float const x = facing_104 * 50 + owner_398->x_ec;
+            float const y = static_cast<float>(owner_398->y_f0 + 115.0);
             facing_104 = owner_398->facing_104;
-            y_f0 = static_cast<float>(owner_398->y_f0 + 115.0);
+            y_f0 = y;
             x_ec = x;
             break;
         }
