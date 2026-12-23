@@ -397,6 +397,13 @@
     y_f0 = static_cast<float>(owner_398->y_f0 + 100.0); \
     SCALE(lookup_orientation_sine_quantized_abs(time_counter_144 * 2.0f) * 0.25 + field_378); \
     field_378 += D(growth);
+// Keeps a muzzle effect on the point its caster is firing from.
+#define FOLLOW_MUZZLE() \
+    { \
+        facing_104 = owner_398->facing_104; \
+        x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec; \
+        y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c; \
+    }
 
 namespace th123 {
 
@@ -3454,19 +3461,130 @@ void ChirnoObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 980:
-        NOT_PORTED(980);
+        update_ping_pong_motion();
+        FRAME_EXIT();
 
     case 989:
-        NOT_PORTED(989);
+        if (owner_398->action_id_13c < 300) RETIRE();
+        if (owner_398->hit_stop_196 > 0) return;
+        if (sequence_index_13e == 0) {
+            x_ec = facing_104 * params_35c[0] + owner_398->x_ec;
+            y_f0 = params_35c[1] + owner_398->y_f0;
+            scale_x_11c += D(0.001f);
+            scale_y_120 += D(0.001f);
+            if (color_b_110 < 250) {
+                color_b_110 += 5;
+            } else {
+                color_b_110 = 255;
+                color_g_111 += 4;
+            }
+            if (time_counter_144 >= 120) {
+                select_sequence(2);
+                float pkt[3];
+                pkt[0] = 0;
+                pkt[1] = 0;
+                pkt[2] = 3.0f;
+                spawn_parented(989, x_ec, y_f0, facing_104, 1, pkt, 3);
+                color_b_110 = 255;
+                color_g_111 = 255;
+                color_r_112 = 255;
+                return;
+            }
+        }
+        if (sequence_index_13e == 1) {
+            if (color_a_113 < 250) color_a_113 += 5;
+            else color_a_113 = 255;
+            scale_x_11c -= D(0.002f);
+            scale_y_120 -= D(0.002f);
+            if (related_39c != 0) {
+                x_ec = related_39c->x_ec;
+                y_f0 = related_39c->y_f0;
+                if (related_39c->sequence_index_13e == 2) RETIRE();
+            }
+        }
+        if (sequence_index_13e == 2) {
+            if (color_a_113 < 10) RETIRE();
+            SCALE(scale_x_11c * D(0.9f));
+            color_a_113 -= 10;
+            color_g_111 -= 10;
+            color_r_112 -= 10;
+        }
+        if (sequence_index_13e == 3) {
+            if (color_a_113 < 5) RETIRE();
+            scale_x_11c += D(0.1f);
+            scale_y_120 += D(0.1f);
+            color_a_113 -= 5;
+            color_g_111 -= 5;
+            color_r_112 -= 5;
+        }
+        FRAME_EXIT();
 
     case 990:
-        NOT_PORTED(990);
+        if (sequence_index_13e == 0) {
+            if (owner_398->action_id_13c == 302 &&
+                ((owner_398->sequence_index_13e == 0 && owner_398->frame_index_140 <= 9) ||
+                 (owner_398->sequence_index_13e == 1 && owner_398->frame_index_140 <= 11))) {
+                FOLLOW_MUZZLE();
+            } else if (owner_398->action_id_13c == 307 && owner_398->frame_index_140 <= 13) {
+                FOLLOW_MUZZLE();
+            } else if (owner_398->action_id_13c == 322 && owner_398->frame_index_140 <= 8) {
+                FOLLOW_MUZZLE();
+            } else if (owner_398->action_id_13c == 696 && owner_398->frame_index_140 <= 13) {
+                FOLLOW_MUZZLE();
+            } else if (frame_index_140 <= 6) {
+                set_sequence_frame(7);
+                return;
+            }
+        }
+        if (advance_frame()) --lifetime_34c;
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 1)
+            --lifetime_34c;
+        return;
 
     case 998:
-        NOT_PORTED(998);
+        if (sequence_index_13e == 0) {
+            if (owner_398->action_id_13c > 153 && owner_398->action_id_13c < 158) {
+                x_ec = facing_104 * 57 + owner_398->x_ec;
+                y_f0 = static_cast<float>(owner_398->y_f0 + 60.0);
+            }
+            if (owner_398->action_id_13c > 149 && owner_398->action_id_13c < 154) {
+                x_ec = facing_104 * 57 + owner_398->x_ec;
+                y_f0 = static_cast<float>(owner_398->y_f0 + 94.0);
+            }
+            if (owner_398->action_id_13c == 158) {
+                x_ec = facing_104 * 57 + owner_398->x_ec;
+                y_f0 = static_cast<float>(owner_398->y_f0 + 100.0);
+            }
+            if (owner_398->action_id_13c < 150 || owner_398->action_id_13c > 158) {
+                next_sequence_block();
+                owner_398->byte_7f5 = 0;
+            }
+        }
+        if (sequence_index_13e == 1) {
+            velocity_y_f8 -= D(0.2f);
+            scale_x_11c *= D(0.99f);
+            scale_y_120 *= D(0.99f);
+            FADE(10);
+            y_f0 += velocity_y_f8;
+        }
+        FRAME_EXIT();
 
     case 999:
-        NOT_PORTED(999);
+        switch (sequence_index_13e) {
+        case 0:
+        case 1:
+            owner_398->x_ec = x_ec;
+            if (x_ec > 1480.0f || x_ec < -200.0) RETIRE();
+            if (sequence_index_13e >= 1) velocity_y_f8 -= gravity_100;
+            break;
+        }
+        STEP();
+        if (advance_frame()) --lifetime_34c;
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 1) {
+            velocity_y_f8 = velocity_x_f4 = 15.0f;
+            gravity_100 = 0.2f;
+        }
+        return;
     }
 }
 
