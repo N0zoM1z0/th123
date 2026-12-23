@@ -4457,13 +4457,15 @@ void PatchouliObjectUpdateView::update_action_state()
                 if (phaseAge == 30 || phaseAge == 33 || phaseAge == 36 || phaseAge == 39 ||
                     phaseAge == 42 || phaseAge == 45) {
                     float packet[3] = {
-                        0.0f,
+                        90.0f,
                         static_cast<float>(7.0 - (static_cast<double>(time_counter_144 % 60) - 30.0) *
                                                      static_cast<double>(0.2f)),
                         static_cast<float>((sequence_index_13e == 1) + 4.0)};
                     spawn_unparented(PatchouliObjectSatelliteHimawari, x_ec, y_f0,
                                                     static_cast<unsigned char>(facing_104), 1,
                                                     packet, 3);
+                    packet[2] = static_cast<float>((sequence_index_13e == 1) + 12.0);
+                    spawn_unparented(857, x_ec, y_f0, facing_104, 1, packet, 3);
                     owner_398->dispatch_character_wave_handle(0);
                 }
                     phaseAge = time_counter_144%60;
@@ -4519,9 +4521,13 @@ void PatchouliObjectUpdateView::update_action_state()
             case 4:
             case 5:
                 {
-                    y_f0 -= params_35c[SpawnParamSpeed];
+                    motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
+                    rotation_12c = static_cast<float>(params_35c[SpawnParamHeading] - 90.0);
                     advance_six(3);
-                    if (!(y_f0 <= 0.0f) && byte_194 > 0 && time_counter_144 < 600) break;
+                    if (!(y_f0 <= 0.0f) && byte_194 > 0 && time_counter_144 < 600) {
+                        MOVE();
+                        break;
+                    }
                     float packet[3] = {
                         0.0f, 0.0f, static_cast<float>((sequence_index_13e == 5)+6.0)
                     }
@@ -4579,6 +4585,16 @@ void PatchouliObjectUpdateView::update_action_state()
                     return;
                 }
                 MOVE();
+                break;
+            case 12:
+            case 13:
+                scale_x_11c *= static_cast<double>(0.98f);
+                scale_y_120 = scale_x_11c;
+                if (color_a_113 < 5) {
+                    retire();
+                    return;
+                }
+                color_a_113 -= 5;
                 break;
             }
             STEP();
