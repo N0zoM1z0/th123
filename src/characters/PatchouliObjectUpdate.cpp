@@ -5045,184 +5045,194 @@ void PatchouliObjectUpdateView::update_action_state()
             }
             switch (sequence_index_13e) {
             case 0:
-                if (x_ec > 1580.0f || x_ec < -300.0 || y_f0 > 1000.0) {
-                    retire();
-                    return;
-                }
-                if (word_36c == 0) {
-                    int lower = static_cast<int>(scale_x_11c*-20.0);
-                    publish_bounds(lower, static_cast<int>(scale_x_11c*20.0), static_cast<int>(scale_x_11c*20.0), lower, 0, 0, 0);
-                    if (owner_398->health_184 <= 0) {
-                        word_36c = 2;
-                        return;
-                    }
-                    field_37c += static_cast<double>(0.2f);
-                    if (field_37c > 2.0f) field_37c = 2.0f;
-                    motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                    velocity_y_f8 += field_37c;
-                    params_35c[SpawnParamSpeed] *= static_cast<double>(0.98f);
-                    if (params_35c[SpawnParamSpeed] < 1.0f) params_35c[SpawnParamSpeed] = 1.0f;
-                    rotation_12c = field_378+rotation_12c;
-                    field_378 *= static_cast<double>(0.95f);
-                    advance_six(0);
-                    advance_phase(3);
-                    if (time_counter_144 >= word_372 || byte_194 <= 0) {
-                        word_36c = 2;
-                        return;
-                    }
-                    scale_x_11c += static_cast<double>(0.05f);
-                    scale_y_120 = scale_x_11c;
-                    double currentY = y_f0;
-                    if (stage_surface_height() >= currentY) {
-                        for (int count = 0;count < 3;++count) {
-                            float packet[3];
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = static_cast<float>(RANDOM_FLOAT(30)*static_cast<double>(0.1f)+params_35c[SpawnParamSpeed]);
-                            packet[2] = 1.0f;
-                            spawn_unparented(
-                                PatchouliStoryObjectAkibaSummer, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                                packet, 3);
+                if (owner_398->check_469ef0()) word_36c = 2;
+                if (related_39c) {
+                    x_ec = static_cast<float>(
+                        lookup_orientation_cosine_quantized_abs(
+                            -params_35c[SpawnParamHeading] - related_39c->params_35c[SpawnParamHeading]) *
+                            related_39c->params_35c[SpawnParamSpeed] * facing_104 +
+                        related_39c->x_ec);
+                    y_f0 = static_cast<float>(
+                        lookup_orientation_sine_quantized_abs(
+                            -params_35c[SpawnParamHeading] - related_39c->params_35c[SpawnParamHeading]) *
+                            related_39c->params_35c[SpawnParamSpeed] +
+                        related_39c->y_f0);
+                    if (related_39c->word_36c == 0) {
+                        if (static_cast<unsigned>(selector_random_roll(100)) <= 10) {
+                            float packet[3] = {
+                                RANDOM_FLOAT(360), 1.0f, 1.0f
+                            }
+                            ;
+                            spawn_unparented(900, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
                         }
-                        {
-                            retire();
+                        if (word_36e > 0 && time_counter_144 % word_36e == 0) {
+                            float packet[4];
+                            packet[0] = static_cast<float>(RANDOM_FLOAT(40) + (params_35c[SpawnParamHeading] + 70.0));
+                            packet[1] = static_cast<float>(RANDOM_FLOAT(10)*static_cast<double>(0.1f)+2.0);
+                            packet[2] = 2.0f;
+                            switch (g_battle_difficulty) {
+                            case DifficultyLunatic:
+                                word_36e = selector_random_roll(25) + 40;
+                                packet[3] = 210.0f;
+                                break;
+                            case DifficultyHard:
+                                word_36e = selector_random_roll(30) + 50;
+                                packet[3] = 120.0f;
+                                break;
+                            case DifficultyNormal:
+                                word_36e = selector_random_roll(35) + 60;
+                                packet[3] = 60.0f;
+                                break;
+                            case DifficultyEasy:
+                                word_36e = 0;
+                                packet[3] = 0.0f;
+                                break;
+                            }
+                            spawn_unparented(900, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 4);
+                        }
+                    }
+                    if (related_39c->word_36c == 1) {
+                        if (static_cast<unsigned>(selector_random_roll(100)) <= 20) {
+                            float packet[3] = {
+                                RANDOM_FLOAT(360), 1.0f, 1.0f
+                            }
+                            ;
+                            spawn_unparented(900, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
+                        }
+                        if (byte_194 == 0) byte_194 = 1;
+                        advance_six(0);
+                        advance_phase(0);
+                        if (field_190 != 0) {
+                            switch (g_battle_difficulty) {
+                            case DifficultyLunatic:
+                                word_36e = 10;
+                                break;
+                            case DifficultyHard:
+                                word_36e = 20;
+                                break;
+                            case DifficultyNormal:
+                                word_36e = 30;
+                                break;
+                            case DifficultyEasy:
+                                word_36e = 60;
+                                break;
+                            }
+                            if (word_370 > word_36e) {
+                                field_190 = 0;
+                                word_370 = 0;
+                                byte_194 = 1;
+                            }
+                        }
+                    }
+                    if (related_39c->word_36c == 2) {
+                        byte_194 = 0;
+                        scale_x_11c *= static_cast<double>(0.98f);
+                        scale_y_120 = scale_x_11c;
+                        if (color_a_113 < 10) {
+                            --lifetime_34c;
                             return;
                         }
-                    }
-                }
-                if (word_36c == 2) {
-                    velocity_x_f4 *= static_cast<double>(0.9f);
-                    velocity_y_f8 = static_cast<float>(static_cast<double>(0.9f)*velocity_y_f8);
-                    rotation_12c = field_378+rotation_12c;
-                    field_378 *= static_cast<double>(0.95f);
-                    byte_194 = 0;
-                    if (color_g_111 >= 10) {
+                        color_a_113 -= 10;
                         color_g_111 -= 10;
                         color_b_110 -= 10;
-                    } else {
-                        if (color_a_113 >= 10) {
-                            color_a_113 -= 10;
-                        } else {
-                            retire();
-                            return;
-                        }
                     }
+                } else {
+                    byte_194 = 0;
+                    scale_x_11c *= static_cast<double>(0.98f);
+                    scale_y_120 = scale_x_11c;
+                    if (color_a_113 < 10) {
+                        retire();
+                        return;
+                    }
+                    color_a_113 -= 10;
+                    color_g_111 -= 10;
+                    color_b_110 -= 10;
                 }
                 MOVE();
                 break;
             case 1:
+                field_37c += static_cast<double>(0.2f);
+                if (field_37c > 2.0f) field_37c = 2.0f;
+                motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
+                velocity_y_f8 *= static_cast<double>(0.2f);
+                velocity_y_f8 += field_37c;
+                params_35c[SpawnParamSpeed] *= static_cast<double>(0.92f);
+                if (params_35c[SpawnParamSpeed] < 1.0f) params_35c[SpawnParamSpeed] = 1.0f;
                 {
-                    field_37c += static_cast<double>(0.2f);
-                    if (field_37c > 2.0f) field_37c = 2.0f;
-                    motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                    velocity_y_f8 += field_37c;
-                    params_35c[SpawnParamSpeed] *= static_cast<double>(0.92f);
-                    if (params_35c[SpawnParamSpeed] < 1.0f) params_35c[SpawnParamSpeed] = 1.0f;
-                    rotation_12c = field_378+rotation_12c;
-                    field_378 *= static_cast<double>(0.95f);
-                    if (color_a_113 >= 10) {
-                        color_a_113 -= 10;
-                    } else {
-                        retire();
-                        return;
-                    }
-                    x_ec = static_cast<float>(static_cast<double>(facing_104)*velocity_x_f4+x_ec);
-                    y_f0 = static_cast<float>(velocity_y_f8*static_cast<double>(0.2f)+y_f0);
-                    break;
+                    float rotation = rotation_12c;
+                    rotation += field_378;
+                    rotation_12c = rotation;
                 }
+                field_378 *= static_cast<double>(0.95f);
+                if (color_a_113 >= 10) {
+                    color_a_113 -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                MOVE();
+                break;
             case 2:
-                if (x_ec > 1580.0f || x_ec < -300.0 || y_f0 > 1000.0) {
+                if (x_ec > 1580.0f || x_ec < -300.0f || y_f0 > 1000.0 || y_f0 < -200.0) {
                     retire();
                     return;
                 }
                 if (word_36c == 0) {
-                    int lower = static_cast<int>(scale_x_11c*-20.0);
-                    publish_bounds(lower, static_cast<int>(scale_x_11c*20.0), static_cast<int>(scale_x_11c*20.0), lower, 0, 0, 0);
-                    if (owner_398->health_184 <= 0) {
-                        word_36c = 2;
-                        return;
+                    if (byte_194 <= 0 || time_counter_144 >= params_35c[3] || owner_398->check_469ef0()) {
+                        word_36c = 1;
+                        byte_194 = 0;
                     }
-                    field_37c += static_cast<double>(0.2f);
-                    if (field_37c > 2.0f) field_37c = 2.0f;
-                    motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                    velocity_y_f8 += field_37c;
-                    params_35c[SpawnParamSpeed] *= static_cast<double>(0.98f);
-                    if (params_35c[SpawnParamSpeed] < 1.0f) params_35c[SpawnParamSpeed] = 1.0f;
-                    rotation_12c = field_378+rotation_12c;
-                    field_378 *= static_cast<double>(0.95f);
-                    advance_six(0);
-                    advance_phase(3);
-                    if (time_counter_144 >= 75 || byte_194 <= 0) {
-                        word_36c = 2;
-                        return;
-                    }
-                    scale_x_11c += static_cast<double>(0.05f);
+                } else {
+                    scale_x_11c *= static_cast<double>(0.92f);
                     scale_y_120 = scale_x_11c;
-                    double currentY = y_f0;
-                    if (stage_surface_height() >= currentY) {
-                        for (int count = 0;count < 3;++count) {
-                            float packet[3];
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = static_cast<float>(RANDOM_FLOAT(30)*static_cast<double>(0.1f)+params_35c[SpawnParamSpeed]);
-                            packet[2] = 3.0f;
-                            spawn_unparented(
-                                PatchouliStoryObjectAkibaSummer, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1,
-                                packet, 3);
-                        }
-                        {
-                            retire();
-                            return;
-                        }
-                    }
-                }
-                if (word_36c == 2) {
-                    velocity_x_f4 *= static_cast<double>(0.9f);
-                    velocity_y_f8 = static_cast<float>(static_cast<double>(0.9f)*velocity_y_f8);
-                    rotation_12c = field_378+rotation_12c;
-                    field_378 *= static_cast<double>(0.95f);
-                    byte_194 = 0;
-                    if (color_g_111 >= 10) {
-                        color_g_111 -= 10;
-                        color_r_112 -= 10;
-                    } else {
-                        if (color_a_113 >= 10) {
-                            color_a_113 -= 10;
-                        } else {
-                            retire();
-                            return;
-                        }
-                    }
-                }
-                MOVE();
-                break;
-            case 3:
-                {
-                    field_37c += static_cast<double>(0.2f);
-                    if (field_37c > 2.0f) field_37c = 2.0f;
-                    motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                    velocity_y_f8 += field_37c;
-                    params_35c[SpawnParamSpeed] *= static_cast<double>(0.92f);
-                    if (params_35c[SpawnParamSpeed] < 1.0f) params_35c[SpawnParamSpeed] = 1.0f;
-                    rotation_12c = field_378+rotation_12c;
-                    field_378 *= static_cast<double>(0.95f);
-                    if (color_a_113 >= 10) {
-                        color_a_113 -= 10;
+                    if (color_a_113 >= 15) {
+                        color_a_113 -= 15;
                     } else {
                         retire();
                         return;
                     }
-                    x_ec = static_cast<float>(static_cast<double>(facing_104)*velocity_x_f4+x_ec);
-                    y_f0 = static_cast<float>(velocity_y_f8*static_cast<double>(0.2f)+y_f0);
-                    break;
+                    color_g_111 -= 15;
+                    color_b_110 -= 15;
                 }
-            case 4:
-            case 5:
-                velocity_x_f4 *= static_cast<double>(0.95f);
-                velocity_y_f8 *= static_cast<double>(0.95f);
-                rotation_12c = field_378+rotation_12c;
-                field_378 = static_cast<float>(static_cast<double>(0.95f)*field_378);
-                if (color_a_113 >= 10) {
-                    color_a_113 -= 10;
-                } else {
+                MOVE();
+                break;
+            case 3:
+                if (owner_398->check_469ef0()) word_36c = 2;
+                if (word_36c == 0) {
+                    params_35c[SpawnParamSpeed] += field_378;
+                    field_378 *= static_cast<double>(0.95f);
+                    params_35c[SpawnParamHeading] -= 10.0;
+                    x_ec = static_cast<float>(
+                        owner_398->facing_104 * owner_398->frame_data_158->offset_x_98 + owner_398->x_ec);
+                    y_f0 = static_cast<float>(owner_398->y_f0 - owner_398->frame_data_158->offset_y_9c);
+                    if (owner_398->action_id_13c == 710) {
+                        if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 3) {
+                            word_36c = 1;
+                            float dx = static_cast<float>((target_170->x_ec-static_cast<double>(x_ec))*facing_104);
+                            field_37c = -atan2_degrees(static_cast<float>(target_170->y_f0+100.0-y_f0), dx);
+                            field_380 = 10.0f;
+                        }
+                    } else {
+                        word_36c = 2;
+                    }
+                }
+                if (word_36c == 1) {
+                    field_380 -= static_cast<double>(0.05f);
+                    motion_004.set_components(field_37c, field_380);
+                    params_35c[SpawnParamHeading] -= 20.0;
+                    if (field_380 < 0.0f) {
+                        if (g_battle_difficulty != DifficultyNormal && g_battle_difficulty != DifficultyEasy) {
+                            if ((x_ec > 1680.0 && facing_104 == -1) ||
+                                (x_ec < -400.0 && facing_104 == 1) ||
+                                (y_f0 > 1280.0f && velocity_y_f8 > 0.0f) ||
+                                (y_f0 < -600.0f && velocity_y_f8 < 0.0f))
+                                word_36c = 2;
+                        } else {
+                            word_36c = 2;
+                        }
+                    }
+                }
+                if (word_36c == 2) {
                     retire();
                     return;
                 }
