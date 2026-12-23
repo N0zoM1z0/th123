@@ -1787,7 +1787,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 color_b_110 -= 20;
                 color_g_111 -= 20;
             }
-            break;
+            if (advance_frame()) --lifetime_34c; if (sequence_index_13e >= 10 && sequence_index_13e <= 14 && sequence_index_13e != 12) set_sprite_uv_size(field_378, 0.0f); if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 8) --lifetime_34c; return;
         case 12:
             if (related_39c == 0) RETIRE();
             if ((related_39c->sequence_index_13e == 11 || related_39c->sequence_index_13e == 14) &&
