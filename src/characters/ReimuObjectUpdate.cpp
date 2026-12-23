@@ -2383,8 +2383,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                 field_384 = static_cast<float>(field_384 - 0.5);
                 if (field_384 <= -15.0)
                     field_384 = -15.0f;
-                params_35c[SpawnParamHeading] =
-                    params_35c[SpawnParamHeading] + field_384;
+                { float &heading = params_35c[SpawnParamHeading]; heading += field_384; }
                 field_378 = static_cast<float>(field_378 + static_cast<double>(0.05f));
                 if (field_378 >= 1.0f)
                     field_378 = 1.0f;
@@ -2409,8 +2408,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                 }
             } else {
                 field_384 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144)) * 10.0);
-                params_35c[SpawnParamHeading] =
-                    params_35c[SpawnParamHeading] + field_384;
+                { float &heading = params_35c[SpawnParamHeading]; heading += field_384; }
                 rotation_12c = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(time_counter_144 * 4.0)) * field_37c);
                 x_ec = static_cast<float>(lookup_orientation_cosine_quantized_abs(-params_35c[SpawnParamHeading]) * params_35c[SpawnParamRadius1] +
@@ -2757,8 +2755,8 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
     if(owner_398->check_469ef0()){word_36c=1;return;}
     facing_104=owner_398->facing_104;
    x_ec=lookup_orientation_cosine_quantized_abs(-params_35c[0])*params_35c[1]*facing_104+owner_398->x_ec;
-   y_f0=lookup_orientation_sine_quantized_abs(-params_35c[0])*params_35c[1]+(owner_398->y_f0+100.0);
-    { float &heading=params_35c[0]; heading+=field_378; }
+   y_f0=(lookup_orientation_sine_quantized_abs(-params_35c[0])*params_35c[1])+(owner_398->y_f0+100.0);
+    params_35c[0]+=field_378;
     field_378+=AS_DOUBLE(0.01f);
     if(field_378>=1.0f)field_378=1.0f;
     params_35c[1]=static_cast<float>(200.0-lookup_orientation_cosine_quantized_abs(static_cast<float>(time_counter_144))*200.0);
