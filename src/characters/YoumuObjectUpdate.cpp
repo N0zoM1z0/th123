@@ -342,7 +342,7 @@ void YoumuObjectUpdateView::update_action_state() {
         }
         velocity_x_f4 = static_cast<float>(velocity_x_f4 * D(0.95f));
         if (velocity_x_f4 < D(0.1f)) velocity_x_f4 = 0.1f;
-        x_ec += facing_104 * velocity_x_f4;
+        x_ec = x_ec + (facing_104 * velocity_x_f4);
         if (advance_frame()) --lifetime_34c;
         if (ENTRY(1)) RETIRE();
         if (ENTRY(2)) RETIRE();
