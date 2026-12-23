@@ -1158,7 +1158,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             break;
         case 5:
         case 6:
-            if (owner_398->hit_stop_196 <= 0)
+            if (owner->hit_stop_196 <= 0)
                 rotation_12c += owner_398->velocity_x_f4 / (scale_x_11c * 310.0) * 360.0;
             if (field_190 == 5) RETIRE();
             if (owner_398->action_id_13c == 520 || owner_398->action_id_13c == 521) {
@@ -1608,11 +1608,11 @@ void ChirnoObjectUpdateView::update_action_state() {
                     target_170->field_1a8 = 17.5f;
                     target_170->field_4be = 100;
                     target_170->slot_08(77);
-                    owner_398->publish_layout_scalar(8.0f);
-                    owner_398->dispatch_character_wave_handle(10);
+                    owner->publish_layout_scalar(8.0f);
+                    owner->dispatch_character_wave_handle(10);
                     owner_398->emit_fighter_effect(4, x_ec, static_cast<float>(y_f0 + 125.0), facing_104, 1);
                     float damage = 1000.0f;
-                    if (owner_398->field_52c == 4) damage = 1250.0f;
+                    if (owner->field_52c == 4) damage = 1250.0f;
                     forward_hit_quantity(static_cast<int>((owner_398->skill_level_6ae * D(0.1f) + 1.0) * damage),
                                          750, 1, 1);
                     RETIRE();
