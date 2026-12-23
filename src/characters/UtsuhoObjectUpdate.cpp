@@ -62,7 +62,7 @@
     }
 #define FIZZLE() \
     { \
-        velocity_x_f4 = velocity_y_f8 = 0; \
+        velocity_y_f8 = velocity_x_f4 = 0; \
         SCALE(scale_x_11c * D(0.9f)); \
         FADE(20); \
     }
@@ -126,7 +126,7 @@
     }
 #define ORB_FADE() \
     { \
-        velocity_x_f4 = velocity_y_f8 = 0; \
+        velocity_y_f8 = velocity_x_f4 = 0; \
         byte_194 = 0; \
         SCALE(scale_x_11c * D(0.97f)); \
         FADE(10); \
@@ -141,7 +141,7 @@
 #define FIZZLE_GLOW() \
     { \
         SCALE(scale_x_11c * D(0.98f)); \
-        velocity_x_f4 = velocity_y_f8 = 0; \
+        velocity_y_f8 = velocity_x_f4 = 0; \
         byte_194 = 0; \
         FADE_GLOW(10); \
     }
@@ -1016,7 +1016,8 @@ void UtsuhoObjectUpdateView::update_action_state() {
     case 812:
         switch (sequence_index_13e) {
         case 0: {
-            float const aim_x = owner_398->frame_158->offset_x_88 * owner_398->facing_104 + owner_398->x_ec;
+            float const aim_x = static_cast<float>(owner_398->frame_158->offset_x_88) * owner_398->facing_104 +
+                                owner_398->x_ec;
             float const aim_y = owner_398->y_f0 - owner_398->frame_158->offset_y_8c;
             rotation_12c = RND(360);
             velocity_x_f4 = (aim_x - x_ec) * 0.5 * facing_104;
@@ -1971,7 +1972,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
     case 825:
         switch (sequence_index_13e) {
         case 0: {
-            float const muzzle_x = owner_398->facing_104 * owner_398->frame_158->offset_x_98;
+            float const muzzle_x = static_cast<float>(owner_398->frame_158->offset_x_98) * owner_398->facing_104;
             float const muzzle_y = static_cast<float>(owner_398->frame_158->offset_y_9c);
             if (owner_398->action_id_13c < 560 || owner_398->action_id_13c > 563) RETIRE();
             field_378 = owner_398->field_7ec - 90.0;
@@ -3910,7 +3911,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             } else {
                 next_sequence_block();
                 rotation_12c = RND(360);
-                velocity_x_f4 = velocity_y_f8 = 0;
+                velocity_y_f8 = velocity_x_f4 = 0;
                 SCALE(1.0f);
                 return;
             }
@@ -4152,7 +4153,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             } else {
                 next_sequence_block();
                 rotation_12c = RND(360);
-                velocity_x_f4 = velocity_y_f8 = 0;
+                velocity_y_f8 = velocity_x_f4 = 0;
                 SCALE(1.0f);
                 return;
             }
@@ -4435,7 +4436,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             if (time_counter_144 > 180 || field_190 != 0) {
                 owner_398->dispatch_character_wave_handle(1);
                 select_sequence(1);
-                velocity_x_f4 = velocity_y_f8 = 0;
+                velocity_y_f8 = velocity_x_f4 = 0;
                 SCALE(1.0f);
                 return;
             }
@@ -4610,7 +4611,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             MOVE();
             if (time_counter_144 > static_cast<int>(params_35c[3]) || field_190 != 0) {
                 next_sequence_block();
-                velocity_x_f4 = velocity_y_f8 = 0;
+                velocity_y_f8 = velocity_x_f4 = 0;
                 SCALE(1.0f);
                 return;
             }
