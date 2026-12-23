@@ -74,7 +74,8 @@ public:
     PatchouliUpdateFighterView *target_170;
     unsigned char unknown_174[0x10];
     short health_184;
-    unsigned char unknown_186[0xa];
+    short max_health_186;
+    unsigned char unknown_188[0x8];
     int field_190;
     unsigned char unknown_194[0x2];
     short hit_stop_196;

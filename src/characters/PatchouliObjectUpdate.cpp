@@ -4624,13 +4624,29 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                     PatchouliUpdateFighterView *owner = owner_398;
-                    if (owner->health_184 <= 0 || word_36e >= 480 ||
-                        (owner->action_id_13c >= FighterSpellActionFirst && owner->action_id_13c <= FighterStoryIdle - 1 &&
-                         (owner->action_id_13c != PatchouliSpellPhotosynthesis || owner->sequence_index_13e == 0))) {
+                    if (owner->health_184 <= 0 || word_36e >= 500 ||
+                        (owner->action_id_13c >= 600 && owner->action_id_13c <= 699 &&
+                         (owner->action_id_13c != 610 || owner->sequence_index_13e == 0))) {
                         word_36c = 2;
                         return;
                     }
-                    if (absolute_scalar_float(owner->x_ec-x_ec) <= 100.0f) owner->word_49e += 10;
+                    if (absolute_scalar_float(owner->x_ec-x_ec) <= 100.0f) {
+                        owner->word_49e += 10;
+                        if (owner_398->health_184 > 0) {
+                            owner_398->health_184 += 3;
+                            if (owner_398->health_184 > owner_398->max_health_186)
+                                owner_398->health_184 = owner_398->max_health_186;
+                            owner_398->word_5e4 += 3;
+                        }
+                    }
+                    if (x_ec > owner_398->x_ec) {
+                        x_ec -= 2.0;
+                        if (owner_398->x_ec > x_ec) x_ec = owner_398->x_ec;
+                    }
+                    if (x_ec < owner_398->x_ec) {
+                        x_ec += 2.0;
+                        if (owner_398->x_ec < x_ec) x_ec = owner_398->x_ec;
+                    }
                 }
                 if (word_36c == 2) {
                     scale_x_11c *= static_cast<double>(0.97f);
