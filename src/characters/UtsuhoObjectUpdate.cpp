@@ -37,8 +37,8 @@
         if (field_380 >= 7.0) field_380 = 7.0f; \
         if (field_380 <= -7.0) field_380 = -7.0f; \
         owner_398->field_74c = field_380; \
-        if ((x_ec < target_170->x_ec && target_170->facing_104 == 1) || \
-            (x_ec > target_170->x_ec && target_170->facing_104 == -1)) \
+        if ((target_170->x_ec > x_ec && target_170->facing_104 == 1) || \
+            (target_170->x_ec < x_ec && target_170->facing_104 == -1)) \
             owner_398->field_74c = -field_380; \
     }
 #define PUBLISH_CORE_BOUNDS() \
@@ -3726,7 +3726,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
     case 862:
         switch (sequence_index_13e) {
         case 0:
-            rotation_12c += field_37c;
+            rotation_12c = rotation_12c + field_37c;
             aux_154->field_e8 = x_ec;
             MOVE();
             if (word_36c == 0) {
