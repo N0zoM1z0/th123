@@ -21,6 +21,8 @@ struct ChirnoUpdateFrameView {
     int offset_x_98;
     int offset_y_9c;
     short state_a0;
+    short field_a2;
+    short field_a4;
 };
 
 struct ChirnoUpdateAuxView {

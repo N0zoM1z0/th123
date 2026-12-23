@@ -185,10 +185,10 @@
                          1, pkt, 3); \
     }
 // Breaks a snowball into flying lumps and a fan of flakes.
-#define SNOWBALL_BURST(action, lump_speed, flake_speed, lift) \
+#define SNOWBALL_BURST(action, lumps, flakes, lump_speed, flake_speed, lift) \
     { \
         float pkt[3]; \
-        for (int n = 0; n < 12; ++n) { \
+        for (int n = 0; n < (lumps); ++n) { \
             pkt[0] = -RND(360); \
             pkt[1] = RND(7) + (lump_speed); \
             pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(10)) > 5) + 8.0); \
@@ -199,7 +199,7 @@
                                                     (pkt[1] * 5.0 * scale_y_120) + y_f0 lift), \
                              facing_104, 1, pkt, 3); \
         } \
-        for (float n = 0; n < 8.0f; n += 1.0) { \
+        for (float n = 0; n < (flakes); n += 1.0) { \
             pkt[0] = static_cast<float>(n * 45.0 - RND(30)); \
             pkt[1] = RND(2) + (flake_speed); \
             pkt[2] = 2; \
@@ -995,7 +995,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 ((x_ec > 1280.0f || x_ec < 0.0f) && owner_398->time_counter_144 >= 30 &&
                  owner_398->sequence_index_13e == 1) ||
                 (owner_398->action_id_13c != 520 && owner_398->action_id_13c != 521)) {
-                SNOWBALL_BURST(815, 3.0, 8.0, );
+                SNOWBALL_BURST(815, 12, 8.0f, 3.0, 8.0, );
                 if (owner_398->action_id_13c == 520 || owner_398->action_id_13c == 521) owner_398->field_7d0 = 1;
                 owner_398->dispatch_character_wave_handle(10);
                 RETIRE();
@@ -1018,7 +1018,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             }
             advance_six(0);
             if (health_184 <= 0 || y_f0 - scale_y_120 * 50.0 + 5.0 < stage_surface_height() || field_190 != 0) {
-                SNOWBALL_BURST(815, 3.0, 8.0, );
+                SNOWBALL_BURST(815, 12, 8.0f, 3.0, 8.0, );
                 owner_398->dispatch_character_wave_handle(10);
                 RETIRE();
             }
@@ -1058,11 +1058,11 @@ void ChirnoObjectUpdateView::update_action_state() {
                     y_f0 = owner_398->y_f0;
                     if (time_counter_144 % 2 == 0) FROST_SPARK(816);
                 } else {
-                    SNOWBALL_BURST(816, 8.0, 13.0, + 100.0);
+                    SNOWBALL_BURST(816, 12, 8.0f, 8.0, 13.0, + 100.0);
                     RETIRE();
                 }
             } else {
-                SNOWBALL_BURST(816, 8.0, 13.0, + 100.0);
+                SNOWBALL_BURST(816, 12, 8.0f, 8.0, 13.0, + 100.0);
                 RETIRE();
             }
             break;
@@ -1101,11 +1101,11 @@ void ChirnoObjectUpdateView::update_action_state() {
                     y_f0 = owner_398->y_f0;
                     if (time_counter_144 % 2 == 0) FROST_SPARK(817);
                 } else {
-                    SNOWBALL_BURST(817, 8.0, 13.0, + 100.0);
+                    SNOWBALL_BURST(817, 12, 8.0f, 8.0, 13.0, + 100.0);
                     RETIRE();
                 }
             } else {
-                SNOWBALL_BURST(817, 8.0, 13.0, + 100.0);
+                SNOWBALL_BURST(817, 12, 8.0f, 8.0, 13.0, + 100.0);
                 RETIRE();
             }
             break;
@@ -1118,7 +1118,118 @@ void ChirnoObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 820:
-        NOT_PORTED(820);
+        switch (sequence_index_13e) {
+        case 0:
+            FOLLOW_RELATED();
+            break;
+        case 1:
+        case 4:
+            SCALE(scale_x_11c * D(0.85f));
+            FADE_OUT(15);
+            break;
+        case 2:
+            SHARD_TUMBLE(1.005f, 0.1f, 5);
+            break;
+        case 3:
+            rotation_12c += field_378;
+            velocity_y_f8 -= D(0.1f);
+            SCALE(scale_x_11c * D(0.98f));
+            FADE(15);
+            break;
+        case 5:
+            if (word_36c == 0) {
+                scale_x_11c = static_cast<float>(scale_x_11c + D(0.08f));
+                if (scale_x_11c > 1.0f) scale_x_11c = 1.0f;
+                scale_y_120 = scale_x_11c;
+                if (owner_398->action_id_13c >= 540 && owner_398->action_id_13c <= 544) {
+                    x_ec = owner_398->facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
+                    y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
+                    if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 1) {
+                        word_36c = 1;
+                        velocity_x_f4 = owner_398->frame_158->field_a2;
+                        velocity_y_f8 = owner_398->frame_158->field_a4;
+                        byte_194 = 1;
+                        return;
+                    }
+                } else {
+                    SNOWBALL_BURST(820, 12, 8.0f, 8.0, 13.0, + 100.0);
+                    RETIRE();
+                }
+            } else {
+                if (field_190 == 5) RETIRE();
+                if (emit_repeated(0, 4, 3)) RETIRE();
+                advance_six(0);
+                advance_phase(2);
+                velocity_y_f8 -= 0.5;
+                if (y_f0 <= stage_surface_height() || field_190 != 0) {
+                    owner_398->publish_layout_scalar(5.0f);
+                    owner_398->dispatch_character_wave_handle(10);
+                    if (y_f0 <= stage_surface_height()) {
+                        float pkt[3];
+                        pkt[0] = 0;
+                        pkt[1] = 0.35f;
+                        pkt[2] = 10.0f;
+                        spawn_unparented(820, x_ec, stage_surface_height(), facing_104, -1, pkt, 3);
+                    }
+                    SNOWBALL_BURST(820, 8, 6.0f, 8.0, 13.0, + 100.0);
+                    RETIRE();
+                }
+            }
+            if (time_counter_144 % 2 == 0) FROST_SPARK(820);
+            STEP();
+            break;
+        case 6:
+            velocity_y_f8 -= D(0.35f);
+            if (field_190 != 0 || (y_f0 <= stage_surface_height() && velocity_y_f8 < 0.0f)) {
+                owner_398->dispatch_character_wave_handle(4);
+                SNOWBALL_BURST(820, 3, 2.0f, 3.0, 3.0, );
+                RETIRE();
+            }
+            STEP();
+            break;
+        case 8:
+        case 9:
+            SHARD_FALL();
+            break;
+        case 10:
+            if (time_counter_144 % 5 == 0) {
+                int flurries = -1;
+                if (owner_398->skill_level_6a6 >= 1) flurries = 1;
+                if (owner_398->skill_level_6a6 >= 3) flurries = 2;
+                if (owner_398->skill_level_6a6 >= 4) flurries = 3;
+                if (word_36c <= flurries) {
+                    ++word_36c;
+                    float pkt[3];
+                    pkt[0] = 0;
+                    pkt[1] = 25.0f;
+                    pkt[2] = 11.0f;
+                    spawn_unparented(820,
+                                     static_cast<float>((RND(10) + 25.0 + word_36c * 70.0) * facing_104 + x_ec),
+                                     static_cast<float>(y_f0 - 150.0), facing_104, 1, pkt, 3);
+                    spawn_unparented(820,
+                                     static_cast<float>(x_ec - (RND(10) + 25.0 + word_36c * 70.0) * facing_104),
+                                     static_cast<float>(y_f0 - 150.0), facing_104, 1, pkt, 3);
+                }
+            }
+            scale_x_11c += params_35c[1];
+            params_35c[1] *= D(0.9f);
+            scale_y_120 = scale_x_11c;
+            if (time_counter_144 >= 20) FADE(15);
+            break;
+        case 11:
+            y_f0 += params_35c[1];
+            params_35c[1] *= D(0.9f);
+            if (y_f0 >= stage_surface_height()) y_f0 = stage_surface_height();
+            if (time_counter_144 >= 15 || field_190 == 8 || field_190 == 4 || field_190 == 6) {
+                byte_194 = 0;
+                scale_x_11c -= D(0.001f);
+                scale_y_120 -= D(0.005f);
+                FADE(10);
+            }
+            break;
+        }
+        STEP();
+        FRAME_EXIT();
 
     case 821:
         NOT_PORTED(821);
