@@ -1605,9 +1605,8 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
         }
             break;
         case 3:
-            rotation_12c = static_cast<float>(rotation_12c + 6.0);
+            rotation_12c += 6.0;
             if (word_36c == 0) {
-                position_relative(150, 65);
                 if (time_counter_144 % 3 == 0) {
                     float copied[3] = {rotation_12c, 0.0f, 4.0f};
                     spawn_unparented(
@@ -1627,6 +1626,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                     word_36c = 1;
                     return;
                 }
+                position_relative(150, 65);
             } else {
                 if (color_a_113 >= 20) {
                     color_a_113 = static_cast<unsigned char>(color_a_113 - 20);
