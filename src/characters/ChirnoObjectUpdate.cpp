@@ -976,7 +976,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             } else {
                 byte_194 = 0;
             }
-            if (params_35c[1] <= time_counter_144) {
+            if (time_counter_144 >= params_35c[1]) {
                 SCALE(scale_x_11c * D(0.99f));
                 FADE(7);
             }
@@ -991,7 +991,7 @@ void ChirnoObjectUpdateView::update_action_state() {
             } else {
                 byte_194 = 0;
             }
-            if (params_35c[1] <= time_counter_144) {
+            if (time_counter_144 >= params_35c[1]) {
                 SCALE(scale_x_11c * D(0.98f));
                 FADE(7);
             }
