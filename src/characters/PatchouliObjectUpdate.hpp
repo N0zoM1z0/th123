@@ -30,6 +30,11 @@ struct PatchouliAuxView {
     unsigned char unknown_000[0xe8];
     float field_e8;
     float field_ec;
+    unsigned char unknown_0f0[0x8];
+    float scale_x_f8;
+    float scale_y_fc;
+    unsigned char unknown_100[0x4];
+    signed char facing_104;
 };
 class PatchouliSequenceSlotsView {
 public:
@@ -210,6 +215,7 @@ public:
     unsigned char advance_frame();
     void update_default_action();
     void release_auxiliary_renderer();
+    void replace_auxiliary(short resource);
     int crossed_surface_descending();
     int selector_random_range(int lower, int upper);
     unsigned char advance_six(int limit);

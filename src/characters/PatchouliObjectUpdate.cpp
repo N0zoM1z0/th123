@@ -269,7 +269,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     turn_heading(0.0f, 2.0f, 100.0f);
                     rotation_12c = params_35c[SpawnParamHeading];
                     motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]+field_378);
-                    advance_six(0);
+                    advance_six(6);
                     advance_phase(2);
                     if (frame_timer_142 >= 180 || field_190 != 0) {
                         velocity_x_f4 = 0.0f;
@@ -422,9 +422,12 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (field_190 != 0 && ++word_36c >= 5) {
-                    word_36c = 0;
-                    field_190 = 0;
+                if (field_190 != 0) {
+                    if (field_190 == 4) byte_194 = 0;
+                    if (++word_36c >= 5) {
+                        word_36c = 0;
+                        field_190 = 0;
+                    }
                 }
                 if (time_counter_144%2 == 0) {
                     float packet[3];
@@ -454,6 +457,74 @@ void PatchouliObjectUpdateView::update_action_state()
                             retire();
                             return;
                         }
+                    }
+                    break;
+                }
+            case 12:
+                {
+                    if (time_counter_144 % 4 == 0) rotation_12c = RANDOM_FLOAT(360);
+                    scale_x_11c = static_cast<float>(RANDOM_FLOAT(20)*static_cast<double>(0.01f) + static_cast<double>(0.9f));
+                    scale_y_120 = scale_x_11c;
+                    velocity_y_f8 -= gravity_100;
+                    double currentY;
+                    if (velocity_y_f8 <= 0.0f && (currentY = y_f0, stage_surface_height() >= currentY)) {
+                        if (currentY = y_f0, currentY - stage_surface_height() <= 10.0) {
+                            velocity_y_f8 = 0.0f;
+                            velocity_x_f4 = 3.0f;
+                            y_f0 = stage_surface_height();
+                        } else {
+                            word_36c = 1;
+                            byte_194 = 0;
+                            gravity_100 = velocity_y_f8 = velocity_x_f4 = 0.0f;
+                        }
+                    }
+                    if (word_36c == 0) {
+                        advance_six(6);
+                        if (byte_194 > 0 && time_counter_144 < 60) {
+                            if (field_190 != 0) {
+                                if (field_190 == 4) byte_194 = 0;
+                                if (field_190 == 6) {
+                            float packet[3];
+                                    packet[2] = 10.0f;
+                                    for (int count = 0; count < 8; ++count) {
+                                        packet[0] = RANDOM_FLOAT(360);
+                                        packet[1] = static_cast<float>(RANDOM_FLOAT(8) + 8.0);
+                                        spawn_unparented(801, x_ec, y_f0, facing_104, 1, packet, 3);
+                                    }
+                                    word_36c = 1;
+                                    byte_194 = 0;
+                                    return;
+                                } else {
+                                    if (++word_36e >= 10) {
+                                        word_36e = 0;
+                                        field_190 = 0;
+                                    }
+                                }
+                            }
+                            if (time_counter_144 % 2 == 0) {
+                                float packet[3] = { RANDOM_FLOAT(360), static_cast<float>(RANDOM_FLOAT(3) + 3.0), 10.0f };
+                                spawn_unparented(801, x_ec, y_f0, facing_104, 1, packet, 3);
+                            }
+                        } else {
+                            float packet[3];
+                            packet[2] = 10.0f;
+                            for (int count = 0; count < 8; ++count) {
+                                packet[0] = RANDOM_FLOAT(360);
+                                packet[1] = static_cast<float>(RANDOM_FLOAT(8) + 8.0);
+                                spawn_unparented(801, x_ec, y_f0, facing_104, 1, packet, 3);
+                            }
+                            word_36c = 1;
+                            byte_194 = 0;
+                            return;
+                        }
+                    } else {
+                        if (color_a_113 < 20) {
+                            retire();
+                            return;
+                        }
+                        color_b_110 -= 20;
+                        color_g_111 -= 20;
+                        color_a_113 -= 20;
                     }
                     break;
                 }
@@ -2156,37 +2227,74 @@ void PatchouliObjectUpdateView::update_action_state()
             if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 1) retire();
             return;
         }
+#define ERUPT() \
+    do { \
+        replace_auxiliary(990); \
+        aux_154->scale_y_fc = aux_154->scale_x_f8 = 10.0f; \
+        aux_154->field_e8 = x_ec; \
+        aux_154->field_ec = stage_surface_height(); \
+        aux_154->facing_104 = facing_104; \
+        select_sequence(2); \
+        owner_398->dispatch_character_wave_handle(20); \
+        float packet[3] = { params_35c[0], 0.3f, 6.0f }; \
+        spawn_unparented(827, x_ec, y_f0, facing_104, 1, packet, 3); \
+    } while (0)
     case PatchouliObjectUnlistedSkillSlot4:
         {
             if (field_190 == th123::CollisionClashOverpowered) {
                 retire();
                 return;
             }
-            if (sequence_index_13e == 0) {
+            if (sequence_index_13e == 0 || sequence_index_13e == 1) {
                 velocity_y_f8 -= static_cast<double>(0.1f);
                 if (velocity_y_f8 <= 0.0f) velocity_y_f8 = 0.0f;
                 if (emit_repeated(ScatterOnOwnerHit, 0, 5)) {
                     retire();
                     return;
                 }
+                if (word_36c == 0) {
+                    if (owner_398->action_id_13c >= 570 && owner_398->action_id_13c <= 574) {
+                        if (owner_398->sequence_index_13e == 2) word_36e = 1;
+                        if (owner_398->sequence_index_13e == 4 && owner_398->byte_7f4 != 0) word_36c = 1;
+                    } else if (word_36e == 0) {
+                        select_sequence(5);
+                        return;
+                    }
+                    if (word_36e != 0) {
+                        field_380 += 1.0;
+                        if (field_380 >= params_35c[3]) {
+                            ERUPT();
+                            return;
+                        }
+                    }
+                } else {
+                    if ((owner_398->input_b_760 == 0 || time_counter_144 >= 300) && sequence_index_13e == 0) word_36e = 1;
+                    if ((owner_398->input_c_764 == 0 || time_counter_144 >= 300) && sequence_index_13e == 1) word_36e = 1;
+                    if (word_36e != 0) {
+                        field_380 += 1.0;
+                        if (field_380 >= params_35c[3]) {
+                            if (sequence_index_13e == 0) {
+                                ERUPT();
+                                return;
+                            } else {
+                                ERUPT();
+                                return;
+                            }
+                        }
+                    }
+                }
                 field_378 += 3.0;
                 if (field_378 > 90.0f) field_378 = 90.0f;
-                rotation_12c = static_cast<float>(lookup_orientation_cosine_quantized_abs(field_378)*360.0+params_35c[SpawnParamHeading]);
-                if (time_counter_144 >= 60) {
-                    velocity_y_f8 = 0.0f;
-                    next_sequence_block();
-                    return;
-                }
+                rotation_12c = lookup_orientation_cosine_quantized_abs(field_378)*field_37c + params_35c[0];
             }
-            if (sequence_index_13e == 1) {
-                motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
+            if (sequence_index_13e == 2) {
                 aux_154->field_e8 = x_ec;
                 aux_154->field_ec = stage_surface_height();
+                motion_004.set_components(params_35c[0], params_35c[1]);
                 advance_six(0);
                 double currentY = y_f0;
                 if (stage_surface_height() >= currentY) {
-                    velocity_y_f8 = 0.0f;
-                    velocity_x_f4 = 0.0f;
+                    velocity_x_f4 = velocity_y_f8 = 0.0f;
                     next_sequence_block();
                     return;
                 }
@@ -2194,49 +2302,101 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                params_35c[SpawnParamSpeed] += 1.0;
-                rotation_12c = params_35c[SpawnParamHeading];
-                motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                if (field_190 != 0 && field_190 == th123::CollisionGrazed) {
-                    ++byte_194;
-                    field_190 = 0;
+                float packet[3] = { params_35c[0], 0.0f, 8.0f };
+                spawn_unparented(827, x_ec, y_f0, facing_104, -1, packet, 3);
+                params_35c[1] += 1.0;
+                rotation_12c = params_35c[0];
+                motion_004.set_components(params_35c[0], params_35c[1]);
+                advance_six(0);
+                if (field_190 == 2 || field_190 == 4 || field_190 == 8) {
+                    velocity_x_f4 = static_cast<float>(-RANDOM_FLOAT(50)*static_cast<double>(0.1f) - 6.0);
+                    velocity_y_f8 = static_cast<float>(RANDOM_FLOAT(9) + 3.0);
+                    select_sequence(5);
+                    return;
                 }
-            }
-            if (sequence_index_13e == 2) {
-                aux_154->field_e8 = x_ec;
-                aux_154->field_ec = stage_surface_height();
-                if (color_a_113 >= 5) {
-                    color_a_113 -= 5;
-                } else {
-                    retire();
+                if (x_ec > 1480.0f || x_ec < -200.0) {
+                    --lifetime_34c;
                     return;
                 }
             }
             if (sequence_index_13e == 3) {
+                aux_154->field_e8 = x_ec;
+                aux_154->field_ec = stage_surface_height();
+                if (color_a_113 < 5) {
+                    retire();
+                    return;
+                }
+                color_a_113 -= 5;
+            }
+            if (sequence_index_13e == 4) {
                 if (!related_39c) {
                     retire();
                     return;
                 }
-                x_ec = static_cast<float>(static_cast<double>(related_39c->facing_104) *
-                                                    related_39c->velocity_x_f4 +
-                                                related_39c->x_ec);
+                x_ec = related_39c->facing_104*related_39c->velocity_x_f4 + related_39c->x_ec;
                 y_f0 = related_39c->velocity_y_f8+related_39c->y_f0;
                 rotation_12c = related_39c->rotation_12c;
-                if (color_a_113 >= 5) {
-                    color_a_113 -= 5;
-                } else {
+                if (related_39c->sequence_index_13e >= 2) {
                     retire();
                     return;
                 }
+                if (color_a_113 < 5) {
+                    retire();
+                    return;
+                }
+                color_a_113 -= 5;
             }
-            if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1060.0 || y_f0 < -100.0) {
+            if (sequence_index_13e == 5) {
+                rotation_12c -= 30.0;
+                velocity_y_f8 -= 0.5;
+                double currentY;
+                if (velocity_y_f8 < 0.0f && (currentY = y_f0, stage_surface_height() >= currentY))
+                    velocity_y_f8 *= -0.75;
+                if (color_a_113 < 6) {
+                    retire();
+                    return;
+                }
+                color_a_113 -= 6;
+            }
+            if (sequence_index_13e == 6) {
+                scale_x_11c += params_35c[1];
+                scale_y_120 *= static_cast<double>(0.92f);
+                params_35c[1] *= static_cast<double>(0.9f);
+                if (color_a_113 < 6) {
+                    retire();
+                    return;
+                }
+                color_a_113 -= 6;
+            }
+            if (sequence_index_13e == 7) {
+                scale_x_11c += params_35c[1];
+                scale_y_120 = scale_x_11c;
+                params_35c[1] *= static_cast<double>(0.9f);
+                if (params_35c[1] <= 0.01f) params_35c[1] = 0.01f;
+                if (color_a_113 < 10) {
+                    retire();
+                    return;
+                }
+                color_a_113 -= 10;
+            }
+            if (sequence_index_13e == 8) {
+                scale_x_11c += static_cast<double>(0.01f);
+                scale_y_120 *= static_cast<double>(0.99f);
+                if (color_a_113 < 12) {
+                    retire();
+                    return;
+                }
+                color_a_113 -= 12;
+            }
+            if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1060.0f || y_f0 < -100.0) {
                 retire();
                 return;
             }
             MOVE();
-            STEP();
+            if (advance_frame()) --lifetime_34c;
             return;
         }
+#undef ERUPT
     case PatchouliObjectDoyouSpear:
         {
             if (field_190 == th123::CollisionClashOverpowered) {
