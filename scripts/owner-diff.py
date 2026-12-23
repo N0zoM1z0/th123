@@ -36,6 +36,7 @@ OWNERS = {
     "reimu": (0x4B1070, 40128, 200),
     "youmu": (0x57D0B0, 0x5857D0 - 0x57D0B0, 200),
     "utsuho": (0x7BA1F0, 0x7CEF20 - 0x7BA1F0, 200),
+    "chirno": (0x6FDFF0, 0x7120D0 - 0x6FDFF0, 200),
 }
 
 spec = importlib.util.spec_from_file_location("coff", ROOT / "scripts/compare-coff-function.py")
@@ -109,7 +110,7 @@ class Owner:
 
     def dispatch(self, code):
         """Offsets of the outer index table and jump table."""
-        m = re.search(rb"\x0f\xb6\x80(....)\xff\x24\x85(....)", code[:200], re.S)
+        m = re.search(rb"\x0f\xb6\x80(....)[\x50-\x57]?\xff\x24\x85(....)", code[:200], re.S)
         return tuple(struct.unpack("<I", m.group(i))[0] - self.address for i in (1, 2))
 
     def blocks(self, code):
