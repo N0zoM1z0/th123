@@ -1,5 +1,8 @@
 # TH123 accepted checkpoint notes
 
+Historical notes. Private `.analysis/` evidence paths cited below may no longer
+exist; an accepted unit is still reproducible from `src/` and the ledgers.
+
 Counts and context-specific provider status in older entries describe their
 checkpoint, not the current tree.
 For current work and pending candidates read [RE_HANDOFF.md](RE_HANDOFF.md);

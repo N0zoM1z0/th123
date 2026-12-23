@@ -1,106 +1,175 @@
 # TH123 reconstruction handoff
 
-Source/ledger checkpoint: `b3d3902` (2026-12-13). The target is the original
-Japanese TH123 1.10a. At this checkpoint, [PROGRESS.md](PROGRESS.md) records
-**1,899 exact owners**, **1,286,774 callable bytes** and **1,329,721 owned
-bytes** with switch tables. Callable coverage is **28.33% of `.text`**, not a
-measure of authored-only coverage or a runnable reconstructed executable.
-There is no demonstrated whole-product link or 100% target match.
+Updated 2026-12-23. The target is the original Japanese TH123 1.10a.
+[PROGRESS.md](PROGRESS.md) records **1,901 exact owners**, **1,403,683 callable
+bytes** and **1,448,889 owned bytes** with switch tables, which is **30.90% of
+`.text`** by callable bytes. There is no whole-product link and no 100% match.
 
 ## Before changing code
 
-1. Read [AGENTS.md](../AGENTS.md) and [RE_WORKFLOW.md](RE_WORKFLOW.md). Work
-   against `resources/th123.exe` and the pinned VC8 SP1 profile. Use TH105 or
-   TH075 only as read-only references, and verify every binding against TH123.
-2. Check `config/matches.csv` by **target address** and look up the recipe in
-   `config/match-units.toml`. Those ledgers override historical notes, private
-   `CURRENT` snapshots, and the unreviewed boundaries in `config/functions.csv`.
-   A checked-in source file or a match of one switch case does not imply credit.
-3. Pick one large owner. Start from its best verified candidate and audit,
-   then compile one meaningful source change at a time. Keep the pinned
-   compiler and headless analyzer serial; reuse existing analysis and use
-   `nice -n 10` for exploratory builds. Preserve the complete function,
-   jump/index tables, literal bytes, relocations and associated EH.
-4. Only after zero differences, register the complete owner, cold-replay it
-   and any other affected units, run `scripts/progress.py`, validate tracking,
-   and commit a small coherent checkpoint. Do not blanket-replay `--all`.
+1. Read [AGENTS.md](../AGENTS.md) and [RE_WORKFLOW.md](RE_WORKFLOW.md).
+2. Check `config/matches.csv` by **target address** before starting anything.
+   The ledgers override notes and the unreviewed boundaries in
+   `config/functions.csv`.
+3. Commit messages are plain and descriptive: no model prefix, no trailers.
+4. Replay only the units your change affects. Never run `--all` routinely.
+5. Other reconstruction projects may be compiling on the same machine. Watch
+   CPU and memory and leave their processes alone.
 
-For historical findings, including prior case experiments, the previous
-2,109-line handoff is preserved unchanged in Git:
+The project owner's standing priority is the largest and hardest functions,
+one at a time, with their small related functions, rather than easy small ones.
+
+## Comparing a large owner
+
+`scripts/owner-diff.py` covers the five unfinished object updates:
 
 ```bash
-git show b3d3902:docs/RE_HANDOFF.md
+python3 scripts/owner-diff.py reimu             # differing instructions per action
+python3 scripts/owner-diff.py reimu 815 8       # hunks of one action, with source lines
+python3 scripts/owner-diff.py reimu --check     # literal values, symbol bindings, case order
+python3 scripts/owner-diff.py reimu --flow      # lockstep control-flow walk
 ```
 
-Its older sections report results at the stated commit, not current status.
-[RE_REFERENCE.md](RE_REFERENCE.md) maps roster slots and layout caveats;
-[RE_CHECKPOINTS.md](RE_CHECKPOINTS.md) records additional accepted work.
+Run `--check` and `--flow` before blaming the compiler. The per-action diff
+normalises relocated operands and branch targets, so it can hide a wrong
+constant, callee or jump. On 2026-12-23 these checks found a `0.1f` that should
+have been `0.2f` (Reimu), a `3.0` that should have been `1.5` (Patchouli), and
+`default:` cases calling `advance_frame()` where native calls
+`update_default_action()` (Reimu and Patchouli). To add an owner, extend the
+`OWNERS` table in the script.
 
-## Resume here: large nonexact owners
+## Unfinished object updates
 
-Sizes below are native **callable / complete payload** bytes. Residuals describe
-named witnesses, not a claim of acceptance or runtime equivalence. Prioritize
-finishing whole large owners over adding unrelated small matches.
+All five have every native action ported, none is registered in the ledgers,
+and `--check` reports no wrong literal or binding and the right case order.
+Figures are from `owner-diff.py` on 2026-12-23. Ordered by how few differences
+remain.
 
-| Owner | State and source to resume |
-| --- | --- |
-| **Alice object update** `00527280`, 87,760 / 89,084 | `src/characters/AliceObjectUpdate.cpp` (every native case ported; updated 2026-12-23, after the checkpoint above). Emits 89,144 B with the native frame and packet slots; a lockstep control-flow walk finds no behaviour, literal or receiver difference. Parked on compiler allocation only: x87 0.0f/5.0f order at an 852 join (one more counted 0.0f reference fixes it and gives 89,100 B), constants 2/9 not hoisted at the 858 switch, zero-register placement in 831, register swaps in 849/900/805. Compare with `.analysis/alice/cfgcmp.py` and `constcheck.py`. |
-| **Komachi fighter action state** `006448B0`, 72,012 / 73,104 | `.analysis/komachi-f28-next/505-506-reuse-packet/KomachiActionState.{cpp,hpp}` and sibling `CURRENT.md`. Frame `0x4F0` and full extent agree; 530/531 exit hosts, 550/551 shared continuation, and 601/604 loop layout remain open. |
-| **Suika fighter action state** `005EE620`, 101,293 / 103,008 | `.analysis/suika-f28-next/CURRENT.md`. The original pair in `.analysis/actionstate-port/work/suika/` is the comparison baseline (emits 103,072 B). `flight-late-label/` is a useful 214/217 source lead, not a replacement (emits 102,800 B). Compare the native `0x6B8` frame and 605 packet/timing paths. |
-| **Aya object update** `006800F0`, 22,930 / 23,456 | `.analysis/wip/characters/AyaObjectActionState.{cpp,hpp}` and `.analysis/aya-constant-next/{CURRENT.md,probe-unit.toml,strict-result.json}`. **141 unequal bytes**, including moved relocation operands; 129 was the structural-only count. |
-| **Patchouli object update** `00558DF0`, 63,436 / 64,496 | `src/characters/PatchouliObjectUpdate.cpp` (all native actions ported; updated 2026-12-23). Emits 64,528 B; a lockstep control-flow walk (`.analysis/patchouli/cfgcmp.py`) finds only operand-order and packet-push differences. Parked on: (1) x87 operand order of `rotation_12c += field_378` differs by region (native loads rotation first at 801-820, 848-850, 900-920); (2) action 801 state 0 loads facing into EAX instead of ECX, so other states cannot share its full movement tail. Compare with `casecmp.py` and `tails.py`; search placement with `flips.py`/`triples.py`. Not registered in the ledgers. |
-| **Reimu object update** `004B1070`, 39,788 B (function extent 40,128 with tables) | `src/characters/ReimuObjectUpdate.cpp` (rebuilt from the v1.10a disassembly, 2026-12-23; `.analysis/reimu/translate.py` must not be rerun). Emits 40,144 B, 32 differing lines; `casecmp.py` shows every action exact except 815 and 910; `constcheck.py` and `symcheck.py` check clean and `cfgcmp.py` diverges only at those two residuals. Parked on: (1) 815 keeps zero in `ebx` where native tests and stores immediates; it appears once other actions compile alongside it (`bisect815.py`, `h815.py`); (2) one 910 heading add loads `field_378` before `params_35c[0]`, and which form fixes it changes with unrelated edits. Not registered in the ledgers. |
-| **Sakuya object update** `00501BE0`, 45,090 / 45,800 | `src/characters/SakuyaObjectUpdate.cpp` (all 39 native actions; rebuilt from the v1.10a disassembly, updated 2026-12-23; the older `.analysis/sakuya-object-next` files no longer exist). Emits 45,820 B with 72 differing instructions; literals and callee addresses check clean. Parked on: (1) paired wall-bounce checks emit `fld vx; fmulp` where native has `fmul [vx]` (803, 811, 816, 849, 856, 858, 860, 900). An `else` or early `return` between the checks gives `fmul` but changes the flow, and testing `x_ec` first gives `fmul` but reorders the tests; (2) 815 loads 0.0/1.0 in the opposite order; (3) `rotation_12c + params[1]` add order (859, 862, 901); (4) 823 cases 5 and 9 are identical in native but VC8 merges them when written identically; (5) 821 and 823 small scheduling. Compare with `.analysis/sakuya/casecmp.py` (per action), probe spellings with `var.py`. Not registered in the ledgers. |
-| **Meirin object action entry** `00738F70`, 10,566 / 10,936 | `src/characters/MeirinObjectActionEntry.cpp`; the signed range and scale-reload revision emits the native extent but is nonexact. Frame `0x18` versus native `0x14`, x87 lifetimes and shared-tail layout remain. `.analysis/gpt-62-object-entry/MeirinIntervals.{shape,stack}` is navigation, not an oracle. |
-| **Other fighter action-state roots (`F+28`)** | Of 21 roster owners, only **Yukari** is exact. Suwako `00765AB0` is the largest inventory candidate (114,444 callable B; boundary still to review). `.analysis/actionstate-port/HANDOFF.md` indexes the other TH105-based ports. Re-establish owner/table boundaries and frame sizes before relying on per-case scores. |
+| Owner | Native callable / payload | Emits | Differing instructions |
+| --- | --- | ---: | --- |
+| **Reimu** `004B1070` | 39,397 / 40,128 | 40,144 | 32: 815 (26), 910 (5), 817 (1) |
+| **Udonge** `00636360` | 44,079 / 44,969 | 45,081 | 36: 849 (31), 900 (2), 852/910/920 (1 each) |
+| **Sakuya** `00501BE0` | 45,090 / 45,800 | 45,820 | 72 over 14 actions, largest 815 (26) |
+| **Alice** `00527280` | 87,760 / 89,084 | 89,144 | 81: 852 (26), 849 (24), 858 (15), 900 (8), 940 (4), 831 (3), 805 (1) |
+| **Patchouli** `00558DF0` | 63,436 / 64,496 | 64,528 | 140: 801 (73), the rest 8 or fewer per action |
 
-### Narrow next decisions
+Sources are `src/characters/<Name>ObjectUpdate.{cpp,hpp}`.
 
-- **Komachi:** the start of 505/506 must reuse the 811 spawn packet for the
-  817 ring. Keep that source and its stack-home proof. `trace.jsonl` shows
-  ordinary early suffix merging removes 551's next-block tail before
-  the charged-sequence tail is pooled; reordering both case bodies is
-  not a fix for the whole owner.
-- **Aya:** the extra constant-5 load already exists in lowered IR before
-  `Color`; register selection merely assigns EDI. See `trace-color-bounded.jsonl`.
-  Native uses immediate comparisons and pushes. Avoid repeating source
-  variations that only rename or relocate a local.
+- **Reimu.** 815 keeps zero in `ebx` where native tests and stores immediates.
+  It only happens once other actions compile alongside it
+  (`.analysis/reimu/h815.py`, `bisect815.py`); about 150 spellings did not move
+  it. One 910 heading add loads `field_378` before `params_35c[0]`. 817 is loop
+  alignment that follows from the sizes.
+- **Udonge.** 849 (melee endings, `63C3A4`-`63C50F`) is the only real
+  difference: native shares one "owner hit stop is zero, advance or retire" tail
+  after cases 1/2 and lets case 7 jump into the 5/6 fade block. Thousands of
+  source mutations did not reproduce it. A new attempt needs a new idea, such as
+  which pre-merge `c2.dll` pass orders the join blocks.
+  `.analysis/udonge/mini.py` compiles case 849 alone.
+- **Sakuya.** (1) Paired wall-bounce checks emit `fld vx; fmulp` where native
+  has `fmul [vx]` (803, 811, 816, 849, 856, 858, 860, 900); an `else` or early
+  `return` between them gives `fmul` but changes the flow. (2) 815 loads 0.0 and
+  1.0 in the opposite order. (3) `rotation_12c + params[1]` add order
+  (859, 862, 901). (4) 823 cases 5 and 9 are identical in native, but VC8 merges
+  them when written identically.
+- **Alice.** Compiler allocation only: x87 0.0f/5.0f order at one 852 join,
+  constants 2/9 not hoisted at the 858 switch, zero-register placement in 831,
+  register swaps in 849/900/805. Vetoing one `UndoRegCandidate` call in `c2.dll`
+  for almost any 0.0f load fixes all of 852
+  (`.analysis/tools/veto_undo.gdb.py`), so one more counted 0.0f reference in
+  source would do it. About 500 mutations did not find one.
+- **Patchouli.** x87 operand order of `rotation_12c += field_378` differs by
+  region, and 801 state 0 loads facing into EAX instead of ECX, so other states
+  cannot share its movement tail. The newer spelling levers below have only
+  been tried on a few lines here; a greedy search
+  (`.analysis/tools/greedy.py .analysis/patchouli/casecmp.py`) was stopped early
+  after improving one line. This is the least exhausted of the five.
 
-## Accepted work not to redo
+Also open: **Meirin object action entry** `00738F70` (10,566 / 10,936),
+`src/characters/MeirinObjectActionEntry.cpp`. Frame `0x18` versus native
+`0x14`, x87 lifetimes and shared-tail layout remain.
 
-| Unit or group | Verified state at the checkpoint |
-| --- | --- |
-| `yukari-fighter-action-state` `005CA930` | **70,138 / 71,416 B**; nine tables and 2,139 relocations, including 827 literal sites. Live facing field reference in `clamp826` recovers native x87. `src/characters/YukariActionState.cpp`; `.analysis/yukari-f28-next/strict.json`. |
-| `scenario-native-command-update` `00460900` | **6,584 / 6,692 B**; 27 jump entries, 307 body relocations, complete EH with 23 associated relocations. `src/battle/ScenarioNativeUpdate.cpp`. Keep the checked wait erase distinct from the continuation erase and the live deque-head origin distinct from the cursor snapshot. `.analysis/scenario-command-owner-next/{command-update-closure.json,command-update-cold.log}`. |
-| Scene character install `0045EF50`, event cleanup `004281F0` | **697 B** with EH, and **10 B** with the `CloseHandle` relocation. Both exact; the folded event destructor is counted once. `.analysis/scenario-install-next/{cold.log,pair-aliases.json}`. |
-| Base reset `0046B9A0`, arcade setup `00483200`, phase dispatch `00482E50` | **1,525 B**, **1,366 B**, **331 B** exact. Historical two-byte reset and arcade candidates are superseded. See commits `ae649a9`, `04e45a8`, `2696564`. |
-| Collision preparation `00465E10`, tile render `00409DF0` | **2,138 B** in the actual geometry TU, **756 B** in the real linked number-render graph. The standalone COFF tile candidate is not the accepted witness. See `669380d`, `11ed116`. |
-| Linked design dependencies | Gauge init `0041B390/360`, rectangle-vector constructor `0040C920/163` and count assignment `0040C5F0/105` are exact in `design-loader-v1`. Checked storage `40CE60`, `40CF40`, `40CF70`, `40D0C0`, `40D0F0` also have exact rows. The loader itself does not. |
-| Script destructor `00405660`, tree increment `00406420` | Both already exact in `file-loading-v1`; don't promote the older parked proposals again. The line parser, map find, and `clear_commands` `004056C0` remain open. |
+## Lost candidates: do not look for them
 
-## Other substantial open work
+Earlier handoffs pointed to private sources under `.analysis/` that are no
+longer on disk and were never in Git. Treat these owners as unported:
 
-- **Select/design loaders.** `CSelect` ctor `00424280` owns 5,529 B through
-  the RET at `00425818`. `CDesignBase::load` `0040B310` owns 2,666 / 2,696 B
-  and is source context in `src/ui/DesignBaseLoad.cpp`. Actual `design-loader-v1`
-  context matters for private LTCG ABIs. `.analysis/select-constructor-next/CURRENT.md`
-  indexes the owner and `.analysis/design-loader-front-next/` holds newer probes.
-  Assignment outlining emits 2,624 B for the caller; the follow-up CIL number
-  field probe emits 2,716 B and still differs in lifetime and list joins.
-  Texture `_Insert_n` `0040CB60/628` is open: reallocation inlines `_Ufill`,
-  whereas the spill arm calls it; verify EH as well. Texture file wrapper
-  `00405030/99` and allocator `004026A0/364` also remain open. See the old
-  handoff's select/design section for call sites and the bitmap probes.
+- Aya object update `006800F0` (last reported 141 unequal bytes; the obstacle
+  was an extra constant-5 register load where native uses immediates).
+- Komachi fighter action state `006448B0`, Suika fighter action state
+  `005EE620`, and the other TH105-based `F+28` ports except exact Yukari.
+- Probes and notes for the select/design loaders, balloon render, timeline
+  loader and score load.
+
+`.analysis/ghidra/` exports, `rtti-vtables.json` and the old `accepted.json`
+evidence files cited by historical notes are also gone. Exact units are not
+affected: each rebuilds from `src/` and the ledgers.
+
+## Untouched large targets
+
+Object updates with no source: Utsuho `007BA1F0` (83,809), Chirno `006FDFF0`
+(80,537), Sanae `0074F190` (71,594), Suwako `007876D0` (70,611), Namazu
+`007EE460` (37,054), Meirin `007304D0` (34,486), Youmu `0057D0B0` (33,899), and
+Aya as above. Fighter action states (`F+28`) are the largest group: of 21 only
+Yukari is exact, the biggest being Suwako `00765AB0` (114,444). Sizes are
+callable bytes from the inventory. The full roster is in
+[RE_REFERENCE.md](RE_REFERENCE.md).
+
+A method that worked for Patchouli, Sakuya and Reimu: draft from the TH105
+source (`.analysis/tools/draft_from_th105_example.py`), rewrite each differing
+action from the annotated native disassembly (`.analysis/reimu/ann.py`), then
+run `--check` and `--flow`. New v1.10a-only actions written from native often
+match on the first compile; trust native over TH105 whenever they disagree.
+Never point a draft generator at a file in `src/` that has been edited by hand.
+
+## Levers that have closed VC8 differences
+
+- **Case order.** VC8 lays blocks out in source order. Sorting Reimu's cases by
+  native address took it from 1,353 differing lines to 91.
+- **Tail merges.** Whether a case ends in its own `return` or `break`s to shared
+  code decides which identical tail survives. Search pairs of flips
+  (`.analysis/tools/pairs_search_example.py`), or trace `c2.dll` (below).
+  Adjacent retire tests written as one `||` or as two `if`s also differ.
+- **x87 operand order.** Try `{float &h = x; h += y;}`, `{float s = a; a = s + b;}`,
+  parentheses around a product, or an int term in a local. The winning form can
+  flip after unrelated edits, so settle it last.
+- **Comparison direction.** `> N` against `>= N+1`, and `0.0f == x` against
+  `x == 0.0f`, change branches and block placement.
+- **Allocation.** An inline accessor changes load order; narrowing a
+  byte-sourced `const int` to `const char` can restore a register swap. A whole
+  register swap across a large action has also turned out to be a **missing
+  statement**, so read the native stores first.
+- **Return types** show in the test (`test al,al` needs a byte return).
+
+## Tracing the compiler
+
+`.analysis/tools/gdbcl.py SRC OBJ SCRIPT` runs one compile under gdb with a
+private, trap-patched copy of the pinned `bin` directory. The copies were removed
+to save space; recreate them by copying `.tools/msvc80-sp1/bin` and changing one
+byte of `c2.dll` from `0x83` to `0xCC`:
+
+| Copy | File offset | Script | Purpose |
+| --- | --- | --- | --- |
+| `build/traced/bin` | `0x306C0` | `trace_merge.gdb.py` | tail-merge decisions |
+| `build/traced_ra/bin` | `0x588E0` | `veto_undo.gdb.py` | register-candidate undo (`TRACE_DIR=build/traced_ra`) |
+
+A Ghidra project of `c2.dll` is kept in `build/c2ghidra/`
+(`.analysis/tools/c2dec.sh`). In the tail merger, `10B2CCF0` walks tuples and
+`10B306C0` compares referrers; a match needs more than 20 bytes of common suffix.
+
+## Other open work
+
+- **Select/design loaders.** `CSelect` constructor `00424280` (5,529 B through
+  the `RET` at `00425818`); `CDesignBase::load` `0040B310` (2,666 / 2,696 B),
+  context in `src/ui/DesignBaseLoad.cpp`. The actual `design-loader-v1` graph
+  matters for private LTCG ABIs. Texture `_Insert_n` `0040CB60` (628 B): native
+  inlines `_Ufill` on reallocation but calls it from the spill arm. Texture file
+  wrapper `00405030` and allocator `004026A0` are open.
 - **Scene render and timeline.** `src/battle/ScenarioBalloonRender.cpp`
-  for `0045B0D0` emits 1,333 B versus native 1,329 B; not exact. Preserve
-  the native pivot/scale writes and signed half-width conversion while
-  resolving clamp joins and x87 argument homes. See `.analysis/balloon-render-next/`.
-  `0045A660` timeline loader owns 2,098 / 2,232 B; start from
-  `.analysis/gpt-web-scenario-close/TimelineLoader-typed.cpp`. Neither the
-  exact scene command dispatcher nor its dependencies close these owners.
-- **Score load** `00433330`, complete 1,672 B, not the shorter inventory
-  entry. `.analysis/score-load-next/CURRENT.md` indexes the private reader
-  and six SIB differences; the associated EH still needs full verification.
+  (`0045B0D0`) emits 1,333 B against 1,329. Timeline loader `0045A660`
+  (2,098 / 2,232 B) has no source.
+- **Score load** `00433330`, complete 1,672 B, not the shorter inventory entry.
+- **Script commands** `004056C0` (`clear_commands`), the line parser and map find.
 
 ## Verification and transfer
 
@@ -110,22 +179,13 @@ python3 scripts/verify-toolchain.py
 python3 scripts/validate-tracking.py
 python3 scripts/progress.py --check
 python3 scripts/ci.py
-# Example only if this source or one of its inputs changes:
-# python3 scripts/replay-exact-units.py --unit yukari-fighter-action-state
 ```
 
-For comparison-only inspection, `scripts/compare-coff-function.py --unit NAME`
-reads an existing object; `scripts/compare-linked-function.py --unit NAME`
-checks a linked witness and its receipt. Linked receipts may be stale when a
-shared manifest fingerprint or parser version changes. The handoff audit
-recompared six retained COFF owners exactly and reproduced the 141-byte
-Aya residual (the Marisa and Tenshi object updates have since closed). Five retained linked checks rejected stale inputs
-(design loader and number-render fingerprints, file-loading parser versions).
-These are **not new cold-replay failures**: when working on one of those graphs,
-regenerate its selected witness with the registered cold-replay recipe. Do not
-edit receipt hashes or claim that an unchecked linked witness passed.
+A plain clone does not carry the game, compiler, analyzer project or
+`.analysis/`; see [RE_ARTIFACTS.md](RE_ARTIFACTS.md) for what to transfer.
+Linked receipts may be stale when a shared manifest fingerprint or parser
+version changes; regenerate them with the registered cold-replay recipe, never
+by editing hashes.
 
-A plain clone does not carry private inputs or evidence. See
-[RE_ARTIFACTS.md](RE_ARTIFACTS.md) for the transfer and restore policy. Supply
-TH123 through the existing authorized local path; never commit it, private
-analysis, compiler binaries, build outputs or game data.
+Earlier handoff text is in Git history (`git log -p docs/RE_HANDOFF.md`). Its
+claims were true at their commit, not necessarily now.

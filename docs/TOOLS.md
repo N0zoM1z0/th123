@@ -25,17 +25,20 @@ project must still be TH123's own. Run captures in separate ignored runtime
 state, never in the compiler prefix.
 
 `compile-unit.sh SOURCE OUTPUT.obj [MSVC_FLAG...]` takes positional paths.
-Passing any flags replaces the entire default profile. To build the current
-nonexact Marisa candidate with that default profile:
+Passing any flags replaces the entire default profile. It serialises on the
+heavy-tool lock and pins one CPU. For example:
 
 ```bash
-nice -n 10 scripts/compile-unit.sh src/characters/MarisaObjectUpdate.cpp \
-  build/probes/MarisaObjectUpdate.new.obj
+scripts/compile-unit.sh src/characters/ReimuObjectUpdate.cpp build/probes/Reimu.obj
 ```
 
-For an older private candidate with repository-relative includes outside `src/`,
-set `TH123_EXTRA_INCLUDE_DIRS` to its real include root, e.g. `$PWD/.analysis/wip`.
-Do not overwrite the baseline object referenced by a private manifest.
+Set `TH123_EXTRA_INCLUDE_DIRS` for a candidate with includes outside `src/`.
+
+`scripts/owner-diff.py` compiles an unfinished object update and compares it with
+the target; see [RE_HANDOFF.md](RE_HANDOFF.md). It needs the Python `capstone`
+package. `.analysis/tools/probecc.py` is a lock-free variant of the compile
+wrapper for parallel searches on the same machine; it is not in Git and its
+results never grant credit.
 
 Python 3.11+ and Git suffice for `scripts/ci.py`, `scripts/validate-tracking.py`,
 and progress generation. Native exact checks additionally need the private target,

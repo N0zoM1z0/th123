@@ -11,7 +11,9 @@ analyzer databases, toolchains, Wine prefixes, or scratch builds.
   compile early, compare the complete function (including switch jump/index
   tables and every relocation) with zero byte differences, update ledgers, and
   commit coherent checkpoints.
-- Use commit prefix `gpt-6.1-sol: <summary>`.
+- Commit messages are plain and descriptive: no model prefix, no trailers.
+- For an unfinished large owner, run `python3 scripts/owner-diff.py OWNER --check`
+  and `--flow`; instruction diffs alone can hide wrong literals, callees and jumps.
 - Only cold-replay affected units (`python3 scripts/replay-exact-units.py --unit NAME ...`).
   Do not run full `--all` cold replay on routine changes unless a shared header,
   compiler profile, or comparator change affects all units.

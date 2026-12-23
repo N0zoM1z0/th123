@@ -12,13 +12,15 @@ Check both exact ledgers before selecting a target address to avoid duplicates.
 3. Compare the full function. Structural probes and per-case length comparisons
    are navigation aids only. Resolve all calls, globals, constants, and internal
    destinations; acceptance requires zero byte differences without masking.
+   For large object updates, `scripts/owner-diff.py` shows per-action differences
+   and checks literals, bindings, case order and control flow.
 4. Register an exact candidate in `config/match-units.toml` and `config/matches.csv`.
    Use complete `symbol_suggestions` from a probe as binding leads, independently
    verify them, and run strict affected-unit cold replay.
 5. Run `python3 scripts/progress.py` after ledger changes. Update the handoff
    when the recommended resume point changes, and commit a coherent checkpoint
-   using the prefix required by AGENTS.md. Before cleanup, preserve the best
-   candidate, its source/header pair, recipe, and rejected-control evidence.
+   with a plain message. Keep a candidate worth resuming in `src/`, not only
+   under `.analysis/`, and record what was ruled out in the handoff.
 
 ```bash
 python3 scripts/verify-target.py

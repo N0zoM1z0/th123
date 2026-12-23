@@ -18,14 +18,13 @@ CharacterObject, whose direct bases are nonpolymorphic CObjectBase and primary
 polymorphic AttackObject. Native table sizes are AnimationObject 15 slots,
 AttackObject/CharacterObject 17 and CharacterObjectExBase/template/concrete 19.
 The +4 render base spans 0x12C; a smaller motion-only prefix is insufficient for
-its real velocity writes. Private audit: `.analysis/patchouli-hierarchy-next/`.
+its real velocity writes.
 RTTI does not uniquely recover original member declaration boundaries, the
 complete sizeof of ExBase, or ownership of float378.
 
 ## Verified Vtable Slots & 21-Character Root Matrix
 
-Verified directly against `.analysis/rtti-vtables.json`, `config/functions.csv`,
-and `config/matches.csv`.
+Verified directly against RTTI, `config/functions.csv` and `config/matches.csv`.
 
 ### Vtable Slot Offsets (`sub_offset == 0`)
 
@@ -48,30 +47,33 @@ The accepted forwarders preserve complete DWORD argument slots. Byte-facing/
 layer declarations in some caller views reproduce those call sites, but do not
 uniquely establish the original nominal parameter types.
 
-### 21-Character Matrix (TODO shows Ghidra callable B; EXACT shows verified payload B)
+### 21-Character Matrix
+
+An address with a size is not exact (Ghidra callable bytes); "ported" means a
+full nonexact source is in `src/`. EXACT shows verified payload bytes.
 
 | Character (RTTI) | `F+28` ActionState | `F+3C` ActionInit | `F+50` InputPolicy | `F+58` CpuPolicy | `O+28` ObjectUpdate | `O+3C` ObjEntry |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Reimu` | `0x00490490` (95,139B) | EXACT (5,154B) | EXACT (10,184B) | EXACT (16,573B) | `0x004B1070` (39,397B) | EXACT (8,136B) |
-| `Marisa` | `0x004BD430` (77,297B) | EXACT (3,590B) | EXACT (10,744B) | EXACT (16,907B) | `0x004D5200` (59,624B, WIP; not exact) | EXACT (12,776B) |
-| `Sakuya` | `0x004E7650` (89,054B) | EXACT (3,096B) | EXACT (9,524B) | EXACT (16,541B) | `0x00501BE0` (45,090B) | EXACT (11,640B) |
-| `Alice` | `0x005100B0` (57,538B) | EXACT (2,392B) | EXACT (9,984B) | EXACT (17,009B) | `0x00527280` (87,760B) | EXACT (16,000B) |
-| `Patchouli` | `0x00541290` (76,244B) | EXACT (3,530B) | EXACT (10,616B) | EXACT (16,541B) | `0x00558DF0` (63,436B) | EXACT (15,676B) |
+| `Reimu` | `0x00490490` (95,139B) | EXACT (5,154B) | EXACT (10,184B) | EXACT (16,573B) | `0x004B1070` (39,397B, ported) | EXACT (8,136B) |
+| `Marisa` | `0x004BD430` (77,297B) | EXACT (3,590B) | EXACT (10,744B) | EXACT (16,907B) | **EXACT (60,756B)** | EXACT (12,776B) |
+| `Sakuya` | `0x004E7650` (89,054B) | EXACT (3,096B) | EXACT (9,524B) | EXACT (16,541B) | `0x00501BE0` (45,090B, ported) | EXACT (11,640B) |
+| `Alice` | `0x005100B0` (57,538B) | EXACT (2,392B) | EXACT (9,984B) | EXACT (17,009B) | `0x00527280` (87,760B, ported) | EXACT (16,000B) |
+| `Patchouli` | `0x00541290` (76,244B) | EXACT (3,530B) | EXACT (10,616B) | EXACT (16,541B) | `0x00558DF0` (63,436B, ported) | EXACT (15,676B) |
 | `Youmu` | `0x0056CBE0` (49,959B) | EXACT (2,330B) | EXACT (8,264B) | EXACT (16,541B) | `0x0057D0B0` (33,899B) | EXACT (7,472B) |
 | `Remilia` | `0x005879A0` (75,288B) | EXACT (2,836B) | EXACT (8,096B) | EXACT (16,541B) | **EXACT (23,316B)** | EXACT (6,232B) |
 | `Yuyuko` | `0x005A5800` (73,286B) | EXACT (3,102B) | EXACT (8,980B) | EXACT (16,541B) | **EXACT (45,724B)** | EXACT (14,063B) |
-| `Yukari` | `0x005CA930` **EXACT (71,416B)** | EXACT (4,737B) | EXACT (10,320B) | EXACT (16,541B) | **EXACT (41,644B)** | EXACT (10,008B) |
+| `Yukari` | **EXACT (71,416B)** | EXACT (4,737B) | EXACT (10,320B) | EXACT (16,541B) | **EXACT (41,644B)** | EXACT (10,008B) |
 | `Suika` | `0x005EE620` (101,293B) | EXACT (3,439B) | EXACT (9,268B) | EXACT (16,541B) | **EXACT (57,980B)** | EXACT (11,120B) |
-| `Udonge` | `0x0061D570` (81,058B) | EXACT (5,314B) | EXACT (9,292B) | EXACT (16,541B) | `0x00636360` (44,079B) | EXACT (12,552B) |
+| `Udonge` | `0x0061D570` (81,058B) | EXACT (5,314B) | EXACT (9,292B) | EXACT (16,541B) | `0x00636360` (44,079B, ported) | EXACT (12,552B) |
 | `Komachi` | `0x006448B0` (72,012B) | EXACT (2,656B) | EXACT (8,052B) | EXACT (16,541B) | **EXACT (35,720B)** | EXACT (7,692B) |
-| `Aya` | `0x00665160` (74,884B) | EXACT (2,843B) | EXACT (10,380B) | EXACT (16,661B) | `0x006800F0` (22,930B, WIP; not exact) | EXACT (5,999B) |
+| `Aya` | `0x00665160` (74,884B) | EXACT (2,843B) | EXACT (10,380B) | EXACT (16,661B) | `0x006800F0` (22,930B) | EXACT (5,999B) |
 | `Iku` | `0x00687970` (74,973B) | EXACT (3,360B) | EXACT (9,208B) | EXACT (16,541B) | **EXACT (41,156B)** | EXACT (8,515B) |
-| `Tenshi` | `0x006AB320` (62,695B) | EXACT (3,899B) | EXACT (9,620B) | EXACT (16,541B) | `0x006C3950` (57,285B, WIP; not exact) | EXACT (10,898B) |
+| `Tenshi` | `0x006AB320` (62,695B) | EXACT (3,899B) | EXACT (9,620B) | EXACT (16,541B) | **EXACT (58,412B)** | EXACT (10,898B) |
 | `Chirno` | `0x006E31A0` (74,523B) | EXACT (3,188B) | EXACT (10,046B) | EXACT (16,907B) | `0x006FDFF0` (80,537B) | `0x007120D0` (31,345B) |
-| `Meirin` | `0x0071A5E0` (72,397B) | EXACT (2,590B) | EXACT (8,148B) | EXACT (16,907B) | `0x007304D0` (34,486B) | `0x00738F70` (10,566B, WIP; not exact) |
+| `Meirin` | `0x0071A5E0` (72,397B) | EXACT (2,590B) | EXACT (8,148B) | EXACT (16,907B) | `0x007304D0` (34,486B) | `0x00738F70` (10,566B, ported) |
 | `Sanae` | `0x0073C1B0` (59,101B) | EXACT (2,862B) | EXACT (9,900B) | EXACT (16,907B) | `0x0074F190` (71,594B) | `0x00760E10` (16,172B) |
-| `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B, WIP) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
-| `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B, WIP; not exact) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
+| `Suwako` | `0x00765AB0` (114,444B) | `0x007829F0` (2,893B) | EXACT (13,500B) | EXACT (16,907B) | `0x007876D0` (70,611B) | `0x00799000` (23,568B) |
+| `Utsuho` | `0x0079F440` (88,832B) | `0x007B5F10` (3,549B) | EXACT (10,045B) | EXACT (16,907B) | `0x007BA1F0` (83,809B) | `0x007CEF20` (19,423B) |
 | `Namazu` | `0x007D4400` (89,358B) | EXACT (3,163B) | EXACT (7,956B) | EXACT (212B) | `0x007EE460` (37,054B) | `0x007F78C0` (12,538B) |
 
 ### Shared Battle, Effect & Weather Roots — All 11 Exact
@@ -165,7 +167,7 @@ Additional notes:
   `std::map`/`std::vector` access, the independently verified `0xA8` object-frame
   stride, renderer pointer `+0x354`, constructor cleanup, and original `/GS`
   handling. All 14 relocations across the three complete functions are replayed.
-  The separate indexed-frame replacement at `0x00501AB0` remains private WIP.
+  The separate indexed-frame replacement at `0x00501AB0` is not exact.
 - **Character-wave dispatch is exact** at `0x00464980` (37 B). Its unsigned
   index guard accepts `0..255`, verified directly from TH123; the previous
   source-only method retained a `0..63` guard. The sibling forwarded-hit method
@@ -183,9 +185,9 @@ Additional notes:
 
 These are observed TH123 offsets, not a uniform version-wide shift. They come
 from target accesses cross-checked with accepted common/roster views and with
-private or nonexact candidates. In particular, `MarisaObjectUpdate.hpp` is
-part of a nonexact owner and retains some legacy field names. Check the actual
-member offset and the caller's versioned layout, not the offset in a name.
+private or nonexact candidates. Some headers, `MarisaObjectUpdate.hpp` among
+them, retain legacy field names. Check the actual member offset and the
+caller's versioned layout, not the offset in a name.
 
 ### `CharacterObject` / `AttackObject` (`O+28` / `O+3C`)
 
@@ -237,7 +239,7 @@ independently verified private owner view. Native accesses and explicit VC8
 ## Observed VC8 SP1 source patterns
 
 These are observations from specific functions and compiler contexts, including
-private nonexact Marisa work. They are hypotheses when applied elsewhere. A
+Marisa work done before that owner was exact. They are hypotheses when applied elsewhere. A
 matching local shape never replaces complete strict acceptance.
 
 1. **`fild; fmul 8.0; fadd [esi+off]` vs `fld [esi+off]; fild; fmul 8.0; faddp`**:

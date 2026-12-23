@@ -24,6 +24,9 @@ complete payload are required. A probe's structural match, matching COFF length,
 normalized disassembly, or matching subset is not acceptance. Never infer
 switch case values from physical block order: resolve the actual dispatch table.
 
+`scripts/owner-diff.py` is a navigation aid for unfinished owners, not part of
+the oracle: it normalises relocated operands and branch targets.
+
 Public CI checks metadata consistency and generated reports without the private
 target. It cannot establish byte exactness. Existing ledgers record accepted
 local results; a fresh local replay establishes the current selected build.
