@@ -3359,25 +3359,25 @@ void ChirnoObjectUpdateView::update_action_state() {
                     int middle;
                     int slow;
                     switch (g_match_identifier) {
-                    case 0:
+                    case 3:
                         fast = 3;
-                        middle = 1;
-                        slow = 0;
+                        middle = 3;
+                        slow = 3;
+                        break;
+                    case 2:
+                        fast = 3;
+                        middle = 2;
+                        slow = 2;
                         break;
                     case 1:
                         fast = 4;
                         middle = 2;
                         slow = 1;
                         break;
-                    case 2:
-                        middle = 2;
+                    case 0:
                         fast = 3;
-                        slow = 2;
-                        break;
-                    case 3:
-                        middle = 3;
-                        fast = 3;
-                        slow = 3;
+                        middle = 1;
+                        slow = 0;
                         break;
                     }
                     ICE_CHIPS_INTO(910, 4, 16.0);
