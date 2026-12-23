@@ -2988,6 +2988,105 @@ advance_and_retire_on_completion:
   if(sequence_index_13e==3)set_crop_rect(field_37c,0.0f,field_378,128.0f);
   return;
 
+    case 930:
+  switch(sequence_index_13e){
+  case 0:case 1: {
+   advance_six(0);
+   if(field_190!=0){
+    if(++word_36e>=5){word_36e=0;field_190=0;}
+   }
+   short health_limit;
+   switch(g_battle_difficulty){
+   case 0:health_limit=500;break;
+   case 1:health_limit=1000;break;
+   case 2:health_limit=1100;break;
+   case 3:health_limit=1200;break;
+   }
+   if(byte_194<=0 || health_184<-health_limit){
+    if(health_184<-health_limit){
+     owner_398->round_damage_188+=200;
+     RETIRE();
+    }
+    select_sequence(2);
+    return;
+   }
+   if(word_36c==0){
+    if(owner_398->action_id_13c!=740){
+    word_36c=2;
+    byte_194=0;
+    select_sequence(2);
+    return;
+   }
+    x_ec=static_cast<float>(facing_104*owner_398->frame_data_158->offset_x_98)+owner_398->x_ec;
+    y_f0=owner_398->y_f0-static_cast<float>(owner_398->frame_data_158->offset_y_9c);
+    if(owner_398->sequence_index_13e==3 && owner_398->frame_index_140==8){
+     word_36c=1;
+     turn_heading(0.0f,180.0f,100.0f);
+     owner_398->dispatch_character_wave_handle(12);
+     motion_004.set_components(params_35c[0],3.0f);
+     if(g_battle_difficulty==2 || g_battle_difficulty==3){
+       float payload[3]={static_cast<float>(params_35c[0]+30.0),3.0f,3.0f};
+       spawn_unparented(930,x_ec,y_f0,facing_104,1,payload,3);
+       payload[0]=static_cast<float>(params_35c[0]-30.0);
+       spawn_unparented(930,x_ec,y_f0,facing_104,1,payload,3);
+      if(g_battle_difficulty==3){
+       float wide[3]={static_cast<float>(params_35c[0]+60.0),3.0f,3.0f};
+       spawn_unparented(930,x_ec,y_f0,facing_104,1,wide,3);
+       wide[0]=static_cast<float>(params_35c[0]-60.0);
+       spawn_unparented(930,x_ec,y_f0,facing_104,1,wide,3);
+      }
+     }
+     return;
+    }
+   }
+   if(word_36c==1 && owner_398->check_469ef0()){
+    word_36c=2;
+    byte_194=0;
+    select_sequence(2);
+    return;
+   }
+   break;
+  }
+  case 2:
+   scale_y_120=scale_x_11c=scale_x_11c*0.97f;
+   velocity_x_f4=0.0f;
+   velocity_y_f8=0.0f;
+   if(color_a_113>=10)color_a_113-=10; else RETIRE();
+   break;
+  case 3: {
+   advance_six(0);
+   if(field_190!=0){
+    if(++word_36e>=5){word_36e=0;field_190=0;}
+   }
+   short health_limit;
+   switch(g_battle_difficulty){
+   case 0:health_limit=500;break;
+   case 1:health_limit=1000;break;
+   case 2:health_limit=1100;break;
+   case 3:health_limit=1200;break;
+   }
+   if(byte_194<=0 || health_184<-health_limit){
+    if(health_184<-health_limit){
+     owner_398->round_damage_188+=200;
+     RETIRE();
+    }
+    select_sequence(2);
+    return;
+   }
+   if(owner_398->check_469ef0()){
+    word_36c=2;
+    byte_194=0;
+    select_sequence(2);
+    return;
+   }
+   break;
+  }
+  }
+  x_ec=facing_104*velocity_x_f4+x_ec;
+  y_f0=velocity_y_f8+y_f0;
+  if(x_ec>=1580.0f || x_ec<=-300.0f || y_f0>1280.0f || y_f0<-500.0)RETIRE();
+  FRAME_EXIT();
+
     case KNOCKDOWN_EFFECT: {
         color_a_113 = owner_398->color_a_113;
         if (sequence_index_13e == EFFECT_FOLLOW_TUMBLE || sequence_index_13e == EFFECT_FOLLOW_GETUP)
