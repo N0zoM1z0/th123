@@ -393,41 +393,20 @@ void ReimuObjectUpdateView::update_action_state()
         return;
 
     case ReimuObjectShot2B:
-        if ((sequence_index_13e == 0 && emit_repeated(ScatterOnOwnerHit, 3, 10)) ||
-                (sequence_index_13e == 1 && emit_repeated(ScatterOnOwnerHit, 0, 0)))
-            {
-            --lifetime_34c;
-            return;
-        }
-        if (sequence_index_13e == 0 || sequence_index_13e == 1) {
-            rotation_12c = static_cast<float>(rotation_12c + 10.0);
-            if (advance_six(20))
-                byte_194 = 0;
-            if (time_counter_144 < 10 || static_cast<signed char>(byte_194) > 0) {
-                velocity_x_f4 = 20.0f;
-            } else {
-                velocity_x_f4 = static_cast<float>(velocity_x_f4 - 1.5);
-                if (velocity_x_f4 < 1.5f) {
-                    velocity_x_f4 = 1.5f;
-                    if (color_a_113 <= 15)
-                        {
-            --lifetime_34c;
-            return;
-        }
-                    color_a_113 = static_cast<unsigned char>(color_a_113 - 15);
-                    byte_194 = 0;
-                }
+        if(sequence_index_13e==0 && emit_repeated(0,3,10))RETIRE();
+        if(sequence_index_13e==1 && emit_repeated(0,0,0))RETIRE();
+        if(sequence_index_13e==0 || sequence_index_13e==1){
+            rotation_12c+=10.0;
+            if(advance_six(20))byte_194=0;
+            if(time_counter_144>=10 || byte_194==0){
+                byte_194=0;
+                velocity_x_f4=1.5f;
+                if(color_a_113>15)color_a_113-=15; else RETIRE();
+                byte_194=0;
             }
         }
-        x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-
-advance_and_retire_on_completion:
-        if (!advance_frame())
-            return;
-        {
-            --lifetime_34c;
-            return;
-        }
+        x_ec=facing_104*velocity_x_f4+x_ec;
+        FRAME_EXIT();
 
     case ReimuObjectShot2C:
         if (sequence_index_13e == 0) {
