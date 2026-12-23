@@ -47,14 +47,18 @@ namespace th123 {
         if (params_35c[0] > 10.0f) params_35c[0] = 10.0f; \
         if (params_35c[0] < -10.0f) params_35c[0] = -10.0f; \
     }
-#define PHANTOM_RESET() \
+#define PHANTOM_STOP() \
     { \
-        params_35c[1] = 0.0f; \
         velocity_x_f4 = 0.0f; \
         velocity_y_f8 = 0.0f; \
         select_sequence(0); \
         byte_358 = -1; \
         owner_398->byte_8d1 = 0; \
+    }
+#define PHANTOM_RESET() \
+    { \
+        params_35c[1] = 0.0f; \
+        PHANTOM_STOP(); \
     }
 #define PHANTOM_DASH_TRAIL() \
     { \
@@ -789,7 +793,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 RETIRE();
             break;
         case 2:
-            scale_y_120 = scale_y_120 + field_378;
+            { float s = scale_y_120; scale_y_120 = s + field_378; }
             field_378 *= D(0.95f);
             scale_x_11c *= D(0.9f);
             if (time_counter_144 >= 5) FADE(15);
@@ -911,12 +915,10 @@ void YoumuObjectUpdateView::update_action_state() {
         case 2:
             if (owner_398->action_id_13c != 608) RETIRE();
             if (owner_398->word_7d2 == 2) {
-                if (lookup_orientation_cosine_quantized_abs(-params_35c[0]) > 0.0f) {
+                if (lookup_orientation_cosine_quantized_abs(-params_35c[0]) > 0.0f)
                     facing_104 = -owner_398->facing_104;
-                    select_sequence(3);
-                    return;
-                }
-                facing_104 = owner_398->facing_104;
+                else
+                    facing_104 = owner_398->facing_104;
                 select_sequence(3);
                 return;
             }
@@ -1330,7 +1332,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 } else {
                     params_35c[1] = static_cast<float>(params_35c[1] - 4.0);
                     if (params_35c[1] <= 0.0f) {
-                        PHANTOM_RESET();
+                        PHANTOM_STOP();
                         return;
                     }
                 }
@@ -1342,7 +1344,7 @@ void YoumuObjectUpdateView::update_action_state() {
                 } else {
                     params_35c[1] = static_cast<float>(params_35c[1] - 4.0);
                     if (params_35c[1] <= 0.0f) {
-                        PHANTOM_RESET();
+                        PHANTOM_STOP();
                         return;
                     }
                 }
@@ -1527,8 +1529,10 @@ void YoumuObjectUpdateView::update_action_state() {
             position_relative(0, 0);
             break;
         case 1:
-            if (owner_398->action_id_13c != 304) RETIRE();
-            position_relative(0, 0);
+            if (owner_398->action_id_13c == 304)
+                position_relative(0, 0);
+            else
+                RETIRE();
             break;
         }
         if (owner_398->hit_stop_196 == 0 && advance_frame()) RETIRE();
@@ -1772,7 +1776,7 @@ void YoumuObjectUpdateView::update_action_state() {
             STEP();
             break;
         case 2:
-            scale_y_120 = scale_y_120 + field_378;
+            { float s = scale_y_120; scale_y_120 = s + field_378; }
             field_378 *= D(0.95f);
             scale_x_11c *= D(0.98f);
             if (time_counter_144 >= 5) FADE(5);
@@ -1990,9 +1994,8 @@ void YoumuObjectUpdateView::update_action_state() {
                     pkt[1] = 0;
                     pkt[2] = 4;
                     SPAWN(930, 1, pkt, 3);
-                    scale_x_11c = 2.0f;
                     word_36c = 1;
-                    scale_y_120 = 2.0f;
+                    scale_y_120 = scale_x_11c = 2.0f;
                 }
             } else {
                 byte_194 = 0;
@@ -2010,7 +2013,7 @@ void YoumuObjectUpdateView::update_action_state() {
             break;
         case 6:
             scale_x_11c += 0.5;
-            scale_y_120 = scale_y_120 + field_378;
+            { float s = scale_y_120; scale_y_120 = s + field_378; }
             field_378 *= D(0.95f);
             if (color_a_113 < 5 || time_counter_144 < 15) RETIRE();
             color_a_113 -= 5;
