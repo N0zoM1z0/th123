@@ -444,7 +444,11 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 10:
                 {
-                    rotation_12c = field_378+rotation_12c;
+                    {
+                        float rotation = rotation_12c;
+                        rotation += field_378;
+                        rotation_12c = rotation;
+                    }
                     field_37c += static_cast<double>(0.1f);
                     field_378 *= static_cast<double>(0.95f);
                     scale_x_11c += static_cast<double>(0.005f);
