@@ -2005,25 +2005,25 @@ void SakuyaObjectUpdateView::update_action_state()
    MOVE();params_35c[SpawnParamSpeed]*=AS_DOUBLE(0.9f);if(params_35c[SpawnParamSpeed]<1)params_35c[SpawnParamSpeed]=1;STEP();if(OUTSIDE(1480.0f,-200.0,1000.0,-260.0f))RETIRE();break;
   }
   case 1:
-      rotation_12c -= 2.0;
-      if (!related_39c)
-          RETIRE();
-      x_ec = related_39c->x_ec;
-      y_f0 = related_39c->y_f0;
-      scale_x_11c = related_39c->scale_x_11c;
-      scale_y_120 = related_39c->scale_y_120;
-      color_a_113 = related_39c->color_a_113;
-      break;
+   rotation_12c -= 2.0;
+   if (related_39c) {
+    x_ec = related_39c->x_ec;
+    y_f0 = related_39c->y_f0;
+    scale_x_11c = related_39c->scale_x_11c;
+    scale_y_120 = related_39c->scale_y_120;
+    color_a_113 = related_39c->color_a_113;
+   } else RETIRE();
+   break;
   case 2:
-      rotation_12c += 6.0;
-      if (!related_39c)
-          RETIRE();
-      x_ec = related_39c->x_ec;
-      y_f0 = related_39c->y_f0;
-      scale_x_11c = related_39c->scale_x_11c;
-      scale_y_120 = related_39c->scale_y_120;
-      color_a_113 = related_39c->color_a_113;
-      break;
+   rotation_12c += 6.0;
+   if (related_39c) {
+    x_ec = related_39c->x_ec;
+    y_f0 = related_39c->y_f0;
+    scale_x_11c = related_39c->scale_x_11c;
+    scale_y_120 = related_39c->scale_y_120;
+    color_a_113 = related_39c->color_a_113;
+   } else RETIRE();
+   break;
   case 3:
    rotation_12c += 1.0;
    if (related_39c) {
@@ -2585,27 +2585,29 @@ void SakuyaObjectUpdateView::update_action_state()
    } else RETIRE();
    break;
   case 2:
-      rotation_12c += 6.0;
-      if (!related_39c)
-          RETIRE();
-      x_ec = related_39c->x_ec;
-      y_f0 = related_39c->y_f0;
-      scale_x_11c = related_39c->scale_x_11c;
-      scale_y_120 = related_39c->scale_y_120;
-      color_a_113 = related_39c->color_a_113;
-      break;
+   rotation_12c += 6.0;
+   if (related_39c) {
+    x_ec = related_39c->x_ec;
+    y_f0 = related_39c->y_f0;
+    scale_x_11c = related_39c->scale_x_11c;
+    scale_y_120 = related_39c->scale_y_120;
+    color_a_113 = related_39c->color_a_113;
+   } else RETIRE();
+   break;
   case 3:
-      rotation_12c += 1.0;
-      if (!related_39c)
-          RETIRE();
-      x_ec = related_39c->x_ec;
-      y_f0 = related_39c->y_f0;
-      scale_x_11c = related_39c->scale_x_11c;
-      scale_y_120 = related_39c->scale_y_120;
-      color_a_113 = related_39c->color_a_113;
-      break;
+   rotation_12c += 1.0;
+   if (related_39c) {
+    x_ec = related_39c->x_ec;
+    y_f0 = related_39c->y_f0;
+    scale_x_11c = related_39c->scale_x_11c;
+    scale_y_120 = related_39c->scale_y_120;
+    color_a_113 = related_39c->color_a_113;
+   } else RETIRE();
+   break;
   case 4:
-   advance_fade_scale(*this);
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
+   field_378-=AS_DOUBLE(0.1f);
+   if(field_378<=0.02f)field_378=0.02f;
    scale_y_120 = time_counter_144 <= 3 ? scale_y_120 + 0.5 : scale_y_120 * AS_DOUBLE(0.9f);
    if (time_counter_144 >= 5) {
     if (color_g_111 >= 10) {
@@ -2620,7 +2622,9 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    break;
   case 5:case 6:
-   advance_fade_scale(*this);
+   {float scale=scale_x_11c;scale_x_11c=scale+field_378;}
+   field_378-=AS_DOUBLE(0.1f);
+   if(field_378<=0.02f)field_378=0.02f;
    scale_y_120 = scale_x_11c;
    {float angle=rotation_12c;rotation_12c=angle+params_35c[SpawnParamSpeed];}
    params_35c[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
