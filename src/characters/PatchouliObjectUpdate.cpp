@@ -2814,7 +2814,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         if (scale_x_11c > 1.0f) scale_x_11c = 1.0f;
                         scale_y_120 = scale_x_11c;
                         motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-                        params_35c[SpawnParamSpeed] -= 3.0;
+                        params_35c[SpawnParamSpeed] -= 1.5;
                         if (params_35c[SpawnParamSpeed] < 0.5f) params_35c[SpawnParamSpeed] = 0.5f;
                         field_378 = static_cast<float>(static_cast<double>(facing_104)*velocity_x_f4+field_378);
                         field_37c = velocity_y_f8+field_37c;
