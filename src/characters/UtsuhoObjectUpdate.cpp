@@ -1021,15 +1021,12 @@ void UtsuhoObjectUpdateView::update_action_state() {
             rotation_12c = RND(360);
             velocity_x_f4 = (aim_x - x_ec) * 0.5 * facing_104;
             velocity_y_f8 = (aim_y - y_f0) * 0.5;
-            {
-                float pkt[3];
-                pkt[0] = RND(360);
-                pkt[1] = RND(10) * D(0.1f) + 0.5;
-                pkt[2] = 2.0f;
-                SPAWN(812, 1, pkt, 3);
-            }
+            float pkt[3];
+            pkt[0] = RND(360);
+            pkt[1] = RND(10) * D(0.1f) + 0.5;
+            pkt[2] = 2.0f;
+            SPAWN(812, 1, pkt, 3);
             if (time_counter_144 % 3 == 0 && owner_398->sequence_index_13e < 3) {
-                float pkt[3];
                 pkt[0] = RND(360);
                 pkt[1] = RND(10) * D(0.1f) + 0.5;
                 pkt[2] = 1.0f;
