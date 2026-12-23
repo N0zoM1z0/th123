@@ -482,110 +482,107 @@ advance_and_retire_on_completion:
         }
 
     case ReimuObjectHakureiAmulet:
-        if (x_ec > 1380.0 || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -240.0 ||
-                field_190 == th123::CollisionClashOverpowered || (sequence_index_13e < 3 &&
-                    emit_repeated(ScatterOnOwnerHit, 2, 8)))
-            {
-            --lifetime_34c;
-            return;
-        }
-        rotation_12c = static_cast<float>(rotation_12c + 18.0);
-        if (sequence_index_13e == 0) {
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            if (scale_x_11c < 1.0) {
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
-            } else {
-                scale_x_11c = 1.0f;
-                scale_y_120 = scale_x_11c;
+        if(x_ec>1380.0f || x_ec<-100.0 || y_f0>1000.0 || y_f0<-240.0)RETIRE();
+        if(field_190==th123::CollisionClashOverpowered)RETIRE();
+        if(sequence_index_13e<3 && emit_repeated(0,2,8))RETIRE();
+        rotation_12c+=18.0;
+        if(sequence_index_13e==0){
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            if(scale_x_11c<1.0f){
+                grow(scale_x_11c,scale_y_120,0.1f);
+            }else{
+                scale_y_120=scale_x_11c=1.0f;
                 next_sequence_block();
             }
         }
-        if (sequence_index_13e == 1) {
-            params_35c[SpawnParamSpeed] = static_cast<float>(params_35c[SpawnParamSpeed] - 1.5);
-            if (params_35c[SpawnParamSpeed] <= 0.0) {
-                params_35c[SpawnParamSpeed] = 0.0f;
-                ++word_36c;
-                if (word_36c > 15) {
+        if(sequence_index_13e==1){
+            params_35c[1]-=1.5;
+            if(params_35c[1]<=0.0f){
+                params_35c[1]=0.0f;
+                if(++word_36c>15){
+                    owner_398->dispatch_character_wave_handle(26);
                     next_sequence_block();
                     return;
                 }
             }
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            if (field_190 != 0) {
-                params_35c[SpawnParamSpeed] = 2.0f;
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            if(field_190!=0){
+                params_35c[1]=2.0f;
                 ++word_370;
-                if (advance_six(20))
-                    byte_194 = 0;
-                if (byte_194 == 0 || field_190 == th123::CollisionClashInterrupted)
-                    {
-            select_sequence(3);
-            return;
-        }
-                if (word_370 > 5) {
-                    word_370 = 0;
-                    field_190 = 0;
+                int limit=4;
+                if(owner_398->skill_levels_6a4[0]>=1)limit=10;
+                if(owner_398->skill_levels_6a4[0]>=3)limit=15;
+                if(owner_398->skill_levels_6a4[0]>=4)limit=20;
+                advance_six(limit);
+                if(field_190==6)byte_194=0;
+                if(owner_398->skill_levels_6a4[0]>=4)advance_phase(2);
+                if(field_190==4 || field_190==8)byte_194=0;
+                if(byte_194==0){
+                    select_sequence(3);
+                    return;
+                }
+                if(word_370>5){
+                    word_370=0;
+                    field_190=0;
                 }
             }
         }
-        if (sequence_index_13e == 2) {
-            params_35c[SpawnParamSpeed] = static_cast<float>(params_35c[SpawnParamSpeed] + 0.75);
-            turn_heading(0.0f, 2.0f, 100.0f);
-            if (time_counter_144 % 5 == 0) {
-                float copied[3] = {rotation_12c, 0.0f, 4.0f};
-                spawn_unparented(ReimuObjectHakureiAmulet, x_ec, y_f0,
-                        static_cast<unsigned char>(facing_104), 1,
-                        copied, 3);
+        if(sequence_index_13e==2){
+            params_35c[1]+=0.75;
+            turn_heading(0.0f,2.0f,100.0f);
+            if(time_counter_144%5==0){
+                float payload[3]={rotation_12c,0.0f,4.0f};
+                spawn_unparented(ReimuObjectHakureiAmulet,x_ec,y_f0,facing_104,1,payload,3);
             }
-            motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
-            if (field_190 != 0) {
-                params_35c[SpawnParamSpeed] = 2.0f;
+            motion_004.set_components(params_35c[0],params_35c[1]);
+            if(field_190!=0){
+                params_35c[1]=2.0f;
                 ++word_370;
-                if (advance_six(20))
-                    byte_194 = 0;
-                if (byte_194 == 0 || field_190 == th123::CollisionClashInterrupted)
-                    {
-            select_sequence(3);
-            return;
-        }
-                if (word_370 > 5) {
-                    word_370 = 0;
-                    field_190 = 0;
+                int limit=4;
+                if(owner_398->skill_levels_6a4[0]>=1)limit=10;
+                if(owner_398->skill_levels_6a4[0]>=3)limit=15;
+                if(owner_398->skill_levels_6a4[0]>=4)limit=20;
+                advance_six(limit);
+                if(field_190==6)byte_194=0;
+                if(owner_398->skill_levels_6a4[0]>=4)advance_phase(2);
+                if(field_190==4 || field_190==8)byte_194=0;
+                if(byte_194==0){
+                    select_sequence(3);
+                    return;
+                }
+                if(word_370>5){
+                    word_370=0;
+                    field_190=0;
                 }
             }
-            if (time_counter_144 > 60 || static_cast<signed char>(byte_194) <= 0)
-                next_sequence_block();
+            if(time_counter_144>60 || byte_194<=0)next_sequence_block();
         }
-        if (sequence_index_13e == 3) {
-            velocity_x_f4 = 0.0f;
-            velocity_y_f8 = velocity_x_f4;
-            if (color_a_113 >= 10) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 10);
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.15f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.15f));
-            } else {
-                color_a_113 = 0;
+        if(sequence_index_13e==3){
+            velocity_x_f4=0.0f;
+            velocity_y_f8=0.0f;
+            if(color_a_113>=10){
+                color_a_113-=10;
+                grow(scale_x_11c,scale_y_120,0.15f);
+            }else{
+                color_a_113=0;
                 --lifetime_34c;
             }
         }
-        if (sequence_index_13e == 4) {
-            velocity_x_f4 = 0.0f;
-            velocity_y_f8 = velocity_x_f4;
-            if (color_a_113 >= 15) {
-                color_a_113 = static_cast<unsigned char>(color_a_113 - 15);
-                scale_x_11c = static_cast<float>(scale_x_11c + static_cast<double>(0.1f));
-                scale_y_120 = static_cast<float>(scale_y_120 + static_cast<double>(0.1f));
-            } else {
-                color_a_113 = 0;
+        if(sequence_index_13e==4){
+            velocity_x_f4=0.0f;
+            velocity_y_f8=0.0f;
+            if(color_a_113>=15){
+                color_a_113-=15;
+                grow(scale_x_11c,scale_y_120,0.1f);
+            }else{
+                color_a_113=0;
                 --lifetime_34c;
             }
         }
-        x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-        y_f0 += velocity_y_f8;
-        if (advance_frame())
-            --lifetime_34c;
-        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 2)
-            --lifetime_34c;
+        x_ec=facing_104*velocity_x_f4+x_ec;
+        y_f0=velocity_y_f8+y_f0;
+        if(advance_frame())--lifetime_34c;
+        if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==2)--lifetime_34c;
         return;
 
     case ReimuObjectYoukaiBuster:
