@@ -123,6 +123,7 @@ public:
     short story_target_respawn_ticks_8a2;
     unsigned char unknown_8a4[0x8];
     unsigned char check_469ef0();
+    unsigned char check_469f50();
     void dispatch_character_wave_handle(unsigned index);
     void apply_guard_crush(short amount);
     void dispatch_indexed_event_member(unsigned index);

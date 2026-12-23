@@ -1047,14 +1047,31 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index_13e) {
             case 0:
                 {
+                    if (owner_398->check_469f50()) {
+                        owner_398->dispatch_character_wave_handle(13);
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+10.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(816,
+                                static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 + x_ec),
+                                static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + y_f0),
+                                facing_104, 1, packet, 3);
+                        }
+                        retire();
+                        return;
+                    }
                     velocity_x_f4 = field_378;
                     velocity_y_f8 = static_cast<float>(lookup_orientation_sine(2*time_counter_144)*2.0+field_37c);
                     field_378 *= static_cast<double>(0.98f);
                     field_37c = static_cast<float>(static_cast<double>(0.98f)*field_37c);
+                    field_380 += 4.0;
+                    scale_x_11c = static_cast<float>((lookup_orientation_sine_quantized_abs(field_380)*static_cast<double>(0.05f) + 1.0)*field_384);
+                    scale_y_120 = static_cast<float>((lookup_orientation_sine_quantized_abs(static_cast<float>(field_380 + 120.0))*static_cast<double>(0.05f) + 1.0)*field_384);
                     if (frame_index_140 == 0) {
-                        scale_x_11c += static_cast<double>(0.1f);
-                        if (scale_x_11c > 1.0f) scale_x_11c = 1.0f;
-                        scale_y_120 = scale_x_11c;
+                        field_384 += static_cast<double>(0.1f);
+                        if (field_384 > 1.0f) field_384 = 1.0f;
                     }
                     if (frame_index_140 == 1 && ++word_374 >= 180) {
                         owner_398->dispatch_character_wave_handle(13);
@@ -1074,7 +1091,7 @@ void PatchouliObjectUpdateView::update_action_state()
                                 static_cast<unsigned char>(facing_104), 1,
                                 packet, 3);
                         }
-                        if (owner_398->skill_levels_6a4[PatchouliLevelCondensedBubble] >= 2) {
+                        if (owner_398->skill_levels_6a4[6] >= 2) {
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(40))+index*60.0);
                                 packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(15))+10.0);
@@ -1115,8 +1132,7 @@ void PatchouliObjectUpdateView::update_action_state()
                                 static_cast<unsigned char>(facing_104), 1,
                                 packet, 3);
                         }
-                        velocity_x_f4 = 0.0f;
-                        velocity_y_f8 = 0.0f;
+                        velocity_y_f8 = velocity_x_f4 = 0.0f;
                         return;
                     }
                     break;
@@ -1146,6 +1162,21 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 3:
                 {
+                    if (owner_398->check_469f50()) {
+                        owner_398->dispatch_character_wave_handle(13);
+                        float packet[3];
+                        for (float index = 0.0f;index < 12.0f;index += 1.0) {
+                            packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+index*30.0);
+                            packet[1] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(5))+10.0);
+                            packet[2] = 2.0f;
+                            spawn_unparented(816,
+                                static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 + x_ec),
+                                static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + y_f0),
+                                facing_104, 1, packet, 3);
+                        }
+                        retire();
+                        return;
+                    }
                     velocity_x_f4 = field_378;
                     velocity_y_f8 = static_cast<float>(lookup_orientation_sine(2*time_counter_144)*2.0+field_37c);
                     field_378 *= static_cast<double>(0.98f);
@@ -1214,8 +1245,7 @@ void PatchouliObjectUpdateView::update_action_state()
                                 static_cast<unsigned char>(facing_104), 1,
                                 packet, 3);
                         }
-                        velocity_x_f4 = 0.0f;
-                        velocity_y_f8 = 0.0f;
+                        velocity_y_f8 = velocity_x_f4 = 0.0f;
                         return;
                     }
                     break;
