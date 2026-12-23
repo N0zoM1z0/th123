@@ -2161,10 +2161,10 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     ++word_36c;
                     if (word_36c % (8 - owner_398->skill_level_6af) == 2) {
                         float pkt[3];
-                        pkt[0] = static_cast<float>(
-                            -atan2_degrees(static_cast<float>(owner_398->y_f0 + 140.0 - y_f0),
-                                                  static_cast<float>((owner_398->facing_104 * 10 + owner_398->x_ec -
-                                                                      x_ec) * facing_104)) + 180.0);
+                        float const aim = -atan2_degrees(
+                            static_cast<float>(owner_398->y_f0 + 140.0 - y_f0),
+                            static_cast<float>((owner_398->facing_104 * 10 + owner_398->x_ec - x_ec) * facing_104));
+                        pkt[0] = static_cast<float>(aim + 180.0);
                         pkt[1] = 25.0f;
                         pkt[2] = 1.0f;
                         SPAWN(827, 1, pkt, 3);
