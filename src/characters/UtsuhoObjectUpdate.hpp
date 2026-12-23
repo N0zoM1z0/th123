@@ -131,7 +131,7 @@ public:
     unsigned char pad_148[0x10];
     UtsuhoUpdateFrameView *frame_158;
     unsigned char pad_15c[0x14];
-    void *target_170;
+    UtsuhoUpdateOwnerView *target_170;
     unsigned char pad_174[0x10];
     short health_184;
     unsigned char pad_186[0x6];
@@ -155,6 +155,7 @@ public:
     unsigned char emit_repeated(int mode, int count200, int count201);
     void publish_bounds(int left, int top, int right, int bottom, short angle, short scale_x, short scale_y);
     void release_secondary();
+    void turn_heading(float bias, float max_step, float y_offset);
     void position_relative(int x, int y);
     void replace_secondary(int action, float alpha_step, int a, int b, int c);
     void emit_fighter_effect(int effect, float x, float y, int facing, int layer);
