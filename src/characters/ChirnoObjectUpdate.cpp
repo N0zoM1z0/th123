@@ -1737,7 +1737,98 @@ void ChirnoObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 827:
-        NOT_PORTED(827);
+        switch (sequence_index_13e) {
+        case 1:
+        case 2:
+            SCALE(scale_x_11c - D(0.001f));
+            rotation_12c += field_378;
+            velocity_y_f8 -= 0.5;
+            FADE(4);
+            if (x_ec > 1380.0f || x_ec < -100.0) RETIRE();
+            STEP();
+            break;
+        case 3:
+            SCALE(scale_x_11c * D(0.995f));
+            rotation_12c += field_378;
+            field_378 *= D(0.99f);
+            field_37c -= D(0.1f);
+            MOVE();
+            params_35c[1] = static_cast<float>(params_35c[1] * D(0.95f));
+            if (params_35c[1] < 1.0f) params_35c[1] = 1.0f;
+            if (params_35c[1] == 1.0f) FADE(10);
+            velocity_y_f8 += field_37c;
+            STEP();
+            break;
+        case 4:
+            SCALE(scale_x_11c + D(0.001f));
+            rotation_12c += field_378;
+            field_378 *= D(0.95f);
+            MOVE();
+            params_35c[1] = static_cast<float>(params_35c[1] * D(0.95f));
+            if (params_35c[1] < 1.0f) params_35c[1] = 1.0f;
+            if (params_35c[1] == 1.0f) FADE(10);
+            x_ec += facing_104 * velocity_x_f4;
+            y_f0 += velocity_y_f8 * D(0.15f);
+            break;
+        case 5:
+            SCALE(scale_x_11c + D(0.3f));
+            FADE(20);
+            break;
+        case 6:
+            SCALE(scale_x_11c * D(0.9f));
+            FADE(30);
+            break;
+        case 7:
+        case 8:
+        case 10:
+        case 11:
+            if (owner_398->action_id_13c < 570 || owner_398->action_id_13c > 574) RETIRE();
+            if (owner_398->sequence_index_13e > 1 && owner_398->sequence_index_13e != 3) RETIRE();
+            x_ec = owner_398->x_ec;
+            y_f0 = owner_398->y_f0;
+            break;
+        case 9:
+        case 12:
+            if (owner_398->action_id_13c < 570 || owner_398->action_id_13c > 574) RETIRE();
+            if (owner_398->sequence_index_13e != 2) RETIRE();
+            x_ec = owner_398->x_ec;
+            y_f0 = owner_398->y_f0;
+            if (owner_398->frame_index_140 >= 5) RETIRE();
+            break;
+        }
+        if (owner_398->action_id_13c >= 570 && owner_398->action_id_13c <= 574 &&
+            owner_398->sequence_index_13e == 2 && owner_398->hit_stop_196 > 0)
+            return;
+        if (advance_frame()) --lifetime_34c;
+        if (sequence_index_13e == 0 && frame_timer_142 == 0 && frame_index_140 == 1) {
+            float pkt[3];
+            for (int n = 0; n < 16; ++n) {
+                pkt[0] = static_cast<float>(-RND(160) - 10.0);
+                pkt[1] = RND(4) + 10.0;
+                pkt[2] = static_cast<float>((static_cast<unsigned>(selector_random_roll(100)) > 50) + 1.0);
+                spawn_unparented(858,
+                                 static_cast<float>((lookup_orientation_cosine_quantized_abs(-pkt[0]) * 135.0 +
+                                                     200.0) * facing_104 + x_ec),
+                                 y_f0, facing_104, 1, pkt, 3);
+            }
+            pkt[2] = 4;
+            for (float n = 0; n < 8.0f; n += 1.0) {
+                pkt[0] = static_cast<float>(n * 45.0 + 22.5);
+                pkt[1] = RND(4) + 16.0;
+                signed char layer = static_cast<signed char>(
+                    1 - (-lookup_orientation_sine_quantized_abs(-pkt[0]) >= 0.0f) * 2);
+                spawn_unparented(858,
+                                 static_cast<float>((lookup_orientation_cosine_quantized_abs(-pkt[0]) * 80.0 +
+                                                     200.0) * facing_104 + x_ec),
+                                 static_cast<float>(lookup_orientation_sine_quantized_abs(-pkt[0]) * 15.0 + y_f0),
+                                 facing_104, layer, pkt, 3);
+            }
+            pkt[2] = 5.0f;
+            spawn_unparented(858, static_cast<float>(facing_104 * 200 + x_ec), y_f0, facing_104, -1, pkt, 3);
+        }
+        if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 13)
+            --lifetime_34c;
+        return;
 
     case 848:
         NOT_PORTED(848);
