@@ -533,7 +533,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
             }
             if (x_ec > 1880.0 || x_ec < -600.0f) RETIRE();
             STEP();
-            break;
+            FRAME_EXIT();
         case 2:
             SCALE(scale_x_11c + field_378);
             field_378 = static_cast<float>(field_378 * D(0.9f));
