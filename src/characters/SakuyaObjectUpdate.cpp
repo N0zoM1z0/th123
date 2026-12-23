@@ -1906,10 +1906,10 @@ void SakuyaObjectUpdateView::update_action_state()
        if (facing_104 * velocity_x_f4 > 0 && x_ec >= g_battle_camera.viewport_right &&
            time_counter_144 <= 150) {
            float child[4] = {0, 0, 2, 0};
-           spawn_unparented(SakuyaObjectLuminesRicochet, 1280.0f, y_f0,
+           spawn_unparented(SakuyaObjectLuminesRicochet, x_ec, y_f0,
                                            static_cast<unsigned char>(facing_104), 1,
                                            child, 4);
-           owner_398->dispatch_character_wave_handle(7);
+           owner_398->dispatch_character_wave_handle(56);
            velocity_x_f4 = -velocity_x_f4;
            field_190 = 0;
            byte_194 = 1;
@@ -1918,9 +1918,9 @@ void SakuyaObjectUpdateView::update_action_state()
        if (facing_104 * velocity_x_f4 < 0 && x_ec <= g_battle_camera.viewport_left &&
            time_counter_144 <= 150) {
            float child[4] = {0, 0, 2, 0};
-           spawn_unparented(SakuyaObjectLuminesRicochet, 0, y_f0, static_cast<unsigned char>(facing_104),
+           spawn_unparented(SakuyaObjectLuminesRicochet, x_ec, y_f0, static_cast<unsigned char>(facing_104),
                                            1, child, 4);
-           owner_398->dispatch_character_wave_handle(7);
+           owner_398->dispatch_character_wave_handle(56);
            velocity_x_f4 = -velocity_x_f4;
            field_190 = 0;
            byte_194 = 1;
@@ -1931,7 +1931,7 @@ void SakuyaObjectUpdateView::update_action_state()
            spawn_unparented(SakuyaObjectLuminesRicochet, x_ec, y_f0,
                                            static_cast<unsigned char>(facing_104), 1,
                                            child, 4);
-           owner_398->dispatch_character_wave_handle(7);
+           owner_398->dispatch_character_wave_handle(56);
            velocity_y_f8 = -velocity_y_f8;
            field_190 = 0;
            byte_194 = 1;
@@ -1942,7 +1942,7 @@ void SakuyaObjectUpdateView::update_action_state()
            spawn_unparented(SakuyaObjectLuminesRicochet, x_ec, y_f0,
                                            static_cast<unsigned char>(facing_104), 1,
                                            child, 4);
-           owner_398->dispatch_character_wave_handle(7);
+           owner_398->dispatch_character_wave_handle(56);
            velocity_y_f8 = -velocity_y_f8;
            field_190 = 0;
            byte_194 = 1;
