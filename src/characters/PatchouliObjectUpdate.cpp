@@ -4141,10 +4141,10 @@ void PatchouliObjectUpdateView::update_action_state()
                 {
                     owner_398->melee_invulnerable_time_51c = 3;
                     owner_398->bullet_invulnerable_time_520 = 3;
+                    owner_398->field_54c = 0.0f;
                     x_ec = owner_398->x_ec;
                     y_f0 = static_cast<float>(owner_398->y_f0+100.0);
-                    if (owner_398->health_184 <= 0 ||
-                        target_170->health_184 <= 0 || time_counter_144 >= 600) {
+                    if (owner_398->story_target_respawn_ticks_8a2 <= 0) {
                         float packet[3];
                         for (float index = 0.0f;index < 12.0f;index += 1.0) {
                             packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(20))+index*30.0);
@@ -4204,6 +4204,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             }
                             if (static_cast<double>(health_184) < -3000.0) {
                                 owner_398->dispatch_character_wave_handle(13);
+                                owner_398->story_target_respawn_ticks_8a2 = 0;
                                 next_sequence_block();
                                 float packet[3];
                                 for (float index = 0.0f;index < 12.0f;index += 1.0) {
@@ -4244,6 +4245,7 @@ void PatchouliObjectUpdateView::update_action_state()
                                 static_cast<unsigned char>(facing_104), 1,
                                 packet, 3);
                         }
+                        owner_398->story_target_respawn_ticks_8a2 = 0;
                         select_sequence(2);
                         return;
                     }
@@ -4255,7 +4257,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 if (color_a_113 >= 20) {
                     color_a_113 -= 20;
                 } else {
-                    owner_398->story_target_respawn_ticks_8a2 = 360;
+                    owner_398->word_892 = 360;
                     retire();
                     return;
                 }
