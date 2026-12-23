@@ -1717,28 +1717,23 @@ void ChirnoObjectUpdateView::update_action_state() {
                     RETIRE();
                 }
             }
-            STEP();
             break;
         case 1:
             SCALE(scale_x_11c * D(0.85f));
             FADE_OUT(15);
-            STEP();
             break;
         case 2:
             SHARD_TUMBLE(1.005f, 0.1f, 5);
-            STEP();
             break;
         case 3:
             rotation_12c += field_378;
             velocity_y_f8 -= D(0.1f);
             SCALE(scale_x_11c * D(0.98f));
             FADE(15);
-            STEP();
             break;
         case 4:
             SCALE(scale_x_11c + D(0.2f));
             FADE_OUT(20);
-            STEP();
             break;
         case 5:
             if (field_190 == 5) RETIRE();
@@ -1753,7 +1748,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                 SCALE(scale_x_11c * D(0.99f));
                 FADE(7);
             }
-            STEP();
             break;
         case 6:
             if (field_190 == 5) RETIRE();
@@ -1821,12 +1815,10 @@ void ChirnoObjectUpdateView::update_action_state() {
             STEP();
             FRAME_EXIT();
         case 7:
-            STEP();
             break;
         case 8:
         case 9:
             SHARD_FALL();
-            STEP();
             break;
         case 10:
             if (emit_repeated(0, 0, 0)) RETIRE();
@@ -1874,13 +1866,13 @@ void ChirnoObjectUpdateView::update_action_state() {
                 SPAWN(811, 1, pkt, 3);
                 RETIRE();
             }
-            STEP();
             break;
         case 11:
             if (time_counter_144 >= 10) RETIRE();
             STEP();
             FRAME_EXIT();
         }
+        STEP();
         FRAME_EXIT();
 
     case 827:
@@ -2203,28 +2195,23 @@ void ChirnoObjectUpdateView::update_action_state() {
                     RETIRE();
                 }
             }
-            STEP();
             break;
         case 1:
             SCALE(scale_x_11c * D(0.85f));
             FADE_OUT(15);
-            STEP();
             break;
         case 2:
             SHARD_TUMBLE(1.005f, 0.1f, 5);
-            STEP();
             break;
         case 3:
             rotation_12c += field_378;
             velocity_y_f8 -= D(0.1f);
             SCALE(scale_x_11c * D(0.98f));
             FADE(15);
-            STEP();
             break;
         case 4:
             SCALE(scale_x_11c + D(0.2f));
             FADE_OUT(20);
-            STEP();
             break;
         case 5:
             if (field_190 == 5) RETIRE();
@@ -2246,7 +2233,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                 }
                 RETIRE();
             }
-            STEP();
             break;
         case 6:
             if (field_190 == 5) RETIRE();
@@ -2268,7 +2254,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                 }
                 RETIRE();
             }
-            STEP();
             break;
         case 8:
         case 9:
@@ -2279,7 +2264,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                 velocity_y_f8 *= -0.75;
                 velocity_x_f4 *= 0.5;
             }
-            STEP();
             break;
         case 10:
             x_ec = facing_104 * 30 + x_ec;
@@ -2327,7 +2311,6 @@ void ChirnoObjectUpdateView::update_action_state() {
                     spawn_unparented(851, static_cast<float>(RND(100) + x_ec - 50.0), y, facing_104, 1, pkt, 3);
                 }
             }
-            STEP();
             break;
         case 11:
         case 12:
@@ -2341,12 +2324,11 @@ void ChirnoObjectUpdateView::update_action_state() {
                 if (scale_x_11c > params_35c[1]) scale_x_11c = params_35c[1];
                 scale_y_120 = scale_x_11c;
             }
-            STEP();
             break;
         case 7:
-            STEP();
             break;
         }
+        STEP();
         FRAME_EXIT();
 
     case 852:
