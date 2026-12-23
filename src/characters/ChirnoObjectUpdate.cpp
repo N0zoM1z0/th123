@@ -1358,7 +1358,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 advance_phase(2);
                 velocity_y_f8 -= 0.5;
                 if (y_f0 <= stage_surface_height() || field_190 != 0) {
-                    owner_398->publish_layout_scalar(5.0f);
+                    owner->publish_layout_scalar(5.0f);
                     owner_398->dispatch_character_wave_handle(10);
                     if (y_f0 <= stage_surface_height()) {
                         pkt[0] = 0;
@@ -1594,7 +1594,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                     target_170->field_1a8 = 17.5f;
                     target_170->field_4be = 100;
                     target_170->slot_08(77);
-                    owner->publish_layout_scalar(8.0f);
+                    owner_398->publish_layout_scalar(8.0f);
                     owner_398->dispatch_character_wave_handle(10);
                     owner_398->emit_fighter_effect(4, x_ec, static_cast<float>(y_f0 + 125.0), facing_104, 1);
                     float damage = 1000.0f;
