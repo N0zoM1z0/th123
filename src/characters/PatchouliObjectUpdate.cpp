@@ -4068,6 +4068,11 @@ void PatchouliObjectUpdateView::update_action_state()
             case 19:
                 if (owner_398->health_184 <= 0) word_36c = ORB_RECHARGING;
                 if (word_36c == ORB_APPEARING) {
+                    if (owner_398->check_469ef0() && time_counter_144 <= 19) {
+                        word_36c = ORB_RECHARGING;
+                        byte_194 = 0;
+                        return;
+                    }
                     params_35c[SpawnParamSpeed] *= static_cast<double>(0.8f);
                     turn_heading(0.0f, 0.25f, 100.0f);
                     if (params_35c[SpawnParamSpeed] <= 0.1f) {
@@ -4079,6 +4084,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         if (sequence_index_13e == 17) replace_secondary(993, 10.0f, 15, 1, 2);
                         if (sequence_index_13e == 18) replace_secondary(992, 10.0f, 15, 1, 2);
                         if (sequence_index_13e == 19) replace_secondary(995, 10.0f, 15, 1, 2);
+                        byte_194 = 1;
                     }
                 }
                 if (word_36c == ORB_ARMED) {
@@ -4114,6 +4120,24 @@ void PatchouliObjectUpdateView::update_action_state()
                     motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
                     MOVE();
                 }
+                break;
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+                scale_x_11c = field_378 + scale_x_11c;
+                scale_y_120 = scale_x_11c;
+                field_378 *= static_cast<double>(0.95f);
+                if (color_a_113 >= 10) {
+                    color_a_113 -= 10;
+                } else {
+                    retire();
+                    return;
+                }
+                params_35c[SpawnParamSpeed] *= static_cast<double>(0.95f);
+                motion_004.set_components(params_35c[SpawnParamHeading], params_35c[SpawnParamSpeed]);
+                MOVE();
                 break;
             }
             return;
