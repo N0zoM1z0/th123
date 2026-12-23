@@ -1825,14 +1825,15 @@ void UtsuhoObjectUpdateView::update_action_state() {
                     if (owner_398->sequence_index_13e == 2 && owner_398->frame_index_140 == 3) {
                         owner_398->dispatch_character_wave_handle(64);
                         float pkt[3];
-                        pkt[0] = params_35c[3];
                         if (owner_398->byte_7f4 != 0) {
+                            pkt[0] = params_35c[3];
                             pkt[1] = 0;
                             pkt[2] = 6.0f;
                             SPAWN(822, 1, pkt, 3);
                             FLARE_FAN(822);
                             RETIRE();
                         } else {
+                            pkt[0] = params_35c[3];
                             pkt[1] = 17.5f;
                             pkt[2] = 2.0f;
                             if (owner_398->skill_level_6af >= 2) pkt[2] = 3.0f;
