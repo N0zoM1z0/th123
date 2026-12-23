@@ -2434,11 +2434,12 @@ void PatchouliObjectUpdateView::update_action_state()
                 scale_x_11c += params_35c[1];
                 scale_y_120 *= static_cast<double>(0.92f);
                 params_35c[1] *= static_cast<double>(0.9f);
-                if (color_a_113 < 6) {
+                if (color_a_113 >= 6) {
+                    color_a_113 -= 6;
+                } else {
                     retire();
                     return;
                 }
-                color_a_113 -= 6;
             }
             if (sequence_index_13e == 7) {
                 scale_x_11c += params_35c[1];
@@ -2939,8 +2940,14 @@ void PatchouliObjectUpdateView::update_action_state()
                         } else {
                             owner_398->field_190 = collision;
                             if (time_counter_144 >= 3) {
-                                if (time_counter_144 == 3) byte_194 = 1;
-                                if (time_counter_144%5 == 0) {
+                                if (time_counter_144 == 3) byte_194 = 5;
+                                if (byte_194 > 0 && field_190 != 0) {
+                                    if (++word_36c >= 7) {
+                                        word_36c = 0;
+                                        field_190 = 0;
+                                    }
+                                }
+                                if (time_counter_144%3 == 0) {
                                     float packet[3] = {
                                         0.0f, 0.0f, 13.0f
                                     }
@@ -5444,8 +5451,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             break;
                         }
                         packet[2] = 7.0f;
-                        double limit = count;
-                        for (int index = 0;index < limit;++index) {
+                        for (int index = 0;index < count;++index) {
                             packet[0] = RANDOM_FLOAT(360);
                             packet[1] = static_cast<float>(RANDOM_FLOAT(50)*static_cast<double>(0.1f)+speed);
                             spawn_unparented(
@@ -5495,8 +5501,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             break;
                         }
                         packet[2] = 8.0f;
-                        double limit = count;
-                        for (int index = 0;index < limit;++index) {
+                        for (int index = 0;index < count;++index) {
                             packet[0] = RANDOM_FLOAT(360);
                             packet[1] = static_cast<float>(RANDOM_FLOAT(50)*static_cast<double>(0.1f)+speed);
                             spawn_unparented(
