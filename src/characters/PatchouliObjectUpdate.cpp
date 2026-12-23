@@ -5740,7 +5740,7 @@ void PatchouliObjectUpdateView::update_action_state()
             return;
         }
     default:
-        advance_frame();
+        update_default_action();
         return;
     }
 }
