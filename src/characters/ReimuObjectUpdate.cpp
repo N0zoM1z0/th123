@@ -2299,12 +2299,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                 params_35c[SpawnParamSpeed] = 0.5f;
             x_ec += static_cast<float>(facing_104) * velocity_x_f4;
             y_f0 = static_cast<float>(velocity_y_f8 * static_cast<double>(0.2f) + y_f0);
-            if (color_a_113 < 5)
-                {
-            --lifetime_34c;
-            return;
-        }
-            color_a_113 = static_cast<unsigned char>(color_a_113 - 5);
+            if (color_a_113 >= 5) color_a_113 -= 5; else RETIRE();
         }
         {
             if (advance_frame())
