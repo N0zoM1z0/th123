@@ -2442,43 +2442,43 @@ void ChirnoObjectUpdateView::update_action_state() {
             if (word_36c == 0) {
                 if (owner_398->action_id_13c != 604 && owner_398->action_id_13c != 654) {
                     word_36c = 1;
-                    break;
+                } else {
+                    if (owner_398->sequence_index_13e >= 1) {
+                        word_360 = 0;
+                        {
+                            pkt[0] = RND(360);
+                            pkt[1] = 25.0f;
+                            pkt[2] = 4;
+                            SPAWN(854, 1, pkt, 3);
+                        }
+                        if (time_counter_144 % 10 == 0) {
+                            pkt[0] = 0;
+                            pkt[1] = 0;
+                            pkt[2] = 1;
+                            spawn_parented(854, x_ec, y_f0, facing_104, 1, pkt, 3);
+                        }
+                        if (time_counter_144 % 6 == 0) {
+                            owner_398->dispatch_character_wave_handle(102);
+                            pkt[0] = RND(360);
+                            pkt[1] = RND(4) + 4.0;
+                            pkt[2] = 2;
+                            SPAWN(854, 1, pkt, 3);
+                        }
+                        if (time_counter_144 % 12 == 0) {
+                            pkt[0] = RND(360);
+                            pkt[1] = RND(10) + 8.0;
+                            pkt[2] = 3;
+                            SPAWN(854, 1, pkt, 3);
+                        }
+                    }
+                    if (owner_398->sequence_index_13e >= 2 && owner_398->frame_index_140 >= 9) {
+                        word_36c = 1;
+                        break;
+                    }
+                    x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
+                    y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
+                    HAND_SWELL(0.1f);
                 }
-                if (owner_398->sequence_index_13e >= 1) {
-                    word_360 = 0;
-                    {
-                        pkt[0] = RND(360);
-                        pkt[1] = 25.0f;
-                        pkt[2] = 4;
-                        SPAWN(854, 1, pkt, 3);
-                    }
-                    if (time_counter_144 % 10 == 0) {
-                        pkt[0] = 0;
-                        pkt[1] = 0;
-                        pkt[2] = 1;
-                        spawn_parented(854, x_ec, y_f0, facing_104, 1, pkt, 3);
-                    }
-                    if (time_counter_144 % 6 == 0) {
-                        owner_398->dispatch_character_wave_handle(102);
-                        pkt[0] = RND(360);
-                        pkt[1] = RND(4) + 4.0;
-                        pkt[2] = 2;
-                        SPAWN(854, 1, pkt, 3);
-                    }
-                    if (time_counter_144 % 12 == 0) {
-                        pkt[0] = RND(360);
-                        pkt[1] = RND(10) + 8.0;
-                        pkt[2] = 3;
-                        SPAWN(854, 1, pkt, 3);
-                    }
-                }
-                if (owner_398->sequence_index_13e >= 2 && owner_398->frame_index_140 >= 9) {
-                    word_36c = 1;
-                    break;
-                }
-                x_ec = facing_104 * owner_398->frame_158->offset_x_98 + owner_398->x_ec;
-                y_f0 = owner_398->y_f0 - owner_398->frame_158->offset_y_9c;
-                HAND_SWELL(0.1f);
             } else {
                 SCALE(scale_x_11c * D(0.9f));
                 FADE_OUT(10);
