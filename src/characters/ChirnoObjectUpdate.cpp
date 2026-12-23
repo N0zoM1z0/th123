@@ -1131,7 +1131,8 @@ void ChirnoObjectUpdateView::update_action_state() {
         switch (sequence_index_13e) {
         case 0:
             FOLLOW_RELATED();
-            break;
+            STEP();
+            FRAME_EXIT();
         case 1:
         case 4:
             SCALE(scale_x_11c * D(0.85f));
@@ -1139,7 +1140,8 @@ void ChirnoObjectUpdateView::update_action_state() {
             break;
         case 2:
             SHARD_TUMBLE(1.005f, 0.1f, 5);
-            break;
+            STEP();
+            FRAME_EXIT();
         case 3:
             rotation_12c += field_378;
             velocity_y_f8 -= D(0.1f);
@@ -1812,7 +1814,7 @@ void ChirnoObjectUpdateView::update_action_state() {
                 if (y_f0 >= 1480.0f) RETIRE();
             }
             STEP();
-            break;
+            FRAME_EXIT();
         case 7:
             STEP();
             break;
