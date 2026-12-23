@@ -90,7 +90,8 @@ public:
     unsigned char unknown_174[0x10];
     short health_184;
     short max_health_186;
-    unsigned char unknown_188[0x8];
+    int round_damage_188;
+    unsigned char unknown_18c[0x4];
     int field_190;
     unsigned char unknown_194[0x2];
     short hit_stop_196;
