@@ -1,4 +1,5 @@
 // TH123 JP 1.10a Reimu object update at 0x004B1070.
+#include <math.h>
 #include "ReimuObjectUpdate.hpp"
 
 namespace th123 {
@@ -991,7 +992,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             if (time_counter_144 >= 30) {
                 const ReimuUpdateFighterView *target = target_170;
                 const float dx = target->x_ec - x_ec;
-                if (absolute_scalar_float(dx) <= 120.0 && absolute_scalar_float(static_cast<float>(target->y_f0 - y_f0)) <= 10.0) {
+                if (fabsf(dx) <= 120.0 && fabsf(target->y_f0 - y_f0) <= 10.0f) {
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented(
@@ -1137,7 +1138,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
                 }
             } else {
                 if (time_counter_144 % 10 == 0) {
-                    owner_398->dispatch_character_wave_handle(16);
+                    if (time_counter_144 <= 20) owner_398->dispatch_character_wave_handle(16);
                     float copied[3] = {0.0f, 0.0f, 1.0f};
                     owner_398->spawn_owned_object_via_manager(ReimuObjectJoochijin, x_ec,
                                                          y_f0,
@@ -1177,7 +1178,7 @@ if(owner_398->action_id_13c==527 || owner_398->action_id_13c==528){ if(owner_398
             } else {
                 const ReimuUpdateFighterView *target = target_170;
                 const float dx = target->x_ec - x_ec;
-                if (absolute_scalar_float(dx) <= 120.0 && absolute_scalar_float(static_cast<float>(target->y_f0 - y_f0)) <= 10.0) {
+                if (fabsf(dx) <= 120.0 && fabsf(target->y_f0 - y_f0) <= 10.0f) {
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented(
