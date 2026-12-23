@@ -1066,7 +1066,7 @@ void SakuyaObjectUpdateView::update_action_state()
            velocity_y_f8 = static_cast<float>(random_float(30) * AS_DOUBLE(0.05f)) + 5.0;
        }
     if(frame_index_140==0 || frame_index_140==2)MOVE();
-    if(frame_index_140==1){velocity_x_f4=0;velocity_y_f8=0;
+    if(frame_index_140==1){field_114=1;velocity_x_f4=0;velocity_y_f8=0;
         if ((owner_398->action_id_13c == SakuyaSkillRikenNoKen && owner_398->sequence_index_13e == 0 &&
              owner_398->frame_index_140 == 8) ||
             (owner_398->action_id_13c == SakuyaSkillRikenNoKen + SkillStrong && owner_398->sequence_index_13e == 0 &&
@@ -1075,6 +1075,7 @@ void SakuyaObjectUpdateView::update_action_state()
              owner_398->frame_index_140 == 8) ||
             (owner_398->action_id_13c == SakuyaSkillRikenNoKen + SkillAirborneStrong && owner_398->sequence_index_13e == 0 &&
              owner_398->frame_index_140 == 8)) {
+            if(field_114==1)field_114=0;
             next_sequence_frame();
             return;
         }
