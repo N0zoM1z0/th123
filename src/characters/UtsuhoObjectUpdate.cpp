@@ -2778,7 +2778,7 @@ void UtsuhoObjectUpdateView::update_action_state() {
                 word_360 = related_39c->word_360;
                 FOLLOW_RELATED();
                 float const phase = related_39c->field_378;
-                rotation_x_124 = time_counter_144 * D(0.6f) + phase * 2.0;
+                rotation_x_124 = (time_counter_144 * D(0.6f)) + phase * 2.0;
                 rotation_y_128 = time_counter_144 * D(0.6f) + phase;
                 color_g_111 = static_cast<unsigned char>(
                     lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 2.0 + phase * 3.0)) *
