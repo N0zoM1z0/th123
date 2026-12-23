@@ -2007,6 +2007,94 @@ void SakuyaObjectUpdateView::update_action_state()
   }
   STEP();
   FRAME_EXIT();
+ case 861:
+  switch(sequence_index_13e){
+  case 0:
+   if(owner_398->continuous_time_stop_ticks_890>0 && word_36c==0){
+    if(color_a_113<220)color_a_113+=25;
+    else color_a_113=255;
+   }else word_36c=1;
+   if(word_36c==1){
+    if(color_a_113>10)color_a_113-=10; else RETIRE();
+   }
+   break;
+  case 1:
+   if(owner_398->word_4a8==0)word_360=0;
+   if(frame_index_140>1)velocity_y_f8-=0.5;
+   if(frame_index_140==0){
+    if(word_36c==0){
+     if(color_a_113<=250)color_a_113+=5;
+     else{
+      color_a_113=255;
+      word_36c=1;
+      field_114=0;
+      byte_194=1;
+     }
+    }else{
+     params_35c[1]+=0.25;
+     motion_004.set_components(params_35c[0],params_35c[1]);
+    }
+    if(field_190==6||field_190==2||field_190==4||field_190==8){
+     release_secondary();
+     owner_398->dispatch_character_wave_handle(3);
+     set_sequence_frame(2);
+     velocity_x_f4=-velocity_x_f4*(0.5-random_float(30)*AS_DOUBLE(0.01f));
+     velocity_y_f8=static_cast<float>(random_float(30)*AS_DOUBLE(0.1f))+5.0;
+     return;
+    }
+    if(field_190!=0){
+     release_secondary();
+     next_sequence_frame();
+     return;
+    }
+   }
+   if(frame_index_140==1){
+    if(color_a_113>15)color_a_113-=15; else RETIRE();
+   }
+   if(frame_index_140==2){
+    rotation_12c-=30.0;
+    velocity_y_f8-=0.5;
+    if(color_a_113>10)color_a_113-=10; else RETIRE();
+   }
+   break;
+  case 2:
+   if(owner_398->word_4a8==0)word_360=0;
+   if(!related_39c)RETIRE();
+   facing_104=related_39c->facing_104;
+   x_ec=facing_104*related_39c->velocity_x_f4+related_39c->x_ec;
+   y_f0=related_39c->velocity_y_f8+related_39c->y_f0;
+   rotation_12c=related_39c->rotation_12c;
+   if(related_39c->color_a_113>=255){
+    if(color_a_113<=235)color_a_113+=20;
+    else color_a_113=255;
+   }
+   if(related_39c->frame_index_140>0)RETIRE();
+   break;
+  case 3:
+   if(owner_398->word_4a8==0)word_360=0;
+   if(frame_index_140==0){
+    if(owner_398->health_184<=0)RETIRE();
+    rotation_12c=params_35c[0]+=params_35c[3];
+    params_35c[1]+=0.25;
+    motion_004.set_components(params_35c[0],params_35c[1]);
+    if(time_counter_144%5==0){
+     float payload[4]={params_35c[0],0.0f,1.0f,time_counter_144*0.04f};
+     spawn_unparented(861,x_ec,y_f0,facing_104,1,payload,4);
+    }
+   }
+   if(frame_index_140==1){
+    if(color_a_113>=10)color_a_113-=10; else RETIRE();
+   }
+   if(frame_index_140==2){
+    velocity_y_f8-=0.35f;
+    rotation_12c-=30.0;
+    if(color_a_113>10)color_a_113-=10; else RETIRE();
+   }
+   break;
+  }
+  if(is_outside_wide())RETIRE();
+  STEP();
+  FRAME_EXIT();
  case SakuyaStoryObjectSilverBound:
   if(field_190==th123::CollisionClashOverpowered || is_outside_wide())RETIRE();
   if(sequence_index_13e<=2){
