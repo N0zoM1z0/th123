@@ -35,10 +35,12 @@ scripts/compile-unit.sh src/characters/ReimuObjectUpdate.cpp build/probes/Reimu.
 Set `TH123_EXTRA_INCLUDE_DIRS` for a candidate with includes outside `src/`.
 
 `scripts/owner-diff.py` compiles an unfinished object update and compares it with
-the target; see [RE_HANDOFF.md](RE_HANDOFF.md). It needs the Python `capstone`
-package. `.analysis/tools/probecc.py` is a lock-free variant of the compile
-wrapper for parallel searches on the same machine; it is not in Git and its
-results never grant credit.
+the target; `OWNER_SRC=path` compiles a private copy of its source instead.
+`scripts/owner-sweep.py` tries one rewrite at a time on such copies and never
+writes the tracked source. Both need the Python `capstone` package; see
+[RE_HANDOFF.md](RE_HANDOFF.md). `.analysis/tools/probecc.py` is a lock-free
+variant of the compile wrapper used by the compiler-tracing and case-reduction
+scripts; it is not in Git and its results never grant credit.
 
 Python 3.11+ and Git suffice for `scripts/ci.py`, `scripts/validate-tracking.py`,
 and progress generation. Native exact checks additionally need the private target,

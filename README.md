@@ -116,7 +116,9 @@ evidence. Reference repositories are read-only.
 - [src/](src/) — reconstruction sources and comparison context, grouped by subsystem.
 - [docs/PROGRESS.md](docs/PROGRESS.md) — generated exact counts and unit list.
 - [docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) — current candidates and resume evidence.
+- [docs/RE_VC8_NOTES.md](docs/RE_VC8_NOTES.md) — source spellings and compiler behaviour that decide large matches.
 - [scripts/owner-diff.py](scripts/owner-diff.py) — comparison of unfinished large owners.
+- [scripts/owner-sweep.py](scripts/owner-sweep.py) — one-rewrite-at-a-time search on those owners.
 - [docs/RE_REFERENCE.md](docs/RE_REFERENCE.md) — roster matrix and layout caveats.
 - [docs/RE_CHECKPOINTS.md](docs/RE_CHECKPOINTS.md) — accepted checkpoint details.
 - [docs/RE_WORKFLOW.md](docs/RE_WORKFLOW.md) — short exact-first workflow.

@@ -13,7 +13,9 @@ Check both exact ledgers before selecting a target address to avoid duplicates.
    are navigation aids only. Resolve all calls, globals, constants, and internal
    destinations; acceptance requires zero byte differences without masking.
    For large object updates, `scripts/owner-diff.py` shows per-action differences
-   and checks literals, bindings, case order and control flow.
+   and checks literals, bindings, case order and control flow;
+   `scripts/owner-sweep.py` tries source rewrites and
+   [RE_VC8_NOTES.md](RE_VC8_NOTES.md) lists what has worked.
 4. Register an exact candidate in `config/match-units.toml` and `config/matches.csv`.
    Use complete `symbol_suggestions` from a probe as binding leads, independently
    verify them, and run strict affected-unit cold replay.
