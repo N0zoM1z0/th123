@@ -62,7 +62,7 @@ class Owner:
         if "OWNER_SRC" in os.environ:  # mutation sweeps work on a private copy of the source
             extra = ["/I" + win(self.source.parent)]
             self.source = Path(os.environ["OWNER_SRC"]).resolve()
-            work = self.source.parent / "owner-diff"
+            work = self.source.parent / f"owner-diff-{self.source.stem}"  # concurrent sweeps must not share objects
         work.mkdir(parents=True, exist_ok=True)
         obj, asm = work / "owner.obj", work / "owner.asm"
         obj.unlink(missing_ok=True)
