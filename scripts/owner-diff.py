@@ -6,6 +6,9 @@ usage:
   owner-diff.py OWNER ACTION [HUNKS]   instruction hunks of one action, with source lines
   owner-diff.py OWNER --check          literal values, symbol bindings and case order
   owner-diff.py OWNER --flow           lockstep control-flow walk (finds wrong branches)
+  owner-diff.py OWNER --lines          every hunk of every action on one line, one compile
+
+OWNER_SRC=path compiles a private copy of the owner source (see owner-sweep.py).
 
 This is navigation, not an acceptance oracle: it normalises relocated operands and
 branch targets. Exact credit still comes only from replay-exact-units.py.
@@ -414,6 +417,21 @@ def flow(o):
         print(f"line {line} | action {case} | native {a} | {x} | {y}")
 
 
+def lines(o):
+    """One row per differing hunk: action, source line, native address, sizes, both sides."""
+    native, ours = o.blocks(o.native), o.blocks(o.ours)
+    for case in sorted(set(native) & set(ours)):
+        x, y = o.instructions(o.native, *native[case]), o.instructions(o.ours, *ours[case])
+        for op, i1, i2, j1, j2 in o.opcodes(x, y):
+            if op == "equal":
+                continue
+            line = o.line(y[min(j1, len(y) - 1)][0])
+            at = o.address + x[min(i1, len(x) - 1)][0]
+            sides = ["; ".join(t[1].replace("dword ptr ", "").replace("ptr ", "") for t in part[:4])
+                     for part in (x[i1:i2], y[j1:j2])]
+            print(f"{case} L{line} {at:x} {i2 - i1}/{j2 - j1} T[{sides[0]}] O[{sides[1]}]")
+
+
 def main():
     args = sys.argv[1:]
     if not args or args[0] not in OWNERS:
@@ -425,6 +443,8 @@ def main():
         check(o)
     elif args[1] == "--flow":
         flow(o)
+    elif args[1] == "--lines":
+        lines(o)
     else:
         show(o, int(args[1]), int(args[2]) if len(args) > 2 else 8)
 
